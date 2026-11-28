@@ -1,7 +1,20 @@
 {
-  "updatedAt": "28.11.2026 10:44",
-  "newCount": 0,
+  "updatedAt": "28.11.2026 12:47",
+  "newCount": 1,
   "concerts": [
+    {
+      "id": "news-twentyonepilotsekkoncertnpauzafa-2026-11-28",
+      "band": "Twenty One Pilots čeká koncertní pauza. Fanouškům na rozloučenou nadělí dvojitý živák",
+      "venue": "Musicserver.cz",
+      "city": "Praha",
+      "country": "CZ",
+      "date": "2026-11-28",
+      "genre": "Pop",
+      "seller": "Musicserver.cz",
+      "url": "https://musicserver.cz/clanek/80413/twenty-one-pilots-ceka-koncertni-pauza-fanouskum-na-rozloucenou-nadeli-dvojity-zivak/",
+      "poster": "https://musicserver.cz/img/242046hp.jpg",
+      "isNew": true
+    },
     {
       "id": "news-bowwavesepoosmnctiletechvracejna-2026-11-28",
       "band": "Bow Wave se po osmnácti letech vracejí na scénu, v dubnu zahrají v Lucerna Music Baru",
