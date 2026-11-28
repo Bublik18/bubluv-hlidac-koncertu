@@ -888,7 +888,7 @@
               ${articleUrl ? `<a class="btn-article" href="${articleUrl}" target="_blank" rel="noopener" onclick="markAsRead('${c.id}')">Odkaz na článek</a>` : ""}
               ${ticketUrl ? `<a class="btn-ticket" href="${ticketUrl}" target="_blank" rel="noopener" onclick="markAsRead('${c.id}')">Vstupenky</a>` : ""}
             </div>
-            <button class="btn-star ${isFav ? "fav" : ""}" onclick="toggleFavBand('${(c.band || "").replace(/'/g, "\'")}')">${isFav ? "★" : "☆"}</button>
+            <button type="button" class="btn-star ${isFav ? "fav" : ""}" data-band="${encodeURIComponent(c.band || c.title || "")}" onclick="toggleFavBand(decodeURIComponent(this.dataset.band))">${isFav ? "★" : "☆"}</button>
           </div>
         </div>
       `;
@@ -927,12 +927,31 @@
         bandsBox.appendChild(chip);
       });
 
+      const COUNTRY_ALIASES = {
+        CZ: ["cz", "česko", "česká republika", "czechia", "czech republic"],
+        SK: ["sk", "slovensko", "slovakia"],
+        DE: ["de", "německo", "germany"],
+        PL: ["pl", "polsko", "poland"],
+        AT: ["at", "rakousko", "austria"]
+      };
+
       const filtered = concerts.filter(c => {
         const isUnreadNew = c.isNew && !state.readIds.includes(c.id);
         if (state.onlyNew && !isUnreadNew) return false;
-        if (state.country && c.country && c.country !== state.country) return false;
-        if (state.city && c.city && c.city !== state.city) return false;
-        if (state.selectedGenres.length && c.genre && !state.selectedGenres.includes(c.genre)) return false;
+        if (state.country && c.country) {
+          const cc = String(c.country).trim().toLowerCase();
+          const allowed = COUNTRY_ALIASES[state.country] || [state.country.toLowerCase()];
+          if (!allowed.includes(cc)) return false;
+        }
+        if (state.city && c.city) {
+          const itemCity = String(c.city).trim().toLowerCase();
+          const selCity = String(state.city).trim().toLowerCase();
+          if (!itemCity.includes(selCity) && !selCity.includes(itemCity)) return false;
+        }
+        if (state.selectedGenres.length && c.genre) {
+          const gMatch = state.selectedGenres.some(g => g.toLowerCase() === String(c.genre).trim().toLowerCase());
+          if (!gMatch) return false;
+        }
         if (state.onlyFavs && !state.favBands.some(b => b.toLowerCase() === (c.band || "").toLowerCase())) return false;
         return true;
       });
