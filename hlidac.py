@@ -1,147 +1,60 @@
 # -*- coding: utf-8 -*-
-# © 2026 GigRadar / Bublův hlídač koncertů (Autor: Bubla)
+# © 2026 GegRadar (Autor: Bubla)
 
 import json
 import os
 import re
 import time
-import xml.etree.ElementTree as ET
 from datetime import datetime
 import requests
 from bs4 import BeautifulSoup
 
-# ==========================================
-# NASTAVENÍ
-# ==========================================
 NTFY_TOPIC = "bubluv-hlidac-koncertu"
 OUTPUT_FILE = "koncerty.json"
 
-# České hudební magazíny a koncertní novinky (RSS / články)
-CZ_HUDOBNI_WEBY = [
-    {
-        "name": "Spark Rock Magazine",
-        "rss": "https://www.spark-rockmagazine.cz/rss",
-        "web": "https://www.spark-rockmagazine.cz/novinky",
-        "genre": "Metal",
-    },
-    {
-        "name": "Headliner",
-        "rss": "https://www.headliner.cz/rss",
-        "web": "https://www.headliner.cz/novinky",
-        "genre": "Rock",
-    },
-    {
-        "name": "Musicserver.cz",
-        "rss": "https://musicserver.cz/rss/",
-        "web": "https://musicserver.cz/novinky/",
-        "genre": "Pop",
-    },
-    {
-        "name": "iREPORT.cz",
-        "rss": "https://www.ireport.cz/feed",
-        "web": "https://www.ireport.cz/clanky/novinky",
-        "genre": "Rock",
-    },
-    {
-        "name": "Fakker!",
-        "rss": "https://fakker.cz/rss",
-        "web": "https://fakker.cz/clanky",
-        "genre": "Metal",
-    },
+SLEDOVANE_KAPELY = [
+    "Monkey Business",
+    "Judas Priest",
+    "Kabát",
+    "Iron Maiden",
+    "Sabaton",
+    "Kryštof",
+    "Nightwish",
+    "Harlej",
+    "Škwor",
+    "Tři sestry",
 ]
 
-KONCERTNI_KLICOVA_SLOVA = [
-    "koncert", "koncerty", "vystoupí", "přijede", "přijedou", "turné", "tour",
-    "o2 arena", "o2 universum", "forum karlín", "sono", "fléda", "lucerna",
-    "roxy", "eden", "letňany", "ostravar", "praha", "brno", "ostrava",
-    "plzeň", "bratislava", "vídeň", "vstupenky", "předprodej", "open air",
-]
+SLEDOVANE_STATY = {"CZ", "SK", "AT", "PL", "DE"}
 
-VYRADIT_SLOVA = [
-    "smetanova síň", "rudolfinum", "filharmonie", "symfonický orchestr",
-    "vážná hudba", "opera", "balet", "komorní koncert", "country", "dechovka",
-    "zemřel", "zemřela", "úmrtí", "recenze alba", "nový klip", "videoklip"
+VYRADIT_KLICOVA_SLOVA = [
+    "smetanova síň",
+    "rudolfinum",
+    "filharmonie",
+    "symfonický orchestr",
+    "vážná hudba",
+    "opera",
+    "balet",
+    "komorní koncert",
+    "varhanní koncert",
+    "mozart",
+    "beethoven",
+    "dvořák",
+    "janáček",
+    "country",
 ]
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
-    "Accept-Language": "cs-CZ,cs;q=0.9,en;q=0.8"
+    "User-Agent": "Mozilla/5.0 (compatible; GegRadar/1.0)"
 }
 
 
-def je_nevhodne(text: str) -> bool:
+def je_vyrazeny_zanr(text: str) -> bool:
     lower = (text or "").lower()
-    return any(s in lower for s in VYRADIT_SLOVA)
+    return any(slovo in lower for slovo in VYRADIT_KLICOVA_SLOVA)
 
 
-def je_koncertni_zprava(text: str) -> bool:
-    lower = (text or "").lower()
-    if je_nevhodne(lower):
-        return False
-    return any(k in lower for k in KONCERTNI_KLICOVA_SLOVA)
-
-
-def parsuj_datum(text: str) -> str:
-    m_cz = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(202\d)", text or "")
-    if m_cz:
-        d, mes, r = m_cz.groups()
-        return f"{r}-{int(mes):02d}-{int(d):02d}"
-    m_iso = re.search(r"(202\d)-(\d{2})-(\d{2})", text or "")
-    if m_iso:
-        return m_iso.group(0)
-    return datetime.now().strftime("%Y-%m-%d")
-
-
-def urci_mesto_a_stat(text: str) -> tuple:
-    lower = (text or "").lower()
-    mesta = [
-        ("brno", "Brno", "CZ"),
-        ("sono", "Brno", "CZ"),
-        ("fléda", "Brno", "CZ"),
-        ("ostrava", "Ostrava", "CZ"),
-        ("ostravar", "Ostrava", "CZ"),
-        ("plzeň", "Plzeň", "CZ"),
-        ("plzni", "Plzeň", "CZ"),
-        ("olomouc", "Olomouc", "CZ"),
-        ("zlín", "Zlín", "CZ"),
-        ("vizovice", "Vizovice", "CZ"),
-        ("pardubice", "Pardubice", "CZ"),
-        ("hradec králové", "Hradec Králové", "CZ"),
-        ("jihlava", "Jihlava", "CZ"),
-        ("bratislava", "Bratislava", "SK"),
-        ("košice", "Košice", "SK"),
-        ("vídeň", "Vídeň", "AT"),
-        ("vídni", "Vídeň", "AT"),
-        ("varšava", "Varšava", "PL"),
-        ("krakov", "Krakov", "PL"),
-        ("berlín", "Berlín", "DE"),
-        ("mnichov", "Mnichov", "DE"),
-        ("praha", "Praha", "CZ"),
-        ("praze", "Praha", "CZ"),
-        ("o2 arena", "Praha", "CZ"),
-        ("forum karlín", "Praha", "CZ"),
-        ("lucerna", "Praha", "CZ"),
-        ("roxy", "Praha", "CZ"),
-        ("letňany", "Praha", "CZ"),
-    ]
-    for klic, mesto, stat in mesta:
-        if klic in lower:
-            return mesto, stat
-    return "Praha", "CZ"
-
-
-def odhadni_zanr(text: str, vychozi: str = "Rock") -> str:
-    lower = (text or "").lower()
-    if any(k in lower for k in ["metal", "thrash", "death", "black", "heavy", "core", "iron maiden", "judas priest", "metallica", "sabaton", "slayer", "slipknot", "korn"]):
-        return "Metal"
-    if any(k in lower for k in ["hip hop", "hip-hop", "rap", "rapper"]):
-        return "Hip hop"
-    if any(k in lower for k in ["pop", "funk", "monkey business", "ewa farna", "kryštof"]):
-        return "Pop"
-    return vychozi
-
-
-def nacti_predchozi() -> dict:
+def nacti_predchozi_koncerty() -> dict:
     if not os.path.exists(OUTPUT_FILE):
         return {}
     try:
@@ -152,125 +65,156 @@ def nacti_predchozi() -> dict:
         return {}
 
 
-def zkontroluj_rss(zdroj: dict) -> list:
+def zkontroluj_sono_centrum() -> list:
     vysledky = []
-    resp = requests.get(zdroj["rss"], headers=HEADERS, timeout=15)
-    resp.raise_for_status()
-    root = ET.fromstring(resp.content)
+    url = "https://www.sonocentrum.cz/program/"
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=15)
+        resp.raise_for_status()
+        soup = BeautifulSoup(resp.text, "html.parser")
 
-    for item in root.findall(".//item")[:40]:
-        title = (item.findtext("title") or "").strip()
-        link = (item.findtext("link") or "").strip()
-        desc_raw = item.findtext("description") or ""
-        desc = BeautifulSoup(desc_raw, "html.parser").get_text(" ", strip=True)
-        plny_text = f"{title} {desc}"
+        for item in soup.select("article, .program-item, .event-item, a[href*='/program/']"):
+            nazev = item.get_text(" ", strip=True)
+            if not nazev or len(nazev) < 4 or len(nazev) > 140:
+                continue
+            if je_vyrazeny_zanr(nazev):
+                continue
 
-        if not title or not je_koncertni_zprava(plny_text):
-            continue
+            odkaz = item.get("href") or url
+            if odkaz.startswith("/"):
+                odkaz = "https://www.sonocentrum.cz" + odkaz
 
-        poster = ""
-        enc = item.find("enclosure")
-        if enc is not None and enc.get("url"):
-            poster = enc.get("url")
-        if not poster:
-            img_tag = BeautifulSoup(desc_raw, "html.parser").find("img")
-            if img_tag:
-                poster = img_tag.get("src") or ""
+            datum_match = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(202\d)", nazev)
+            datum_iso = ""
+            if datum_match:
+                d, m, y = datum_match.groups()
+                datum_iso = f"{y}-{int(m):02d}-{int(d):02d}"
 
-        mesto, stat = urci_mesto_a_stat(plny_text)
-        datum = parsuj_datum(plny_text)
-        slug = re.sub(r"[^a-z0-9]", "", title.lower())[:32]
+            cisty_nazev = re.sub(r"\d{1,2}\.\s*\d{1,2}\.\s*202\d", "", nazev).strip(" -|•")
+            if not cisty_nazev:
+                continue
 
-        vysledky.append({
-            "id": f"news-{slug}-{datum}",
-            "band": title[:110],
-            "venue": zdroj["name"],
-            "city": mesto,
-            "country": stat,
-            "date": datum,
-            "genre": odhadni_zanr(plny_text, zdroj["genre"]),
-            "seller": zdroj["name"],
-            "url": link or zdroj["web"],
-            "poster": poster,
-        })
+            event_id = f"sono-{re.sub(r'[^a-z0-9]', '', cisty_nazev.lower())[:30]}-{datum_iso}"
+            vysledky.append({
+                "id": event_id,
+                "band": cisty_nazev,
+                "title": "Koncert v Sono Centru",
+                "venue": "Sono Centrum",
+                "city": "Brno",
+                "country": "CZ",
+                "date": datum_iso or datetime.now().strftime("%Y-%m-%d"),
+                "genre": "Pop" if "monkey" in cisty_nazev.lower() else "Rock",
+                "seller": "Sono / Ticketportal",
+                "url": odkaz,
+            })
+    except Exception as e:
+        print(f"[Chyba Sono Centrum]: {e}")
     return vysledky
 
 
-def zkontroluj_web_clanky(zdroj: dict) -> list:
+def zkontroluj_turne_kapel() -> list:
     vysledky = []
-    resp = requests.get(zdroj["web"], headers=HEADERS, timeout=15)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
-    base = "/".join(zdroj["web"].split("/")[:3])
+    app_id = "gegradar_koncerty"
+    stat_mapa = {
+        "CZECH REPUBLIC": "CZ", "CZECHIA": "CZ", "CZ": "CZ",
+        "SLOVAKIA": "SK", "SK": "SK",
+        "AUSTRIA": "AT", "AT": "AT",
+        "POLAND": "PL", "PL": "PL",
+        "GERMANY": "DE", "DE": "DE",
+    }
 
-    for a in soup.select("article a, h2 a, h3 a, .article a, .news-item a"):
-        title = a.get_text(" ", strip=True)
-        href = a.get("href") or ""
-        if len(title) < 12 or not je_koncertni_zprava(title):
-            continue
-        if href.startswith("/"):
-            href = base + href
-        elif not href.startswith("http"):
-            continue
-
-        mesto, stat = urci_mesto_a_stat(title)
-        datum = parsuj_datum(title)
-        slug = re.sub(r"[^a-z0-9]", "", title.lower())[:32]
-
-        vysledky.append({
-            "id": f"news-{slug}-{datum}",
-            "band": title[:110],
-            "venue": zdroj["name"],
-            "city": mesto,
-            "country": stat,
-            "date": datum,
-            "genre": odhadni_zanr(title, zdroj["genre"]),
-            "seller": zdroj["name"],
-            "url": href,
-            "poster": "",
-        })
-    return vysledky
-
-
-def zkontroluj_hudebni_magaziny() -> list:
-    vsechny = []
-    for zdroj in CZ_HUDOBNI_WEBY:
-        nalezeno = []
+    for kapela in SLEDOVANE_KAPELY:
         try:
-            nalezeno = zkontroluj_rss(zdroj)
-            print(f"[{zdroj['name']} - RSS]: nalezeno {len(nalezeno)} koncertních zpráv.")
-        except Exception as e_rss:
-            print(f"[{zdroj['name']} - RSS selhalo]: {e_rss} -> zkouším web...")
-            try:
-                nalezeno = zkontroluj_web_clanky(zdroj)
-                print(f"[{zdroj['name']} - WEB]: nalezeno {len(nalezeno)} koncertních zpráv.")
-            except Exception as e_web:
-                print(f"[{zdroj['name']} - WEB selhalo]: {e_web}")
-        vsechny.extend(nalezeno)
-        time.sleep(0.3)
-    return vsechny
+            api_url = f"https://rest.bandsintown.com/artists/{requests.utils.quote(kapela)}/events"
+            resp = requests.get(api_url, params={"app_id": app_id}, headers=HEADERS, timeout=15)
+            if resp.status_code != 200:
+                continue
+            events = resp.json()
+            if not isinstance(events, list):
+                continue
+
+            for ev in events:
+                venue_info = ev.get("venue", {})
+                stat_kod = stat_mapa.get((venue_info.get("country") or "").upper(), "")
+                if stat_kod not in SLEDOVANE_STATY:
+                    continue
+
+                misto = venue_info.get("name", "Neznámý sál")
+                mesto = venue_info.get("city", "")
+                if je_vyrazeny_zanr(f"{kapela} {misto}"):
+                    continue
+
+                datum_iso = (ev.get("datetime") or "")[:10]
+                offers = ev.get("offers") or []
+                ticket_url = offers[0].get("url") if offers else ev.get("url", "")
+
+                seller = "Oficiální předprodej"
+                for domena, nazev_prodejce in [
+                    ("ticketmaster", "Ticketmaster.cz"),
+                    ("ticketportal", "Ticketportal.cz"),
+                    ("goout", "GoOut.net"),
+                    ("smsticket", "smsticket.cz"),
+                    ("ticketstream", "Ticketstream.cz"),
+                ]:
+                    if domena in ticket_url.lower():
+                        seller = nazev_prodejce
+                        break
+
+                zanr = "Pop" if "monkey business" in kapela.lower() else ("Metal" if kapela in ["Judas Priest", "Iron Maiden", "Sabaton", "Nightwish"] else "Rock")
+                vysledky.append({
+                    "id": f"tour-{ev.get('id', datum_iso)}",
+                    "band": kapela,
+                    "title": ev.get("title") or f"{kapela} – Live",
+                    "venue": misto,
+                    "city": mesto,
+                    "country": stat_kod,
+                    "date": datum_iso,
+                    "genre": zanr,
+                    "seller": seller,
+                    "url": ticket_url,
+                })
+            time.sleep(0.4)
+        except Exception as e:
+            print(f"[Chyba turné {kapela}]: {e}")
+    return vysledky
 
 
 def odesli_ntfy(nove_akce: list):
     if not nove_akce:
         return
-    nadpis = f"GigRadar: {len(nove_akce)} nových koncertů"
-    zprava = "\n".join(f"• {a['band']} ({a['city']})" for a in nove_akce[:5])
+
+    nadpis = f"GegRadar: {len(nove_akce)} nových koncertů!"
+    radky = [
+        f"• {a['band']} – {a['venue']} ({a['city']}, {a['country']}) [{a['date']}]"
+        for a in nove_akce[:6]
+    ]
+    if len(nove_akce) > 6:
+        radky.append(f"... a dalších {len(nove_akce) - 6} akcí v aplikaci.")
+
+    zprava = "\n".join(radky)
     try:
         requests.post(
             f"https://ntfy.sh/{NTFY_TOPIC}",
             data=zprava.encode("utf-8"),
-            headers={"Title": nadpis.encode("utf-8"), "Priority": "high"},
+            headers={
+                "Title": nadpis.encode("utf-8"),
+                "Priority": "high",
+                "Tags": "guitar,loudspeaker",
+            },
             timeout=10,
         )
+        print("Push notifikace přes ntfy úspěšně odeslána.")
     except Exception as e:
         print(f"[Chyba ntfy]: {e}")
 
 
 def main():
-    print("=== START SBĚRU KONCERTNÍCH NOVINEK ===")
-    stare = nacti_predchozi()
-    nalezene = zkontroluj_hudebni_magaziny()
+    print("Spouštím GegRadar...")
+    stare = nacti_predchozi_koncerty()
+
+    nalezene = []
+    nalezene.extend(zkontroluj_sono_centrum())
+    nalezene.extend(zkontroluj_turne_kapel())
 
     unikatni = {}
     nove_akce = []
@@ -284,7 +228,8 @@ def main():
         if je_nove:
             nove_akce.append(akce)
 
-    serazene = sorted(unikatni.values(), key=lambda x: x.get("date", "9999-99-99"), reverse=True)
+    serazene = sorted(unikatni.values(), key=lambda x: x.get("date", "9999-99-99"))
+
     vystup = {
         "updatedAt": datetime.now().strftime("%d.%m.%Y %H:%M"),
         "newCount": len(nove_akce),
@@ -294,7 +239,7 @@ def main():
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(vystup, f, ensure_ascii=False, indent=2)
 
-    print(f"=== HOTOVO: Celkem {len(serazene)} unikátních akcí, nových: {len(nove_akce)} ===")
+    print(f"Hotovo! Celkem {len(serazene)} koncertů, z toho {len(nove_akce)} nových.")
     odesli_ntfy(nove_akce)
 
 
