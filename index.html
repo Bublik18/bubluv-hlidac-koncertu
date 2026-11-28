@@ -3,108 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GigRadar</title>
-  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>GigRadar – Bublův hlídač koncertů</title>
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
   <style>
     :root {
-      --bg-deep: #020813;
-      --bg-mid: #05162d;
-      --bg-light: #0a2a52;
-      --neon-cyan: #00f0ff;
+      --bg-deep: #031122;
+      --bg-mid: #06274a;
+      --bg-light: #0c487c;
+      --accent: #38bdf8;
       --light-blue: #7dd3fc;
-      --light-blue-soft: #bae6fd;
-      --green-bar: #4ade80;
       --alert: #ef4444;
-      --card-bg: rgba(5, 18, 38, 0.86);
-      --border-glow: rgba(0, 240, 255, 0.58);
+      --card-bg: rgba(6, 26, 52, 0.72);
+      --glass-border: rgba(125, 211, 252, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html, body {
-      height: 100%;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      color: var(--light-blue-soft);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.18), transparent 55%),
-        linear-gradient(180deg, var(--bg-light) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
-      background-attachment: fixed;
-    }
-
     body {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--light-blue);
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(56, 189, 248, 0.30), transparent 62%),
+        linear-gradient(180deg, var(--bg-light) 0%, var(--bg-mid) 46%, var(--bg-deep) 100%);
+      background-attachment: fixed;
+      padding-bottom: 84px;
     }
 
     .app-shell {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      max-width: 780px;
-      width: 100%;
+      max-width: 820px;
       margin: 0 auto;
-      padding: 10px 12px 68px;
-      overflow: hidden;
+      padding: 12px 14px;
     }
 
     .header-card {
       background: var(--card-bg);
-      border: 2px solid var(--neon-cyan);
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25), inset 0 0 12px rgba(56, 189, 248, 0.14);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
       border-radius: 18px;
       overflow: hidden;
-      margin-bottom: 10px;
-      flex-shrink: 0;
+      margin-bottom: 12px;
     }
 
     .header-row-1 {
-      padding: 10px 14px;
-      border-bottom: 1px solid rgba(0, 240, 255, 0.22);
-      display: grid;
-      grid-template-columns: 60px 1fr 60px;
-      align-items: center;
-    }
-
-    .app-title {
-      grid-column: 2;
-      text-align: center;
-      font-size: 1.38rem;
-      font-weight: 900;
-      letter-spacing: 0.8px;
-      color: var(--neon-cyan);
-      text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
-    }
-
-    .lang-select {
-      grid-column: 3;
-      justify-self: end;
-      background: rgba(3, 12, 26, 0.92);
-      border: 1px solid rgba(0, 240, 255, 0.55);
-      color: var(--light-blue-soft);
-      padding: 4px 6px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .header-row-2 {
-      padding: 8px 14px;
+      padding: 12px 14px;
       display: flex;
       justify-content: center;
       align-items: center;
-      border-bottom: 1px solid rgba(0, 240, 255, 0.22);
+      position: relative;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.16);
+    }
+
+    .app-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--light-blue);
+      text-align: center;
+    }
+
+    .lang-select {
+      position: absolute;
+      right: 12px;
+      background: rgba(3, 17, 34, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: var(--light-blue);
+      padding: 3px 6px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .header-row-2 {
+      padding: 9px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.16);
     }
 
     .btn-new {
-      background: rgba(239, 68, 68, 0.28);
-      border: 1.5px solid rgba(248, 113, 113, 0.85);
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.65);
       color: #fecaca;
       font-weight: 700;
-      font-size: 0.85rem;
-      padding: 5px 15px;
+      font-size: 0.88rem;
+      padding: 5px 14px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -112,17 +98,14 @@
     .btn-new.active {
       background: var(--alert);
       color: #fff;
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.65);
     }
 
     .header-row-3 {
-      padding: 8px 14px;
+      padding: 9px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 0.82rem;
-      color: var(--light-blue);
     }
 
     .check-left {
@@ -132,151 +115,130 @@
     }
 
     .btn-check {
-      background: rgba(0, 240, 255, 0.14);
-      border: 1.5px solid var(--neon-cyan);
-      color: var(--light-blue-soft);
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: var(--light-blue);
       font-weight: 700;
       font-size: 0.82rem;
-      padding: 6px 13px;
+      padding: 5px 12px;
       border-radius: 10px;
       cursor: pointer;
     }
 
     .check-progress-track {
-      width: 110px;
-      height: 2mm;
-      min-height: 2px;
-      max-height: 2px;
-      background: rgba(74, 222, 128, 0.2);
+      width: 140px;
+      height: 4mm;
+      min-height: 4px;
+      max-height: 4px;
+      background: rgba(3, 17, 34, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.35);
       border-radius: 999px;
       overflow: hidden;
-      flex-shrink: 0;
     }
 
     .check-progress-bar {
       width: 0%;
       height: 100%;
-      background: var(--green-bar);
-      box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
       transition: width 0.22s ease;
     }
 
-    .tab-view {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+    .status-text {
+      font-size: 0.8rem;
+      color: var(--light-blue);
+      font-weight: 600;
     }
 
     .panel {
       background: var(--card-bg);
-      border: 1.5px solid var(--border-glow);
-      box-shadow: 0 0 14px rgba(0, 240, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
       border-radius: 16px;
-      padding: 11px 12px;
-      margin-bottom: 10px;
-      flex-shrink: 0;
+      padding: 14px;
+      margin-bottom: 12px;
     }
 
-    .section-heading {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--neon-cyan);
+    .section-center-heading {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: var(--light-blue);
+      text-shadow: 0 0 10px rgba(125, 211, 252, 0.35);
       text-align: center;
-      margin-bottom: 6px;
-      letter-spacing: 0.3px;
+      margin-bottom: 8px;
     }
 
     .search-intro {
       font-size: 0.78rem;
       color: var(--light-blue);
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       line-height: 1.35;
     }
 
     .panel-title {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      color: var(--light-blue-soft);
-      margin: 6px 0 5px;
+      color: var(--light-blue);
+      margin-bottom: 8px;
     }
 
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 6px;
+      gap: 7px;
+      margin-bottom: 11px;
     }
 
     .chip {
-      background: rgba(10, 32, 62, 0.85);
-      border: 1px solid rgba(0, 240, 255, 0.42);
-      color: var(--light-blue-soft);
-      padding: 5px 10px;
+      background: rgba(12, 42, 78, 0.78);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      color: var(--light-blue);
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.79rem;
-      white-space: nowrap;
+      font-size: 0.83rem;
       cursor: pointer;
     }
 
     .chip.selected {
-      background: rgba(0, 240, 255, 0.22);
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 8px rgba(0, 240, 255, 0.35);
-      color: var(--light-blue-soft);
+      background: rgba(56, 189, 248, 0.28);
+      border-color: var(--accent);
+      color: var(--light-blue);
       font-weight: 700;
     }
 
     .controls-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       align-items: center;
     }
 
     select, input[type="text"] {
-      background: rgba(3, 12, 26, 0.92);
-      border: 1px solid rgba(0, 240, 255, 0.5);
-      color: var(--light-blue-soft);
-      padding: 6px 10px;
+      background: rgba(3, 17, 34, 0.9);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: var(--light-blue);
+      padding: 7px 11px;
       border-radius: 10px;
-      font-size: 0.82rem;
+      font-size: 0.88rem;
     }
 
-    input[type="text"] { flex: 1; min-width: 160px; }
-
-    .scroll-area {
-      flex: 1;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
+    input[type="text"] { flex: 1; min-width: 170px; }
+    input::placeholder { color: rgba(125, 211, 252, 0.65); }
 
     .concert-card {
       background: var(--card-bg);
-      border: 1.5px solid rgba(0, 240, 255, 0.45);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.1);
-      border-radius: 14px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+      transition: opacity 0.2s;
     }
 
-    .concert-poster {
-      width: 72px;
-      height: 72px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid rgba(0, 240, 255, 0.45);
-      flex-shrink: 0;
-      background: rgba(3, 12, 26, 0.9);
-    }
-
-    .concert-body {
-      flex: 1;
-      min-width: 0;
+    .concert-card.viewed-item {
+      border-color: rgba(74, 222, 128, 0.45);
     }
 
     .concert-top {
@@ -284,130 +246,118 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .band-name {
-      font-size: 0.98rem;
+      font-size: 1.04rem;
       font-weight: 700;
-      color: var(--light-blue-soft);
-      line-height: 1.3;
+      color: var(--light-blue);
     }
 
     .badge-new {
       background: var(--alert);
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
-    .badge-added {
-      background: rgba(0, 240, 255, 0.18);
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
+    .badge-read {
+      background: rgba(74, 222, 128, 0.18);
+      border: 1px solid rgba(74, 222, 128, 0.65);
+      color: #bbf7d0;
       font-size: 0.68rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
-      flex-shrink: 0;
+    }
+
+    .badge-recent {
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid #f87171;
+      color: #fecaca;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .meta {
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       color: var(--light-blue);
-      margin-bottom: 8px;
-      line-height: 1.35;
+      margin-bottom: 9px;
+      line-height: 1.4;
     }
 
     .card-actions {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-    }
-
-    .action-links {
-      display: flex;
+      gap: 8px;
       flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .btn-article {
-      display: inline-block;
-      text-decoration: none;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(125, 211, 252, 0.65);
-      color: var(--light-blue-soft);
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 5px 11px;
-      border-radius: 9px;
     }
 
     .btn-ticket {
       display: inline-block;
       text-decoration: none;
-      background: rgba(0, 240, 255, 0.18);
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: var(--light-blue);
       font-weight: 700;
-      font-size: 0.78rem;
-      padding: 5px 11px;
-      border-radius: 9px;
-    }
-
-    .btn-star {
-      background: transparent;
-      border: 1px solid rgba(0, 240, 255, 0.42);
-      color: var(--light-blue-soft);
-      padding: 5px 10px;
-      border-radius: 9px;
+      font-size: 0.84rem;
+      padding: 6px 13px;
+      border-radius: 10px;
       cursor: pointer;
-      font-size: 0.85rem;
     }
 
-    .btn-star.fav {
-      border-color: var(--neon-cyan);
-      background: rgba(0, 240, 255, 0.2);
-      color: var(--neon-cyan);
+    .btn-article {
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(12, 42, 78, 0.85);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: var(--light-blue);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .guide-text {
+    .btn-article.visited {
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #bbf7d0;
+    }
+
+    .month-group {
+      margin-bottom: 9px;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+      padding-bottom: 7px;
+    }
+
+    .month-label {
+      font-weight: 700;
+      color: var(--light-blue);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .month-item {
       font-size: 0.84rem;
       color: var(--light-blue);
-      line-height: 1.55;
-      margin-bottom: 10px;
-    }
-
-    .topic-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(3, 12, 26, 0.92);
-      border: 1px solid var(--neon-cyan);
-      border-radius: 10px;
-      padding: 8px 11px;
-      margin: 6px 0 10px;
-      color: var(--light-blue-soft);
-      font-weight: 700;
-      font-size: 0.85rem;
+      padding: 2px 0;
     }
 
     .footer-note {
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--light-blue);
+      padding: 10px 8px 18px;
       line-height: 1.5;
-      padding: 10px 6px 4px;
-      margin-top: auto;
     }
 
     .bottom-nav {
@@ -415,20 +365,19 @@
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 20;
-      background: rgba(2, 8, 19, 0.96);
-      border-top: 1.5px solid var(--neon-cyan);
-      box-shadow: 0 -2px 14px rgba(0, 240, 255, 0.18);
+      background: rgba(3, 17, 34, 0.96);
+      border-top: 1px solid rgba(125, 211, 252, 0.24);
       display: flex;
       justify-content: space-around;
-      padding: 8px 4px;
+      padding: 8px 6px;
+      z-index: 30;
     }
 
     .nav-btn {
       background: none;
       border: 1px solid transparent;
       color: var(--light-blue);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       padding: 6px 10px;
       border-radius: 10px;
@@ -436,9 +385,8 @@
     }
 
     .nav-btn.active {
-      color: var(--neon-cyan);
-      border-color: rgba(0, 240, 255, 0.45);
-      background: rgba(0, 240, 255, 0.12);
+      border-color: rgba(125, 211, 252, 0.55);
+      background: rgba(56, 189, 248, 0.16);
     }
 
     .hidden { display: none !important; }
@@ -446,228 +394,472 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- 1. ZÁLOŽKA: NOVINKY -->
-    <section id="tab-news" class="tab-view">
-      <header class="header-card">
-        <div class="header-row-1">
-          <div class="app-title">🤘 GigRadar 🎸</div>
-          <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
-            <option value="CS">CS</option>
-            <option value="SK">SK</option>
-            <option value="EN">EN</option>
-            <option value="DE">DE</option>
-            <option value="PL">PL</option>
-          </select>
-        </div>
-        <div class="header-row-2">
-          <button id="btnOnlyNew" class="btn-new" onclick="toggleOnlyNew()">0 nové</button>
-        </div>
-        <div class="header-row-3">
-          <div class="check-left">
-            <button class="btn-check" onclick="refreshConcerts(true)">Zkontrolovat</button>
-            <div class="check-progress-track" aria-hidden="true">
-              <div id="checkProgressBar" class="check-progress-bar"></div>
-            </div>
+    <header class="header-card">
+      <div class="header-row-1">
+        <div class="app-title">🤘 GegRadar 🎸</div>
+        <select id="langSelect" class="lang-select" aria-label="Language" onchange="changeLang()">
+          <option value="cs">CS</option>
+          <option value="sk">SK</option>
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+          <option value="pl">PL</option>
+        </select>
+      </div>
+      <div class="header-row-2">
+        <button type="button" id="btnOnlyNew" class="btn-new" onclick="toggleOnlyNew()">0 nových</button>
+      </div>
+      <div class="header-row-3">
+        <div class="check-left">
+          <button type="button" id="btnCheck" class="btn-check" onclick="refreshConcerts(true)">Zkontrolovat</button>
+          <div class="check-progress-track">
+            <div class="check-progress-bar" id="checkProgressBar"></div>
           </div>
-          <span id="statusText">Hotovo</span>
         </div>
-      </header>
+        <span id="statusText" class="status-text">Hotovo</span>
+      </div>
+    </header>
 
+    <!-- ZÁLOŽKA 1: KONCERTY -->
+    <section id="tab-koncerty">
       <div class="panel">
-        <div class="section-heading">Vyhledávání</div>
-        <p class="search-intro">Vyber žánr, zemi a město nebo zapni oblíbené kapely pro vyhledání koncertů.</p>
+        <div class="section-center-heading" id="lblSearchHeading">Vyhledávání</div>
+        <div class="search-intro" id="lblSearchIntro">Vyber žánr, zemi a město nebo zapni oblíbené kapely pro vyhledání koncertů.</div>
 
-        <div class="panel-title">Žánry</div>
+        <div class="panel-title" id="lblGenres">Žánry</div>
         <div class="chips" id="genreChips"></div>
 
-        <div class="panel-title">Země a město</div>
-        <div class="controls-row" style="margin-bottom: 8px;">
-          <select id="countrySelect" onchange="onCountryChange()">
-            <option value="">Země</option>
-            <option value="CZ">Česko</option>
-            <option value="SK">Slovensko</option>
-            <option value="DE">Německo</option>
-            <option value="PL">Polsko</option>
-            <option value="AT">Rakousko</option>
-          </select>
-          <select id="citySelect" onchange="saveAndRender()">
-            <option value="">Město</option>
-          </select>
-        </div>
-
-        <div class="controls-row">
-          <button id="btnOnlyFavsMain" class="chip" onclick="toggleOnlyFavs()">★ Moje oblíbené kapely</button>
-        </div>
-      </div>
-
-      <div class="scroll-area" id="newsList"></div>
-    </section>
-
-    <!-- 2. ZÁLOŽKA: KONCERTY -->
-    <section id="tab-concerts" class="tab-view hidden">
-      <div class="panel">
-        <div class="section-heading">Přehled koncertů (Naposledy přidáno)</div>
-        <div class="controls-row" style="justify-content: center;">
-          <button class="chip" id="limit-10" onclick="setLimit(10)">10</button>
-          <button class="chip" id="limit-20" onclick="setLimit(20)">20</button>
-          <button class="chip" id="limit-50" onclick="setLimit(50)">50</button>
-        </div>
-      </div>
-      <div class="scroll-area" id="concertsList"></div>
-    </section>
-
-    <!-- 3. ZÁLOŽKA: KAPELY -->
-    <section id="tab-bands" class="tab-view hidden">
-      <div class="panel">
-        <div class="section-heading">Moje oblíbené kapely</div>
+        <div class="panel-title" id="lblLocation">Země a město</div>
         <div class="controls-row" style="margin-bottom: 10px;">
-          <input id="newBandInput" type="text" placeholder="Zadej název kapely..." />
-          <button class="btn-check" onclick="addBand()">Přidat</button>
+          <select id="countrySelect" onchange="onCountryChange()"></select>
+          <select id="citySelect" onchange="saveAndRender()"></select>
+        </div>
+
+        <div class="panel-title" id="lblFavFilterTitle">Moje oblíbené kapely</div>
+        <div class="chips" style="margin-bottom: 0;">
+          <button type="button" id="btnMainOnlyFavs" class="chip" onclick="toggleOnlyFavs()">★ Moje oblíbené kapely</button>
+        </div>
+      </div>
+
+      <div id="concertsList"></div>
+
+      <div class="panel">
+        <div class="panel-title" id="lblCalendar">Měsíční kalendář akcí</div>
+        <div id="monthlyCalendar"></div>
+      </div>
+    </section>
+
+    <!-- ZÁLOŽKA 2: NOVINKY (odbavené dávky se štítkem Naposledy přidáno) -->
+    <section id="tab-novinky" class="hidden">
+      <div class="panel">
+        <div class="section-center-heading" id="lblNovinkyPage">Přehled novinek (Naposledy přidáno)</div>
+        <div class="controls-row">
+          <span class="meta" style="margin-bottom: 0;" id="lblShowCount">Počet zobrazených:</span>
+          <button type="button" class="chip" id="limit-10" onclick="setDisplayLimit(10)">10</button>
+          <button type="button" class="chip" id="limit-20" onclick="setDisplayLimit(20)">20</button>
+          <button type="button" class="chip" id="limit-50" onclick="setDisplayLimit(50)">50</button>
+        </div>
+      </div>
+      <div id="archiveConcertsList"></div>
+    </section>
+
+    <!-- ZÁLOŽKA 3: KAPELY -->
+    <section id="tab-bands" class="hidden">
+      <div class="panel">
+        <div class="section-center-heading" id="lblBands">Moje oblíbené kapely</div>
+        <div class="controls-row" style="margin-bottom: 10px;">
+          <input id="newBandInput" type="text" placeholder="Např. Monkey Business nebo Judas Priest" />
+          <button type="button" class="btn-check" id="btnAddBand" onclick="addBand()">Přidat</button>
         </div>
         <div class="chips" id="bandsList"></div>
       </div>
     </section>
 
-    <!-- 4. ZÁLOŽKA: NÁVOD -->
-    <section id="tab-guide" class="tab-view hidden">
-      <div class="scroll-area">
-        <div class="panel">
-          <div class="section-heading">Návod</div>
-          <p class="guide-text">
-            Pokud chceš dostávat okamžitá upozornění na nové koncerty do mobilu i bez otevírání této stránky, nainstaluj si bezplatnou aplikaci <strong>ntfy</strong> (Android / iPhone), klikni na <strong>+</strong> (Přihlásit odběr) a vlož tento název kanálu (bez diakritiky a bez uvozovek):
-          </p>
-          <div class="topic-box">
-            <span id="ntfyTopicText">bubluv-hlidac-koncertu</span>
-            <button class="btn-check" id="btnCopyTopic" onclick="copyTopic()">Kopírovat</button>
-          </div>
-          <p class="guide-text">
-            <strong>Přidání zástupce na plochu mobilu:</strong> V menu prohlížeče (tři tečky vpravo nahoře) klepni na <em>Přidat na plochu</em> nebo <em>Nainstalovat aplikaci</em>. GigRadar se pak spouští přímo z ikony na obrazovce.<br />
-            Obrázky a plakáty se načítají automaticky. Oblíbené kapely hlídáme i na velkých koncertech v okolních státech.
-          </p>
+    <!-- ZÁLOŽKA 4: NÁPOVĚDA -->
+    <section id="tab-help" class="hidden">
+      <div class="panel">
+        <div class="section-center-heading" id="lblNtfyHelp">Nápověda – upozornění přes ntfy</div>
+        <p style="font-size: 0.84rem; color: var(--light-blue); line-height: 1.55; margin-bottom: 10px;" id="ntfyWhyText">
+          Pokud chceš dostávat oznámení o nových koncertech i přesto, že aplikaci zrovna neotevřeš, stáhni si do mobilu bezplatnou aplikaci <strong>ntfy</strong>. Hlídač běží na pozadí a pošle ti upozornění hned, jak se objeví nová akce.
+        </p>
+        <p style="font-size: 0.83rem; color: var(--light-blue); line-height: 1.5; margin-bottom: 8px;" id="ntfyInstrText">
+          V aplikaci <strong>ntfy</strong> klikni na přidání odběru (+) a vlož tento text bez uvozovek do pole pro název kanálu/tématu a povol oznámení:
+        </p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(3,12,26,0.92);border:1px solid var(--light-blue);border-radius:10px;padding:8px 10px;margin-bottom:8px;">
+          <code id="ntfyTopicText" style="color:var(--light-blue);font-size:0.86rem;font-weight:700;user-select:all;">bubluv-hlidac-koncertu</code>
+          <button type="button" class="btn-check" id="btnCopyTopic" onclick="copyNtfyTopic()">Kopírovat</button>
         </div>
+        <p id="ntfyCopyStatus" style="font-size:0.78rem;color:var(--light-blue);margin-bottom:10px;"></p>
+        <p style="font-size:0.82rem;color:var(--light-blue);line-height:1.55;" id="ntfyExtraHelp">
+          • <strong>Oblíbené kapely za hranicemi:</strong> Oblíbené kapely se sledují i v okolních zemích, abys nepropásl koncert kousek za čárou.<br />
+          • <strong>Přidání zástupce na plochu:</strong> V menu prohlížeče v mobilu zvol <em>Přidat na plochu / Přidat na domovskou obrazovku</em> a otevřeš si aplikaci jedním klepnutím jako ikonu.
+        </p>
       </div>
 
-      <footer class="footer-note">
-        © 2026 GigRadar · Autor: Bubla<br />
-        Nekomerční rozcestník pro fanoušky 🤘
-      </footer>
+      <div class="panel">
+        <div class="section-center-heading" id="lblFeedback">Kontakt a zpětná vazba</div>
+        <p style="font-size:0.83rem;color:var(--light-blue);line-height:1.5;margin-bottom:8px;" id="feedbackDesc">
+          Chybí ti nějaká kapela nebo máš tip na vylepšení? Napiš e-mail:
+        </p>
+        <a class="btn-ticket" href="mailto:jeanbubla+gigradar@gmail.com?subject=GigRadar">jeanbubla+gigradar@gmail.com</a>
+      </div>
     </section>
+
+    <footer class="footer-note">
+      <div>© 2026 GigRadar · Autor: Bubla</div>
+      <div>Nekomerční rozcestník pro fanoušky</div>
+    </footer>
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-news" onclick="switchTab('news')">Novinky</button>
-    <button class="nav-btn" id="nav-concerts" onclick="switchTab('concerts')">Koncerty</button>
-    <button class="nav-btn" id="nav-bands" onclick="switchTab('bands')">Kapely</button>
-    <button class="nav-btn" id="nav-guide" onclick="switchTab('guide')">Návod</button>
+    <button type="button" class="nav-btn active" id="nav-koncerty" onclick="switchTab('koncerty')">Koncerty</button>
+    <button type="button" class="nav-btn" id="nav-novinky" onclick="switchTab('novinky')">Novinky</button>
+    <button type="button" class="nav-btn" id="nav-bands" onclick="switchTab('bands')">Kapely</button>
+    <button type="button" class="nav-btn" id="nav-help" onclick="switchTab('help')">Nápověda</button>
   </nav>
 
   <script>
-    const CITIES_BY_COUNTRY = {
-      CZ: ["Praha", "Brno", "Ostrava", "Plzeň", "Olomouc", "Hradec Králové", "Pardubice", "Jihlava"],
-      SK: ["Bratislava", "Košice", "Prešov", "Žilina", "Banská Bystrica", "Nitra", "Trnava", "Trenčín"],
-      DE: ["Berlín", "Mnichov", "Stuttgart", "Hamburk", "Frankfurt", "Kolín nad Rýnem", "Lipsko", "Bonn"],
-      PL: ["Varšava", "Krakov", "Vratislav", "Poznaň", "Gdaňsk", "Katovice", "Lodž", "Štětín"],
-      AT: ["Vídeň", "Linec", "Štýrský Hradec", "Salcburk", "Innsbruck", "Klagenfurt", "St. Pölten", "Bregenz"]
+    const STATS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz56ywk7BD1Fk7RqvOoZq_Esr8B2NnWhK43nKJTAdjPb-gyES4y6gFp2G5IXPjqkF3K/exec";
+
+    const COUNTRIES = {
+      CZ: ["Praha", "Brno", "Ostrava", "Plzeň", "Olomouc", "České Budějovice", "Hradec Králové"],
+      SK: ["Bratislava", "Košice", "Žilina", "Nitra", "Trnava", "Banská Bystrica", "Prešov", "Trenčín"],
+      DE: ["Berlín", "Mnichov", "Drážďany", "Lipsko", "Hamburk", "Kolín nad Rýnem", "Norimberk", "Frankfurt"],
+      PL: ["Varšava", "Krakov", "Vratislav", "Katovice", "Poznaň", "Gdaňsk", "Lodž"],
+      AT: ["Vídeň", "Linec", "Štýrský Hradec", "Salcburk", "Innsbruck", "Klagenfurt"]
     };
 
     const GENRES = ["Rock", "Metal", "Pop", "Rap", "Hip hop"];
 
-    const TICKET_DOMAINS = [
-      "ticketmaster", "ticketportal", "goout", "smsticket",
-      "ticketstream", "sonocentrum", "livenation", "pragokoncert", "obscure"
-    ];
+    const I18N = {
+      cs: {
+        newSuffix: "nové",
+        check: "Zkontrolovat",
+        statusReady: "Hotovo",
+        statusChecking: "Kontroluji...",
+        searchHeading: "Vyhledávání",
+        searchIntro: "Vyber žánr, zemi a město nebo zapni oblíbené kapely pro vyhledání koncertů.",
+        genres: "Žánry",
+        location: "Země a město",
+        cityPlaceholder: "Město",
+        favFilterTitle: "Moje oblíbené kapely",
+        onlyFavsBtn: "★ Moje oblíbené kapely",
+        calendar: "Měsíční kalendář akcí",
+        novinkyPage: "Přehled novinek (Naposledy přidáno)",
+        showCount: "Počet zobrazených:",
+        bandsTitle: "Moje oblíbené kapely",
+        bandPlaceholder: "Např. Monkey Business nebo Judas Priest",
+        addBtn: "Přidat",
+        ntfyHelp: "Nápověda – upozornění přes ntfy",
+        ntfyWhy: "Pokud chceš dostávat oznámení o nových koncertech i přesto, že aplikaci zrovna neotevřeš, stáhni si do mobilu bezplatnou aplikaci <strong>ntfy</strong>. Hlídač běží na pozadí a pošle ti upozornění hned, jak se objeví nová akce.",
+        ntfyInstr: "V aplikaci <strong>ntfy</strong> klikni na přidání odběru (+) a vlož tento text bez uvozovek do pole pro název kanálu/tématu a povol oznámení:",
+        copyBtn: "Kopírovat",
+        ntfyExtra: "• <strong>Oblíbené kapely za hranicemi:</strong> Oblíbené kapely se sledují i v okolních zemích, abys nepropásl koncert kousek za čárou.<br />• <strong>Přidání zástupce na plochu:</strong> V menu prohlížeče v mobilu zvol <em>Přidat na plochu / Přidat na domovskou obrazovku</em> a otevřeš si aplikaci jedním klepnutím jako ikonu.",
+        feedbackTitle: "Kontakt a zpětná vazba",
+        feedbackDesc: "Chybí ti nějaká kapela nebo máš tip na vylepšení? Napiš e-mail:",
+        navKoncerty: "Koncerty",
+        navNovinky: "Novinky",
+        navBands: "Kapely",
+        navHelp: "Nápověda",
+        ticket: "Vstupenky",
+        badgeNew: "NOVÉ",
+        badgeRead: "Prohlédnuto",
+        badgeRecent: "Naposledy přidáno",
+        emptyList: "Žádný koncert neodpovídá zvoleným filtrům.",
+        emptyMainAllRead: "Všechny dnešní novinky jsi už prohlédl — přesunuly se do záložky Novinky.",
+        countries: { CZ: "Česko", SK: "Slovensko", DE: "Německo", PL: "Polsko", AT: "Rakousko" }
+      },
+      sk: {
+        newSuffix: "nové",
+        check: "Skontrolovať",
+        statusReady: "Hotovo",
+        statusChecking: "Kontrolujem...",
+        searchHeading: "Vyhľadávanie",
+        searchIntro: "Vyber žáner, krajinu a mesto alebo zapni obľúbené kapely na vyhľadanie koncertov.",
+        genres: "Žánre",
+        location: "Krajina a mesto",
+        cityPlaceholder: "Mesto",
+        favFilterTitle: "Moje obľúbené kapely",
+        onlyFavsBtn: "★ Moje obľúbené kapely",
+        calendar: "Mesačný kalendár akcií",
+        novinkyPage: "Prehľad noviniek (Naposledy pridané)",
+        showCount: "Počet zobrazených:",
+        bandsTitle: "Moje obľúbené kapely",
+        bandPlaceholder: "Napr. Monkey Business alebo Judas Priest",
+        addBtn: "Pridať",
+        ntfyHelp: "Pomocník – upozornenia cez ntfy",
+        ntfyWhy: "Ak chceš dostávať upozornenia na nové koncerty aj bez otvorenia aplikácie, stiahni si do mobilu bezplatnú aplikáciu <strong>ntfy</strong>. Strážca beží na pozadí a pošle ti upozornenie hneď, ako sa objaví nová akcia.",
+        ntfyInstr: "V aplikácii <strong>ntfy</strong> klikni na pridanie odberu (+) a vlož tento text bez úvodzoviek do poľa pre názov kanála/témy a povoľ oznámenia:",
+        copyBtn: "Kopírovať",
+        ntfyExtra: "• <strong>Obľúbené kapely za hranicami:</strong> Obľúbené kapely sa sledujú aj v okolitých krajinách.<br />• <strong>Pridanie zástupcu na plochu:</strong> V menu prehliadača v mobile zvoľ <em>Pridať na plochu</em> a otvoríš si aplikáciu ako ikonu.",
+        feedbackTitle: "Kontakt a spätná väzba",
+        feedbackDesc: "Chýba ti nejaká kapela alebo máš tip na vylepšenie? Napíš e-mail:",
+        navKoncerty: "Koncerty",
+        navNovinky: "Novinky",
+        navBands: "Kapely",
+        navHelp: "Pomocník",
+        ticket: "Vstupenky",
+        badgeNew: "NOVÉ",
+        badgeRead: "Prezreté",
+        badgeRecent: "Naposledy pridané",
+        emptyList: "Žiadny koncert nezodpovedá zvoleným filtrom.",
+        emptyMainAllRead: "Všetky dnešné novinky si už prezrel — presunuli sa do záložky Novinky.",
+        countries: { CZ: "Česko", SK: "Slovensko", DE: "Nemecko", PL: "Poľsko", AT: "Rakúsko" }
+      },
+      en: {
+        newSuffix: "new",
+        check: "Check",
+        statusReady: "Done",
+        statusChecking: "Checking...",
+        searchHeading: "Search",
+        searchIntro: "Choose genre, country and city or enable favorite bands to find concerts.",
+        genres: "Genres",
+        location: "Country & city",
+        cityPlaceholder: "City",
+        favFilterTitle: "My favorite bands",
+        onlyFavsBtn: "★ My favorite bands",
+        calendar: "Monthly event calendar",
+        novinkyPage: "Latest news (Recently added)",
+        showCount: "Displayed count:",
+        bandsTitle: "My favorite bands",
+        bandPlaceholder: "E.g. Monkey Business or Judas Priest",
+        addBtn: "Add",
+        ntfyHelp: "Help – notifications via ntfy",
+        ntfyWhy: "If you want notifications about new concerts even when you do not open the app, install the free <strong>ntfy</strong> app on your phone. The watcher runs in the background and alerts you as soon as a new gig appears.",
+        ntfyInstr: "In the <strong>ntfy</strong> app, tap subscribe (+) and paste this text without quotes into the topic/channel field and allow notifications:",
+        copyBtn: "Copy",
+        ntfyExtra: "• <strong>Favorite bands abroad:</strong> Favorite bands are also tracked in neighboring countries.<br />• <strong>Add shortcut to home screen:</strong> In your mobile browser menu, choose <em>Add to Home screen</em> to open the app as an icon.",
+        feedbackTitle: "Contact & feedback",
+        feedbackDesc: "Missing a band or have an idea? Send an email:",
+        navKoncerty: "Concerts",
+        navNovinky: "News",
+        navBands: "Bands",
+        navHelp: "Help",
+        ticket: "Tickets",
+        badgeNew: "NEW",
+        badgeRead: "Viewed",
+        badgeRecent: "Recently added",
+        emptyList: "No concerts match the selected filters.",
+        emptyMainAllRead: "You have viewed all today's news — they moved to the News tab.",
+        countries: { CZ: "Czechia", SK: "Slovakia", DE: "Germany", PL: "Poland", AT: "Austria" }
+      },
+      de: {
+        newSuffix: "neu",
+        check: "Prüfen",
+        statusReady: "Fertig",
+        statusChecking: "Prüfung...",
+        searchHeading: "Suche",
+        searchIntro: "Wähle Genre, Land und Stadt oder aktiviere Lieblingsbands für die Konzertsuche.",
+        genres: "Genres",
+        location: "Land & Stadt",
+        cityPlaceholder: "Stadt",
+        favFilterTitle: "Meine Lieblingsbands",
+        onlyFavsBtn: "★ Meine Lieblingsbands",
+        calendar: "Monatskalender der Konzerte",
+        novinkyPage: "Neuigkeiten (Zuletzt hinzugefügt)",
+        showCount: "Angezeigte Anzahl:",
+        bandsTitle: "Meine Lieblingsbands",
+        bandPlaceholder: "Z. B. Monkey Business oder Judas Priest",
+        addBtn: "Hinzufügen",
+        ntfyHelp: "Hilfe – Benachrichtigungen über ntfy",
+        ntfyWhy: "Wenn du Benachrichtigungen über neue Konzerte erhalten möchtest, auch ohne die App zu öffnen, lade dir die kostenlose App <strong>ntfy</strong> herunter. Der Wächter läuft im Hintergrund und informiert dich sofort über neue Konzerte.",
+        ntfyInstr: "Tippe in der <strong>ntfy</strong>-App auf Abonnieren (+), füge diesen Text ohne Anführungszeichen in das Kanal-/Themenfeld ein und erlaube Benachrichtigungen:",
+        copyBtn: "Kopieren",
+        ntfyExtra: "• <strong>Lieblingsbands im Ausland:</strong> Lieblingsbands werden auch in Nachbarländern überwacht.<br />• <strong>Verknüpfung zum Startbildschirm:</strong> Wähle im Browser-Menü <em>Zum Startbildschirm hinzufügen</em>.",
+        feedbackTitle: "Kontakt & Feedback",
+        feedbackDesc: "Fehlt eine Band oder hast du einen Tipp? Schreib eine E-Mail:",
+        navKoncerty: "Konzerte",
+        navNovinky: "Neuigkeiten",
+        navBands: "Bands",
+        navHelp: "Hilfe",
+        ticket: "Tickets",
+        badgeNew: "NEU",
+        badgeRead: "Angesehen",
+        badgeRecent: "Zuletzt hinzugefügt",
+        emptyList: "Keine Konzerte entsprechen den gewählten Filtern.",
+        emptyMainAllRead: "Alle heutigen Neuigkeiten wurden angesehen und nach Neuigkeiten verschoben.",
+        countries: { CZ: "Tschechien", SK: "Slowakei", DE: "Deutschland", PL: "Polen", AT: "Österreich" }
+      },
+      pl: {
+        newSuffix: "nowe",
+        check: "Sprawdź",
+        statusReady: "Gotowe",
+        statusChecking: "Sprawdzanie...",
+        searchHeading: "Wyszukiwanie",
+        searchIntro: "Wybierz gatunek, kraj i miasto lub włącz ulubione zespoły, aby wyszukać koncerty.",
+        genres: "Gatunki",
+        location: "Kraj i miasto",
+        cityPlaceholder: "Miasto",
+        favFilterTitle: "Moje ulubione zespoły",
+        onlyFavsBtn: "★ Moje ulubione zespoły",
+        calendar: "Kalendarz miesięczny wydarzeń",
+        novinkyPage: "Przegląd nowości (Ostatnio dodane)",
+        showCount: "Liczba wyświetlanych:",
+        bandsTitle: "Moje ulubione zespoły",
+        bandPlaceholder: "Np. Monkey Business lub Judas Priest",
+        addBtn: "Dodaj",
+        ntfyHelp: "Pomoc – powiadomienia przez ntfy",
+        ntfyWhy: "Jeśli chcesz otrzymywać powiadomienia o nowych koncertach nawet bez otwierania aplikacji, pobierz bezpłatną aplikację <strong>ntfy</strong>. Strażnik działa w tle i powiadomi Cię od razu o nowym wydarzeniu.",
+        ntfyInstr: "W aplikacji <strong>ntfy</strong> kliknij dodanie subskrypcji (+), wklej ten tekst bez cudzysłowów w pole nazwy kanału/tematu i zezwól na powiadomienia:",
+        copyBtn: "Kopiuj",
+        ntfyExtra: "• <strong>Ulubione zespoły za granicą:</strong> Ulubione zespoły są śledzone również w krajach sąsiednich.<br />• <strong>Dodaj skrót do ekranu głównego:</strong> W menu przeglądarki wybierz <em>Dodaj do ekranu głównego</em>.",
+        feedbackTitle: "Kontakt i opinie",
+        feedbackDesc: "Brakuje jakiegoś zespołu lub masz pomysł? Napisz e-mail:",
+        navKoncerty: "Koncerty",
+        navNovinky: "Nowości",
+        navBands: "Zespoły",
+        navHelp: "Pomoc",
+        ticket: "Bilety",
+        badgeNew: "NOWE",
+        badgeRead: "Obejrzane",
+        badgeRecent: "Ostatnio dodane",
+        emptyList: "Brak koncertów spełniających wybrane filtry.",
+        emptyMainAllRead: "Wszystkie dzisiejsze nowości zostały obejrzane i przeniesione do zakładki Nowości.",
+        countries: { CZ: "Czechy", SK: "Słowacja", DE: "Niemcy", PL: "Polska", AT: "Austria" }
+      }
+    };
 
     let state = {
-      lang: "CS",
+      lang: "cs",
       selectedGenres: ["Rock", "Metal", "Pop", "Rap", "Hip hop"],
-      country: "",
+      country: "CZ",
       city: "",
       onlyNew: false,
       onlyFavs: false,
-      limit: 20,
+      displayLimit: 20,
       favBands: ["Monkey Business", "Judas Priest", "Kabát"],
-      readIds: []
+      viewedInBatchIds: [],
+      archivedIds: [],
+      recentBatchIds: []
     };
 
     let concerts = [];
 
+    function getAnonUserId() {
+      let uid = "";
+      try {
+        uid = localStorage.getItem("gigradar_anon_id") || "";
+        if (!uid) {
+          uid = "u-" + Math.random().toString(36).slice(2, 10) + "-" + Date.now().toString(36);
+          localStorage.setItem("gigradar_anon_id", uid);
+        }
+      } catch (e) {
+        uid = "u-session";
+      }
+      return uid;
+    }
+
+    function sendStatEvent(eventName, bandName = "", sellerName = "") {
+      if (!STATS_WEBAPP_URL) return;
+      try {
+        fetch(STATS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            event: eventName,
+            userId: getAnonUserId(),
+            band: bandName,
+            seller: sellerName
+          })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function populateCountriesAndCities() {
+      const t = I18N[state.lang] || I18N.cs;
+      const cSel = document.getElementById("countrySelect");
+      cSel.innerHTML = "";
+      Object.keys(COUNTRIES).forEach(code => {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = t.countries[code] || code;
+        cSel.appendChild(opt);
+      });
+      if (!COUNTRIES[state.country]) state.country = "CZ";
+      cSel.value = state.country;
+
+      const cities = COUNTRIES[state.country] || COUNTRIES.CZ;
+      const citySel = document.getElementById("citySelect");
+      citySel.innerHTML = "";
+
+      const allOpt = document.createElement("option");
+      allOpt.value = "";
+      allOpt.textContent = t.cityPlaceholder;
+      citySel.appendChild(allOpt);
+
+      cities.forEach(ct => {
+        const opt = document.createElement("option");
+        opt.value = ct;
+        opt.textContent = ct;
+        citySel.appendChild(opt);
+      });
+      if (state.city && !cities.includes(state.city)) {
+        state.city = "";
+      }
+      citySel.value = state.city || "";
+    }
+
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem("gigradar_v6_state") || "{}");
+        const saved = JSON.parse(localStorage.getItem("gigradar_state_v4") || "{}");
         state = { ...state, ...saved };
       } catch (e) {}
+      if (!COUNTRIES[state.country]) state.country = "CZ";
+      if (!Array.isArray(state.viewedInBatchIds)) state.viewedInBatchIds = [];
+      if (!Array.isArray(state.archivedIds)) state.archivedIds = [];
+      if (!Array.isArray(state.recentBatchIds)) state.recentBatchIds = [];
       document.getElementById("langSelect").value = state.lang;
-      document.getElementById("countrySelect").value = state.country;
-      populateCities();
-      document.getElementById("citySelect").value = state.city;
+      populateCountriesAndCities();
     }
 
     function saveState() {
       try {
-        localStorage.setItem("gigradar_v6_state", JSON.stringify(state));
+        localStorage.setItem("gigradar_state_v4", JSON.stringify(state));
       } catch (e) {}
     }
 
-    function populateCities() {
-      const sel = document.getElementById("citySelect");
-      const list = CITIES_BY_COUNTRY[state.country] || [];
-      sel.innerHTML = `<option value="">Město</option>` +
-        list.map(c => `<option value="${c}">${c}</option>`).join("");
+    function withUtm(url) {
+      if (!url || url === "#") return "#";
+      const sep = url.includes("?") ? "&" : "?";
+      return `${url}${sep}utm_source=bubluv_hlidac&utm_medium=app&utm_campaign=koncerty`;
     }
 
-    function onCountryChange() {
-      state.country = document.getElementById("countrySelect").value;
-      state.city = "";
-      populateCities();
-      saveState();
-      renderAll();
-    }
-
-    function changeLang(val) {
-      state.lang = val;
-      saveState();
-    }
-
-    function copyTopic() {
-      const txt = document.getElementById("ntfyTopicText").textContent.trim();
-      navigator.clipboard?.writeText(txt);
-      const btn = document.getElementById("btnCopyTopic");
-      btn.textContent = "Zkopírováno";
-      setTimeout(() => { btn.textContent = "Kopírovat"; }, 1800);
-    }
-
-    function getArticleLink(c) {
-      const art = (c.articleUrl || "").trim();
-      if (art && art !== "#") return art;
-      const mainUrl = (c.url || "").trim();
-      if (mainUrl && mainUrl !== "#") return mainUrl;
-      return "";
-    }
-
-    function getTicketLink(c) {
-      const direct = (c.ticketUrl || "").trim();
-      if (direct && direct !== "#") return direct;
-      const mainUrl = (c.url || "").trim();
-      if (mainUrl && TICKET_DOMAINS.some(d => mainUrl.toLowerCase().includes(d))) {
-        return mainUrl;
+    function onArticleClick(id, band, sourceName) {
+      if (id && !state.viewedInBatchIds.includes(id)) {
+        state.viewedInBatchIds.push(id);
       }
-      return "";
+
+      // Zkontrolujeme, zda byly odkliknuty VŠECHNY položky aktuální hlavní dávky
+      const activeMainIds = concerts
+        .filter(c => !state.archivedIds.includes(c.id))
+        .map(c => c.id);
+
+      if (activeMainIds.length > 0 && activeMainIds.every(mid => state.viewedInBatchIds.includes(mid))) {
+        // Celá dnešní várka se vyčistí z hlavní stránky a přeskočí do Novinek jako "Naposledy přidáno"
+        state.recentBatchIds = [...activeMainIds];
+        state.archivedIds = Array.from(new Set([...state.archivedIds, ...activeMainIds]));
+        state.viewedInBatchIds = [];
+      }
+
+      saveState();
+      sendStatEvent("Otevření článku", band || "", sourceName || "");
+      setTimeout(renderAll, 120);
     }
 
-    function markAsRead(id) {
-      if (!state.readIds.includes(id)) {
-        state.readIds.push(id);
-        saveState();
-        renderAll();
-      }
+    function onTicketClick(id, band, seller) {
+      sendStatEvent("Kliknutí na vstupenky", band || "", seller || "");
+    }
+
+    function setProgress(pct) {
+      const bar = document.getElementById("checkProgressBar");
+      if (bar) bar.style.width = pct + "%";
     }
 
     async function refreshConcerts(playBeep = false) {
-      const bar = document.getElementById("checkProgressBar");
-      const st = document.getElementById("statusText");
-      let pct = 15;
-      if (bar) bar.style.width = pct + "%";
-      st.textContent = "Kontroluji...";
+      const t = I18N[state.lang] || I18N.cs;
+      const stEl = document.getElementById("statusText");
+      if (stEl) stEl.textContent = t.statusChecking;
+      setProgress(25);
 
       if (playBeep) {
         try {
@@ -680,28 +872,34 @@
         } catch (e) {}
       }
 
-      const timer = setInterval(() => {
-        pct = Math.min(88, pct + 18);
-        if (bar) bar.style.width = pct + "%";
-      }, 110);
-
+      setProgress(65);
       try {
         const res = await fetch("koncerty.json?t=" + Date.now());
         if (!res.ok) throw new Error("No JSON");
         const data = await res.json();
-        concerts = Array.isArray(data) ? data : (Array.isArray(data.concerts) ? data.concerts : []);
-        st.textContent = "Hotovo";
+        concerts = Array.isArray(data.concerts) ? data.concerts : [];
       } catch (e) {
         concerts = [];
-        st.textContent = "Hotovo";
-      } finally {
-        clearInterval(timer);
-        if (bar) bar.style.width = "100%";
-        setTimeout(() => {
-          if (bar) bar.style.width = "0%";
-        }, 700);
       }
+
+      setProgress(100);
       renderAll();
+      if (stEl) stEl.textContent = t.statusReady;
+      setTimeout(() => setProgress(0), 900);
+    }
+
+    function changeLang() {
+      state.lang = document.getElementById("langSelect").value;
+      saveState();
+      populateCountriesAndCities();
+      renderAll();
+    }
+
+    function onCountryChange() {
+      state.country = document.getElementById("countrySelect").value;
+      state.city = "";
+      populateCountriesAndCities();
+      saveAndRender();
     }
 
     function toggleGenre(g) {
@@ -727,8 +925,8 @@
       renderAll();
     }
 
-    function setLimit(n) {
-      state.limit = n;
+    function setDisplayLimit(limit) {
+      state.displayLimit = limit;
       saveState();
       renderAll();
     }
@@ -756,74 +954,137 @@
     }
 
     function saveAndRender() {
+      state.country = document.getElementById("countrySelect").value;
       state.city = document.getElementById("citySelect").value;
       saveState();
       renderAll();
     }
 
     function switchTab(tab) {
-      ["news", "concerts", "bands", "guide"].forEach(t => {
-        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
-        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      ["koncerty", "novinky", "bands", "help"].forEach(t => {
+        const sec = document.getElementById("tab-" + t);
+        const nav = document.getElementById("nav-" + t);
+        if (sec) sec.classList.toggle("hidden", t !== tab);
+        if (nav) nav.classList.toggle("active", t === tab);
       });
     }
 
-    function formatNewLabel(n) {
-      if (n === 1) return "1 nová";
-      if (n >= 2 && n <= 4) return `${n} nové`;
-      return `${n} nových`;
+    function copyNtfyTopic() {
+      const txt = "bubluv-hlidac-koncertu";
+      const st = document.getElementById("ntfyCopyStatus");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          if (st) st.textContent = "Zkopírováno: " + txt;
+        }).catch(() => {
+          if (st) st.textContent = txt;
+        });
+      } else if (st) {
+        st.textContent = txt;
+      }
     }
 
-    function createCard(c, showAddedBadge = false) {
-      const isFav = state.favBands.some(b => b.toLowerCase() === (c.band || "").toLowerCase());
-      const imgUrl = c.image || c.poster || c.photo || c.img || c.thumbnail || c.picture || c.cover || "";
-      const articleUrl = getArticleLink(c);
-      const ticketUrl = getTicketLink(c);
-      const isUnreadNew = c.isNew && !state.readIds.includes(c.id);
+    function applyTranslations() {
+      const t = I18N[state.lang] || I18N.cs;
+      document.documentElement.lang = state.lang;
+      document.getElementById("btnCheck").textContent = t.check;
+      document.getElementById("statusText").textContent = t.statusReady;
+      document.getElementById("lblSearchHeading").textContent = t.searchHeading;
+      document.getElementById("lblSearchIntro").textContent = t.searchIntro;
+      document.getElementById("lblGenres").textContent = t.genres;
+      document.getElementById("lblLocation").textContent = t.location;
+      document.getElementById("lblFavFilterTitle").textContent = t.favFilterTitle;
+      document.getElementById("btnMainOnlyFavs").textContent = t.onlyFavsBtn;
+      document.getElementById("lblCalendar").textContent = t.calendar;
+      document.getElementById("lblNovinkyPage").textContent = t.novinkyPage;
+      document.getElementById("lblShowCount").textContent = t.showCount;
+      document.getElementById("lblBands").textContent = t.bandsTitle;
+      document.getElementById("newBandInput").placeholder = t.bandPlaceholder;
+      document.getElementById("btnAddBand").textContent = t.addBtn;
+      document.getElementById("lblNtfyHelp").textContent = t.ntfyHelp;
+      document.getElementById("ntfyWhyText").innerHTML = t.ntfyWhy;
+      document.getElementById("ntfyInstrText").innerHTML = t.ntfyInstr;
+      document.getElementById("btnCopyTopic").textContent = t.copyBtn;
+      document.getElementById("ntfyExtraHelp").innerHTML = t.ntfyExtra;
+      document.getElementById("lblFeedback").textContent = t.feedbackTitle;
+      document.getElementById("feedbackDesc").textContent = t.feedbackDesc;
+      document.getElementById("nav-koncerty").textContent = t.navKoncerty;
+      document.getElementById("nav-novinky").textContent = t.navNovinky;
+      document.getElementById("nav-bands").textContent = t.navBands;
+      document.getElementById("nav-help").textContent = t.navHelp;
+    }
 
-      const card = document.createElement("div");
-      card.className = "concert-card";
+    function renderCardHtml(c, t, mode) {
+      const imgSrc = (c.poster || c.image || c.photo || "").trim();
+      const posterBlock = imgSrc
+        ? `<img src="${imgSrc}" alt="${c.band}" onerror="this.style.display='none'" style="width:74px;height:98px;object-fit:cover;border-radius:10px;border:1px solid rgba(125,211,252,0.45);flex-shrink:0;" />`
+        : "";
 
-      const metaParts = [c.date, c.venue, c.city, c.country ? `(${c.country})` : "", c.genre, c.seller]
-        .filter(Boolean)
-        .join(" · ");
+      const safeId = (c.id || "").replace(/'/g, "\\'");
+      const safeBand = (c.band || "").replace(/'/g, "\\'");
+      const safeSeller = (c.seller || "").replace(/'/g, "\\'");
+      const safeSource = (c.sourceName || c.venue || "").replace(/'/g, "\\'");
 
-      card.innerHTML = `
-        ${imgUrl ? `<img class="concert-poster" src="${imgUrl}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
-        <div class="concert-body">
-          <div class="concert-top">
-            <div class="band-name">${c.band || c.title || "Koncert"}</div>
-            ${isUnreadNew ? `<span class="badge-new">NOVÉ</span>` : (showAddedBadge ? `<span class="badge-added">Naposledy přidáno</span>` : "")}
-          </div>
-          <div class="meta">${metaParts}</div>
-          <div class="card-actions">
-            <div class="action-links">
-              ${articleUrl ? `<a class="btn-article" href="${articleUrl}" target="_blank" rel="noopener" onclick="markAsRead('${c.id}')">Odkaz na článek</a>` : ""}
-              ${ticketUrl ? `<a class="btn-ticket" href="${ticketUrl}" target="_blank" rel="noopener" onclick="markAsRead('${c.id}')">Vstupenky</a>` : ""}
+      const isViewed = state.viewedInBatchIds.includes(c.id);
+      const isRecent = state.recentBatchIds.includes(c.id);
+
+      let badgeHtml = "";
+      if (mode === "novinky") {
+        if (isRecent) badgeHtml = `<span class="badge-recent">${t.badgeRecent}</span>`;
+      } else {
+        if (isViewed) {
+          badgeHtml = `<span class="badge-read">✓ ${t.badgeRead}</span>`;
+        } else if (c.isNew) {
+          badgeHtml = `<span class="badge-new">${t.badgeNew}</span>`;
+        }
+      }
+
+      const ticketLink = (c.ticketUrl || "").trim();
+      const ticketBtnHtml = ticketLink
+        ? `<a class="btn-ticket" href="${withUtm(ticketLink)}" target="_blank" rel="noopener" onclick="onTicketClick('${safeId}', '${safeBand}', '${safeSeller}')">${t.ticket}</a>`
+        : `<span></span>`;
+
+      const articleLink = (c.articleUrl || c.url || "#").trim();
+      const articleBtnHtml = `
+        <a class="btn-article ${isViewed ? "visited" : ""}" href="${withUtm(articleLink)}" target="_blank" rel="noopener" onclick="onArticleClick('${safeId}', '${safeBand}', '${safeSource}')">
+          📰 ${c.band}
+        </a>
+      `;
+
+      return `
+        <div style="display:flex;gap:10px;align-items:flex-start;">
+          ${posterBlock}
+          <div style="flex:1;min-width:0;">
+            <div class="concert-top">
+              <div class="band-name">${c.band}</div>
+              ${badgeHtml}
             </div>
-            <button type="button" class="btn-star ${isFav ? "fav" : ""}" data-band="${encodeURIComponent(c.band || c.title || "")}" onclick="toggleFavBand(decodeURIComponent(this.dataset.band))">${isFav ? "★" : "☆"}</button>
+            <div class="meta">${c.date || ""} · ${c.venue || ""}, ${c.city || ""} (${c.country || "CZ"}) · ${c.genre || "Rock"}${c.sourceName ? " · " + c.sourceName : ""}</div>
+            <div class="card-actions">
+              ${ticketBtnHtml}
+              ${articleBtnHtml}
+            </div>
           </div>
         </div>
       `;
-      return card;
     }
 
     function renderAll() {
-      const unreadCount = concerts.filter(c => c.isNew && !state.readIds.includes(c.id)).length;
+      applyTranslations();
+      const t = I18N[state.lang] || I18N.cs;
+
+      const activeMain = concerts.filter(c => !state.archivedIds.includes(c.id));
+      const unreadCount = activeMain.filter(c => !state.viewedInBatchIds.includes(c.id)).length;
       const btnNew = document.getElementById("btnOnlyNew");
-      btnNew.textContent = formatNewLabel(unreadCount);
+      btnNew.textContent = `${unreadCount} ${t.newSuffix}`;
       btnNew.classList.toggle("active", state.onlyNew);
 
-      document.getElementById("btnOnlyFavsMain").classList.toggle("selected", state.onlyFavs);
-
-      [10, 20, 50].forEach(n => {
-        document.getElementById("limit-" + n).classList.toggle("selected", state.limit === n);
-      });
+      document.getElementById("btnMainOnlyFavs").classList.toggle("selected", !!state.onlyFavs);
 
       const genreBox = document.getElementById("genreChips");
       genreBox.innerHTML = "";
       GENRES.forEach(g => {
         const b = document.createElement("button");
+        b.type = "button";
         b.className = "chip" + (state.selectedGenres.includes(g) ? " selected" : "");
         b.textContent = g;
         b.onclick = () => toggleGenre(g);
@@ -834,36 +1095,78 @@
       bandsBox.innerHTML = "";
       state.favBands.forEach(band => {
         const chip = document.createElement("button");
+        chip.type = "button";
         chip.className = "chip selected";
         chip.textContent = `★ ${band} ×`;
         chip.onclick = () => toggleFavBand(band);
         bandsBox.appendChild(chip);
       });
 
-      const filtered = concerts.filter(c => {
-        const isUnreadNew = c.isNew && !state.readIds.includes(c.id);
-        if (state.onlyNew && !isUnreadNew) return false;
+      const filteredKoncerty = activeMain.filter(c => {
+        if (state.onlyNew && state.viewedInBatchIds.includes(c.id)) return false;
         if (state.country && c.country && c.country !== state.country) return false;
         if (state.city && c.city && c.city !== state.city) return false;
         if (state.selectedGenres.length && c.genre && !state.selectedGenres.includes(c.genre)) return false;
-        if (state.onlyFavs && !state.favBands.some(b => b.toLowerCase() === (c.band || "").toLowerCase())) return false;
+        if (state.onlyFavs && !state.favBands.some(b => (c.band || "").toLowerCase().includes(b.toLowerCase()))) return false;
         return true;
       });
 
-      const newsEl = document.getElementById("newsList");
-      newsEl.innerHTML = "";
-      if (!filtered.length) {
-        newsEl.innerHTML = `<div class="panel"><div class="meta">Žádný koncert neodpovídá zvoleným filtrům.</div></div>`;
+      const listEl = document.getElementById("concertsList");
+      listEl.innerHTML = "";
+      if (!filteredKoncerty.length) {
+        const msg = (concerts.length > 0 && activeMain.length === 0) ? t.emptyMainAllRead : t.emptyList;
+        listEl.innerHTML = `<div class="panel"><div class="meta" style="margin-bottom:0;">${msg}</div></div>`;
       } else {
-        filtered.forEach(c => newsEl.appendChild(createCard(c, false)));
+        filteredKoncerty.forEach(c => {
+          const card = document.createElement("div");
+          card.className = "concert-card" + (state.viewedInBatchIds.includes(c.id) ? " viewed-item" : "");
+          card.innerHTML = renderCardHtml(c, t, "koncerty");
+          listEl.appendChild(card);
+        });
       }
 
-      const concertsEl = document.getElementById("concertsList");
-      concertsEl.innerHTML = "";
-      concerts.slice(0, state.limit).forEach(c => concertsEl.appendChild(createCard(c, true)));
+      const calEl = document.getElementById("monthlyCalendar");
+      calEl.innerHTML = "";
+      const groups = {};
+      filteredKoncerty.forEach(c => {
+        const ym = (c.date || "2026-11").slice(0, 7);
+        if (!groups[ym]) groups[ym] = [];
+        groups[ym].push(c);
+      });
+      Object.keys(groups).sort().forEach(ym => {
+        const div = document.createElement("div");
+        div.className = "month-group";
+        div.innerHTML = `<div class="month-label">${ym}</div>` +
+          groups[ym].map(item => `<div class="month-item">• ${item.date} – ${item.band} (${item.city})</div>`).join("");
+        calEl.appendChild(div);
+      });
+
+      // Druhá záložka: Novinky (odkliknuté dávky + ostatní archivované položky)
+      const archivedItems = concerts.filter(c => state.archivedIds.includes(c.id));
+      const novinkySource = archivedItems.length ? archivedItems : concerts;
+      const novinkyItems = novinkySource.slice(0, state.displayLimit || 20);
+
+      const archEl = document.getElementById("archiveConcertsList");
+      archEl.innerHTML = "";
+      if (!novinkyItems.length) {
+        archEl.innerHTML = `<div class="panel"><div class="meta" style="margin-bottom:0;">${t.emptyList}</div></div>`;
+      } else {
+        novinkyItems.forEach(c => {
+          const card = document.createElement("div");
+          card.className = "concert-card";
+          card.innerHTML = renderCardHtml(c, t, "novinky");
+          archEl.appendChild(card);
+        });
+      }
+
+      [10, 20, 50].forEach(n => {
+        const b = document.getElementById("limit-" + n);
+        if (b) b.classList.toggle("selected", (state.displayLimit || 20) === n);
+      });
     }
 
     loadState();
+    sendStatEvent("Otevření aplikace");
     refreshConcerts(false);
   </script>
 </body>
