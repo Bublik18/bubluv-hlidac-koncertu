@@ -1,9 +1,8 @@
-name: GigRadar - kontrola kazde 2 hodiny
+name: GegRadar - kontrola koncertu
 
 on:
   schedule:
-    # Spouští se každé 2 hodiny (0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22 UTC)
-    - cron: '0 */2 * * *'
+    - cron: '0 8,12,16 * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,6 +20,6 @@ jobs:
       - run: python hlidac.py
       - run: |
           git config --local user.email "bubla-bot@users.noreply.github.com"
-          git config --local user.name "GigRadar bot"
+          git config --local user.name "GegRadar bot"
           git add koncerty.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "Aktualizace koncertu" && git push)
