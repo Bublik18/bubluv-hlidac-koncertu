@@ -645,11 +645,19 @@
       setTimeout(() => { btn.textContent = "Kopírovat"; }, 1800);
     }
 
+    const STRONG_PAST_KEYWORDS = [
+      "vrátili se", "vrátil se", "vrátila se", "zazpívala", "zazpívali", "zazpíval",
+      "roztančili", "roztančila", "roztančil", "vyprodali", "vyprodala", "vyprodal",
+      "odehráli", "odehrála", "odehrál", "ovládli", "ovládla", "ovládl",
+      "rozzářili", "rozzářila", "rozzářil", "pokřtili", "pokřtila", "pokřtil",
+      "přivítali", "přivítala", "oslavili", "oslavila", "nadchli", "nadchla",
+      "reportáž", "fotoreport", "recenze", "ohlédnutí", "včera", "minulý týden", "proběhl", "proběhla"
+    ];
+
     function isPastEvent(c) {
       if (c.isPast === true) return true;
       const text = `${c.band || ""} ${c.title || ""} ${c.summary || ""}`.toLowerCase();
-      if (PAST_KEYWORDS.some(k => text.includes(k))) return true;
-      if (/\b[a-zá-ž]{3,}(ili|ali|eli|ěli|ula|ala|ila|ela)\b/i.test(text)) return true;
+      if (STRONG_PAST_KEYWORDS.some(k => text.includes(k))) return true;
       if (c.date && /^\d{4}-\d{2}-\d{2}$/.test(c.date)) {
         const today = new Date().toISOString().slice(0, 10);
         if (c.date < today) return true;
@@ -670,8 +678,9 @@
 
     const FUTURE_KEYWORDS = [
       "míří", "zamíří", "vystoupí", "přijede", "přijedou", "dorazí", "ohlásili", "ohlásila",
-      "oznamují", "oznamuje", "turné", "tour", "koncert", "vstupenky", "předprodej",
-      "o2 arena", "o2 universum", "forum karlín", "sono", "fortuna", "letňany", "lucerna"
+      "oznamují", "oznamuje", "turné", "tour", "koncert", "koncerty", "vstupenky", "předprodej",
+      "na co se těšit", "završit", "završí", "oslaví", "uctí", "chystá", "připravuje", "potvrdili",
+      "o2 arena", "o2 universum", "forum karlín", "sono", "fortuna", "letňany", "lucerna", "fléda"
     ];
 
     function isFutureConcert(c) {
@@ -682,13 +691,18 @@
         const today = new Date().toISOString().slice(0, 10);
         if (c.date >= today) return true;
       }
+      // Pokud jde o článek/novinku z magazínu a není to prokazatelně minulá akce, umožníme dohledat vstupenky
+      const artUrl = getArticleLink(c);
+      if (artUrl) return true;
       return false;
     }
 
     function buildTicketSearchUrl(c) {
       const raw = `${c.band || c.title || ""}`
-        .replace(/^(thrashmetalový|trashmetalový|metalový|rockový|koncert roku|do prahy míří|do brna míří|do česka míří)[:\s-]*/i, "")
+        .replace(/^(na co se těšit v prosinci|thrashmetalový|trashmetalový|metalový|rockový|koncert roku|do prahy míří|do brna míří|do česka míří)[:\s.!-]*/i, "")
+        .replace(/\b(završit turné|završí turné|oslaví \d+\.?|uctí)\b/gi, " ")
         .split(/[:–—|]/)[0]
+        .replace(/\s+/g, " ")
         .trim();
       const query = encodeURIComponent((raw || c.band || "koncert") + " vstupenky");
       return `https://www.google.com/search?q=${query}+site%3Aticketmaster.cz+OR+site%3Aticketportal.cz+OR+site%3Agoout.net+OR+site%3Asmsticket.cz`;
