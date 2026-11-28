@@ -668,6 +668,32 @@
       return "";
     }
 
+    const FUTURE_KEYWORDS = [
+      "míří", "zamíří", "vystoupí", "přijede", "přijedou", "dorazí", "ohlásili", "ohlásila",
+      "oznamují", "oznamuje", "turné", "tour", "koncert", "vstupenky", "předprodej",
+      "o2 arena", "o2 universum", "forum karlín", "sono", "fortuna", "letňany", "lucerna"
+    ];
+
+    function isFutureConcert(c) {
+      if (isPastEvent(c)) return false;
+      const text = `${c.band || ""} ${c.title || ""} ${c.summary || ""}`.toLowerCase();
+      if (FUTURE_KEYWORDS.some(k => text.includes(k))) return true;
+      if (c.date && /^\d{4}-\d{2}-\d{2}$/.test(c.date)) {
+        const today = new Date().toISOString().slice(0, 10);
+        if (c.date >= today) return true;
+      }
+      return false;
+    }
+
+    function buildTicketSearchUrl(c) {
+      const raw = `${c.band || c.title || ""}`
+        .replace(/^(thrashmetalový|trashmetalový|metalový|rockový|koncert roku|do prahy míří|do brna míří|do česka míří)[:\s-]*/i, "")
+        .split(/[:–—|]/)[0]
+        .trim();
+      const query = encodeURIComponent((raw || c.band || "koncert") + " vstupenky");
+      return `https://www.google.com/search?q=${query}+site%3Aticketmaster.cz+OR+site%3Aticketportal.cz+OR+site%3Agoout.net+OR+site%3Asmsticket.cz`;
+    }
+
     function getTicketLink(c) {
       if (isPastEvent(c)) return "";
       const direct = (c.ticketUrl || "").trim();
@@ -675,6 +701,9 @@
       const mainUrl = (c.url || "").trim();
       if (mainUrl && TICKET_DOMAINS.some(d => mainUrl.toLowerCase().includes(d))) {
         return mainUrl;
+      }
+      if (isFutureConcert(c)) {
+        return buildTicketSearchUrl(c);
       }
       return "";
     }
@@ -801,7 +830,7 @@
 
     function createCard(c, showAddedBadge = false) {
       const isFav = state.favBands.some(b => b.toLowerCase() === (c.band || "").toLowerCase());
-      const imgUrl = c.image || c.poster || c.photo || "";
+      const imgUrl = c.image || c.poster || c.photo || c.img || c.thumbnail || c.picture || c.cover || "";
       const articleUrl = getArticleLink(c);
       const ticketUrl = getTicketLink(c);
       const isUnreadNew = c.isNew && !state.readIds.includes(c.id);
@@ -814,7 +843,7 @@
         .join(" · ");
 
       card.innerHTML = `
-        ${imgUrl ? `<img class="concert-poster" src="${imgUrl}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ""}
+        ${imgUrl ? `<img class="concert-poster" src="${imgUrl}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'" />` : ""}
         <div class="concert-body">
           <div class="concert-top">
             <div class="band-name">${c.band || c.title || "Koncert"}</div>
