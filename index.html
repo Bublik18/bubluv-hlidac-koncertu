@@ -548,7 +548,7 @@
       </div>
 
       <footer class="footer-note">
-        © 2026 GigRadar · Autor: Bubla · v6 (15:49)<br />
+        © 2026 GigRadar · Autor: Bubla<br />
         Nekomerční rozcestník pro fanoušky 🤘
       </footer>
     </section>
@@ -571,15 +571,6 @@
     };
 
     const GENRES = ["Rock", "Metal", "Pop", "Rap", "Hip hop"];
-
-    const PAST_KEYWORDS = [
-      "vrátili se", "vrátil se", "vrátila se", "zazpívala", "zazpívali", "zazpíval",
-      "roztančili", "roztančila", "roztančil", "vyprodali", "vyprodala", "vyprodal",
-      "odehráli", "odehrála", "odehrál", "ovládli", "ovládla", "ovládl",
-      "rozzářili", "rozzářila", "rozzářil", "pokřtili", "pokřtila", "pokřtil",
-      "přivítali", "přivítala", "oslavili", "oslavila", "nadchli", "nadchla",
-      "reportáž", "fotoreport", "recenze", "ohlédnutí", "včera", "minulý týden", "proběhl"
-    ];
 
     const TICKET_DOMAINS = [
       "ticketmaster", "ticketportal", "goout", "smsticket",
@@ -645,78 +636,20 @@
       setTimeout(() => { btn.textContent = "Kopírovat"; }, 1800);
     }
 
-    const STRONG_PAST_KEYWORDS = [
-      "vrátili se", "vrátil se", "vrátila se", "zazpívala", "zazpívali", "zazpíval",
-      "roztančili", "roztančila", "roztančil", "vyprodali", "vyprodala", "vyprodal",
-      "odehráli", "odehrála", "odehrál", "ovládli", "ovládla", "ovládl",
-      "rozzářili", "rozzářila", "rozzářil", "pokřtili", "pokřtila", "pokřtil",
-      "přivítali", "přivítala", "oslavili", "oslavila", "nadchli", "nadchla",
-      "reportáž", "fotoreport", "recenze", "ohlédnutí", "včera", "minulý týden", "proběhl", "proběhla"
-    ];
-
-    function isPastEvent(c) {
-      if (c.isPast === true) return true;
-      const text = `${c.band || ""} ${c.title || ""} ${c.summary || ""}`.toLowerCase();
-      if (STRONG_PAST_KEYWORDS.some(k => text.includes(k))) return true;
-      if (c.date && /^\d{4}-\d{2}-\d{2}$/.test(c.date)) {
-        const today = new Date().toISOString().slice(0, 10);
-        if (c.date < today) return true;
-      }
-      return false;
-    }
-
     function getArticleLink(c) {
       const art = (c.articleUrl || "").trim();
       if (art && art !== "#") return art;
       const mainUrl = (c.url || "").trim();
-      if (mainUrl && mainUrl !== "#" && !TICKET_DOMAINS.some(d => mainUrl.toLowerCase().includes(d))) {
-        return mainUrl;
-      }
       if (mainUrl && mainUrl !== "#") return mainUrl;
       return "";
     }
 
-    const FUTURE_KEYWORDS = [
-      "míří", "zamíří", "vystoupí", "přijede", "přijedou", "dorazí", "ohlásili", "ohlásila",
-      "oznamují", "oznamuje", "turné", "tour", "koncert", "koncerty", "vstupenky", "předprodej",
-      "na co se těšit", "završit", "završí", "oslaví", "uctí", "chystá", "připravuje", "potvrdili",
-      "o2 arena", "o2 universum", "forum karlín", "sono", "fortuna", "letňany", "lucerna", "fléda"
-    ];
-
-    function isFutureConcert(c) {
-      if (isPastEvent(c)) return false;
-      const text = `${c.band || ""} ${c.title || ""} ${c.summary || ""}`.toLowerCase();
-      if (FUTURE_KEYWORDS.some(k => text.includes(k))) return true;
-      if (c.date && /^\d{4}-\d{2}-\d{2}$/.test(c.date)) {
-        const today = new Date().toISOString().slice(0, 10);
-        if (c.date >= today) return true;
-      }
-      const artUrl = getArticleLink(c);
-      if (artUrl) return true;
-      return false;
-    }
-
-    function buildTicketSearchUrl(c) {
-      const raw = `${c.band || c.title || ""}`
-        .replace(/^(na co se těšit v prosinci|thrashmetalový|trashmetalový|metalový|rockový|koncert roku|do prahy míří|do brna míří|do česka míří)[:\s.!-]*/i, "")
-        .replace(/\b(završit turné|završí turné|oslaví \d+\.?|uctí)\b/gi, " ")
-        .split(/[:–—|]/)[0]
-        .replace(/\s+/g, " ")
-        .trim();
-      const query = encodeURIComponent((raw || c.band || "koncert") + " vstupenky");
-      return `https://www.google.com/search?q=${query}+site%3Aticketmaster.cz+OR+site%3Aticketportal.cz+OR+site%3Agoout.net+OR+site%3Asmsticket.cz`;
-    }
-
     function getTicketLink(c) {
-      if (isPastEvent(c)) return "";
       const direct = (c.ticketUrl || "").trim();
       if (direct && direct !== "#") return direct;
       const mainUrl = (c.url || "").trim();
       if (mainUrl && TICKET_DOMAINS.some(d => mainUrl.toLowerCase().includes(d))) {
         return mainUrl;
-      }
-      if (isFutureConcert(c)) {
-        return buildTicketSearchUrl(c);
       }
       return "";
     }
@@ -756,7 +689,7 @@
         const res = await fetch("koncerty.json?t=" + Date.now());
         if (!res.ok) throw new Error("No JSON");
         const data = await res.json();
-        concerts = Array.isArray(data.concerts) ? data.concerts : [];
+        concerts = Array.isArray(data) ? data : (Array.isArray(data.concerts) ? data.concerts : []);
         st.textContent = "Hotovo";
       } catch (e) {
         concerts = [];
@@ -868,7 +801,7 @@
               ${articleUrl ? `<a class="btn-article" href="${articleUrl}" target="_blank" rel="noopener" onclick="markAsRead('${c.id}')">Odkaz na článek</a>` : ""}
               ${ticketUrl ? `<a class="btn-ticket" href="${ticketUrl}" target="_blank" rel="noopener" onclick="markAsRead('${c.id}')">Vstupenky</a>` : ""}
             </div>
-            <button class="btn-star ${isFav ? "fav" : ""}" onclick="toggleFavBand('${(c.band || "").replace(/'/g, "\'")}')">${isFav ? "★" : "☆"}</button>
+            <button type="button" class="btn-star ${isFav ? "fav" : ""}" data-band="${encodeURIComponent(c.band || c.title || "")}" onclick="toggleFavBand(decodeURIComponent(this.dataset.band))">${isFav ? "★" : "☆"}</button>
           </div>
         </div>
       `;
