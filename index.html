@@ -532,7 +532,7 @@
     <section id="tab-guide" class="tab-view hidden">
       <div class="scroll-area">
         <div class="panel">
-          <div class="section-heading">Návod a upozornění do mobilu</div>
+          <div class="section-heading">Návod</div>
           <p class="guide-text">
             Pokud chceš dostávat okamžitá upozornění na nové koncerty do mobilu i bez otevírání této stránky, nainstaluj si bezplatnou aplikaci <strong>ntfy</strong> (Android / iPhone), klikni na <strong>+</strong> (Přihlásit odběr) a vlož tento název kanálu (bez diakritiky a bez uvozovek):
           </p>
@@ -573,8 +573,12 @@
     const GENRES = ["Rock", "Metal", "Pop", "Rap", "Hip hop"];
 
     const PAST_KEYWORDS = [
-      "vrátili se", "zazpívala", "roztančili", "vyprodali", "odehráli",
-      "ovládli", "rozzářili", "reportáž", "fotoreport", "recenze", "ohlédnutí"
+      "vrátili se", "vrátil se", "vrátila se", "zazpívala", "zazpívali", "zazpíval",
+      "roztančili", "roztančila", "roztančil", "vyprodali", "vyprodala", "vyprodal",
+      "odehráli", "odehrála", "odehrál", "ovládli", "ovládla", "ovládl",
+      "rozzářili", "rozzářila", "rozzářil", "pokřtili", "pokřtila", "pokřtil",
+      "přivítali", "přivítala", "oslavili", "oslavila", "nadchli", "nadchla",
+      "reportáž", "fotoreport", "recenze", "ohlédnutí", "včera", "minulý týden", "proběhl"
     ];
 
     const TICKET_DOMAINS = [
@@ -645,11 +649,23 @@
       if (c.isPast === true) return true;
       const text = `${c.band || ""} ${c.title || ""} ${c.summary || ""}`.toLowerCase();
       if (PAST_KEYWORDS.some(k => text.includes(k))) return true;
+      if (/\b[a-zá-ž]{3,}(ili|ali|eli|ěli|ula|ala|ila|ela)\b/i.test(text)) return true;
       if (c.date && /^\d{4}-\d{2}-\d{2}$/.test(c.date)) {
         const today = new Date().toISOString().slice(0, 10);
         if (c.date < today) return true;
       }
       return false;
+    }
+
+    function getArticleLink(c) {
+      const art = (c.articleUrl || "").trim();
+      if (art && art !== "#") return art;
+      const mainUrl = (c.url || "").trim();
+      if (mainUrl && mainUrl !== "#" && !TICKET_DOMAINS.some(d => mainUrl.toLowerCase().includes(d))) {
+        return mainUrl;
+      }
+      if (mainUrl && mainUrl !== "#") return mainUrl;
+      return "";
     }
 
     function getTicketLink(c) {
@@ -660,14 +676,6 @@
       if (mainUrl && TICKET_DOMAINS.some(d => mainUrl.toLowerCase().includes(d))) {
         return mainUrl;
       }
-      return "";
-    }
-
-    function getArticleLink(c) {
-      const art = (c.articleUrl || "").trim();
-      if (art && art !== "#") return art;
-      const mainUrl = (c.url || "").trim();
-      if (mainUrl && mainUrl !== "#") return mainUrl;
       return "";
     }
 
