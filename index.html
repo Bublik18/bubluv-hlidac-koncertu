@@ -697,6 +697,19 @@
       return false;
     }
 
+    function detectSeller(c) {
+      const explicit = (c.seller || "").trim();
+      if (explicit) return explicit;
+      const hay = `${c.title || ""} ${c.summary || ""} ${c.url || ""}`.toLowerCase();
+      if (hay.includes("ticketportal")) return "Ticketportal";
+      if (hay.includes("ticketmaster")) return "Ticketmaster";
+      if (hay.includes("goout")) return "GoOut";
+      if (hay.includes("smsticket")) return "smsticket";
+      if (hay.includes("ticketstream")) return "Ticketstream";
+      if (hay.includes("live nation") || hay.includes("livenation")) return "Live Nation";
+      return "";
+    }
+
     function buildTicketSearchUrl(c) {
       const raw = `${c.band || c.title || ""}`
         .replace(/^(na co se těšit v prosinci|thrashmetalový|trashmetalový|metalový|rockový|koncert roku|do prahy míří|do brna míří|do česka míří)[:\s.!-]*/i, "")
@@ -704,7 +717,13 @@
         .split(/[:–—|]/)[0]
         .replace(/\s+/g, " ")
         .trim();
-      const query = encodeURIComponent((raw || c.band || "koncert") + " vstupenky");
+      const bandOrTitle = raw || c.band || "koncert";
+      const seller = detectSeller(c);
+      if (seller) {
+        const queryWithSeller = encodeURIComponent(`${seller} ${bandOrTitle}`);
+        return `https://www.google.com/search?q=${queryWithSeller}`;
+      }
+      const query = encodeURIComponent(`${bandOrTitle} vstupenky`);
       return `https://www.google.com/search?q=${query}+site%3Aticketmaster.cz+OR+site%3Aticketportal.cz+OR+site%3Agoout.net+OR+site%3Asmsticket.cz`;
     }
 
