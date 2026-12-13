@@ -1,25 +1,67 @@
-name: GegRadar - kontrola koncertu
+name: GigRadar - kontrola koncertů
 
+# Kontrola 3x denně v 9:00, 13:00 a 17:00 českého času (Europe/Prague).
+# GitHub Actions cron běží v UTC:
+#   zima (CET, UTC+1):  9/13/17 Praha = 8/12/16 UTC
+#   léto (CEST, UTC+2): 9/13/17 Praha = 7/11/15 UTC
+# Proto se workflow spouští v obou sadách časů a první krok podle
+# pražské hodiny rozhodne, jestli je právě 9, 13 nebo 17 – jinak skončí.
+# Ruční spuštění (workflow_dispatch) běží vždy.
 on:
   schedule:
-    - cron: '0 8,12,16 * * *'
+    - cron: "0 7,8,11,12,15,16 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: gigradar-hlidac
+  cancel-in-progress: false
+
 jobs:
-  check-concerts:
+  kontrola:
     runs-on: ubuntu-latest
     steps:
+      - name: Je v Praze 9, 13 nebo 17?
+        id: cas
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "bez=true" >> "$GITHUB_OUTPUT"
+          else
+            HODINA=$(TZ=Europe/Prague date +%H)
+            echo "Pražská hodina: $HODINA"
+            case "$HODINA" in
+              09|13|17) echo "bez=true" >> "$GITHUB_OUTPUT" ;;
+              *) echo "bez=false" >> "$GITHUB_OUTPUT" ;;
+            esac
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.cas.outputs.bez == 'true'
+
       - uses: actions/setup-python@v5
+        if: steps.cas.outputs.bez == 'true'
         with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - run: python hlidac.py
-      - run: |
-          git config --local user.email "bubla-bot@users.noreply.github.com"
-          git config --local user.name "GegRadar bot"
+          python-version: "3.12"
+
+      - name: Instalace závislostí
+        if: steps.cas.outputs.bez == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Kontrola koncertů
+        if: steps.cas.outputs.bez == 'true'
+        run: python hlidac.py
+
+      - name: Uložení koncerty.json
+        if: steps.cas.outputs.bez == 'true'
+        run: |
+          git config user.name "GigRadar"
+          git config user.email "actions@github.com"
           git add koncerty.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Aktualizace koncertu" && git push)
+          if git diff --cached --quiet; then
+            echo "Žádná změna, nic neukládám."
+          else
+            git commit -m "GigRadar: aktualizace koncertů"
+            git push
+          fi
