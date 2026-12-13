@@ -656,6 +656,102 @@
     // hlidac.py.
     const FIXED_BANDS = ["Monkey Business", "Judas Priest", "Kabát"];
 
+    // Předvyplněné oficiální stránky známých kapel (pevný seznam,
+    // domácí hvězdy a světové kapely ze seznamů v hlidac.py).
+    // Klíč je jméno malými písmeny bez diakritiky. Adresy byly
+    // ověřené 13. 12. 2026; kde oficiální web není jistý, odkaz
+    // tu schválně chybí a aplikace se zeptá uživatele.
+    const BAND_WEBSITES = {
+      "50 cent": "https://50cent.com", "a perfect circle": "https://aperfectcircle.com", "ac/dc": "https://acdc.com",
+      "accept": "https://acceptworldwide.com", "aerosmith": "https://aerosmith.com", "alestorm": "https://alestorm.net",
+      "alice cooper": "https://alicecooper.com", "alkehol": "https://alkehol.cz", "amon amarth": "https://amonamarth.com",
+      "amorphis": "https://amorphis.net", "anna k": "https://anna-k.cz", "anthrax": "https://anthrax.com",
+      "arakain": "https://arakain.eu", "arch enemy": "https://archenemy.net", "avantasia": "https://avantasia.com",
+      "avenged sevenfold": "https://avengedsevenfold.com", "battle beast": "https://battlebeast.fi", "beast in black": "https://beastinblack.com",
+      "behemoth": "https://behemoth.pl", "ben cristovao": "https://bencristovao.com", "between the buried": "https://betweentheburiedandme.com",
+      "black sabbath": "https://blacksabbath.com", "blind guardian": "https://blind-guardian.com", "blink-182": "https://blink182.com",
+      "bon jovi": "https://bonjovi.com", "bring me the horizon": "https://bmthofficial.com", "bruce springsteen": "https://brucespringsteen.net",
+      "bryan adams": "https://bryanadams.com", "cannibal corpse": "https://cannibalcorpse.com", "chinaski": "https://chinaski.cz",
+      "citron": "https://citronband.cz", "coldplay": "https://coldplay.com", "cradle of filth": "https://cradleoffilth.com",
+      "dalibor janda": "https://daliborjanda.cz", "dan barta": "https://danbarta.cz", "dark tranquillity": "https://darktranquillity.com",
+      "david gilmour": "https://davidgilmour.com", "david koller": "https://davidkoller.cz", "death angel": "https://deathangel.us",
+      "deep purple": "https://deeppurple.com", "def leppard": "https://defleppard.com", "deftones": "https://deftones.com",
+      "delain": "https://delain.nl", "depeche mode": "https://depechemode.com", "desmod": "https://desmod.sk",
+      "devin townsend": "https://devintownsend.com", "die krupps": "https://diekrupps.com", "disturbed": "https://disturbed1.com",
+      "divokej bill": "https://divokejbill.cz", "doga": "https://doga.cz", "dragonforce": "https://dragonforce.com",
+      "dream theater": "https://dreamtheater.net", "ed sheeran": "https://edsheeran.com", "edguy": "https://edguy.net",
+      "elton john": "https://eltonjohn.com", "eluveitie": "https://eluveitie.ch", "eminem": "https://eminem.com",
+      "ensiferum": "https://ensiferum.com", "epica": "https://epica.nl", "eric clapton": "https://ericclapton.com",
+      "europe": "https://europetheband.com", "evanescence": "https://evanescence.com", "ewa farna": "https://ewafarna.cz",
+      "exodus": "https://exodusattack.com", "fear factory": "https://fearfactory.com", "five finger death punch": "https://fivefingerdeathpunch.com",
+      "foo fighters": "https://foofighters.com", "ghost": "https://ghost-official.com", "godsmack": "https://godsmack.com",
+      "gojira": "https://gojira-music.com", "green day": "https://greenday.com", "guns n' roses": "https://gunsnroses.com",
+      "haken": "https://hakenmusic.com", "halestorm": "https://halestormrocks.com", "hammerfall": "https://hammerfall.net",
+      "harlej": "https://harlej.cz", "helena vondrackova": "https://vondrackova.cz", "helloween": "https://helloween.org",
+      "horkyze slize": "https://horkyzeslize.sk", "igorrr": "https://igorrr.com", "imagine dragons": "https://imaginedragonsmusic.com",
+      "imt smile": "https://imtsmile.com", "in flames": "https://inflames.com", "ine kafe": "https://inekafe.sk",
+      "iron maiden": "https://ironmaiden.com", "jana kirschner": "https://janakirschner.com", "jarek nohavica": "https://nohavica.cz",
+      "jelen": "https://jelenmusic.cz", "judas priest": "https://judaspriest.com", "kabat": "https://kabat.cz",
+      "kaleo": "https://kaleomusic.com", "kamelot": "https://kamelot.com", "katatonia": "https://katatonia.com",
+      "kendrick lamar": "https://kendricklamar.com", "killswitch engage": "https://killswitchengage.com", "kiss": "https://kissonline.com",
+      "korn": "https://kornofficial.com", "korpiklaani": "https://korpiklaani.com", "kreator": "https://kreator-terrorzone.de",
+      "krystof": "https://krystof.net", "lacuna coil": "https://lacunacoil.com", "lake malawi": "https://lakemalawimusic.com",
+      "lamb of god": "https://lamb-of-god.com", "lenka dusilova": "https://lenkadusilova.cz", "leprous": "https://leprous.net",
+      "limp bizkit": "https://limpbizkit.com", "linkin park": "https://linkinpark.com", "lucie": "https://lucie.cz",
+      "lucie bila": "https://luciebila.com", "machine head": "https://machinehead1.com", "manowar": "https://manowar.com",
+      "marek ztraceny": "https://marekztraceny.cz", "marie rottrova": "https://marierottrova.cz", "mark knopfler": "https://markknopfler.com",
+      "mastodon": "https://mastodonrocks.com", "megadeth": "https://megadeth.com", "meky zbirka": "https://zbirka.cz",
+      "meshuggah": "https://meshuggah.net", "metallica": "https://metallica.com", "michal david": "https://michaldavid.cz",
+      "michal prokop": "https://michalprokop.cz", "ministry": "https://ministryband.com", "mirai": "https://mirai.cz",
+      "miro zbirka": "https://zbirka.cz", "mnaga": "https://mnaga.cz", "monkey business": "https://monkeybusiness.cz",
+      "motley crue": "https://motley.com", "mudvayne": "https://mudvayne.com", "muse": "https://muse.mu",
+      "napalm death": "https://napalmdeath.org", "nickelback": "https://nickelback.com", "nightwish": "https://nightwish.com",
+      "no name": "https://no-name.sk", "o5 a radecek": "https://o5aradecek.cz", "olympic": "https://olympic.cz",
+      "opeth": "https://opeth.com", "ozzy osbourne": "https://ozzy.com", "pantera": "https://pantera.com",
+      "paradise lost": "https://paradiselost.co.uk", "paul mccartney": "https://paulmccartney.com", "paulie garand": "https://pauliegarand.cz",
+      "pearl jam": "https://pearljam.com", "peter nagy": "https://peternagy.sk", "pokac": "https://pokac.cz",
+      "polemic": "https://polemic.sk", "porcupine tree": "https://porcupinetree.com", "powerwolf": "https://powerwolf.net",
+      "prago union": "https://pragounion.cz", "queens of the stone age": "https://qotsa.com", "rage against": "https://ratm.com",
+      "rammstein": "https://rammstein.de", "red hot chili peppers": "https://redhotchilipeppers.com", "rise against": "https://riseagainst.com",
+      "roger waters": "https://rogerwaters.com", "rybicky 48": "https://rybicky48.cz", "sabaton": "https://sabaton.net",
+      "scorpions": "https://scorpions.com", "sepultura": "https://sepultura.com.br", "shinedown": "https://shinedown.com",
+      "skwor": "https://skwor.cz", "slayer": "https://slayer.net", "slipknot": "https://slipknot1.com",
+      "snoop dogg": "https://snoopdogg.com", "sonata arctica": "https://sonataarctica.info", "soulfly": "https://soulfly.com",
+      "steven wilson": "https://stevenwilsonhq.com", "sting": "https://sting.com", "stratovarius": "https://stratovarius.com",
+      "sum 41": "https://sum41.com", "system of a down": "https://systemofadown.com", "tarja": "https://tarjaturunen.com",
+      "tata bojs": "https://tatabojs.cz", "testament": "https://testamentlegions.com", "the offspring": "https://offspring.com",
+      "the rolling stones": "https://rollingstones.com", "tomas klus": "https://tomasklus.cz", "tool": "https://toolband.com",
+      "tri sestry": "https://trisestry.cz", "trivium": "https://trivium.org", "u.d.o.": "https://udo-online.de",
+      "vesna": "https://vesnamusic.cz", "viktor sheen": "https://viktorsheen.cz", "vladimir misik": "https://vladimirmisik.cz",
+      "volbeat": "https://volbeat.dk", "vypsana fixa": "https://vypsanafixa.cz", "wardruna": "https://wardruna.com",
+      "whitesnake": "https://whitesnake.com", "within temptation": "https://within-temptation.com", "wohnout": "https://wohnout.cz",
+      "xindl x": "https://xindlx.cz",
+    };
+
+    function normalizeBandName(name) {
+      return String(name || "").toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ").trim();
+    }
+
+    function defaultBandWebsite(band) {
+      // Přesná shoda, jinak nejdelší klíč na začátku jména
+      // (např. „Calin & Viktor Sheen“, „Lucie Bílá“ vs „Lucie“).
+      const norm = normalizeBandName(band);
+      if (BAND_WEBSITES[norm]) return BAND_WEBSITES[norm];
+      let best = "";
+      for (const key of Object.keys(BAND_WEBSITES)) {
+        const at = norm.indexOf(key);
+        if (at < 0 || key.length <= best.length) continue;
+        const before = at === 0 ? "" : norm.charAt(at - 1);
+        const after = norm.charAt(at + key.length);
+        if ((before === "" || /[^a-z0-9]/.test(before)) &&
+            (after === "" || /[^a-z0-9]/.test(after)))
+          best = key;
+      }
+      return best ? BAND_WEBSITES[best] : "";
+    }
+
 
     const I18N = {
       cs: {
@@ -668,6 +764,8 @@
         genres: "Žánry",
         countryCity: "Země a město",
         cityPlaceholder: "Město (celá republika)",
+        countryNames: { CS: "Česko", SK: "Slovensko", DE: "Německo", PL: "Polsko", AT: "Rakousko" },
+        genreUnknown: "žánr neuveden", newBadge: "NOVÉ",
         onlyFavs: "Hledat pouze oblíbené",
         calendar: "Měsíční kalendář akcí",
         addBtn: "Přidat",
@@ -696,7 +794,7 @@
         newsNote: "Nové koncerty z posledních kontrol (červená tečka). Filtry nahoře platí i tady.",
         noNews: "Zatím žádné nové koncerty. Kontrola běží 3× denně (9:00, 13:00 a 17:00), novinky se objeví tady.",
         favBands: "Oblíbené kapely",
-        favBandsNote: "Tvoje oblíbené kapely (★). Ukládají se jen v tomto prohlížeči a hledají se i v ostatních zemích. Kliknutím na kapelu otevřeš její internetové stránky, odebrat ji jde tlačítkem Odebrat kapelu.",
+        favBandsNote: "Tvoje oblíbené kapely (★). Ukládají se jen v tomto prohlížeči. Zvolená země platí vždy, takže koncerty oblíbených kapel z jiných zemí se při jiné zemi nezobrazí. Kliknutím na kapelu otevřeš její internetové stránky, odebrat ji jde tlačítkem Odebrat kapelu.",
         removeBandBtn: "Odebrat kapelu", addBandUrlPrompt: "Zadej adresu internetových stránek kapely {band} (nech prázdné, když ji nechceš uložit):",
         bandsInData: "Kapely z koncertů",
         bandsInDataNote: "Kapely, které mají koncert ve zvolené zemi. Červená tečka = nový koncert. Klik na jméno ukáže její koncerty, ☆ přidá do oblíbených.",
@@ -708,7 +806,7 @@
           <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledních kontrol (červená tečka u kapely), <em>Koncerty</em> = všechny budoucí koncerty od nejbližšího, <em>Kapely</em> = tvoje oblíbené kapely a kapely z dat, <em>Návod</em> = tahle stránka. Jazyk se mění vpravo nahoře (čeština, slovenština, angličtina, němčina, polština).</p>
           <p><strong>Filtry:</strong> země je vždy právě jedna z pěti (CZ, SK, DE, PL, AT) – volba „všechny země“ schválně není. K tomu město ze seznamu, nebo celé území země. Změna města seznam hned přefiltruje, koncerty z jiných měst zmizí. Dále žánry rock / metal / pop / rap / hip hop a tlačítko „Jen festivaly“. Žánr se nehádá: koncert bez jasného žánru v žánrovém filtru není, takže se mezi rockem a metalem neobjeví třeba popový zpěvák. Country, dechovka, lidovky a vážná hudba se nezobrazují.</p>
           <p><strong>Označení koncertů:</strong> 🌍 <em>světová hvězda / velká hala</em> = koncert ve velké hale nad 5 000 lidí (třeba O2 arena, O2 universum, T ARENA v Brně, stadiony) nebo světová kapela ze seznamu, i když hraje v menším sále (třeba Mastodon v Sono Centru). Forum Karlín a Sono Centrum se mezi velké haly nepočítají. 🏠 <em>domácí hvězda</em> = české a slovenské top kapely a interpreti (např. Kabát, Ewa Farna, Monkey Business). ★ <em>oblíbená kapela</em> = kapela z tvého seznamu oblíbených. 🎪 <em>festival</em> = festivalová akce.</p>
-          <p><strong>Oblíbené kapely:</strong> je jen jedna kategorie – Oblíbené kapely. Přidat kapelu můžeš vyhledáváním na záložce Kapely nebo hvězdičkou u koncertu. Kliknutím na kapelu v seznamu oblíbených otevřeš její internetové stránky (když odkaz ještě není uložený, aplikace se na něj zeptá). Odebrat kapelu jde samostatným tlačítkem <em>Odebrat kapelu</em> a aplikace se předem zeptá na potvrzení, takže se nic nesmaže omylem. Oblíbené kapely se ukládají jen v tomto prohlížeči a při volbě celé země se hledají i v ostatních zemích; zvolené město ale platí vždy.</p>
+          <p><strong>Oblíbené kapely:</strong> je jen jedna kategorie – Oblíbené kapely. Přidat kapelu můžeš vyhledáváním na záložce Kapely nebo hvězdičkou u koncertu. Kliknutím na kapelu v seznamu oblíbených otevřeš její internetové stránky (u známých kapel je odkaz na oficiální stránky předvyplněný; když ho aplikace nezná, zeptá se na něj). Odebrat kapelu jde samostatným tlačítkem <em>Odebrat kapelu</em> a aplikace se předem zeptá na potvrzení, takže se nic nesmaže omylem. Oblíbené kapely se ukládají jen v tomto prohlížeči. Zvolená země i město platí vždy bez výjimek, i pro oblíbené kapely a světové hvězdy – když přepneš na Slovensko, české koncerty zmizí.</p>
           <p><strong>Odkud koncerty jsou:</strong> kontrola běží 3× denně (9:00, 13:00 a 17:00) a prochází Songkick, programy Sono Centra, Fora Karlín a T ARENA v Brně, Live Nation a hudební magazíny Spark, Headliner, Musicserver, iREPORT a Fakker!. Tlačítko Vstupenky vede na prodejce (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick nebo program sálu). Obrázky se načítají vždy.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival nebo vylepšení pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
@@ -724,6 +822,8 @@
         genres: "Žánre",
         countryCity: "Krajina a mesto",
         cityPlaceholder: "Mesto (celá republika)",
+        countryNames: { CS: "Česko", SK: "Slovensko", DE: "Nemecko", PL: "Poľsko", AT: "Rakúsko" },
+        genreUnknown: "žáner neuvedený", newBadge: "NOVÉ",
         onlyFavs: "Hľadať iba obľúbené",
         calendar: "Mesačný kalendár akcií",
         addBtn: "Pridať",
@@ -752,7 +852,7 @@
         newsNote: "Nové koncerty z posledných kontrol (červená bodka). Filtre hore platia aj tu.",
         noNews: "Zatiaľ žiadne nové koncerty. Kontrola beží 3× denne (9:00, 13:00 a 17:00).",
         favBands: "Obľúbené kapely",
-        favBandsNote: "Tvoje obľúbené kapely (★). Ukladajú sa len v tomto prehliadači a hľadajú sa aj v ostatných krajinách. Kliknutím na kapelu otvoríš jej internetové stránky, odobrať ju ide tlačidlom Odobrať kapelu.",
+        favBandsNote: "Tvoje obľúbené kapely (★). Ukladajú sa len v tomto prehliadači. Zvolená krajina platí vždy, takže koncerty obľúbených kapiel z iných krajín sa pri inej krajine nezobrazia. Kliknutím na kapelu otvoríš jej internetové stránky, odobrať ju ide tlačidlom Odobrať kapelu.",
         removeBandBtn: "Odobrať kapelu", addBandUrlPrompt: "Zadaj adresu internetových stránok kapely {band} (nechaj prázdne, keď ju nechceš uložiť):",
         bandsInData: "Kapely z koncertov",
         bandsInDataNote: "Kapely s koncertom vo zvolenej krajine. Červená bodka = nový koncert.",
@@ -764,7 +864,7 @@
           <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledných kontrol (červená bodka pri kapele), <em>Koncerty</em> = všetky budúce koncerty od najbližšieho, <em>Kapely</em> = tvoje obľúbené kapely a kapely z dát, <em>Návod</em> = táto stránka. Jazyk sa mení vpravo hore (čeština, slovenčina, angličtina, nemčina, poľština).</p>
           <p><strong>Filtre:</strong> krajina je vždy práve jedna z piatich (CZ, SK, DE, PL, AT) – voľba „všetky krajiny“ schválne nie je. K tomu mesto zo zoznamu, alebo celé územie krajiny. Zmena mesta zoznam hneď prefiltrovaním upraví, koncerty z iných miest zmiznú. Ďalej žánre rock / metal / pop / rap / hip hop a tlačidlo „Len festivaly“. Žánre sa nehádajú: koncert bez jasného žánru v žánrovom filtri nie je, takže sa medzi rockom a metalom neobjaví napríklad popový spevák. Country, dychovka, ľudovky a vážna hudba sa nezobrazujú.</p>
           <p><strong>Označenie koncertov:</strong> 🌍 <em>svetová hviezda / veľká hala</em> = koncert vo veľkej hale nad 5 000 ľudí (napríklad O2 arena, O2 universum, T ARENA v Brne, štadióny) alebo svetová kapela zo zoznamu, aj keď hrá v menšej sále (napríklad Mastodon v Sono Centre). Forum Karlín a Sono Centrum sa medzi veľké haly nepočítajú. 🏠 <em>domáca hviezda</em> = české a slovenské top kapely a interpreti (napr. Kabát, Ewa Farna, Monkey Business). ★ <em>obľúbená kapela</em> = kapela z tvojho zoznamu obľúbených. 🎪 <em>festival</em> = festivalová akcia.</p>
-          <p><strong>Obľúbené kapely:</strong> je len jedna kategória – Obľúbené kapely. Pridať kapelu môžeš vyhľadávaním na záložke Kapely alebo hviezdičkou pri koncerte. Kliknutím na kapelu v zozname obľúbených otvoríš jej internetové stránky (keď odkaz ešte nie je uložený, aplikácia sa naň opýta). Odobrať kapelu ide samostatným tlačidlom <em>Odobrať kapelu</em> a aplikácia sa vopred opýta na potvrdenie, takže sa nič nezmaže omylom. Obľúbené kapely sa ukladajú len v tomto prehliadači a pri voľbe celej krajiny sa hľadajú aj v ostatných krajinách; zvolené mesto však platí vždy.</p>
+          <p><strong>Obľúbené kapely:</strong> je len jedna kategória – Obľúbené kapely. Pridať kapelu môžeš vyhľadávaním na záložke Kapely alebo hviezdičkou pri koncerte. Kliknutím na kapelu v zozname obľúbených otvoríš jej internetové stránky (pri známych kapelách je odkaz na oficiálne stránky predvyplnený; keď ho aplikácia nepozná, opýta sa naň). Odobrať kapelu ide samostatným tlačidlom <em>Odobrať kapelu</em> a aplikácia sa vopred opýta na potvrdenie, takže sa nič nezmaže omylom. Obľúbené kapely sa ukladajú len v tomto prehliadači. Zvolená krajina aj mesto platia vždy bez výnimiek, aj pre obľúbené kapely a svetové hviezdy – keď prepneš na Slovensko, české koncerty zmiznú.</p>
           <p><strong>Odkiaľ koncerty sú:</strong> kontrola beží 3× denne (9:00, 13:00 a 17:00) a prechádza Songkick, programy Sono Centra, Fora Karlín a T ARENA v Brne, Live Nation a hudobné magazíny Spark, Headliner, Musicserver, iREPORT a Fakker!. Tlačidlo Vstupenky vedie na predajcu (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick alebo program sály). Obrázky sa načítajú vždy.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival alebo vylepšenie pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
@@ -780,6 +880,8 @@
         genres: "Genres",
         countryCity: "Country & city",
         cityPlaceholder: "City (whole country)",
+        countryNames: { CS: "Czechia", SK: "Slovakia", DE: "Germany", PL: "Poland", AT: "Austria" },
+        genreUnknown: "genre not specified", newBadge: "NEW",
         onlyFavs: "Search favourites only",
         calendar: "Monthly event calendar",
         addBtn: "Add",
@@ -808,7 +910,7 @@
         newsNote: "New concerts from recent checks (red dot). The filters above apply here too.",
         noNews: "No new concerts yet. Checks run 3× a day (9:00, 13:00, 17:00).",
         favBands: "Favourite bands",
-        favBandsNote: "Your favourite bands (★), stored only in this browser and searched in other countries too. Click a band to open its website; use the Remove band button to remove it.",
+        favBandsNote: "Your favourite bands (★), stored only in this browser. The selected country always applies, so favourite-band concerts from other countries are not shown under a different country. Click a band to open its website; use the Remove band button to remove it.",
         removeBandBtn: "Remove band", addBandUrlPrompt: "Enter the website address of {band} (leave empty if you do not want to save it):",
         bandsInData: "Bands from concerts",
         bandsInDataNote: "Bands with a concert in the selected country. Red dot = new concert.",
@@ -820,7 +922,7 @@
           <p><strong>Tabs:</strong> <em>News</em> = new concerts from recent checks (red dot by the band), <em>Concerts</em> = all upcoming concerts, nearest first, <em>Bands</em> = your favourite bands and bands from the data, <em>Guide</em> = this page. Change the language at the top right (Czech, Slovak, English, German, Polish).</p>
           <p><strong>Filters:</strong> exactly one of five countries (CZ, SK, DE, PL, AT) – there is deliberately no “all countries” option. Plus a city from the list, or the whole country. Changing the city re-filters the list immediately and concerts in other cities disappear. Then genres rock / metal / pop / rap / hip hop and a “Festivals only” button. Genres are never guessed: a concert without a clear genre is not in the genre filter, so a pop singer will not show up under rock and metal. Country, brass, folk and classical music are not shown.</p>
           <p><strong>Concert badges:</strong> 🌍 <em>world star / big hall</em> = a concert in a big hall over 5,000 people (such as O2 arena, O2 universum, T ARENA in Brno, stadiums) or a world band from the list, even in a smaller venue (such as Mastodon at Sono Centrum). Forum Karlín and Sono Centrum do not count as big halls. 🏠 <em>domestic star</em> = top Czech and Slovak bands and artists (e.g. Kabát, Ewa Farna, Monkey Business). ★ <em>favourite band</em> = a band from your favourites list. 🎪 <em>festival</em> = a festival event.</p>
-          <p><strong>Favourite bands:</strong> there is just one category – Favourite bands. Add a band by searching on the Bands tab or with the star by a concert. Clicking a band in the favourites list opens its website (if no link is saved yet, the app asks for it). Removing a band is a separate <em>Remove band</em> button and the app asks for confirmation first, so nothing is deleted by accident. Favourites are stored only in this browser and, when the whole country is selected, are also searched in other countries; a selected city always applies.</p>
+          <p><strong>Favourite bands:</strong> there is just one category – Favourite bands. Add a band by searching on the Bands tab or with the star by a concert. Clicking a band in the favourites list opens its website (for known bands the official website link is pre-filled; if the app does not know it, it asks for it). Removing a band is a separate <em>Remove band</em> button and the app asks for confirmation first, so nothing is deleted by accident. Favourites are stored only in this browser. The selected country and city always apply without exceptions, including favourite bands and world stars – switch to Slovakia and Czech concerts disappear.</p>
           <p><strong>Where concerts come from:</strong> checks run 3× a day (9:00, 13:00 and 17:00) over Songkick, the Sono Centrum, Forum Karlín and T ARENA Brno programmes, Live Nation and the music magazines Spark, Headliner, Musicserver, iREPORT and Fakker!. The Tickets button leads to the seller (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick or the venue programme). Images always load.</p>
           <p><strong>Contact:</strong> send a tip for a band, festival or improvement to <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
@@ -836,6 +938,8 @@
         genres: "Genres",
         countryCity: "Land & Stadt",
         cityPlaceholder: "Stadt (ganzes Land)",
+        countryNames: { CS: "Tschechien", SK: "Slowakei", DE: "Deutschland", PL: "Polen", AT: "Österreich" },
+        genreUnknown: "Genre nicht angegeben", newBadge: "NEU",
         onlyFavs: "Nur Favoriten suchen",
         calendar: "Monatskalender",
         addBtn: "Hinzufügen",
@@ -876,7 +980,7 @@
           <p><strong>Tabs:</strong> <em>Neuigkeiten</em> = neue Konzerte aus den letzten Prüfungen (roter Punkt bei der Band), <em>Konzerte</em> = alle kommenden Konzerte, die nächsten zuerst, <em>Bands</em> = deine Lieblingsbands und Bands aus den Daten, <em>Anleitung</em> = diese Seite. Die Sprache änderst du oben rechts (Tschechisch, Slowakisch, Englisch, Deutsch, Polnisch).</p>
           <p><strong>Filter:</strong> genau eines von fünf Ländern (CZ, SK, DE, PL, AT) – eine Option „alle Länder“ gibt es absichtlich nicht. Dazu eine Stadt aus der Liste oder das ganze Land. Wenn du die Stadt änderst, wird die Liste sofort neu gefiltert und Konzerte in anderen Städten verschwinden. Dazu Genres Rock / Metal / Pop / Rap / Hip Hop und die Schaltfläche „Nur Festivals“. Genres werden nicht geraten: Ein Konzert ohne klares Genre ist im Genre-Filter nicht enthalten, ein Popsänger taucht also nicht unter Rock und Metal auf. Country, Blasmusik, Volksmusik und klassische Musik werden nicht angezeigt.</p>
           <p><strong>Markierungen:</strong> 🌍 <em>Weltstar / große Halle</em> = Konzert in einer großen Halle über 5.000 Menschen (zum Beispiel O2 arena, O2 universum, T ARENA in Brünn, Stadien) oder eine Weltband von der Liste, auch in einem kleineren Saal (zum Beispiel Mastodon im Sono Centrum). Forum Karlín und Sono Centrum zählen nicht als große Hallen. 🏠 <em>heimischer Star</em> = tschechische und slowakische Top-Bands und Künstler (z. B. Kabát, Ewa Farna, Monkey Business). ★ <em>Lieblingsband</em> = Band aus deiner Favoritenliste. 🎪 <em>Festival</em> = Festivalveranstaltung.</p>
-          <p><strong>Lieblingsbands:</strong> Es gibt nur eine Kategorie – Lieblingsbands. Eine Band fügst du über die Suche im Tab Bands oder mit dem Stern beim Konzert hinzu. Ein Klick auf eine Band in der Favoritenliste öffnet ihre Website (wenn noch kein Link gespeichert ist, fragt die App danach). Entfernen geht über die eigene Schaltfläche <em>Band entfernen</em>, und die App fragt vorher um Bestätigung, damit nichts versehentlich gelöscht wird. Favoriten werden nur in diesem Browser gespeichert und bei Auswahl des ganzen Landes auch in anderen Ländern gesucht; eine gewählte Stadt gilt aber immer.</p>
+          <p><strong>Lieblingsbands:</strong> Es gibt nur eine Kategorie – Lieblingsbands. Eine Band fügst du über die Suche im Tab Bands oder mit dem Stern beim Konzert hinzu. Ein Klick auf eine Band in der Favoritenliste öffnet ihre Website (bei bekannten Bands ist der Link zur offiziellen Website vorausgefüllt; kennt die App ihn nicht, fragt sie danach). Entfernen geht über die eigene Schaltfläche <em>Band entfernen</em>, und die App fragt vorher um Bestätigung, damit nichts versehentlich gelöscht wird. Favoriten werden nur in diesem Browser gespeichert. Das gewählte Land und die gewählte Stadt gelten immer ohne Ausnahmen, auch für Lieblingsbands und Weltstars – wechselst du in die Slowakei, verschwinden tschechische Konzerte.</p>
           <p><strong>Woher die Konzerte kommen:</strong> Die Prüfung läuft 3× täglich (9:00, 13:00 und 17:00) über Songkick, die Programme von Sono Centrum, Forum Karlín und T ARENA Brünn, Live Nation und die Musikmagazine Spark, Headliner, Musicserver, iREPORT und Fakker!. Die Schaltfläche Tickets führt zum Verkäufer (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick oder Programm des Saals). Bilder werden immer geladen.</p>
           <p><strong>Kontakt:</strong> Einen Tipp für eine Band, ein Festival oder eine Verbesserung schick an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
@@ -892,6 +996,8 @@
         genres: "Gatunki",
         countryCity: "Kraj i miasto",
         cityPlaceholder: "Miasto (cały kraj)",
+        countryNames: { CS: "Czechy", SK: "Słowacja", DE: "Niemcy", PL: "Polska", AT: "Austria" },
+        genreUnknown: "gatunek niepodany", newBadge: "NOWE",
         onlyFavs: "Szukaj tylko ulubionych",
         calendar: "Kalendarz miesięczny",
         addBtn: "Dodaj",
@@ -932,7 +1038,7 @@
           <p><strong>Zakładki:</strong> <em>Nowości</em> = nowe koncerty z ostatnich sprawdzeń (czerwona kropka przy zespole), <em>Koncerty</em> = wszystkie nadchodzące koncerty, najbliższe najpierw, <em>Zespoły</em> = twoje ulubione zespoły i zespoły z danych, <em>Instrukcja</em> = ta strona. Język zmienisz w prawym górnym rogu (czeski, słowacki, angielski, niemiecki, polski).</p>
           <p><strong>Filtry:</strong> dokładnie jeden z pięciu krajów (CZ, SK, DE, PL, AT) – opcji „wszystkie kraje“ celowo nie ma. Do tego miasto z listy albo cały kraj. Zmiana miasta od razu filtruje listę od nowa i koncerty z innych miast znikają. Dalej gatunki rock / metal / pop / rap / hip hop i przycisk „Tylko festiwale“. Gatunków się nie zgaduje: koncert bez jasnego gatunku nie ma go w filtrze gatunków, więc piosenkarz pop nie pojawi się pod rockiem i metalem. Country, muzyka dęta, ludowa i klasyczna nie są pokazywane.</p>
           <p><strong>Oznaczenia koncertów:</strong> 🌍 <em>gwiazda światowa / duża hala</em> = koncert w dużej hali ponad 5 000 osób (na przykład O2 arena, O2 universum, T ARENA w Brnie, stadiony) albo światowy zespół z listy, nawet w mniejszej sali (na przykład Mastodon w Sono Centrum). Forum Karlín i Sono Centrum nie liczą się jako duże hale. 🏠 <em>gwiazda krajowa</em> = czeskie i słowackie top zespoły i artyści (np. Kabát, Ewa Farna, Monkey Business). ★ <em>ulubiony zespół</em> = zespół z twojej listy ulubionych. 🎪 <em>festiwal</em> = wydarzenie festiwalowe.</p>
-          <p><strong>Ulubione zespoły:</strong> jest tylko jedna kategoria – Ulubione zespoły. Zespół dodasz wyszukiwarką w zakładce Zespoły albo gwiazdką przy koncercie. Kliknięcie zespołu na liście ulubionych otwiera jego stronę internetową (gdy link nie jest jeszcze zapisany, aplikacja o niego zapyta). Usuwanie odbywa się osobnym przyciskiem <em>Usuń zespół</em>, a aplikacja najpierw pyta o potwierdzenie, więc nic nie zniknie przez pomyłkę. Ulubione zapisują się tylko w tej przeglądarce i przy wyborze całego kraju są wyszukiwane także w innych krajach; wybrane miasto obowiązuje jednak zawsze.</p>
+          <p><strong>Ulubione zespoły:</strong> jest tylko jedna kategoria – Ulubione zespoły. Zespół dodasz wyszukiwarką w zakładce Zespoły albo gwiazdką przy koncercie. Kliknięcie zespołu na liście ulubionych otwiera jego stronę internetową (dla znanych zespołów link do oficjalnej strony jest wstępnie wypełniony; gdy aplikacja go nie zna, zapyta o niego). Usuwanie odbywa się osobnym przyciskiem <em>Usuń zespół</em>, a aplikacja najpierw pyta o potwierdzenie, więc nic nie zniknie przez pomyłkę. Ulubione zapisują się tylko w tej przeglądarce. Wybrany kraj i miasto obowiązują zawsze bez wyjątków, także dla ulubionych zespołów i światowych gwiazd – po przełączeniu na Słowację czeskie koncerty znikną.</p>
           <p><strong>Skąd są koncerty:</strong> sprawdzanie działa 3× dziennie (9:00, 13:00 i 17:00) i przegląda Songkick, programy Sono Centrum, Forum Karlín i T ARENA w Brnie, Live Nation oraz magazyny muzyczne Spark, Headliner, Musicserver, iREPORT i Fakker!. Przycisk Bilety prowadzi do sprzedawcy (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick albo program sali). Obrazy ładują się zawsze.</p>
           <p><strong>Kontakt:</strong> pomysł na zespół, festiwal lub ulepszenie wyślij na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
@@ -989,6 +1095,101 @@
       } catch (e) {}
     }
 
+    // Zobrazované názvy měst podle jazyka aplikace. Klíč je interní
+    // hodnota města z dat / seznamu COUNTRIES (většinou český název)
+    // a NEMĚNÍ se – překládá se jen text, který uživatel vidí,
+    // takže filtr dál porovnává původní hodnoty. Kde město v daném
+    // jazyce ustálený název nemá, zůstává původní název.
+    const CITY_NAMES_I18N = {
+      // Česko
+      "Praha": { cs: "Praha", sk: "Praha", en: "Prague", de: "Prag", pl: "Praga" },
+      "Brno": { cs: "Brno", sk: "Brno", en: "Brno", de: "Brünn", pl: "Brno" },
+      "Ostrava": { cs: "Ostrava", sk: "Ostrava", en: "Ostrava", de: "Ostrau", pl: "Ostrawa" },
+      "Plzeň": { cs: "Plzeň", sk: "Plzeň", en: "Pilsen", de: "Pilsen", pl: "Pilzno" },
+      "Olomouc": { cs: "Olomouc", sk: "Olomouc", en: "Olomouc", de: "Olmütz", pl: "Ołomuniec" },
+      "Hradec Králové": { cs: "Hradec Králové", sk: "Hradec Králové", en: "Hradec Králové", de: "Königgrätz", pl: "Hradec Králové" },
+      "Pardubice": { cs: "Pardubice", sk: "Pardubice", en: "Pardubice", de: "Pardubitz", pl: "Pardubice" },
+      "Jihlava": { cs: "Jihlava", sk: "Jihlava", en: "Jihlava", de: "Iglau", pl: "Igława" },
+      "Prostějov": { cs: "Prostějov", sk: "Prostějov", en: "Prostějov", de: "Proßnitz", pl: "Prościejów" },
+      "Velké Meziříčí": { cs: "Velké Meziříčí", sk: "Velké Meziříčí", en: "Velké Meziříčí", de: "Groß Meseritsch", pl: "Velké Meziříčí" },
+      "Slavkov u Brna": { cs: "Slavkov u Brna", sk: "Slavkov u Brna", en: "Slavkov u Brna", de: "Austerlitz", pl: "Sławków" },
+      // Slovensko
+      "Bratislava": { cs: "Bratislava", sk: "Bratislava", en: "Bratislava", de: "Pressburg", pl: "Bratysława" },
+      "Košice": { cs: "Košice", sk: "Košice", en: "Košice", de: "Kaschau", pl: "Koszyce" },
+      "Žilina": { cs: "Žilina", sk: "Žilina", en: "Žilina", de: "Sillein", pl: "Żylina" },
+      "Banská Bystrica": { cs: "Banská Bystrica", sk: "Banská Bystrica", en: "Banská Bystrica", de: "Neusohl", pl: "Bańska Bystrzyca" },
+      "Nitra": { cs: "Nitra", sk: "Nitra", en: "Nitra", de: "Neutra", pl: "Nitra" },
+      "Trnava": { cs: "Trnava", sk: "Trnava", en: "Trnava", de: "Tyrnau", pl: "Trnawa" },
+      "Prešov": { cs: "Prešov", sk: "Prešov", en: "Prešov", de: "Eperies", pl: "Preszów" },
+      "Trenčín": { cs: "Trenčín", sk: "Trenčín", en: "Trenčín", de: "Trentschin", pl: "Trenczyn" },
+      // Německo (interní klíče jsou české názvy ze seznamu/dat)
+      "Berlín": { cs: "Berlín", sk: "Berlín", en: "Berlin", de: "Berlin", pl: "Berlin" },
+      "Mnichov": { cs: "Mnichov", sk: "Mníchov", en: "Munich", de: "München", pl: "Monachium" },
+      "Drážďany": { cs: "Drážďany", sk: "Drážďany", en: "Dresden", de: "Dresden", pl: "Drezno" },
+      "Lipsko": { cs: "Lipsko", sk: "Lipsko", en: "Leipzig", de: "Leipzig", pl: "Lipsk" },
+      "Norimberk": { cs: "Norimberk", sk: "Norimberg", en: "Nuremberg", de: "Nürnberg", pl: "Norymberga" },
+      "Hamburk": { cs: "Hamburk", sk: "Hamburg", en: "Hamburg", de: "Hamburg", pl: "Hamburg" },
+      "Kolín nad Rýnem": { cs: "Kolín nad Rýnem", sk: "Kolín nad Rýnom", en: "Cologne", de: "Köln", pl: "Kolonia" },
+      // Polsko
+      "Varšava": { cs: "Varšava", sk: "Varšava", en: "Warsaw", de: "Warschau", pl: "Warszawa" },
+      "Krakov": { cs: "Krakov", sk: "Krakov", en: "Kraków", de: "Krakau", pl: "Kraków" },
+      "Vratislav": { cs: "Vratislav", sk: "Vroclav", en: "Wrocław", de: "Breslau", pl: "Wrocław" },
+      "Katovice": { cs: "Katovice", sk: "Katovice", en: "Katowice", de: "Kattowitz", pl: "Katowice" },
+      "Poznaň": { cs: "Poznaň", sk: "Poznaň", en: "Poznań", de: "Posen", pl: "Poznań" },
+      "Lodž": { cs: "Lodž", sk: "Lodž", en: "Łódź", de: "Lodz", pl: "Łódź" },
+      "Gdaňsk": { cs: "Gdaňsk", sk: "Gdansk", en: "Gdańsk", de: "Danzig", pl: "Gdańsk" },
+      "Štětín": { cs: "Štětín", sk: "Štetín", en: "Szczecin", de: "Stettin", pl: "Szczecin" },
+      "Gliwice": { cs: "Gliwice", sk: "Gliwice", en: "Gliwice", de: "Gleiwitz", pl: "Gliwice" },
+      // Rakousko
+      "Vídeň": { cs: "Vídeň", sk: "Viedeň", en: "Vienna", de: "Wien", pl: "Wiedeń" },
+      "Linec": { cs: "Linec", sk: "Linec", en: "Linz", de: "Linz", pl: "Linz" },
+      "Štýrský Hradec": { cs: "Štýrský Hradec", sk: "Štajerský Hradec", en: "Graz", de: "Graz", pl: "Graz" },
+      "Salcburk": { cs: "Salcburk", sk: "Salzburg", en: "Salzburg", de: "Salzburg", pl: "Salzburg" },
+      "Klagenfurt": { cs: "Klagenfurt", sk: "Celovec", en: "Klagenfurt", de: "Klagenfurt", pl: "Klagenfurt" }
+    };
+    // Varianty názvů, jak se můžou objevit v datech (Songkick apod.),
+    // míří na stejný překlad jako český klíč.
+    CITY_NAMES_I18N["Prague"] = CITY_NAMES_I18N["Praha"];
+    CITY_NAMES_I18N["Berlin"] = CITY_NAMES_I18N["Berlín"];
+    CITY_NAMES_I18N["Munich"] = CITY_NAMES_I18N["Mnichov"];
+    CITY_NAMES_I18N["München"] = CITY_NAMES_I18N["Mnichov"];
+    CITY_NAMES_I18N["Dresden"] = CITY_NAMES_I18N["Drážďany"];
+    CITY_NAMES_I18N["Leipzig"] = CITY_NAMES_I18N["Lipsko"];
+    CITY_NAMES_I18N["Nuremberg"] = CITY_NAMES_I18N["Norimberk"];
+    CITY_NAMES_I18N["Nürnberg"] = CITY_NAMES_I18N["Norimberk"];
+    CITY_NAMES_I18N["Hamburg"] = CITY_NAMES_I18N["Hamburk"];
+    CITY_NAMES_I18N["Cologne"] = CITY_NAMES_I18N["Kolín nad Rýnem"];
+    CITY_NAMES_I18N["Köln"] = CITY_NAMES_I18N["Kolín nad Rýnem"];
+    CITY_NAMES_I18N["Warsaw"] = CITY_NAMES_I18N["Varšava"];
+    CITY_NAMES_I18N["Warszawa"] = CITY_NAMES_I18N["Varšava"];
+    CITY_NAMES_I18N["Kraków"] = CITY_NAMES_I18N["Krakov"];
+    CITY_NAMES_I18N["Krakow"] = CITY_NAMES_I18N["Krakov"];
+    CITY_NAMES_I18N["Wrocław"] = CITY_NAMES_I18N["Vratislav"];
+    CITY_NAMES_I18N["Wroclaw"] = CITY_NAMES_I18N["Vratislav"];
+    CITY_NAMES_I18N["Katowice"] = CITY_NAMES_I18N["Katovice"];
+    CITY_NAMES_I18N["Poznań"] = CITY_NAMES_I18N["Poznaň"];
+    CITY_NAMES_I18N["Poznan"] = CITY_NAMES_I18N["Poznaň"];
+    CITY_NAMES_I18N["Łódź"] = CITY_NAMES_I18N["Lodž"];
+    CITY_NAMES_I18N["Lódz"] = CITY_NAMES_I18N["Lodž"];
+    CITY_NAMES_I18N["Lodz"] = CITY_NAMES_I18N["Lodž"];
+    CITY_NAMES_I18N["Gdańsk"] = CITY_NAMES_I18N["Gdaňsk"];
+    CITY_NAMES_I18N["Gdansk"] = CITY_NAMES_I18N["Gdaňsk"];
+    CITY_NAMES_I18N["Szczecin"] = CITY_NAMES_I18N["Štětín"];
+    CITY_NAMES_I18N["Vienna"] = CITY_NAMES_I18N["Vídeň"];
+    CITY_NAMES_I18N["Wien"] = CITY_NAMES_I18N["Vídeň"];
+    CITY_NAMES_I18N["Linz"] = CITY_NAMES_I18N["Linec"];
+    CITY_NAMES_I18N["Graz"] = CITY_NAMES_I18N["Štýrský Hradec"];
+    CITY_NAMES_I18N["Salzburg"] = CITY_NAMES_I18N["Salcburk"];
+    CITY_NAMES_I18N["Bratysława"] = CITY_NAMES_I18N["Bratislava"];
+    CITY_NAMES_I18N["Koszyce"] = CITY_NAMES_I18N["Košice"];
+
+    function cityLabel(cityName) {
+      const name = (cityName || "").trim();
+      const entry = CITY_NAMES_I18N[name];
+      if (!entry) return name;
+      return entry[state.lang] || entry.cs || name;
+    }
+
     function populateCities(selectedCity) {
       const t = I18N[state.lang] || I18N.cs;
       const cInfo = COUNTRIES[state.country] || COUNTRIES.CS;
@@ -1008,10 +1209,12 @@
       });
       const cleanSelected = (selectedCity || "").trim();
       if (cleanSelected) cities.add(cleanSelected);
-      [...cities].sort((a, b) => a.localeCompare(b, "cs")).forEach(cityName => {
+      [...cities]
+        .sort((a, b) => cityLabel(a).localeCompare(cityLabel(b), state.lang))
+        .forEach(cityName => {
         const opt = document.createElement("option");
         opt.value = cityName;
-        opt.textContent = cityName;
+        opt.textContent = cityLabel(cityName);
         citySel.appendChild(opt);
       });
 
@@ -1026,6 +1229,10 @@
       document.getElementById("btnCheck").textContent = t.checkBtn;
       document.getElementById("labelGenres").textContent = t.genres;
       document.getElementById("labelCountryCity").textContent = t.countryCity;
+      [...document.getElementById("countrySelect").options].forEach(opt => {
+        if (t.countryNames && t.countryNames[opt.value])
+          opt.textContent = t.countryNames[opt.value];
+      });
       document.getElementById("btnOnlyFavsMain").textContent = t.onlyFavs;
       document.getElementById("btnOnlyFestivals").textContent = t.onlyFestivals;
       document.getElementById("labelNews").textContent = t.newsTitle;
@@ -1264,7 +1471,9 @@
       // je odkaz uložený. Když není, nabídnout přidání odkazu.
       // Odebrání kapely tady nikdy nenabízíme.
       const key = band.toLowerCase();
-      const url = state.bandUrls[key];
+      // Nejdřív odkaz uložený uživatelem, pak předvyplněný
+      // oficiální web, a teprve když není ani ten, zeptat se.
+      const url = state.bandUrls[key] || defaultBandWebsite(band);
       if (url) { window.open(url, "_blank", "noopener"); return; }
       const t = I18N[state.lang] || I18N.cs;
       const msg = (t.addBandUrlPrompt ||
@@ -1347,11 +1556,10 @@
         // (Forum Karlín) v seznamu nesmí zůstat.
         if (state.city &&
             (c.city || "").toLowerCase() !== state.city.toLowerCase()) return false;
-        if (!fav) {
-          // Jedna zvolená země; oblíbené a vlastní kapely se
-          // při volbě celé země hledají i v ostatních zemích.
-          if (c.country && c.country !== targetDbCountry) return false;
-        }
+        // Zvolená země platí VŽDY bez výjimek – i pro oblíbené
+        // kapely a světové hvězdy. Když je vybrané Slovensko,
+        // české koncerty (např. Mastodon v Brně) zmizí.
+        if (c.country && c.country !== targetDbCountry) return false;
         return true;
       }).sort((a, b) =>
         (a.date || "9999-12-31").localeCompare(b.date || "9999-12-31") ||
@@ -1393,18 +1601,18 @@
         const starPrefix = (c.tier === "star" || c.isBigStar)
           ? `<span class="star-red">★</span>` : "";
         const redDot = c.isNew
-          ? `<span class="dot-badge" title="NOVÉ"></span>` : "";
-        const placeLabel = c.festival ? `${c.festival} (${c.city})`
-          : `${c.venue}, ${c.city}`;
+          ? `<span class="dot-badge" title="${t.newBadge}"></span>` : "";
+        const placeLabel = c.festival ? `${c.festival} (${cityLabel(c.city)})`
+          : `${c.venue}, ${cityLabel(c.city)}`;
         card.innerHTML = `
           ${posterHtml}
           <div class="concert-body">
             <div class="concert-top">
               <div class="band-name ${(c.tier === "star" || c.isBigStar) ? "big-star" : ""}">${starPrefix}${escapeHtml(c.band)}${redDot}</div>
-              ${c.isNew ? `<span class="badge-new">NOVÉ</span>` : ""}
+              ${c.isNew ? `<span class="badge-new">${t.newBadge}</span>` : ""}
             </div>
             ${tierBadgesHtml(c, t)}
-            <div class="meta">${escapeHtml(formatDate(c.date))} · ${escapeHtml(placeLabel)} (${escapeHtml(c.country || "CZ")}) · ${escapeHtml(c.genre || "žánr neuveden")} · ${escapeHtml(c.seller || "")}</div>
+            <div class="meta">${escapeHtml(formatDate(c.date))} · ${escapeHtml(placeLabel)} (${escapeHtml(c.country || "CZ")}) · ${escapeHtml(c.genre || t.genreUnknown)} · ${escapeHtml(c.seller || "")}</div>
             <div class="card-actions">
               <a class="btn-ticket" href="${escapeHtml(withUtm(c.url || "#"))}" target="_blank" rel="noopener">${t.tickets}</a>
               <button class="btn-star ${fav ? "fav" : ""}">${fav ? t.favOn : t.favOff}</button>
@@ -1435,11 +1643,11 @@
         favBox.appendChild(row);
       });
 
-      // Kapely z dat pro zvolenou zemi (+ oblíbené/vlastní odkudkoli).
+      // Kapely z dat jen pro zvolenou zemi, bez výjimek.
       const targetDbCountry = (COUNTRIES[state.country] || COUNTRIES.CS).dbCode;
       const byBand = new Map();
       concerts.forEach(c => {
-        if (c.country !== targetDbCountry && !isBandFav(c.band)) return;
+        if (c.country !== targetDbCountry) return;
         const key = (c.band || "").toLowerCase();
         if (!key) return;
         const entry = byBand.get(key) ||
@@ -1522,7 +1730,7 @@
         const div = document.createElement("div");
         div.className = "month-group";
         div.innerHTML = `<div class="month-label">${ym}</div>` +
-          groups[ym].map(item => `<div class="month-item">• ${escapeHtml(formatDate(item.date))} – ${escapeHtml(item.band)} (${escapeHtml(item.city)})${item.isNew ? '<span class="dot-badge"></span>' : ""}</div>`).join("");
+          groups[ym].map(item => `<div class="month-item">• ${escapeHtml(formatDate(item.date))} – ${escapeHtml(item.band)} (${escapeHtml(cityLabel(item.city))})${item.isNew ? '<span class="dot-badge"></span>' : ""}</div>`).join("");
         calEl.appendChild(div);
       });
     }
