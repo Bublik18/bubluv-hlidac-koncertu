@@ -925,6 +925,68 @@
       .band-name { font-size: 1rem; }
       .concert-date { font-size: .9rem; letter-spacing: .3px; }
     }
+
+    /* ===== Skutečné obrázkové textury podle návrhu 5 =====
+       Kovový plech s nýty a jiskrami (pozadi/panel/karta),
+       oranžový plech (oranzova) a logo G vyříznuté z návrhu.
+       Tmavý závoj nad texturou drží čitelnost textu. */
+    html, body {
+      background:
+        linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.55)),
+        url("pozadi.jpg") center top / cover fixed no-repeat,
+        #070708;
+    }
+    .header-card, .panel, .list-bar {
+      background:
+        linear-gradient(rgba(5,5,8,.48), rgba(5,5,8,.66)),
+        url("panel.jpg") center / cover no-repeat;
+    }
+    .concert-card {
+      background:
+        linear-gradient(rgba(4,4,7,.52), rgba(4,4,7,.7)),
+        url("karta.jpg") center / cover no-repeat;
+    }
+    .top-tab, .chip, .btn-star, .nav-btn, .lang-select {
+      background:
+        linear-gradient(rgba(5,5,8,.42), rgba(5,5,8,.6)),
+        url("panel.jpg") center / cover no-repeat;
+    }
+    .bottom-nav {
+      background:
+        linear-gradient(rgba(4,4,7,.5), rgba(4,4,7,.68)),
+        url("panel.jpg") center / cover no-repeat;
+    }
+    .poster-frame {
+      background:
+        linear-gradient(rgba(5,5,8,.25), rgba(5,5,8,.45)),
+        url("panel.jpg") center / cover no-repeat;
+    }
+    .poster-frame::before, .poster-frame::after {
+      background:
+        var(--rivet),
+        url("panel.jpg") center / cover no-repeat;
+      background-size: 10px 10px, cover;
+    }
+    .top-tab.active, .chip.selected, .nav-btn.active,
+    .btn-ticket, .btn-check, .btn-new.active, .btn-filters.open,
+    .tier-badge.mega, .list-count, .ntfy-btn, .btn-star.fav {
+      background:
+        linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
+        url("oranzova.jpg") center / cover no-repeat;
+    }
+    /* Logo G přímo z návrhu, s jiskrami. */
+    .header-spacer {
+      width: 68px; height: 68px;
+      background: url("logo.jpg") center / cover no-repeat;
+      clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px),
+        calc(100% - 13px) 100%, 0 100%, 0 13px);
+      border: 2px solid #6a6a74;
+      box-shadow: 0 0 16px rgba(255,125,0,.55), 0 4px 10px rgba(0,0,0,.8);
+    }
+    .header-spacer::before, .header-spacer::after { content: none; }
+    @media (max-width: 430px) {
+      .header-spacer { width: 56px; height: 56px; }
+    }
   </style>
 </head>
 <body class="notranslate">
