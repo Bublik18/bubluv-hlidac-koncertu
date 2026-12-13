@@ -1,15 +1,21 @@
 name: GigRadar - kontrola koncertů
 
-# Kontrola 3x denně v 9:00, 13:00 a 17:00 českého času (Europe/Prague).
-# GitHub Actions cron běží v UTC:
-#   zima (CET, UTC+1):  9/13/17 Praha = 8/12/16 UTC
-#   léto (CEST, UTC+2): 9/13/17 Praha = 7/11/15 UTC
-# Proto se workflow spouští v obou sadách časů a první krok podle
-# pražské hodiny rozhodne, jestli je právě 9, 13 nebo 17 – jinak skončí.
-# Ruční spuštění (workflow_dispatch) běží vždy.
+# Jeden rytmus: kontrola každé 2 hodiny přes den 7:00–21:00
+# českého času. Ranní běh v 7:00 je plný (režim full, všechny
+# zdroje včetně hlubokého Songkicka), ostatní běhy jsou rychlé
+# (režim fast, jen čerstvé zdroje) – navenek je to prostě
+# kontrola každé 2 hodiny.
+# GitHub Actions cron běží v UTC a může se o pár minut zpozdit:
+# spouští se každou hodinu a první krok podle pražské hodiny
+# rozhodne, jestli a v jakém režimu se běží.
+# Ruční spuštění (workflow_dispatch) běží vždy v režimu full.
+# Volitelné API klíče (GitHub Settings -> Secrets -> Actions):
+#   TICKETMASTER_API_KEY  – klíč zdarma z developer.ticketmaster.com
+#   BANDSINTOWN_APP_ID    – jen po schválení Bandsintownem
+# Bez klíčů tyhle zdroje mlčí a nic se nerozbije.
 on:
   schedule:
-    - cron: "0 7,8,11,12,15,16 * * *"
+    - cron: "0 5-20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,17 +29,25 @@ jobs:
   kontrola:
     runs-on: ubuntu-latest
     steps:
-      - name: Je v Praze 9, 13 nebo 17?
+      - name: Režim podle pražské hodiny
         id: cas
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "bez=true" >> "$GITHUB_OUTPUT"
+            echo "rezim=full" >> "$GITHUB_OUTPUT"
           else
             HODINA=$(TZ=Europe/Prague date +%H)
             echo "Pražská hodina: $HODINA"
             case "$HODINA" in
-              09|13|17) echo "bez=true" >> "$GITHUB_OUTPUT" ;;
-              *) echo "bez=false" >> "$GITHUB_OUTPUT" ;;
+              07)
+                echo "bez=true" >> "$GITHUB_OUTPUT"
+                echo "rezim=full" >> "$GITHUB_OUTPUT" ;;
+              09|11|13|15|17|19|21)
+                echo "bez=true" >> "$GITHUB_OUTPUT"
+                echo "rezim=fast" >> "$GITHUB_OUTPUT" ;;
+              *)
+                echo "bez=false" >> "$GITHUB_OUTPUT"
+                echo "rezim=fast" >> "$GITHUB_OUTPUT" ;;
             esac
           fi
 
@@ -51,6 +65,10 @@ jobs:
 
       - name: Kontrola koncertů
         if: steps.cas.outputs.bez == 'true'
+        env:
+          GIGRADAR_MODE: ${{ steps.cas.outputs.rezim }}
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+          BANDSINTOWN_APP_ID: ${{ secrets.BANDSINTOWN_APP_ID }}
         run: python hlidac.py
 
       - name: Uložení koncerty.json
