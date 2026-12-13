@@ -1041,6 +1041,25 @@
     @media (max-width: 430px) {
       .header-spacer { width: 56px; height: 56px; }
     }
+
+    /* Paroháč místo plamínku u záložky Koncerty (horní i spodní).
+       Na tmavém pozadí oranžový, na aktivní oranžové záložce černý,
+       aby nezmizel. */
+    #top-events::before, #nav-events::before {
+      content: "";
+      flex: none;
+      width: 14px;
+      height: 23px;
+      background: url("parohac.png") center / contain no-repeat;
+      filter: drop-shadow(0 0 4px rgba(255,125,0,.8));
+    }
+    #top-events.active::before, #nav-events.active::before {
+      background-image: url("parohac-cerny.png");
+      filter: none;
+    }
+    @media (max-width: 360px) {
+      #nav-events::before { display: block; width: 11px; height: 18px; }
+    }
   </style>
 </head>
 <body class="notranslate">
@@ -1071,7 +1090,7 @@
     <!-- Horní záložky jako na návrhu; spodní navigace zůstává. -->
     <nav class="top-tabs" aria-label="GigRadar">
       <button class="top-tab" id="top-news" data-icon="📰" onclick="switchTab('news')">Novinky</button>
-      <button class="top-tab active" id="top-events" data-icon="🔥" onclick="switchTab('events')">Koncerty</button>
+      <button class="top-tab active" id="top-events" onclick="switchTab('events')">Koncerty</button>
       <button class="top-tab" id="top-bands" data-icon="🎸" onclick="switchTab('bands')">Kapely</button>
       <button class="top-tab" id="top-guide" data-icon="❓" onclick="switchTab('guide')">Návod</button>
     </nav>
@@ -1173,7 +1192,7 @@
 
   <nav class="bottom-nav">
     <button class="nav-btn" id="nav-news" data-icon="📰" onclick="switchTab('news')">Novinky</button>
-    <button class="nav-btn active" id="nav-events" data-icon="🔥" onclick="switchTab('events')">Koncerty</button>
+    <button class="nav-btn active" id="nav-events" onclick="switchTab('events')">Koncerty</button>
     <button class="nav-btn" id="nav-bands" data-icon="🎸" onclick="switchTab('bands')">Kapely</button>
     <button class="nav-btn" id="nav-guide" data-icon="❓" onclick="switchTab('guide')">Návod</button>
   </nav>
