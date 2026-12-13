@@ -634,14 +634,40 @@
     .card-actions {
       margin-top: auto;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: stretch;
       gap: 7px;
+      min-width: 0;
+    }
+
+    /* Jeden řádek pod Vstupenkami: vlevo Do oblíbených,
+       vpravo Nezajímá mě. Nikdy se nezalomí. */
+    .card-actions-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 7px;
+      width: 100%;
+      min-width: 0;
+    }
+    .card-actions-row .btn-star,
+    .card-actions-row .btn-not-interested {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 44px;
+      padding: 7px 8px;
+      font-size: clamp(.76rem, 3.5vw, .88rem);
+      line-height: 1.15;
+      text-align: center;
+      white-space: normal;
+      overflow-wrap: break-word;
     }
 
     /* Oranžové zkosené VSTUPENKY přes šířku sloupce. */
     .btn-ticket {
-      flex: 1 1 150px;
+      flex: none;
+      width: 100%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -699,7 +725,8 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
     }
     .btn-dismiss-news {
-      flex: 1 1 100%;
+      flex: none;
+      width: 100%;
       background: linear-gradient(180deg, #173d28, #0d2417);
       border: 1.5px solid #4ade80;
       color: #dcfce7;
@@ -925,9 +952,14 @@
       .concert-date { font-size: .98rem; padding: 5px 14px 5px 10px; }
       .meta { font-size: .9rem; }
       .meta.sub { font-size: .84rem; }
-      .btn-ticket { font-size: .9rem; flex-basis: 128px; }
-      .btn-star { font-size: .84rem; padding: 8px 10px; }
-      .btn-not-interested { font-size: .78rem; padding: 6px 8px; }
+      .btn-ticket { font-size: .9rem; flex-basis: auto; }
+      .card-actions-row { gap: 6px; }
+      .card-actions-row .btn-star,
+      .card-actions-row .btn-not-interested {
+        min-height: 44px;
+        padding: 7px 6px;
+        font-size: clamp(.74rem, 3.5vw, .84rem);
+      }
       .tier-badge.mega { font-size: .86rem; padding: 7px 22px 7px 12px; }
       .nav-btn { font-size: .8rem; gap: 3px; }
       .panel { padding: 13px 13px; }
@@ -938,6 +970,12 @@
       .nav-btn::before { display: none; }
       .list-count { display: none; }
       .concert-card { grid-template-columns: minmax(0, 33%) minmax(0, 1fr); gap: 9px; }
+      .card-actions-row { gap: 5px; }
+      .card-actions-row .btn-star,
+      .card-actions-row .btn-not-interested {
+        padding: 7px 4px;
+        font-size: .74rem;
+      }
       .band-name { font-size: 1rem; }
       .concert-date { font-size: .9rem; letter-spacing: .3px; }
     }
@@ -2521,8 +2559,10 @@
             ${tierBadgesHtml(c, t)}
             <div class="card-actions">
               <a class="btn-ticket" href="${escapeHtml(withUtm(c.url || "#"))}" target="_blank" rel="noopener">${t.tickets}</a>
-              <button class="btn-star ${fav ? "fav" : ""}">${fav ? t.favOn : t.favOff}</button>
-              <button class="btn-not-interested">${escapeHtml(isHiddenConcert(c) ? (t.unhideBtn || "Zobrazit znovu") : (t.notInterestedBtn || "✕ Nezajímá mě"))}</button>
+              <div class="card-actions-row">
+                <button class="btn-star ${fav ? "fav" : ""}">${fav ? t.favOn : t.favOff}</button>
+                <button class="btn-not-interested">${escapeHtml(isHiddenConcert(c) ? (t.unhideBtn || "Zobrazit znovu") : (t.notInterestedBtn || "✕ Nezajímá mě"))}</button>
+              </div>
               ${isNewsList ? `<button class="btn-dismiss-news">${escapeHtml(t.dismissBtn || "Beru na vědomí")}</button>` : ""}
             </div>
           </div>
