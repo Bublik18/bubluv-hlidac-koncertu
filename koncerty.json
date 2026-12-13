@@ -1,6 +1,6 @@
 {
-  "updatedAt": "13.12.2026 15:01",
-  "newCount": 1,
+  "updatedAt": "13.12.2026 16:06",
+  "newCount": 0,
   "concerts": [
     {
       "id": "o2-arena-bryan-adams-2026-12-13",
@@ -10584,7 +10584,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
