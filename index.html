@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GigRadar verze 2026-12-13e (reflexně červené tlačítko Filtry / Řazení): záložky Novinky / Koncerty
+<!-- GigRadar verze 2026-12-13f (červené tlačítko Filtry / Řazení vlevo pod Novinkami): záložky Novinky / Koncerty
      (paroháč) / Kapely / Návod; na Kapely jen Oblíbené
      a Zamítnuté kapely. Uložené filtry se při načtení
      validují, aby starý stav v prohlížeči nevynuloval
@@ -357,6 +357,10 @@
       margin-bottom: 12px;
     }
     .list-bar-title {
+      margin-left: auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
       font-size: 1.02rem;
       font-weight: 900;
       font-style: italic;
@@ -383,7 +387,7 @@
        schválně reflexně červené – v oranžovo-černém vzhledu
        musí okamžitě bít do očí, aby ho lidé našli. */
     .btn-filters {
-      margin-left: auto;
+      flex: 0 0 auto;
       min-height: 44px;
       padding: 8px 15px;
       background:
@@ -1159,9 +1163,9 @@
     </nav>
 
     <div class="list-bar" id="listBar">
+      <button class="btn-filters" id="btnFiltersToggle" onclick="toggleFilters()">▼ Filtry / Řazení</button>
       <span class="list-bar-title" id="listBarTitle">Seznam koncertů</span>
       <span class="list-count" id="listCount"></span>
-      <button class="btn-filters" id="btnFiltersToggle" onclick="toggleFilters()">▼ Filtry / Řazení</button>
     </div>
 
     <!-- Filtry: platí pro Novinky i Koncerty. Země je vždy právě jedna
