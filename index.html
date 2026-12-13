@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!-- GigRadar verze 2026-12-13d (service worker pro instalaci z Chromu): záložky Novinky / Koncerty
+     (paroháč) / Kapely / Návod; na Kapely jen Oblíbené
+     a Zamítnuté kapely. Uložené filtry se při načtení
+     validují, aby starý stav v prohlížeči nevynuloval
+     seznam koncertů; filtr podle jedné kapely je
+     odstraněný. -->
 <html lang="cs" translate="no">
 <head>
   <meta charset="UTF-8" />
@@ -1166,7 +1172,6 @@
         <button id="btnOnlyFavsMain" class="chip" onclick="toggleOnlyFavs()">Hledat pouze oblíbené</button>
         <button id="btnMegaAbroad" class="chip selected" onclick="toggleMegaAbroad()">🔥 Mega ze zahraničí</button>
         <button id="btnShowHidden" class="chip" onclick="toggleShowHidden()"></button>
-        <button id="btnBandFilter" class="chip hidden" onclick="clearBandFilter()"></button>
       </div>
     </div>
 
@@ -1736,7 +1741,6 @@
       city: "",
       onlyFavs: false,
       megaAbroad: true,
-      bandFilter: "",
       ownBands: [],
       bandUrls: {},
       removedFixedBands: [],
@@ -1749,6 +1753,11 @@
     // Zobrazení skrytých koncertů platí jen pro tuhle
     // návštěvu stránky, po reloadu jsou zase skryté.
     let showHiddenConcerts = false;
+    // Pojistka proti prázdnému seznamu po prvním načtení
+    // dat (viz ensureInitialConcertsVisible) běží jen jednou
+    // za návštěvu stránky, aby nerušila pozdější vědomé
+    // filtrování uživatele.
+    let initialFilterSafeguardDone = false;
     let currentTab = "events";
 
     let concerts = [];
@@ -2034,7 +2043,11 @@
 
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem("gigradar_state_v3") || "{}");
+        let saved = JSON.parse(localStorage.getItem("gigradar_state_v3") || "{}");
+        // Poškozený uložený stav (pole, řetězec, číslo…)
+        // nesmí aplikaci rozhodit – bereme jen prostý objekt.
+        if (!saved || typeof saved !== "object" || Array.isArray(saved))
+          saved = {};
         // Migrace: „Moje kapely“ a „Oblíbené kapely“ jsou nově
         // jedna kategorie. Uložené kapely se nesmí ztratit –
         // starý seznam favBands se sloučí do ownBands a pevný
@@ -2051,15 +2064,68 @@
         delete saved.favBands;
         delete saved.onlyNew;
         delete saved.onlyFestivals;
+        // Filtr podle jedné kapely je odstraněný: uložená
+        // hodnota z dřívějška (Jeanovi takhle zůstal
+        // vybraný Ben Cristovao a seznam byl prázdný)
+        // se při načtení maže a nikdy nepoužije.
+        delete saved.bandFilter;
         state = { ...state, ...saved };
       } catch (e) {}
-      if (!COUNTRIES[state.country]) state.country = "CS";
+      // Validace uložených filtrů: starý/poškozený stav
+      // v prohlížeči nesmí seznam koncertů vynulovat
+      // (Jeanovi v Chromu svítilo „0 koncertů“, i když
+      // data hlásila 398 akcí).
+      if (!I18N[state.lang]) state.lang = "cs";
+      // Země: přijímáme i kód z dat (CZ) a malá písmena,
+      // jinak výchozí Česko.
+      const countryCode = String(state.country || "").toUpperCase();
+      if (COUNTRIES[countryCode]) {
+        state.country = countryCode;
+      } else {
+        const byDbCode = Object.keys(COUNTRIES).find(
+          key => COUNTRIES[key].dbCode === countryCode);
+        state.country = byDbCode || "CS";
+      }
+      // Město musí patřit ke zvolené zemi (včetně aliasů
+      // typu Prague -> Praha), jinak celá země.
+      const countryCities = COUNTRIES[state.country].cities;
+      const wantedCity = typeof state.city === "string"
+        ? normalizeCityName(state.city) : "";
+      state.city = countryCities.find(cityName =>
+        cityName.toLowerCase() === wantedCity.toLowerCase()) || "";
+      // Žánry: jen platné hodnoty (i v jiném tvaru, např.
+      // „rock“ nebo „Hip-Hop“), bez duplicit. Když po
+      // vyčištění nic nezbude, všechny žánry.
+      const genreByKey = {};
+      GENRES.forEach(g => {
+        genreByKey[g.toLowerCase().replace(/[\s-]+/g, "")] = g;
+      });
+      const cleanedGenres = [];
+      (Array.isArray(state.selectedGenres)
+        ? state.selectedGenres : []).forEach(g => {
+        const valid = genreByKey[
+          String(g || "").toLowerCase().replace(/[\s-]+/g, "")];
+        if (valid && !cleanedGenres.includes(valid))
+          cleanedGenres.push(valid);
+      });
+      state.selectedGenres = cleanedGenres.length
+        ? cleanedGenres : [...GENRES];
+      // „Jen oblíbené“ se při startu vždy vypíná –
+      // zapnuté z minula umělo seznam úplně vyprázdnit.
+      // Uživatel si ho může během návštěvy zase zapnout.
+      state.onlyFavs = false;
       if (typeof state.megaAbroad !== "boolean") state.megaAbroad = true;
       if (!Array.isArray(state.ownBands)) state.ownBands = [];
-      if (!state.bandUrls || typeof state.bandUrls !== "object")
+      state.ownBands = state.ownBands
+        .filter(b => typeof b === "string" && b.trim())
+        .map(b => b.trim());
+      if (!state.bandUrls || typeof state.bandUrls !== "object" ||
+          Array.isArray(state.bandUrls))
         state.bandUrls = {};
       if (!Array.isArray(state.removedFixedBands))
         state.removedFixedBands = [];
+      state.removedFixedBands = state.removedFixedBands
+        .filter(b => typeof b === "string" && b.trim());
       if (!Array.isArray(state.dismissedNews))
         state.dismissedNews = [];
       state.dismissedNews = [...new Set(state.dismissedNews
@@ -2090,6 +2156,9 @@
       document.getElementById("countrySelect").value = state.country;
       applyLanguageTexts();
       populateCities(state.city);
+      // Vyčištěný stav hned uložit, ať se poškozené filtry
+      // v prohlížeči nevrátí při dalším načtení.
+      saveState();
     }
 
     function saveState() {
@@ -2151,6 +2220,7 @@
       }
 
       populateCities(state.city);
+      if (checkOk) ensureInitialConcertsVisible();
       await new Promise(r => setTimeout(r, 260));
       bar.style.width = "100%";
       renderAll();
@@ -2207,11 +2277,6 @@
     }
 
 
-    function clearBandFilter() {
-      state.bandFilter = "";
-      saveState();
-      renderAll();
-    }
 
     // Jedna kategorie „Oblíbené kapely“: pevný seznam FIXED_BANDS
     // (kromě těch, které uživatel odebral) + kapely přidané
@@ -2452,8 +2517,6 @@
       // koncerty opravdu zase naskočily.
       state.hiddenConcerts = (state.hiddenConcerts || [])
         .filter(k => !k.startsWith(key + "|"));
-      if (state.bandFilter && rejectedBandKey(state.bandFilter) === key)
-        state.bandFilter = "";
       showHiddenConcerts = false;
       saveState();
       renderAll();
@@ -2611,7 +2674,7 @@
     // mode: "news" (Novinky) = jako Koncerty pro běžné,
     // ale čerstvé 🔥 mega koncerty procházejí ze všech
     // zemí, aby Jeanovi neutekl předprodej.
-    // Ostatní filtry (žánr, oblíbené, kapela)
+    // Ostatní filtry (žánr, oblíbené)
     // platí ve všech režimech.
     function filteredConcerts(mode) {
       const targetDbCountry = (COUNTRIES[state.country] || COUNTRIES.CS).dbCode;
@@ -2620,9 +2683,6 @@
         if (isHiddenConcert(c) && !showHiddenConcerts) return false;
         const fav = isBandFav(c.band);
         if (state.onlyFavs && !fav) return false;
-        if (state.bandFilter &&
-            (c.band || "").toLowerCase() !== state.bandFilter.toLowerCase())
-          return false;
         if (state.selectedGenres.length &&
             !state.selectedGenres.includes(c.genre)) return false;
         return true;
@@ -2678,6 +2738,41 @@
         result.push(pool[0]);
       });
       return result.sort(byDate);
+    }
+
+    // Pojistka po prvním načtení dat: když seznam Koncertů
+    // vyjde prázdný, ale data existují a po resetu filtrů
+    // (Česko, celá země, všechny žánry) by koncerty byly,
+    // příčinou byly filtry – tak je automaticky resetujeme,
+    // aby uživatel nekoukal na „0 koncertů“. Zamítnuté
+    // kapely, skryté koncerty ani oblíbené se nemění:
+    // když by i po resetu bylo prázdno (např. všechno
+    // zamítnuté), původní filtry necháme být. Běží jen
+    // jednou za návštěvu, pozdější vědomé filtrování
+    // uživatele (třeba město bez koncertů) neruší.
+    function ensureInitialConcertsVisible() {
+      if (initialFilterSafeguardDone || !concerts.length) return;
+      initialFilterSafeguardDone = true;
+      if (filteredConcerts("events").length) return;
+      const savedFilters = {
+        country: state.country,
+        city: state.city,
+        selectedGenres: [...state.selectedGenres],
+        onlyFavs: state.onlyFavs,
+        megaAbroad: state.megaAbroad
+      };
+      state.country = "CS";
+      state.city = "";
+      state.selectedGenres = [...GENRES];
+      state.onlyFavs = false;
+      state.megaAbroad = true;
+      if (!filteredConcerts("events").length) {
+        Object.assign(state, savedFilters);
+        return;
+      }
+      document.getElementById("countrySelect").value = state.country;
+      populateCities("");
+      saveState();
     }
 
     function formatDate(iso) {
@@ -2830,9 +2925,6 @@
         : (t.showHiddenFmt ? t.showHiddenFmt(hiddenCount)
            : `Zobrazit skryté koncerty (${hiddenCount})`);
       btnShowHidden.classList.toggle("selected", showHiddenConcerts);
-      const bandFilterBtn = document.getElementById("btnBandFilter");
-      bandFilterBtn.classList.toggle("hidden", !state.bandFilter);
-      bandFilterBtn.textContent = state.bandFilter ? `🎸 ${state.bandFilter} ×` : "";
 
       const genreBox = document.getElementById("genreChips");
       genreBox.innerHTML = "";
@@ -2879,8 +2971,18 @@
     }
 
     loadState();
+    // Aplikace se vždy otevře na záložce Koncerty.
+    switchTab("events");
     sendTelemetry("Otevření aplikace", "", "");
     runCheck(false);
+  </script>
+  <script>
+    // Instalace z Chromu (PWA): registrace service workeru.
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
