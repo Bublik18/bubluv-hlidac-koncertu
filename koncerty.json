@@ -1,32 +1,7 @@
 {
-  "updatedAt": "13.12.2026 07:30",
+  "updatedAt": "13.12.2026 08:32",
   "newCount": 0,
   "concerts": [
-    {
-      "id": "songkick-bryan-adams-2026-12-13",
-      "band": "Bryan Adams",
-      "title": "Bryan Adams @ O2 arena",
-      "venue": "O2 arena",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2026-12-13",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43072826-bryan-adams-at-o2-arena",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43072826-bryan-adams-at-o2-arena",
-      "url": "https://www.songkick.com/concerts/43072826-bryan-adams-at-o2-arena",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/54386/huge_avatar",
-      "lat": 50.10597,
-      "lon": 14.50118,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
     {
       "id": "songkick-chelsea-wolfe-2026-12-13",
       "band": "Chelsea Wolfe",
@@ -48,9 +23,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-mor-ve-otesi-2026-12-13",
@@ -73,84 +48,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-northlane-2026-12-13",
-      "band": "Northlane",
-      "title": "Northlane @ Huxleys Neue Welt",
-      "venue": "Huxleys Neue Welt",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-13",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43091558-northlane-at-huxleys-neue-welt",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43091558-northlane-at-huxleys-neue-welt",
-      "url": "https://www.songkick.com/concerts/43091558-northlane-at-huxleys-neue-welt",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/3907451/huge_avatar",
-      "lat": 52.48667,
-      "lon": 13.42153,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-sido-2026-12-13",
-      "band": "Sido",
-      "title": "Sido @ Columbiahalle",
-      "venue": "Columbiahalle",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-13",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42822774-sido-at-columbiahalle",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42822774-sido-at-columbiahalle",
-      "url": "https://www.songkick.com/concerts/42822774-sido-at-columbiahalle",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/164272/huge_avatar",
-      "lat": 52.48465,
-      "lon": 13.39221,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-gregory-porter-2026-12-14",
-      "band": "Gregory Porter",
-      "title": "Gregory Porter @ Großer Saal, Philharmonie",
-      "venue": "Großer Saal, Philharmonie",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-14",
-      "genre": "Pop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42891470-gregory-porter-at-grosser-saal-philharmonie",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42891470-gregory-porter-at-grosser-saal-philharmonie",
-      "url": "https://www.songkick.com/concerts/42891470-gregory-porter-at-grosser-saal-philharmonie",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/115057/huge_avatar",
-      "lat": 52.50965,
-      "lon": 13.36948,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-mor-ve-otesi-2026-12-14",
@@ -173,34 +73,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-raf-camora-2026-12-14",
-      "band": "Raf Camora",
-      "title": "Raf Camora @ Halle D, Wiener Stadthalle",
-      "venue": "Halle D, Wiener Stadthalle",
-      "city": "Vídeň",
-      "country": "AT",
-      "date": "2026-12-14",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43306936-raf-camora-at-halle-d-wiener-stadthalle",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43306936-raf-camora-at-halle-d-wiener-stadthalle",
-      "url": "https://www.songkick.com/concerts/43306936-raf-camora-at-halle-d-wiener-stadthalle",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/4048901/huge_avatar",
-      "lat": 48.20236,
-      "lon": 16.3329,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-richard-muller-vanoce-2026-2026-12-14",
@@ -223,9 +98,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-veysel-2026-12-14",
@@ -248,9 +123,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-gregory-porter-2026-12-15",
@@ -273,9 +148,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-jitka-cvancarova-vanocni-galavecer-2026-12-15",
@@ -298,9 +173,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-nimo-2026-12-15",
@@ -323,84 +198,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
-    },
-    {
-      "id": "songkick-northlane-2026-12-15",
-      "band": "Northlane",
-      "title": "Northlane @ Lucerna Music Bar",
-      "venue": "Lucerna Music Bar",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2026-12-15",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43091559-northlane-at-lucerna-music-bar",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43091559-northlane-at-lucerna-music-bar",
-      "url": "https://www.songkick.com/concerts/43091559-northlane-at-lucerna-music-bar",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/3907451/huge_avatar",
-      "lat": 50.08138,
-      "lon": 14.42521,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-patrizio-buanne-2026-12-15",
-      "band": "Patrizio Buanne",
-      "title": "Patrizio Buanne @ Metropol",
-      "venue": "Metropol",
-      "city": "Vídeň",
-      "country": "AT",
-      "date": "2026-12-15",
-      "genre": "Pop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43462001-patrizio-buanne-at-metropol",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43462001-patrizio-buanne-at-metropol",
-      "url": "https://www.songkick.com/concerts/43462001-patrizio-buanne-at-metropol",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/438866/huge_avatar",
-      "lat": 48.21739,
-      "lon": 16.33423,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-sido-2026-12-15",
-      "band": "Sido",
-      "title": "Sido @ Columbiahalle",
-      "venue": "Columbiahalle",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-15",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42822775-sido-at-columbiahalle",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42822775-sido-at-columbiahalle",
-      "url": "https://www.songkick.com/concerts/42822775-sido-at-columbiahalle",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/164272/huge_avatar",
-      "lat": 52.48465,
-      "lon": 13.39221,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "sono-centrum-dire-straits-show-dire-strats-2026-12-16",
@@ -423,34 +223,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-nimo-2026-12-16",
-      "band": "Nimo",
-      "title": "Nimo @ Halle D, Wiener Stadthalle",
-      "venue": "Halle D, Wiener Stadthalle",
-      "city": "Vídeň",
-      "country": "AT",
-      "date": "2026-12-16",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42849203-nimo-at-halle-d-wiener-stadthalle",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42849203-nimo-at-halle-d-wiener-stadthalle",
-      "url": "https://www.songkick.com/concerts/42849203-nimo-at-halle-d-wiener-stadthalle",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/1866554/huge_avatar",
-      "lat": 48.20236,
-      "lon": 16.3329,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-northlane-2026-12-16",
@@ -473,59 +248,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-shantel-2026-12-16",
-      "band": "Shantel",
-      "title": "Shantel @ Werkstätten- & Kulturhaus (WUK)",
-      "venue": "Werkstätten- & Kulturhaus (WUK)",
-      "city": "Vídeň",
-      "country": "AT",
-      "date": "2026-12-16",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42952794-shantel-at-werkstatten-and-kulturhaus",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42952794-shantel-at-werkstatten-and-kulturhaus",
-      "url": "https://www.songkick.com/concerts/42952794-shantel-at-werkstatten-and-kulturhaus",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/20931/huge_avatar",
-      "lat": 48.22328,
-      "lon": 16.35142,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-sido-2026-12-16",
-      "band": "Sido",
-      "title": "Sido @ Columbiahalle",
-      "venue": "Columbiahalle",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-16",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42822776-sido-at-columbiahalle",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42822776-sido-at-columbiahalle",
-      "url": "https://www.songkick.com/concerts/42822776-sido-at-columbiahalle",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/164272/huge_avatar",
-      "lat": 52.48465,
-      "lon": 13.39221,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-tyr-2026-12-16",
@@ -548,9 +273,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-dalibor-janda-2026-12-17",
@@ -573,84 +298,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-david-j-2026-12-17",
-      "band": "David J",
-      "title": "David J @ FRANNZ Club",
-      "venue": "FRANNZ Club",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-17",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43321813-david-j-at-frannz-club",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43321813-david-j-at-frannz-club",
-      "url": "https://www.songkick.com/concerts/43321813-david-j-at-frannz-club",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/18655/huge_avatar",
-      "lat": 52.5383,
-      "lon": 13.41276,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-die-fantastischen-vier-2026-12-17",
-      "band": "Die Fantastischen Vier",
-      "title": "Die Fantastischen Vier @ Uber Arena",
-      "venue": "Uber Arena",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-17",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42879896-die-fantastischen-vier-at-uber-arena",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42879896-die-fantastischen-vier-at-uber-arena",
-      "url": "https://www.songkick.com/concerts/42879896-die-fantastischen-vier-at-uber-arena",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/72910/huge_avatar",
-      "lat": 52.50536,
-      "lon": 13.44287,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-ibeyi-2026-12-17",
-      "band": "Ibeyi",
-      "title": "Ibeyi @ Columbia Theater",
-      "venue": "Columbia Theater",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-17",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43235768-ibeyi-at-columbia-theater",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43235768-ibeyi-at-columbia-theater",
-      "url": "https://www.songkick.com/concerts/43235768-ibeyi-at-columbia-theater",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/6257514/huge_avatar",
-      "lat": 52.48469,
-      "lon": 13.39142,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-marcin-patrza-ek-2026-12-17",
@@ -673,9 +323,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-maryla-rodowicz-2026-12-17",
@@ -698,59 +348,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-peter-and-the-test-tube-babies-2026-12-17",
-      "band": "Peter and the Test Tube Babies",
-      "title": "Peter and the Test Tube Babies @ SO36",
-      "venue": "SO36",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-17",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43199264-peter-and-the-test-tube-babies-at-so36",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43199264-peter-and-the-test-tube-babies-at-so36",
-      "url": "https://www.songkick.com/concerts/43199264-peter-and-the-test-tube-babies-at-so36",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/418623/huge_avatar",
-      "lat": 52.50093,
-      "lon": 13.42188,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-waldeck-2026-12-17",
-      "band": "Waldeck",
-      "title": "Waldeck @ Congress Center Baden",
-      "venue": "Congress Center Baden",
-      "city": "Baden",
-      "country": "AT",
-      "date": "2026-12-17",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43333932-waldeck-at-congress-center-baden",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43333932-waldeck-at-congress-center-baden",
-      "url": "https://www.songkick.com/concerts/43333932-waldeck-at-congress-center-baden",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/294148/huge_avatar",
-      "lat": 48.01035,
-      "lon": 16.23188,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-avatar-2026-12-18",
@@ -773,9 +373,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-killerpilze-2026-12-18",
@@ -798,9 +398,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-maryla-rodowicz-2026-12-18",
@@ -823,9 +423,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-maustetytot-2026-12-18",
@@ -848,84 +448,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
-    },
-    {
-      "id": "songkick-sido-2026-12-18",
-      "band": "Sido",
-      "title": "Sido @ Columbiahalle",
-      "venue": "Columbiahalle",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-18",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42803649-sido-at-columbiahalle",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42803649-sido-at-columbiahalle",
-      "url": "https://www.songkick.com/concerts/42803649-sido-at-columbiahalle",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/164272/huge_avatar",
-      "lat": 52.48465,
-      "lon": 13.39221,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-arabrot-2026-12-18",
-      "band": "Årabrot",
-      "title": "Årabrot @ Subzero",
-      "venue": "Subzero",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2026-12-18",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43343377-arabrot-at-subzero",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43343377-arabrot-at-subzero",
-      "url": "https://www.songkick.com/concerts/43343377-arabrot-at-subzero",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/794342/huge_avatar",
-      "lat": 50.06556,
-      "lon": 14.40762,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-aidan-baker-2026-12-19",
-      "band": "Aidan Baker",
-      "title": "Aidan Baker @ Urban Spree",
-      "venue": "Urban Spree",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-19",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43541791-aidan-baker-at-urban-spree",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43541791-aidan-baker-at-urban-spree",
-      "url": "https://www.songkick.com/concerts/43541791-aidan-baker-at-urban-spree",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/555127/huge_avatar",
-      "lat": 52.50687,
-      "lon": 13.45673,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "live-nation-avatar-2026-12-19",
@@ -948,9 +473,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-ksu-2026-12-19",
@@ -973,109 +498,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-patrick-wolf-2026-12-19",
-      "band": "Patrick Wolf",
-      "title": "Patrick Wolf @ Prachtwerk",
-      "venue": "Prachtwerk",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-19",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43404741-patrick-wolf-at-prachtwerk",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43404741-patrick-wolf-at-prachtwerk",
-      "url": "https://www.songkick.com/concerts/43404741-patrick-wolf-at-prachtwerk",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/480124/huge_avatar",
-      "lat": 52.47902,
-      "lon": 13.43887,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-raf-camora-2026-12-19",
-      "band": "Raf Camora",
-      "title": "Raf Camora @ Uber Arena",
-      "venue": "Uber Arena",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-19",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43306940-raf-camora-at-uber-arena",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43306940-raf-camora-at-uber-arena",
-      "url": "https://www.songkick.com/concerts/43306940-raf-camora-at-uber-arena",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/4048901/huge_avatar",
-      "lat": 52.50536,
-      "lon": 13.44287,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-sido-2026-12-19",
-      "band": "Sido",
-      "title": "Sido @ Columbiahalle",
-      "venue": "Columbiahalle",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-19",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42803650-sido-at-columbiahalle",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42803650-sido-at-columbiahalle",
-      "url": "https://www.songkick.com/concerts/42803650-sido-at-columbiahalle",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/164272/huge_avatar",
-      "lat": 52.48465,
-      "lon": 13.39221,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-veysel-2026-12-19",
-      "band": "Veysel",
-      "title": "Veysel @ Hole 44",
-      "venue": "Hole 44",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-19",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42959555-veysel-at-hole-44",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42959555-veysel-at-hole-44",
-      "url": "https://www.songkick.com/concerts/42959555-veysel-at-hole-44",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/7591539/huge_avatar",
-      "lat": 52.46439,
-      "lon": 13.43343,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-ydka-grubasa-2026-12-19",
@@ -1098,9 +523,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-accept-2026-12-20",
@@ -1123,9 +548,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-b-fresh-christmas-show-2026-12-20",
@@ -1148,109 +573,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-kadavar-2026-12-20",
-      "band": "Kadavar",
-      "title": "Kadavar @ SO36",
-      "venue": "SO36",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-20",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43267042-kadavar-at-so36",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43267042-kadavar-at-so36",
-      "url": "https://www.songkick.com/concerts/43267042-kadavar-at-so36",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/923478/huge_avatar",
-      "lat": 52.50093,
-      "lon": 13.42188,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-patrick-wolf-2026-12-20",
-      "band": "Patrick Wolf",
-      "title": "Patrick Wolf @ Theater im Delphi",
-      "venue": "Theater im Delphi",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-20",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43404745-patrick-wolf-at-theater-im-delphi",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43404745-patrick-wolf-at-theater-im-delphi",
-      "url": "https://www.songkick.com/concerts/43404745-patrick-wolf-at-theater-im-delphi",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/480124/huge_avatar",
-      "lat": 52.55202,
-      "lon": 13.43111,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-sido-2026-12-20",
-      "band": "Sido",
-      "title": "Sido @ Columbiahalle",
-      "venue": "Columbiahalle",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-20",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42803651-sido-at-columbiahalle",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42803651-sido-at-columbiahalle",
-      "url": "https://www.songkick.com/concerts/42803651-sido-at-columbiahalle",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/164272/huge_avatar",
-      "lat": 52.48465,
-      "lon": 13.39221,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-the-ocean-2026-12-20",
-      "band": "The Ocean",
-      "title": "The Ocean @ Kesselhaus in der Kulturbrauerei",
-      "venue": "Kesselhaus in der Kulturbrauerei",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-20",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43268936-ocean-at-kesselhaus-in-der-kulturbrauerei",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43268936-ocean-at-kesselhaus-in-der-kulturbrauerei",
-      "url": "https://www.songkick.com/concerts/43268936-ocean-at-kesselhaus-in-der-kulturbrauerei",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/331451/huge_avatar",
-      "lat": 52.54037,
-      "lon": 13.4142,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-ben-cristovao-2026-12-21",
@@ -1273,9 +598,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-lucie-bila-2026-12-21",
@@ -1298,9 +623,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-raf-camora-2026-12-21",
@@ -1323,34 +648,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-sido-2026-12-21",
-      "band": "Sido",
-      "title": "Sido @ Columbiahalle",
-      "venue": "Columbiahalle",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-21",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42803652-sido-at-columbiahalle",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42803652-sido-at-columbiahalle",
-      "url": "https://www.songkick.com/concerts/42803652-sido-at-columbiahalle",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/164272/huge_avatar",
-      "lat": 52.48465,
-      "lon": 13.39221,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-vanocni-koncert-michala-prokopa-framus-f-2026-12-21",
@@ -1373,9 +673,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-peter-and-the-test-tube-babies-2026-12-22",
@@ -1398,9 +698,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-raf-camora-2026-12-22",
@@ -1423,34 +723,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-sido-2026-12-22",
-      "band": "Sido",
-      "title": "Sido @ Columbiahalle",
-      "venue": "Columbiahalle",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-22",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42803653-sido-at-columbiahalle",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42803653-sido-at-columbiahalle",
-      "url": "https://www.songkick.com/concerts/42803653-sido-at-columbiahalle",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/164272/huge_avatar",
-      "lat": 52.48465,
-      "lon": 13.39221,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-darkened-nocturn-slaughtercult-2026-12-26",
@@ -1473,34 +748,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-she-past-away-2026-12-26",
-      "band": "She Past Away",
-      "title": "She Past Away @ Lido",
-      "venue": "Lido",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-26",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43229384-she-past-away-at-lido",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43229384-she-past-away-at-lido",
-      "url": "https://www.songkick.com/concerts/43229384-she-past-away-at-lido",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/664508/huge_avatar",
-      "lat": 52.49921,
-      "lon": 13.44505,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-caliban-2026-12-28",
@@ -1523,84 +773,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-matthias-reim-2026-12-28",
-      "band": "Matthias Reim",
-      "title": "Matthias Reim @ Uber Arena",
-      "venue": "Uber Arena",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-28",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42846478-matthias-reim-at-uber-arena",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42846478-matthias-reim-at-uber-arena",
-      "url": "https://www.songkick.com/concerts/42846478-matthias-reim-at-uber-arena",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/364743/huge_avatar",
-      "lat": 52.50536,
-      "lon": 13.44287,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-17-hippies-2026-12-29",
-      "band": "17 Hippies",
-      "title": "17 Hippies @ Kesselhaus in der Kulturbrauerei",
-      "venue": "Kesselhaus in der Kulturbrauerei",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-29",
-      "genre": "Pop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43000627-17-hippies-at-kesselhaus-in-der-kulturbrauerei",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43000627-17-hippies-at-kesselhaus-in-der-kulturbrauerei",
-      "url": "https://www.songkick.com/concerts/43000627-17-hippies-at-kesselhaus-in-der-kulturbrauerei",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/306885/huge_avatar",
-      "lat": 52.54037,
-      "lon": 13.4142,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-17-hippies-2026-12-30",
-      "band": "17 Hippies",
-      "title": "17 Hippies @ Kesselhaus in der Kulturbrauerei",
-      "venue": "Kesselhaus in der Kulturbrauerei",
-      "city": "Berlín",
-      "country": "DE",
-      "date": "2026-12-30",
-      "genre": "Pop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43000628-17-hippies-at-kesselhaus-in-der-kulturbrauerei",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43000628-17-hippies-at-kesselhaus-in-der-kulturbrauerei",
-      "url": "https://www.songkick.com/concerts/43000628-17-hippies-at-kesselhaus-in-der-kulturbrauerei",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/306885/huge_avatar",
-      "lat": 52.54037,
-      "lon": 13.4142,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-the-69-eyes-2026-12-31",
@@ -1623,9 +798,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-holly-humberstone-2027-01-07",
@@ -1648,9 +823,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-orden-ogan-2027-01-07",
@@ -1673,9 +848,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "t-arena-grand-opening-t-arena-poprve-2027-01-08",
@@ -1698,9 +873,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "forum-karlin-adela-2027-01-11",
@@ -1723,9 +898,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-manfred-mann-s-earth-band-2027-01-14",
@@ -1748,9 +923,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-dan-barta-illustratosphere-lash-grey-2027-01-15",
@@ -1773,9 +948,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-talco-2027-01-15",
@@ -1798,9 +973,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-unheilig-2027-01-15",
@@ -1823,9 +998,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-gesso-2027-01-16",
@@ -1848,34 +1023,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
-    },
-    {
-      "id": "songkick-noisia-2027-01-16",
-      "band": "Noisia",
-      "title": "Noisia @ Grelle Forelle",
-      "venue": "Grelle Forelle",
-      "city": "Vídeň",
-      "country": "AT",
-      "date": "2027-01-16",
-      "genre": "Pop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43466200-noisia-at-grelle-forelle",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43466200-noisia-at-grelle-forelle",
-      "url": "https://www.songkick.com/concerts/43466200-noisia-at-grelle-forelle",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/34817/huge_avatar",
-      "lat": 48.23483,
-      "lon": 16.36083,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-unheilig-2027-01-16",
@@ -1898,9 +1048,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-wwe-road-to-royal-rumble-supershow-2027-01-16",
@@ -1923,9 +1073,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-die-fantastischen-vier-2027-01-17",
@@ -1948,9 +1098,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-u-d-o-2027-01-17",
@@ -1973,59 +1123,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
-    },
-    {
-      "id": "songkick-yael-naim-2027-01-20",
-      "band": "Yael Naïm",
-      "title": "Yael Naïm @ Reaktor",
-      "venue": "Reaktor",
-      "city": "Vídeň",
-      "country": "AT",
-      "date": "2027-01-20",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43407774-yael-naim-at-reaktor",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43407774-yael-naim-at-reaktor",
-      "url": "https://www.songkick.com/concerts/43407774-yael-naim-at-reaktor",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/2316207/huge_avatar",
-      "lat": 48.2082,
-      "lon": 16.3738,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-manowar-2027-01-21",
-      "band": "Manowar",
-      "title": "Manowar @ Sportovní hala FORTUNA",
-      "venue": "Sportovní hala FORTUNA",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-01-21",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43449701-manowar-at-sportovni-hala-fortuna",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43449701-manowar-at-sportovni-hala-fortuna",
-      "url": "https://www.songkick.com/concerts/43449701-manowar-at-sportovni-hala-fortuna",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/539429/huge_avatar",
-      "lat": 50.10682,
-      "lon": 14.43324,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "t-arena-k-pop-fever-2027-01-22",
@@ -2048,134 +1148,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
-    },
-    {
-      "id": "songkick-nothing-but-thieves-2027-01-22",
-      "band": "Nothing But Thieves",
-      "title": "Nothing But Thieves @ O2 universum",
-      "venue": "O2 universum",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-01-22",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43236341-nothing-but-thieves-at-o2-universum",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43236341-nothing-but-thieves-at-o2-universum",
-      "url": "https://www.songkick.com/concerts/43236341-nothing-but-thieves-at-o2-universum",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/4441173/huge_avatar",
-      "lat": 50.10472,
-      "lon": 14.49377,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-wilkinson-2027-01-22",
-      "band": "Wilkinson",
-      "title": "Let It Roll Winter 2027 @ Let It Roll Winter 2027",
-      "venue": "Let It Roll Winter 2027",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-01-22",
-      "genre": "Pop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/festivals/1731509-let-it-roll-winter/id/43413318-let-it-roll-winter-2027",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/festivals/1731509-let-it-roll-winter/id/43413318-let-it-roll-winter-2027",
-      "url": "https://www.songkick.com/festivals/1731509-let-it-roll-winter/id/43413318-let-it-roll-winter-2027",
-      "poster": "https://images.sk-static.com/images/media/profile_images/events/43413318/huge_avatar?series_id=1731509",
-      "lat": 50.0755,
-      "lon": 14.4378,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-digitalism-2027-01-23",
-      "band": "Digitalism",
-      "title": "FM4 Geburtstagsfest 2027 @ Ottakringer Brauerei",
-      "venue": "Ottakringer Brauerei",
-      "city": "Vídeň",
-      "country": "AT",
-      "date": "2027-01-23",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/festivals/337988-fm4-geburtstagsfest/id/43556262-fm4-geburtstagsfest-2027",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/festivals/337988-fm4-geburtstagsfest/id/43556262-fm4-geburtstagsfest-2027",
-      "url": "https://www.songkick.com/festivals/337988-fm4-geburtstagsfest/id/43556262-fm4-geburtstagsfest-2027",
-      "poster": "https://images.sk-static.com/images/media/profile_images/events/43556262/huge_avatar?series_id=337988",
-      "lat": 48.21092,
-      "lon": 16.32272,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-wishbone-ash-2027-01-23",
-      "band": "Wishbone Ash",
-      "title": "Wishbone Ash @ Reigen Live",
-      "venue": "Reigen Live",
-      "city": "Vídeň",
-      "country": "AT",
-      "date": "2027-01-23",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43330714-wishbone-ash-at-reigen-live",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43330714-wishbone-ash-at-reigen-live",
-      "url": "https://www.songkick.com/concerts/43330714-wishbone-ash-at-reigen-live",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/121758/huge_avatar",
-      "lat": 48.18836,
-      "lon": 16.3038,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-ingested-2027-01-24",
-      "band": "Ingested",
-      "title": "Ingested @ Futurum Music Bar",
-      "venue": "Futurum Music Bar",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-01-24",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43495504-ingested-at-futurum-music-bar",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43495504-ingested-at-futurum-music-bar",
-      "url": "https://www.songkick.com/concerts/43495504-ingested-at-futurum-music-bar",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/2336460/huge_avatar",
-      "lat": 50.07554,
-      "lon": 14.4378,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-amorphis-2027-01-25",
@@ -2198,9 +1173,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-jiri-krhut-to-nevymyslis-2027-01-25",
@@ -2223,34 +1198,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-nothing-but-thieves-2027-01-25",
-      "band": "Nothing But Thieves",
-      "title": "Nothing But Thieves @ Raiffeisen Halle im Gasometer",
-      "venue": "Raiffeisen Halle im Gasometer",
-      "city": "Vídeň",
-      "country": "AT",
-      "date": "2027-01-25",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43248986-nothing-but-thieves-at-raiffeisen-halle-im-gasometer",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43248986-nothing-but-thieves-at-raiffeisen-halle-im-gasometer",
-      "url": "https://www.songkick.com/concerts/43248986-nothing-but-thieves-at-raiffeisen-halle-im-gasometer",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/4441173/huge_avatar",
-      "lat": 48.18549,
-      "lon": 16.41955,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-obscura-2027-01-25",
@@ -2273,34 +1223,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-the-black-dahlia-murder-2027-01-25",
-      "band": "The Black Dahlia Murder",
-      "title": "The Black Dahlia Murder @ Futurum Music Bar",
-      "venue": "Futurum Music Bar",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-01-25",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43303354-black-dahlia-murder-at-futurum-music-bar",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43303354-black-dahlia-murder-at-futurum-music-bar",
-      "url": "https://www.songkick.com/concerts/43303354-black-dahlia-murder-at-futurum-music-bar",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/117567/huge_avatar",
-      "lat": 50.07554,
-      "lon": 14.4378,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-comeback-kid-2027-01-26",
@@ -2323,9 +1248,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-jfb-punch-brothers-2027-01-26",
@@ -2348,9 +1273,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-the-black-dahlia-murder-2027-01-26",
@@ -2373,59 +1298,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-black-veil-brides-2027-01-27",
-      "band": "Black Veil Brides",
-      "title": "Black Veil Brides @ Raiffeisen Halle im Gasometer",
-      "venue": "Raiffeisen Halle im Gasometer",
-      "city": "Vídeň",
-      "country": "AT",
-      "date": "2027-01-27",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43276083-black-veil-brides-at-raiffeisen-halle-im-gasometer",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43276083-black-veil-brides-at-raiffeisen-halle-im-gasometer",
-      "url": "https://www.songkick.com/concerts/43276083-black-veil-brides-at-raiffeisen-halle-im-gasometer",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/1993119/huge_avatar",
-      "lat": 48.18549,
-      "lon": 16.41955,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
-    },
-    {
-      "id": "songkick-comeback-kid-2027-01-27",
-      "band": "Comeback Kid",
-      "title": "Comeback Kid @ MeetFactory",
-      "venue": "MeetFactory",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-01-27",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43497912-comeback-kid-at-meetfactory",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43497912-comeback-kid-at-meetfactory",
-      "url": "https://www.songkick.com/concerts/43497912-comeback-kid-at-meetfactory",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/253355/huge_avatar",
-      "lat": 50.05324,
-      "lon": 14.40818,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-manowar-2027-01-27",
@@ -2448,34 +1323,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-alphaville-2027-01-30",
-      "band": "Alphaville",
-      "title": "Alphaville @ O2 arena",
-      "venue": "O2 arena",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-01-30",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43024543-alphaville-at-o2-arena",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43024543-alphaville-at-o2-arena",
-      "url": "https://www.songkick.com/concerts/43024543-alphaville-at-o2-arena",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/94732/huge_avatar",
-      "lat": 50.10597,
-      "lon": 14.50118,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-black-veil-brides-2027-01-30",
@@ -2498,9 +1348,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "t-arena-calin-viktor-sheen-arena-tour-2027-01-30",
@@ -2523,9 +1373,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "sono-centrum-deep-purple-tribute-strange-kind-of-wome-2027-01-30",
@@ -2548,34 +1398,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-giles-corey-2027-01-30",
-      "band": "Giles Corey",
-      "title": "Giles Corey @ Fuchs2",
-      "venue": "Fuchs2",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-01-30",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43416317-giles-corey-at-fuchs2",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43416317-giles-corey-at-fuchs2",
-      "url": "https://www.songkick.com/concerts/43416317-giles-corey-at-fuchs2",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/3808746/huge_avatar",
-      "lat": 50.09609,
-      "lon": 14.44129,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "t-arena-calin-viktor-sheen-arena-tour-ii-2027-01-31",
@@ -2598,34 +1423,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
-    },
-    {
-      "id": "songkick-five-finger-death-punch-2027-01-31",
-      "band": "Five Finger Death Punch",
-      "title": "Five Finger Death Punch @ O2 arena",
-      "venue": "O2 arena",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-01-31",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43197236-five-finger-death-punch-at-o2-arena",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43197236-five-finger-death-punch-at-o2-arena",
-      "url": "https://www.songkick.com/concerts/43197236-five-finger-death-punch-at-o2-arena",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/577269/huge_avatar",
-      "lat": 50.10597,
-      "lon": 14.50118,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": true
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-isaiah-rashad-2027-01-31",
@@ -2648,9 +1448,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-she-wants-revenge-2027-01-31",
@@ -2673,9 +1473,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-noah-gundersen-2027-02-01",
@@ -2698,9 +1498,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-imt-smile-2027-02-04",
@@ -2723,34 +1523,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-rhapsody-of-fire-2027-02-04",
-      "band": "Rhapsody of Fire",
-      "title": "Rhapsody of Fire @ Futurum Music Bar",
-      "venue": "Futurum Music Bar",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-04",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43423118-rhapsody-of-fire-at-futurum-music-bar",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43423118-rhapsody-of-fire-at-futurum-music-bar",
-      "url": "https://www.songkick.com/concerts/43423118-rhapsody-of-fire-at-futurum-music-bar",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/477683/huge_avatar",
-      "lat": 50.07554,
-      "lon": 14.4378,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-the-rasmus-2027-02-04",
@@ -2773,34 +1548,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-hollywood-undead-2027-02-05",
-      "band": "Hollywood Undead",
-      "title": "Hollywood Undead: EU/UK 2027 @ O2 universum",
-      "venue": "O2 universum",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-05",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/festivals/3808399-hollywood-undead-euuk/id/43451614-hollywood-undead-euuk-2027",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/festivals/3808399-hollywood-undead-euuk/id/43451614-hollywood-undead-euuk-2027",
-      "url": "https://www.songkick.com/festivals/3808399-hollywood-undead-euuk/id/43451614-hollywood-undead-euuk-2027",
-      "poster": "https://images.sk-static.com/images/media/profile_images/events/43451614/huge_avatar?series_id=3808399",
-      "lat": 50.10472,
-      "lon": 14.49377,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-napalm-death-2027-02-05",
@@ -2823,9 +1573,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-night-lovell-2027-02-05",
@@ -2848,9 +1598,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-rhapsody-of-fire-2027-02-05",
@@ -2873,34 +1623,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-editors-2027-02-06",
-      "band": "Editors",
-      "title": "Editors @ SaSaZu",
-      "venue": "SaSaZu",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-06",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43186430-editors-at-sasazu",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43186430-editors-at-sasazu",
-      "url": "https://www.songkick.com/concerts/43186430-editors-at-sasazu",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/306990/huge_avatar",
-      "lat": 50.09844,
-      "lon": 14.44527,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-rhapsody-of-fire-2027-02-06",
@@ -2923,9 +1648,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-spite-2027-02-06",
@@ -2948,59 +1673,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-talco-2027-02-06",
-      "band": "Talco",
-      "title": "Talco @ Palác Akropolis",
-      "venue": "Palác Akropolis",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-06",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43501539-talco-at-palac-akropolis",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43501539-talco-at-palac-akropolis",
-      "url": "https://www.songkick.com/concerts/43501539-talco-at-palac-akropolis",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/118305/huge_avatar",
-      "lat": 50.08226,
-      "lon": 14.44893,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-iceage-2027-02-07",
-      "band": "Iceage",
-      "title": "Iceage @ MeetFactory",
-      "venue": "MeetFactory",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-07",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43260784-iceage-at-meetfactory",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43260784-iceage-at-meetfactory",
-      "url": "https://www.songkick.com/concerts/43260784-iceage-at-meetfactory",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/2613161/huge_avatar",
-      "lat": 50.05324,
-      "lon": 14.40818,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-hollywood-undead-eu-uk-2027-2027-02-08",
@@ -3023,34 +1698,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
-    },
-    {
-      "id": "songkick-night-lovell-2027-02-08",
-      "band": "Night Lovell",
-      "title": "Night Lovell @ Archa+",
-      "venue": "Archa+",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-08",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43438773-night-lovell-at-archa",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43438773-night-lovell-at-archa",
-      "url": "https://www.songkick.com/concerts/43438773-night-lovell-at-archa",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/8686719/huge_avatar",
-      "lat": 50.08967,
-      "lon": 14.43409,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "forum-karlin-skryptonite-2027-02-08",
@@ -3073,9 +1723,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-wishbone-ash-2027-02-08",
@@ -3098,9 +1748,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-cage-the-elephant-2027-02-09",
@@ -3123,9 +1773,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-u-d-o-triple-anniversary-tour-europe-202-2027-02-09",
@@ -3148,9 +1798,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-editors-2027-02-10",
@@ -3173,9 +1823,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-quadeca-2027-02-10",
@@ -3198,9 +1848,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-wishbone-ash-2027-02-10",
@@ -3223,9 +1873,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-everlast-2027-02-11",
@@ -3248,9 +1898,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-john-summit-europe-ctrl-escape-arena-tou-2027-02-11",
@@ -3273,9 +1923,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-u-d-o-2027-02-13",
@@ -3298,9 +1948,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-u-d-o-2027-02-14",
@@ -3323,9 +1973,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-signs-of-the-swarm-2027-02-15",
@@ -3348,34 +1998,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-bullet-for-my-valentine-2027-02-16",
-      "band": "Bullet for My Valentine",
-      "title": "Bullet for My Valentine @ O2 universum",
-      "venue": "O2 universum",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-16",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43431547-bullet-for-my-valentine-at-o2-universum",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43431547-bullet-for-my-valentine-at-o2-universum",
-      "url": "https://www.songkick.com/concerts/43431547-bullet-for-my-valentine-at-o2-universum",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/137158/huge_avatar",
-      "lat": 50.10472,
-      "lon": 14.49377,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-julian-lage-quartet-2027-02-16",
@@ -3398,34 +2023,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-whitechapel-2027-02-16",
-      "band": "Whitechapel",
-      "title": "Whitechapel @ Roxy",
-      "venue": "Roxy",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-16",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43093236-whitechapel-at-roxy",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43093236-whitechapel-at-roxy",
-      "url": "https://www.songkick.com/concerts/43093236-whitechapel-at-roxy",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/93920/huge_avatar",
-      "lat": 50.09068,
-      "lon": 14.42582,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-wishbone-ash-2027-02-16",
@@ -3448,34 +2048,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-the-rasmus-2027-02-17",
-      "band": "The Rasmus",
-      "title": "The Rasmus @ SaSaZu",
-      "venue": "SaSaZu",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-17",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43330340-rasmus-at-sasazu",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43330340-rasmus-at-sasazu",
-      "url": "https://www.songkick.com/concerts/43330340-rasmus-at-sasazu",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/475787/huge_avatar",
-      "lat": 50.09844,
-      "lon": 14.44527,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-chase-and-status-live-2027-02-18",
@@ -3498,34 +2073,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
-    },
-    {
-      "id": "songkick-frozen-soul-2027-02-18",
-      "band": "Frozen Soul",
-      "title": "Frozen Soul @ Futurum Music Bar",
-      "venue": "Futurum Music Bar",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-18",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43423286-frozen-soul-at-futurum-music-bar",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43423286-frozen-soul-at-futurum-music-bar",
-      "url": "https://www.songkick.com/concerts/43423286-frozen-soul-at-futurum-music-bar",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/10097863/huge_avatar",
-      "lat": 50.07554,
-      "lon": 14.4378,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-westside-gunn-2027-02-18",
@@ -3548,9 +2098,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-empyrium-2027-02-19",
@@ -3573,59 +2123,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-giant-rooks-2027-02-19",
-      "band": "Giant Rooks",
-      "title": "Giant Rooks @ Archa+",
-      "venue": "Archa+",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-19",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43451433-giant-rooks-at-archa",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43451433-giant-rooks-at-archa",
-      "url": "https://www.songkick.com/concerts/43451433-giant-rooks-at-archa",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/8475248/huge_avatar",
-      "lat": 50.08967,
-      "lon": 14.43409,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-los-fastidios-2027-02-19",
-      "band": "Los Fastidios",
-      "title": "Los Fastidios @ Subzero",
-      "venue": "Subzero",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-19",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43401069-los-fastidios-at-subzero",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43401069-los-fastidios-at-subzero",
-      "url": "https://www.songkick.com/concerts/43401069-los-fastidios-at-subzero",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/127845/huge_avatar",
-      "lat": 50.06556,
-      "lon": 14.40762,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-the-black-noodle-project-2027-02-19",
@@ -3648,9 +2148,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-the-wytches-2027-02-19",
@@ -3673,9 +2173,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-giant-rooks-2027-02-20",
@@ -3698,9 +2198,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "t-arena-michael-lives-forever-2027-02-20",
@@ -3723,9 +2223,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "sono-centrum-sila-hudby-2027-02-20",
@@ -3748,9 +2248,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-the-wytches-2027-02-20",
@@ -3773,9 +2273,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-the-unofficial-eras-tour-prague-s-versio-2027-02-21",
@@ -3798,9 +2298,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-turmion-katilot-2027-02-21",
@@ -3823,9 +2323,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-turmion-katilot-2027-02-22",
@@ -3848,84 +2348,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-electric-callboy-2027-02-24",
-      "band": "Electric Callboy",
-      "title": "Electric Callboy @ O2 arena",
-      "venue": "O2 arena",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-24",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43275067-electric-callboy-at-o2-arena",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43275067-electric-callboy-at-o2-arena",
-      "url": "https://www.songkick.com/concerts/43275067-electric-callboy-at-o2-arena",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/10195713/huge_avatar",
-      "lat": 50.10597,
-      "lon": 14.50118,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-jacob-banks-2027-02-24",
-      "band": "Jacob Banks",
-      "title": "Jacob Banks @ MeetFactory",
-      "venue": "MeetFactory",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-24",
-      "genre": "Pop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43484836-jacob-banks-at-meetfactory",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43484836-jacob-banks-at-meetfactory",
-      "url": "https://www.songkick.com/concerts/43484836-jacob-banks-at-meetfactory",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/5496118/huge_avatar",
-      "lat": 50.05324,
-      "lon": 14.40818,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-draconian-2027-02-25",
-      "band": "Draconian",
-      "title": "Draconian @ Futurum Music Bar",
-      "venue": "Futurum Music Bar",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-02-25",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43094175-draconian-at-futurum-music-bar",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43094175-draconian-at-futurum-music-bar",
-      "url": "https://www.songkick.com/concerts/43094175-draconian-at-futurum-music-bar",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/518056/huge_avatar",
-      "lat": 50.07554,
-      "lon": 14.4378,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-solstafir-2027-02-27",
@@ -3948,9 +2373,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-tata-bojs-2027-02-27",
@@ -3973,9 +2398,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-john-scofield-combo-75-2027-02-28",
@@ -3998,9 +2423,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-madison-mcferrin-2027-02-28",
@@ -4023,9 +2448,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-slip-not-2027-02-28",
@@ -4048,9 +2473,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-duo-jatekok-rammstein-on-the-beach-2027-2027-03-02",
@@ -4073,34 +2498,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-peaches-2027-03-02",
-      "band": "Peaches",
-      "title": "Peaches @ Roxy",
-      "venue": "Roxy",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-02",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43489127-peaches-at-roxy",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43489127-peaches-at-roxy",
-      "url": "https://www.songkick.com/concerts/43489127-peaches-at-roxy",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/408929/huge_avatar",
-      "lat": 50.09068,
-      "lon": 14.42582,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-colour-haze-2027-03-04",
@@ -4123,9 +2523,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-emeli-sande-2027-03-04",
@@ -4148,59 +2548,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-james-blunt-2027-03-05",
-      "band": "James Blunt",
-      "title": "James Blunt @ O2 universum",
-      "venue": "O2 universum",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-05",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43398266-james-blunt-at-o2-universum",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43398266-james-blunt-at-o2-universum",
-      "url": "https://www.songkick.com/concerts/43398266-james-blunt-at-o2-universum",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/4331791/huge_avatar",
-      "lat": 50.10472,
-      "lon": 14.49377,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-ora-cogan-2027-03-05",
-      "band": "Ora Cogan",
-      "title": "Ora Cogan @ Palác Akropolis",
-      "venue": "Palác Akropolis",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-05",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43506886-ora-cogan-at-palac-akropolis",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43506886-ora-cogan-at-palac-akropolis",
-      "url": "https://www.songkick.com/concerts/43506886-ora-cogan-at-palac-akropolis",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/30821/huge_avatar",
-      "lat": 50.08226,
-      "lon": 14.44893,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-peaches-2027-03-05",
@@ -4223,9 +2573,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-suzi-quatro-2027-03-05",
@@ -4248,59 +2598,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-shoreline-2027-03-06",
-      "band": "Shoreline",
-      "title": "Shoreline @ Futurum Music Bar",
-      "venue": "Futurum Music Bar",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-06",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43502275-shoreline-at-futurum-music-bar",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43502275-shoreline-at-futurum-music-bar",
-      "url": "https://www.songkick.com/concerts/43502275-shoreline-at-futurum-music-bar",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/632415/huge_avatar",
-      "lat": 50.07554,
-      "lon": 14.4378,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-carcass-2027-03-09",
-      "band": "Carcass",
-      "title": "Carcass @ Roxy",
-      "venue": "Roxy",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-09",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43555110-carcass-at-roxy",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43555110-carcass-at-roxy",
-      "url": "https://www.songkick.com/concerts/43555110-carcass-at-roxy",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/193055/huge_avatar",
-      "lat": 50.09068,
-      "lon": 14.42582,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-palaye-royale-2027-03-09",
@@ -4323,34 +2623,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-rezn-2027-03-09",
-      "band": "REZN",
-      "title": "REZN @ Subzero",
-      "venue": "Subzero",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-09",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43344838-rezn-at-subzero",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43344838-rezn-at-subzero",
-      "url": "https://www.songkick.com/concerts/43344838-rezn-at-subzero",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/9074364/huge_avatar",
-      "lat": 50.06556,
-      "lon": 14.40762,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-bonobo-2027-03-10",
@@ -4373,9 +2648,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-decapitated-2027-03-10",
@@ -4398,9 +2673,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-delta-goodrem-2027-03-10",
@@ -4423,9 +2698,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-decapitated-2027-03-11",
@@ -4448,9 +2723,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-jarek-nohavica-2027-03-11",
@@ -4473,34 +2748,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-lacuna-coil-2027-03-11",
-      "band": "Lacuna Coil",
-      "title": "Lacuna Coil @ Roxy",
-      "venue": "Roxy",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-11",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43159784-lacuna-coil-at-roxy",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43159784-lacuna-coil-at-roxy",
-      "url": "https://www.songkick.com/concerts/43159784-lacuna-coil-at-roxy",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/183125/huge_avatar",
-      "lat": 50.09068,
-      "lon": 14.42582,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-palace-2027-03-11",
@@ -4523,9 +2773,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-palaye-royale-2027-2027-03-11",
@@ -4548,34 +2798,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-party-cannon-2027-03-11",
-      "band": "Party Cannon",
-      "title": "Party Cannon @ Bike Jesus",
-      "venue": "Bike Jesus",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-11",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43444958-party-cannon-at-bike-jesus",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43444958-party-cannon-at-bike-jesus",
-      "url": "https://www.songkick.com/concerts/43444958-party-cannon-at-bike-jesus",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/3984806/huge_avatar",
-      "lat": 50.09525,
-      "lon": 14.43634,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-cult-of-luna-2027-03-12",
@@ -4598,34 +2823,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-evil-invaders-2027-03-12",
-      "band": "Evil Invaders",
-      "title": "Evil Invaders @ Futurum Music Bar",
-      "venue": "Futurum Music Bar",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-12",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43417355-evil-invaders-at-futurum-music-bar",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43417355-evil-invaders-at-futurum-music-bar",
-      "url": "https://www.songkick.com/concerts/43417355-evil-invaders-at-futurum-music-bar",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/3826596/huge_avatar",
-      "lat": 50.07554,
-      "lon": 14.4378,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-jarek-nohavica-2027-03-12",
@@ -4648,9 +2848,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-utolso-hullam-2027-03-12",
@@ -4673,134 +2873,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-cult-of-luna-2027-03-13",
-      "band": "Cult of Luna",
-      "title": "Cult of Luna @ Archa+",
-      "venue": "Archa+",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-13",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43410978-cult-of-luna-at-archa",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43410978-cult-of-luna-at-archa",
-      "url": "https://www.songkick.com/concerts/43410978-cult-of-luna-at-archa",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/217573/huge_avatar",
-      "lat": 50.08967,
-      "lon": 14.43409,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-palace-2027-03-13",
-      "band": "Palace",
-      "title": "Palace @ Roxy",
-      "venue": "Roxy",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-13",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43446349-palace-at-roxy",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43446349-palace-at-roxy",
-      "url": "https://www.songkick.com/concerts/43446349-palace-at-roxy",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/389566/huge_avatar",
-      "lat": 50.09068,
-      "lon": 14.42582,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-thulcandra-2027-03-13",
-      "band": "Thulcandra",
-      "title": "Thulcandra @ Futurum Music Bar",
-      "venue": "Futurum Music Bar",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-13",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43448935-thulcandra-at-futurum-music-bar",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43448935-thulcandra-at-futurum-music-bar",
-      "url": "https://www.songkick.com/concerts/43448935-thulcandra-at-futurum-music-bar",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/3631801/huge_avatar",
-      "lat": 50.07554,
-      "lon": 14.4378,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-lizzy-mcalpine-2027-03-14",
-      "band": "Lizzy McAlpine",
-      "title": "Lizzy McAlpine @ SaSaZu",
-      "venue": "SaSaZu",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-14",
-      "genre": "Rock",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43432688-lizzy-mcalpine-at-sasazu",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43432688-lizzy-mcalpine-at-sasazu",
-      "url": "https://www.songkick.com/concerts/43432688-lizzy-mcalpine-at-sasazu",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/10102261/huge_avatar",
-      "lat": 50.09844,
-      "lon": 14.44527,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-son-lux-2027-03-14",
-      "band": "Son Lux",
-      "title": "Son Lux @ Roxy",
-      "venue": "Roxy",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-14",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43224745-son-lux-at-roxy",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43224745-son-lux-at-roxy",
-      "url": "https://www.songkick.com/concerts/43224745-son-lux-at-roxy",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/928780/huge_avatar",
-      "lat": 50.09068,
-      "lon": 14.42582,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-lizzy-mcalpine-2027-03-15",
@@ -4823,9 +2898,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-thulcandra-2027-03-15",
@@ -4848,9 +2923,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-son-lux-2027-03-16",
@@ -4873,9 +2948,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-blues-pills-2027-03-17",
@@ -4898,9 +2973,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-bonobo-2027-03-17",
@@ -4923,9 +2998,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-son-lux-2027-03-18",
@@ -4948,9 +3023,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-voyage-35-2027-03-18",
@@ -4973,9 +3048,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-kaleo-2027-03-19",
@@ -4998,34 +3073,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-the-dead-daisies-2027-03-19",
-      "band": "The Dead Daisies",
-      "title": "The Dead Daisies @ Palác Akropolis",
-      "venue": "Palác Akropolis",
-      "city": "Praha",
-      "country": "CZ",
-      "date": "2027-03-19",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/42938839-dead-daisies-at-palac-akropolis",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/42938839-dead-daisies-at-palac-akropolis",
-      "url": "https://www.songkick.com/concerts/42938839-dead-daisies-at-palac-akropolis",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/6410229/huge_avatar",
-      "lat": 50.08226,
-      "lon": 14.44893,
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-voyage-35-2027-03-19",
@@ -5048,9 +3098,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-kaleo-2027-03-20",
@@ -5073,9 +3123,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-kamelot-2027-03-20",
@@ -5098,9 +3148,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-stella-cole-2027-03-21",
@@ -5123,9 +3173,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-morgan-jay-la-dolce-vita-tour-2027-03-22",
@@ -5148,9 +3198,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "live-nation-paris-jackson-2027-03-22",
@@ -5173,9 +3223,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "sono-centrum-vojtech-dyk-d-y-k-2027-03-23",
@@ -5198,9 +3248,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-de-staat-2027-03-24",
@@ -5223,9 +3273,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-kmfdm-2027-03-24",
@@ -5248,9 +3298,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-alcest-2027-03-25",
@@ -5273,9 +3323,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-de-staat-2027-03-25",
@@ -5298,9 +3348,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-blanco-white-2027-03-27",
@@ -5323,9 +3373,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-rush-2027-03-27",
@@ -5348,9 +3398,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-igorrr-secret-chiefs-3-fange-2027-03-28",
@@ -5373,9 +3423,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-soen-2027-03-29",
@@ -5398,9 +3448,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-the-australian-pink-floyd-show-2027-03-30",
@@ -5423,9 +3473,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-jelen-2027-03-31",
@@ -5448,9 +3498,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-vesna-morava-tour-2027-04-01",
@@ -5473,9 +3523,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-megadeth-2027-04-02",
@@ -5498,9 +3548,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": true,
       "isNew": false,
-      "addedAt": "",
-      "isMega": true
+      "addedAt": ""
     },
     {
       "id": "songkick-katatonia-2027-04-03",
@@ -5523,9 +3573,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-marillion-2027-04-03",
@@ -5548,9 +3598,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-anthrax-kerry-king-sacred-reich-2027-04-07",
@@ -5573,9 +3623,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-david-koller-nebudem-se-bat-tour-2027-2027-04-07",
@@ -5598,9 +3648,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-harlej-2027-04-09",
@@ -5623,9 +3673,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-the-pineapple-thief-2027-04-09",
@@ -5648,9 +3698,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-ateez-2027-04-10",
@@ -5673,9 +3723,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "sono-centrum-jitka-zelenkova-petr-spaleny-2-legendy-n-2027-04-10",
@@ -5698,9 +3748,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-mikolas-2027-04-10",
@@ -5723,9 +3773,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-smokie-2027-04-11",
@@ -5748,9 +3798,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-mastodon-2027-04-12",
@@ -5773,9 +3823,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-morcheeba-2027-04-12",
@@ -5798,9 +3848,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-rozalie-salto-amortale-tour-2027-2027-04-13",
@@ -5823,9 +3873,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-katatonia-2027-04-14",
@@ -5848,9 +3898,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-mnaga-a-zdorp-oslavy-40-let-2027-04-14",
@@ -5873,9 +3923,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-thirty-seconds-to-mars-2027-04-15",
@@ -5898,9 +3948,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-wednesday-campanella-2027-04-15",
@@ -5923,9 +3973,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "forum-karlin-2hollis-2027-04-17",
@@ -5948,9 +3998,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-michal-prokop-framus-five-2027-04-17",
@@ -5973,34 +4023,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
-    },
-    {
-      "id": "songkick-chase-atlantic-2027-04-18",
-      "band": "Chase Atlantic",
-      "title": "Chase Atlantic @ TAURON Arena",
-      "venue": "TAURON Arena",
-      "city": "Krakov",
-      "country": "PL",
-      "date": "2027-04-18",
-      "genre": "Hip hop",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43540557-chase-atlantic-at-tauron-arena",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43540557-chase-atlantic-at-tauron-arena",
-      "url": "https://www.songkick.com/concerts/43540557-chase-atlantic-at-tauron-arena",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/9047889/huge_avatar",
-      "lat": 50.06729,
-      "lon": 19.99179,
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-chase-atlantic-don-t-look-down-tour-2027-04-18",
@@ -6023,9 +4048,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "live-nation-ninajirachi-i-love-my-computer-and-it-lo-2027-04-19",
@@ -6048,9 +4073,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-eagle-eye-cherry-2027-04-21",
@@ -6073,9 +4098,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-ministry-die-krupps-2027-04-21",
@@ -6098,9 +4123,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-the-greatest-love-of-all-whitney-houston-2027-04-21",
@@ -6123,9 +4148,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-eagle-eye-cherry-2027-04-22",
@@ -6148,9 +4173,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-sonata-arctica-2027-04-22",
@@ -6173,9 +4198,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-zdenek-kluka-80-2027-04-22",
@@ -6198,9 +4223,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-ry-x-2027-04-24",
@@ -6223,9 +4248,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-ry-x-2027-04-25",
@@ -6248,9 +4273,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-dragonforce-2027-04-26",
@@ -6273,9 +4298,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-tarja-2027-04-26",
@@ -6298,9 +4323,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-tarja-frisson-live-2027-2027-04-28",
@@ -6323,9 +4348,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-nerez-lucia-2027-04-29",
@@ -6348,9 +4373,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-tarja-2027-04-29",
@@ -6373,9 +4398,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-oh-wonder-2027-05-04",
@@ -6398,9 +4423,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-sabaton-2027-05-04",
@@ -6423,9 +4448,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": true,
       "isNew": false,
-      "addedAt": "",
-      "isMega": true
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-purpendicular-ian-paice-2027-05-08",
@@ -6448,9 +4473,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-vesna-2027-05-11",
@@ -6473,9 +4498,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-eric-clapton-2027-05-12",
@@ -6498,9 +4523,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-jose-gonzalez-2027-05-22",
@@ -6523,9 +4548,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-russell-crowe-s-indoor-garden-party-2027-05-23",
@@ -6548,9 +4573,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-arxx-2027-05-25",
@@ -6573,9 +4598,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "live-nation-roger-waters-presents-legacy-2027-05-30",
@@ -6598,9 +4623,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-scorpions-2027-06-03",
@@ -6623,9 +4648,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-sting-2027-06-09",
@@ -6648,9 +4673,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-fall-out-boy-twilight-of-the-punks-2027-06-13",
@@ -6673,9 +4698,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "live-nation-jeff-dunham-inappropriate-contact-2027-06-28",
@@ -6698,9 +4723,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-hatebreed-2027-07-01",
@@ -6723,9 +4748,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-jirikovo-videni-2027-07-17",
@@ -6748,9 +4773,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-rod-stewart-2027-07-20",
@@ -6773,9 +4798,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-ellie-goulding-2027-07-21",
@@ -6798,9 +4823,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-santana-2027-07-22",
@@ -6823,9 +4848,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-santana-2027-07-24",
@@ -6848,9 +4873,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-slow-pulp-2027-08-05",
@@ -6873,9 +4898,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-hammerfall-2027-08-12",
@@ -6898,9 +4923,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-karnivool-2027-09-05",
@@ -6923,9 +4948,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "songkick-karnivool-2027-09-06",
@@ -6948,9 +4973,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-cannibal-corpse-deicide-kataklysm-2027-10-01",
@@ -6973,9 +4998,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-slayyyter-wor-t-man-in-the-world-tour-2027-10-02",
@@ -6998,9 +5023,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-archive-2027-10-07",
@@ -7023,9 +5048,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "sono-centrum-bratri-ebenove-2027-10-07",
@@ -7048,9 +5073,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "forum-karlin-meshuggah-2027-10-12",
@@ -7073,9 +5098,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-within-temptation-2027-10-21",
@@ -7098,9 +5123,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-kult-2027-11-06",
@@ -7123,9 +5148,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "live-nation-lubos-pospisil-5p-2027-11-09",
@@ -7148,9 +5173,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "songkick-powerwolf-2027-11-09",
@@ -7173,9 +5198,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "t-arena-olympic-65-let-posledni-halove-turne-2027-11-13",
@@ -7198,9 +5223,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "forum-karlin-purple-disco-machine-2027-11-13",
@@ -7223,9 +5248,9 @@
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "t-arena-mika-live-in-cartoon-motion-2027-11-17",
@@ -7248,9 +5273,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "sono-centrum-paradise-lost-2027-11-25",
@@ -7273,9 +5298,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     },
     {
       "id": "t-arena-meky-zbirka-75-2027-12-01",
@@ -7298,9 +5323,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": true,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13",
-      "isMega": false
+      "addedAt": "2026-12-13"
     },
     {
       "id": "fakker-solence-bez-data",
@@ -7323,9 +5348,9 @@
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
+      "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "isMega": false
+      "addedAt": ""
     }
   ]
 }
