@@ -1,5 +1,5 @@
 {
-  "updatedAt": "13.12.2026 08:32",
+  "updatedAt": "13.12.2026 08:55",
   "newCount": 0,
   "concerts": [
     {
@@ -25,7 +25,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-mor-ve-otesi-2026-12-13",
@@ -50,7 +51,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-mor-ve-otesi-2026-12-14",
@@ -75,7 +77,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-richard-muller-vanoce-2026-2026-12-14",
@@ -125,7 +128,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-gregory-porter-2026-12-15",
@@ -150,7 +154,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-jitka-cvancarova-vanocni-galavecer-2026-12-15",
@@ -200,7 +205,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "sono-centrum-dire-straits-show-dire-strats-2026-12-16",
@@ -250,7 +256,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-tyr-2026-12-16",
@@ -275,7 +282,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-dalibor-janda-2026-12-17",
@@ -325,7 +333,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-maryla-rodowicz-2026-12-17",
@@ -350,7 +359,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-avatar-2026-12-18",
@@ -375,7 +385,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-killerpilze-2026-12-18",
@@ -400,7 +411,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-maryla-rodowicz-2026-12-18",
@@ -425,7 +437,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-maustetytot-2026-12-18",
@@ -500,7 +513,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-ydka-grubasa-2026-12-19",
@@ -525,7 +539,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-accept-2026-12-20",
@@ -550,7 +565,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-b-fresh-christmas-show-2026-12-20",
@@ -625,7 +641,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-raf-camora-2026-12-21",
@@ -650,7 +667,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-vanocni-koncert-michala-prokopa-framus-f-2026-12-21",
@@ -700,7 +718,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-raf-camora-2026-12-22",
@@ -725,7 +744,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-darkened-nocturn-slaughtercult-2026-12-26",
@@ -750,7 +770,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-caliban-2026-12-28",
@@ -775,7 +796,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-the-69-eyes-2026-12-31",
@@ -800,7 +822,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-holly-humberstone-2027-01-07",
@@ -825,7 +848,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-orden-ogan-2027-01-07",
@@ -850,7 +874,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "t-arena-grand-opening-t-arena-poprve-2027-01-08",
@@ -925,7 +950,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-dan-barta-illustratosphere-lash-grey-2027-01-15",
@@ -975,7 +1001,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-unheilig-2027-01-15",
@@ -1000,7 +1027,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-gesso-2027-01-16",
@@ -1025,7 +1053,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "songkick-unheilig-2027-01-16",
@@ -1050,7 +1079,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-wwe-road-to-royal-rumble-supershow-2027-01-16",
@@ -1100,7 +1130,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "songkick-u-d-o-2027-01-17",
@@ -1125,7 +1156,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "t-arena-k-pop-fever-2027-01-22",
@@ -1175,7 +1207,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-jiri-krhut-to-nevymyslis-2027-01-25",
@@ -1225,7 +1258,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-comeback-kid-2027-01-26",
@@ -1250,7 +1284,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-jfb-punch-brothers-2027-01-26",
@@ -1300,7 +1335,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-manowar-2027-01-27",
@@ -1325,7 +1361,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-black-veil-brides-2027-01-30",
@@ -1350,7 +1387,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "t-arena-calin-viktor-sheen-arena-tour-2027-01-30",
@@ -1450,7 +1488,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-she-wants-revenge-2027-01-31",
@@ -1475,7 +1514,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-noah-gundersen-2027-02-01",
@@ -1500,7 +1540,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-imt-smile-2027-02-04",
@@ -1550,7 +1591,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-napalm-death-2027-02-05",
@@ -1575,7 +1617,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-night-lovell-2027-02-05",
@@ -1600,7 +1643,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-rhapsody-of-fire-2027-02-05",
@@ -1625,7 +1669,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-rhapsody-of-fire-2027-02-06",
@@ -1650,7 +1695,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-spite-2027-02-06",
@@ -1675,7 +1721,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-hollywood-undead-eu-uk-2027-2027-02-08",
@@ -1750,7 +1797,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-cage-the-elephant-2027-02-09",
@@ -1775,7 +1823,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-u-d-o-triple-anniversary-tour-europe-202-2027-02-09",
@@ -1825,7 +1874,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-quadeca-2027-02-10",
@@ -1850,7 +1900,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-wishbone-ash-2027-02-10",
@@ -1875,7 +1926,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-everlast-2027-02-11",
@@ -1900,7 +1952,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-john-summit-europe-ctrl-escape-arena-tou-2027-02-11",
@@ -1950,7 +2003,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-u-d-o-2027-02-14",
@@ -1975,7 +2029,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-signs-of-the-swarm-2027-02-15",
@@ -2000,7 +2055,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-julian-lage-quartet-2027-02-16",
@@ -2050,7 +2106,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-chase-and-status-live-2027-02-18",
@@ -2100,7 +2157,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-empyrium-2027-02-19",
@@ -2125,7 +2183,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-the-black-noodle-project-2027-02-19",
@@ -2150,7 +2209,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-the-wytches-2027-02-19",
@@ -2175,7 +2235,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-giant-rooks-2027-02-20",
@@ -2200,7 +2261,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "t-arena-michael-lives-forever-2027-02-20",
@@ -2275,7 +2337,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-the-unofficial-eras-tour-prague-s-versio-2027-02-21",
@@ -2325,7 +2388,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-turmion-katilot-2027-02-22",
@@ -2350,7 +2414,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-solstafir-2027-02-27",
@@ -2375,7 +2440,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-tata-bojs-2027-02-27",
@@ -2450,7 +2516,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-slip-not-2027-02-28",
@@ -2475,7 +2542,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-duo-jatekok-rammstein-on-the-beach-2027-2027-03-02",
@@ -2525,7 +2593,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-emeli-sande-2027-03-04",
@@ -2550,7 +2619,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-peaches-2027-03-05",
@@ -2575,7 +2645,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-suzi-quatro-2027-03-05",
@@ -2625,7 +2696,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-bonobo-2027-03-10",
@@ -2650,7 +2722,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-decapitated-2027-03-10",
@@ -2675,7 +2748,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-delta-goodrem-2027-03-10",
@@ -2700,7 +2774,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-decapitated-2027-03-11",
@@ -2725,7 +2800,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-jarek-nohavica-2027-03-11",
@@ -2775,7 +2851,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-palaye-royale-2027-2027-03-11",
@@ -2825,7 +2902,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-jarek-nohavica-2027-03-12",
@@ -2875,7 +2953,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-lizzy-mcalpine-2027-03-15",
@@ -2900,7 +2979,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-thulcandra-2027-03-15",
@@ -2925,7 +3005,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-son-lux-2027-03-16",
@@ -2950,7 +3031,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-blues-pills-2027-03-17",
@@ -2975,7 +3057,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-bonobo-2027-03-17",
@@ -3025,7 +3108,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-voyage-35-2027-03-18",
@@ -3050,7 +3134,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-kaleo-2027-03-19",
@@ -3075,7 +3160,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-voyage-35-2027-03-19",
@@ -3100,7 +3186,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-kaleo-2027-03-20",
@@ -3275,7 +3362,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-kmfdm-2027-03-24",
@@ -3300,7 +3388,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-alcest-2027-03-25",
@@ -3325,7 +3414,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-de-staat-2027-03-25",
@@ -3350,7 +3440,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-blanco-white-2027-03-27",
@@ -3375,7 +3466,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-rush-2027-03-27",
@@ -3400,7 +3492,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-igorrr-secret-chiefs-3-fange-2027-03-28",
@@ -3450,7 +3543,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "songkick-the-australian-pink-floyd-show-2027-03-30",
@@ -3475,7 +3569,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-jelen-2027-03-31",
@@ -3550,7 +3645,8 @@
       "isDomesticStar": false,
       "isMega": true,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-katatonia-2027-04-03",
@@ -3575,7 +3671,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-marillion-2027-04-03",
@@ -3600,7 +3697,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-anthrax-kerry-king-sacred-reich-2027-04-07",
@@ -3700,7 +3798,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-ateez-2027-04-10",
@@ -3725,7 +3824,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "sono-centrum-jitka-zelenkova-petr-spaleny-2-legendy-n-2027-04-10",
@@ -3800,7 +3900,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-mastodon-2027-04-12",
@@ -3850,7 +3951,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-rozalie-salto-amortale-tour-2027-2027-04-13",
@@ -3900,7 +4002,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-mnaga-a-zdorp-oslavy-40-let-2027-04-14",
@@ -3950,7 +4053,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-wednesday-campanella-2027-04-15",
@@ -4100,7 +4204,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-ministry-die-krupps-2027-04-21",
@@ -4175,7 +4280,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sonata-arctica-2027-04-22",
@@ -4200,7 +4306,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-zdenek-kluka-80-2027-04-22",
@@ -4250,7 +4357,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-ry-x-2027-04-25",
@@ -4275,7 +4383,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-dragonforce-2027-04-26",
@@ -4300,7 +4409,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-tarja-2027-04-26",
@@ -4325,7 +4435,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-tarja-frisson-live-2027-2027-04-28",
@@ -4400,7 +4511,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-oh-wonder-2027-05-04",
@@ -4425,7 +4537,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sabaton-2027-05-04",
@@ -4450,7 +4563,8 @@
       "isDomesticStar": false,
       "isMega": true,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-purpendicular-ian-paice-2027-05-08",
@@ -4550,7 +4664,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-russell-crowe-s-indoor-garden-party-2027-05-23",
@@ -4650,7 +4765,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sting-2027-06-09",
@@ -4675,7 +4791,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-fall-out-boy-twilight-of-the-punks-2027-06-13",
@@ -4750,7 +4867,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-jirikovo-videni-2027-07-17",
@@ -4775,7 +4893,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-rod-stewart-2027-07-20",
@@ -4800,7 +4919,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-ellie-goulding-2027-07-21",
@@ -4825,7 +4945,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-santana-2027-07-22",
@@ -4875,7 +4996,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-slow-pulp-2027-08-05",
@@ -4900,7 +5022,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-hammerfall-2027-08-12",
@@ -4925,7 +5048,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-karnivool-2027-09-05",
@@ -4950,7 +5074,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-karnivool-2027-09-06",
@@ -4975,7 +5100,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-cannibal-corpse-deicide-kataklysm-2027-10-01",
@@ -5050,7 +5176,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-bratri-ebenove-2027-10-07",
@@ -5150,7 +5277,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-lubos-pospisil-5p-2027-11-09",
@@ -5200,7 +5328,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "t-arena-olympic-65-let-posledni-halove-turne-2027-11-13",
