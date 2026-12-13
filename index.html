@@ -344,6 +344,17 @@
       color: #fff;
     }
 
+    .btn-dismiss-news {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.65);
+      color: #dcfce7;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
     .month-group {
       margin-bottom: 9px;
       border-bottom: 1px solid rgba(0, 240, 255, 0.14);
@@ -797,8 +808,9 @@
         navSettings: "Nápověda",
         navNews: "Novinky", navGuide: "Návod",
         megaAbroad: "🔥 Mega ze zahraničí",
+        dismissBtn: "Beru na vědomí",
         newsTitle: "Novinky",
-        newsNote: "Nové koncerty z posledních kontrol (červená tečka). Filtry nahoře platí i tady.",
+        newsNote: "Nové koncerty z posledních kontrol (červená tečka). Novinky tu zůstávají, dokud je tlačítkem Beru na vědomí neodklikneš; pak už se znovu neukazují. Filtry nahoře platí i tady.",
         noNews: "Zatím žádné nové koncerty. Čerstvé zdroje se kontrolují každé 2 hodiny přes den, novinky se objeví tady.",
         favBands: "Oblíbené kapely",
         favBandsNote: "Tvoje oblíbené kapely (★). Ukládají se jen v tomto prohlížeči. Zvolená země platí vždy, takže koncerty oblíbených kapel z jiných zemí se při jiné zemi nezobrazí. Kliknutím na kapelu otevřeš její internetové stránky, odebrat ji jde tlačítkem Odebrat.",
@@ -815,7 +827,7 @@
           <p><strong>Označení koncertů:</strong> 🔥 <em>mega koncert</em> = jen úplně největší hvězdy, zhruba první patnáctka v každém žánru (třeba Metallica, AC/DC, Taylor Swift, Eminem). V Koncertech je od každé mega kapely jen jeden termín: přednostně ve zvolené zemi, jinak nejbližší z okolní země. Pokud je tlačítko zapnuté, zobrazují se mega koncerty v okolních zemích, pokud stejný koncert není ve tvé zemi. Když tlačítko vypneš, cizí mega termíny se v Koncertech neukazují. V Novinkách se čerstvé mega koncerty ukazují ze všech zemí, aby ti neutekl předprodej. 🌍 <em>světová hvězda / velká hala</em> = koncert ve velké hale nad 5 000 lidí (třeba O2 arena, O2 universum, T ARENA v Brně, stadiony) nebo světová kapela ze seznamu, i když hraje v menším sále (třeba Mastodon v Sono Centru). Forum Karlín a Sono Centrum se mezi velké haly nepočítají. 🏠 <em>domácí hvězda</em> = české a slovenské top kapely a interpreti (např. Kabát, Ewa Farna, Monkey Business). ★ <em>oblíbená kapela</em> = kapela z tvého seznamu oblíbených. 🎪 <em>festival</em> = akce odehrávající se na festivalu; na kartě koncertu je označená odznakem 🎪 Festival.</p>
           <p><strong>Které koncerty hlídáme:</strong> známé kapely a větší sály. Mega, domácí a světové hvězdy, oblíbené kapely a koncerty ve velkých halách nad 5 000 lidí se ukazují vždy. Ve středních sálech (třeba Sono Centrum, Forum Karlín, Roxy, SaSaZu) se ukazují jen známé kapely. Malé klubové koncerty kapel, které skoro nikdo nezná, se schválně nezobrazují, aby seznam zůstal přehledný.</p>
           <p><strong>Oblíbené kapely:</strong> je jen jedna kategorie – Oblíbené kapely. Přidat kapelu můžeš vyhledáváním na záložce Kapely nebo hvězdičkou u koncertu. Kliknutím na kapelu v seznamu oblíbených otevřeš její internetové stránky (u známých kapel je odkaz na oficiální stránky předvyplněný; když ho aplikace nezná, zeptá se na něj). Odebrat ji jde samostatným tlačítkem <em>Odebrat</em> a aplikace se předem zeptá na potvrzení, takže se nic nesmaže omylem. Oblíbené kapely se ukládají jen v tomto prohlížeči. Zvolená země i město platí vždy, i pro oblíbené kapely a světové hvězdy – když přepneš na Slovensko, české koncerty zmizí. Výjimkou jsou 🔥 mega koncerty podle tlačítka Mega ze zahraničí, viz Označení koncertů.</p>
-          <p><strong>Odkud koncerty jsou:</strong> čerstvé zdroje (tiskové zprávy Ticketportalu, Live Nation včetně oznámení pro Německo a Rakousko, hudební magazíny Spark, Headliner, Musicserver, iREPORT a Fakker! a program O2 areny) se kontrolují každé 2 hodiny přes den (7:00–21:00), aby oznámení přišlo co nejdřív a šly koupit nejlepší místa i v předprodeji. Ranní kontrola v 7:00 projde navíc hluboko všechny zdroje (Songkick a programy Sono Centra, Fora Karlín a T ARENA v Brně), aby data zůstala kompletní. Novinky jsou řazené od nejčerstvěji přidaných. Tlačítko Vstupenky vede na prodejce (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick nebo program sálu). Obrázky se načítají vždy.</p>
+          <p><strong>Odkud koncerty jsou:</strong> čerstvé zdroje (tiskové zprávy Ticketportalu, Live Nation včetně oznámení pro Německo a Rakousko, hudební magazíny Spark, Headliner, Musicserver, iREPORT a Fakker! a program O2 areny) se kontrolují každé 2 hodiny přes den (7:00–21:00), aby oznámení přišlo co nejdřív a šly koupit nejlepší místa i v předprodeji. Ranní kontrola v 7:00 projde navíc hluboko všechny zdroje (Songkick a programy Sono Centra, Fora Karlín a T ARENA v Brně), aby data zůstala kompletní. Novinky jsou řazené od nejčerstvěji přidaných a zůstávají v záložce Novinky, dokud je tlačítkem Beru na vědomí neodklikneš. Po kliknutí už se znovu neukazují, ale koncert dál zůstává v záložce Koncerty. Tlačítko Vstupenky vede na prodejce (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick nebo program sálu). Obrázky se načítají vždy.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival nebo vylepšení pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
@@ -857,8 +869,9 @@
         navSettings: "Pomocník",
         navNews: "Novinky", navGuide: "Návod",
         megaAbroad: "🔥 Mega zo zahraničia",
+        dismissBtn: "Beriem na vedomie",
         newsTitle: "Novinky",
-        newsNote: "Nové koncerty z posledných kontrol (červená bodka). Filtre hore platia aj tu.",
+        newsNote: "Nové koncerty z posledných kontrol (červená bodka). Novinky tu zostávajú, kým ich tlačidlom Beriem na vedomie neodklikneš; potom sa už znovu neukazujú. Filtre hore platia aj tu.",
         noNews: "Zatiaľ žiadne nové koncerty. Čerstvé zdroje sa kontrolujú každé 2 hodiny cez deň.",
         favBands: "Obľúbené kapely",
         favBandsNote: "Tvoje obľúbené kapely (★). Ukladajú sa len v tomto prehliadači. Zvolená krajina platí vždy, takže koncerty obľúbených kapiel z iných krajín sa pri inej krajine nezobrazia. Kliknutím na kapelu otvoríš jej internetové stránky, odobrať ju ide tlačidlom Odobrať.",
@@ -875,7 +888,7 @@
           <p><strong>Označenie koncertov:</strong> 🔥 <em>mega koncert</em> = len úplne najväčšie hviezdy, zhruba prvá pätnástka v každom žánri (napríklad Metallica, AC/DC, Taylor Swift, Eminem). V Koncertoch je od každej mega kapely len jeden termín: prednostne vo zvolenej krajine, inak najbližší z okolitej krajiny. Ak je tlačidlo zapnuté, zobrazujú sa mega koncerty v okolitých krajinách, ak rovnaký koncert nie je v tvojej krajine. Keď tlačidlo vypneš, cudzie mega termíny sa v Koncertoch neukazujú. V Novinkách sa čerstvé mega koncerty ukazujú zo všetkých krajín, aby ti neušiel predpredaj. 🌍 <em>svetová hviezda / veľká hala</em> = koncert vo veľkej hale nad 5 000 ľudí (napríklad O2 arena, O2 universum, T ARENA v Brne, štadióny) alebo svetová kapela zo zoznamu, aj keď hrá v menšej sále (napríklad Mastodon v Sono Centre). Forum Karlín a Sono Centrum sa medzi veľké haly nepočítajú. 🏠 <em>domáca hviezda</em> = české a slovenské top kapely a interpreti (napr. Kabát, Ewa Farna, Monkey Business). ★ <em>obľúbená kapela</em> = kapela z tvojho zoznamu obľúbených. 🎪 <em>festival</em> = akcia odohrávajúca sa na festivale; na karte koncertu je označená odznakom 🎪 Festival.</p>
           <p><strong>Ktoré koncerty sledujeme:</strong> známe kapely a väčšie sály. Mega, domáce a svetové hviezdy, obľúbené kapely a koncerty vo veľkých halách nad 5 000 ľudí sa ukazujú vždy. V stredných sálach (napríklad Sono Centrum, Forum Karlín, Roxy, SaSaZu) sa ukazujú len známe kapely. Malé klubové koncerty kapiel, ktoré skoro nikto nepozná, sa schválne nezobrazujú, aby zoznam zostal prehľadný.</p>
           <p><strong>Obľúbené kapely:</strong> je len jedna kategória – Obľúbené kapely. Pridať kapelu môžeš vyhľadávaním na záložke Kapely alebo hviezdičkou pri koncerte. Kliknutím na kapelu v zozname obľúbených otvoríš jej internetové stránky (pri známych kapelách je odkaz na oficiálne stránky predvyplnený; keď ho aplikácia nepozná, opýta sa naň). Odobrať ju ide samostatným tlačidlom <em>Odobrať</em> a aplikácia sa vopred opýta na potvrdenie, takže sa nič nezmaže omylom. Obľúbené kapely sa ukladajú len v tomto prehliadači. Zvolená krajina aj mesto platia vždy, aj pre obľúbené kapely a svetové hviezdy – keď prepneš na Slovensko, české koncerty zmiznú. Výnimkou sú 🔥 mega koncerty podľa tlačidla Mega zo zahraničia, pozri Označenie koncertov.</p>
-          <p><strong>Odkiaľ koncerty sú:</strong> čerstvé zdroje (tlačové správy Ticketportalu, Live Nation vrátane oznámení pre Nemecko a Rakúsko, hudobné magazíny a program O2 arény) sa kontrolujú každé 2 hodiny cez deň (7:00–21:00), ranná kontrola o 7:00 prejde navyše hlboko všetky zdroje (Songkick a programy sál), aby dáta zostali kompletné. Novinky sú zoradené od najčerstvejšie pridaných. Tlačidlo Vstupenky vedie na predajcu. Obrázky sa načítajú vždy.</p>
+          <p><strong>Odkiaľ koncerty sú:</strong> čerstvé zdroje (tlačové správy Ticketportalu, Live Nation vrátane oznámení pre Nemecko a Rakúsko, hudobné magazíny a program O2 arény) sa kontrolujú každé 2 hodiny cez deň (7:00–21:00), ranná kontrola o 7:00 prejde navyše hlboko všetky zdroje (Songkick a programy sál), aby dáta zostali kompletné. Novinky sú zoradené od najčerstvejšie pridaných a zostávajú v záložke Novinky, kým ich tlačidlom Beriem na vedomie neodklikneš. Po kliknutí sa už znovu neukazujú, ale koncert ďalej zostáva v záložke Koncerty. Tlačidlo Vstupenky vedie na predajcu. Obrázky sa načítajú vždy.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival alebo vylepšenie pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
@@ -917,8 +930,9 @@
         navSettings: "Help",
         navNews: "News", navGuide: "Guide",
         megaAbroad: "🔥 Mega from abroad",
+        dismissBtn: "Got it",
         newsTitle: "News",
-        newsNote: "New concerts from recent checks (red dot). The filters above apply here too.",
+        newsNote: "New concerts from recent checks (red dot). News stays here until you acknowledge it with the Got it button; then it will not show again. The filters above apply here too.",
         noNews: "No new concerts yet. Fresh sources are checked every 2 hours during the day.",
         favBands: "Favourite bands",
         favBandsNote: "Your favourite bands (★), stored only in this browser. The selected country always applies, so favourite-band concerts from other countries are not shown under a different country. Click a band to open its website; use the Remove button to remove it.",
@@ -935,7 +949,7 @@
           <p><strong>Concert badges:</strong> 🔥 <em>mega concert</em> = only the very biggest stars, roughly the top fifteen in each genre (such as Metallica, AC/DC, Taylor Swift, Eminem). On the Concerts tab there is only one date per mega band: preferably in the selected country, otherwise the nearest date from a neighbouring country. If the button is switched on, mega concerts in neighbouring countries are shown if the same concert is not in your country. If you switch the button off, foreign mega dates are not shown on the Concerts tab. In News, fresh mega concerts are shown from all countries so you do not miss a presale. 🌍 <em>world star / big hall</em> = a concert in a big hall over 5,000 people (such as O2 arena, O2 universum, T ARENA in Brno, stadiums) or a world band from the list, even in a smaller venue (such as Mastodon at Sono Centrum). Forum Karlín and Sono Centrum do not count as big halls. 🏠 <em>domestic star</em> = top Czech and Slovak bands and artists (e.g. Kabát, Ewa Farna, Monkey Business). ★ <em>favourite band</em> = a band from your favourites list. 🎪 <em>festival</em> = an event taking place at a festival; it is marked with a 🎪 Festival badge on the concert card.</p>
           <p><strong>Which concerts we watch:</strong> known bands and bigger venues. Mega, domestic and world stars, favourite bands and concerts in big halls over 5,000 people are always shown. In medium venues (such as Sono Centrum, Forum Karlín, Roxy, SaSaZu) only known bands are shown. Small club concerts by bands hardly anyone knows are deliberately not shown, so the list stays manageable.</p>
           <p><strong>Favourite bands:</strong> there is just one category – Favourite bands. Add a band by searching on the Bands tab or with the star by a concert. Clicking a band in the favourites list opens its website (for known bands the official website link is pre-filled; if the app does not know it, it asks for it). Removing a band is a separate <em>Remove</em> button and the app asks for confirmation first, so nothing is deleted by accident. Favourites are stored only in this browser. The selected country and city always apply, including favourite bands and world stars – switch to Slovakia and Czech concerts disappear. The exception is 🔥 mega concerts according to the Mega from abroad button, see Concert badges.</p>
-          <p><strong>Where concerts come from:</strong> fresh sources (Ticketportal press releases, Live Nation including announcements for Germany and Austria, music magazines and the O2 arena programme) are checked every 2 hours during the day (7:00–21:00) so announcements arrive as early as possible, including for presales. The morning check at 7:00 also goes deep through all sources (Songkick and venue programmes) so the data stays complete. News is sorted by most recently added. The Tickets button leads to the seller. Images always load.</p>
+          <p><strong>Where concerts come from:</strong> fresh sources (Ticketportal press releases, Live Nation including announcements for Germany and Austria, music magazines and the O2 arena programme) are checked every 2 hours during the day (7:00–21:00) so announcements arrive as early as possible, including for presales. The morning check at 7:00 also goes deep through all sources (Songkick and venue programmes) so the data stays complete. News is sorted by most recently added and stays on the News tab until you acknowledge it with the Got it button. Once acknowledged it will not show again, but the concert remains on the Concerts tab. The Tickets button leads to the seller. Images always load.</p>
           <p><strong>Contact:</strong> send a tip for a band, festival or improvement to <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
@@ -977,8 +991,9 @@
         navSettings: "Hilfe",
         navNews: "Neuigkeiten", navGuide: "Anleitung",
         megaAbroad: "🔥 Mega aus dem Ausland",
+        dismissBtn: "Verstanden",
         newsTitle: "Neuigkeiten",
-        newsNote: "Neue Konzerte aus den letzten Prüfungen (roter Punkt).",
+        newsNote: "Neue Konzerte aus den letzten Prüfungen (roter Punkt). Neuigkeiten bleiben hier, bis du sie mit der Schaltfläche Verstanden bestätigst; danach werden sie nicht wieder gezeigt.",
         noNews: "Noch keine neuen Konzerte. Frische Quellen werden tagsüber alle 2 Stunden geprüft.",
         favBands: "Lieblingsbands",
         favBandsNote: "Deine Lieblingsbands (★), nur in diesem Browser gespeichert. Klicke auf eine Band, um ihre Website zu öffnen; zum Entfernen gibt es die Schaltfläche Entfernen.",
@@ -995,7 +1010,7 @@
           <p><strong>Markierungen:</strong> 🔥 <em>Mega-Konzert</em> = nur die allergrößten Stars, ungefähr die ersten fünfzehn in jedem Genre (zum Beispiel Metallica, AC/DC, Taylor Swift, Eminem). Im Tab Konzerte gibt es von jeder Mega-Band nur einen Termin: vorzugsweise im gewählten Land, sonst den nächsten Termin aus einem Nachbarland. Wenn die Schaltfläche eingeschaltet ist, werden Mega-Konzerte in den Nachbarländern gezeigt, wenn dasselbe Konzert nicht in deinem Land stattfindet. Wenn du die Schaltfläche ausschaltest, werden ausländische Mega-Termine im Tab Konzerte nicht gezeigt. In den Neuigkeiten werden frische Mega-Konzerte aus allen Ländern gezeigt, damit du keinen Vorverkauf verpasst. 🌍 <em>Weltstar / große Halle</em> = Konzert in einer großen Halle über 5.000 Menschen (zum Beispiel O2 arena, O2 universum, T ARENA in Brünn, Stadien) oder eine Weltband von der Liste, auch in einem kleineren Saal (zum Beispiel Mastodon im Sono Centrum). Forum Karlín und Sono Centrum zählen nicht als große Hallen. 🏠 <em>heimischer Star</em> = tschechische und slowakische Top-Bands und Künstler (z. B. Kabát, Ewa Farna, Monkey Business). ★ <em>Lieblingsband</em> = Band aus deiner Favoritenliste. 🎪 <em>Festival</em> = Veranstaltung auf einem Festival; sie ist auf der Konzertkarte mit dem Abzeichen 🎪 Festival markiert.</p>
           <p><strong>Welche Konzerte wir beobachten:</strong> bekannte Bands und größere Säle. Mega-, heimische und Weltstars, Lieblingsbands und Konzerte in großen Hallen über 5.000 Menschen werden immer gezeigt. In mittleren Sälen (zum Beispiel Sono Centrum, Forum Karlín, Roxy, SaSaZu) werden nur bekannte Bands gezeigt. Kleine Clubkonzerte von Bands, die fast niemand kennt, werden absichtlich nicht gezeigt, damit die Liste übersichtlich bleibt.</p>
           <p><strong>Lieblingsbands:</strong> Es gibt nur eine Kategorie – Lieblingsbands. Eine Band fügst du über die Suche im Tab Bands oder mit dem Stern beim Konzert hinzu. Ein Klick auf eine Band in der Favoritenliste öffnet ihre Website (bei bekannten Bands ist der Link zur offiziellen Website vorausgefüllt; kennt die App ihn nicht, fragt sie danach). Entfernen geht über die eigene Schaltfläche <em>Entfernen</em>, und die App fragt vorher um Bestätigung, damit nichts versehentlich gelöscht wird. Favoriten werden nur in diesem Browser gespeichert. Das gewählte Land und die gewählte Stadt gelten immer, auch für Lieblingsbands und Weltstars – wechselst du in die Slowakei, verschwinden tschechische Konzerte. Die Ausnahme sind 🔥 Mega-Konzerte nach der Schaltfläche Mega aus dem Ausland, siehe Markierungen.</p>
-          <p><strong>Woher die Konzerte kommen:</strong> Frische Quellen (Pressemitteilungen von Ticketportal, Live Nation inkl. Ankündigungen für Deutschland und Österreich, Musikmagazine und das Programm der O2 Arena) werden tagsüber alle 2 Stunden (7:00–21:00) geprüft, damit Ankündigungen möglichst früh ankommen, auch für den Vorverkauf. Die morgendliche Prüfung um 7:00 geht zusätzlich tief durch alle Quellen (Songkick und Saalprogramme), damit die Daten vollständig bleiben. Neuigkeiten sind nach zuletzt hinzugefügt sortiert. Die Schaltfläche Tickets führt zum Verkäufer. Bilder werden immer geladen.</p>
+          <p><strong>Woher die Konzerte kommen:</strong> Frische Quellen (Pressemitteilungen von Ticketportal, Live Nation inkl. Ankündigungen für Deutschland und Österreich, Musikmagazine und das Programm der O2 Arena) werden tagsüber alle 2 Stunden (7:00–21:00) geprüft, damit Ankündigungen möglichst früh ankommen, auch für den Vorverkauf. Die morgendliche Prüfung um 7:00 geht zusätzlich tief durch alle Quellen (Songkick und Saalprogramme), damit die Daten vollständig bleiben. Neuigkeiten sind nach zuletzt hinzugefügt sortiert und bleiben im Tab Neuigkeiten, bis du sie mit der Schaltfläche Verstanden bestätigst. Danach werden sie nicht wieder gezeigt, das Konzert bleibt aber im Tab Konzerte. Die Schaltfläche Tickets führt zum Verkäufer. Bilder werden immer geladen.</p>
           <p><strong>Kontakt:</strong> Einen Tipp für eine Band, ein Festival oder eine Verbesserung schick an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
@@ -1037,8 +1052,9 @@
         navSettings: "Pomoc",
         navNews: "Nowości", navGuide: "Instrukcja",
         megaAbroad: "🔥 Mega z zagranicy",
+        dismissBtn: "Rozumiem",
         newsTitle: "Nowości",
-        newsNote: "Nowe koncerty z ostatnich sprawdzeń (czerwona kropka).",
+        newsNote: "Nowe koncerty z ostatnich sprawdzeń (czerwona kropka). Nowości zostają tutaj, dopóki nie potwierdzisz ich przyciskiem Rozumiem; potem nie pokażą się ponownie.",
         noNews: "Brak nowych koncertów. Świeże źródła są sprawdzane co 2 godziny w ciągu dnia.",
         favBands: "Ulubione zespoły",
         favBandsNote: "Twoje ulubione zespoły (★), zapisane tylko w tej przeglądarce. Kliknij zespół, aby otworzyć jego stronę internetową; do usunięcia służy przycisk Usuń.",
@@ -1055,7 +1071,7 @@
           <p><strong>Oznaczenia koncertów:</strong> 🔥 <em>mega koncert</em> = tylko największe gwiazdy, mniej więcej pierwsza piętnastka w każdym gatunku (na przykład Metallica, AC/DC, Taylor Swift, Eminem). W zakładce Koncerty jest tylko jeden termin każdego mega zespołu: najlepiej w wybranym kraju, w przeciwnym razie najbliższy termin z sąsiedniego kraju. Jeśli przycisk jest włączony, mega koncerty w sąsiednich krajach pokazują się, jeśli tego samego koncertu nie ma w twoim kraju. Gdy wyłączysz przycisk, zagraniczne terminy mega nie pokazują się w zakładce Koncerty. W Nowościach świeże mega koncerty pokazują się ze wszystkich krajów, żeby nie uciekła ci przedsprzedaż. 🌍 <em>gwiazda światowa / duża hala</em> = koncert w dużej hali ponad 5 000 osób (na przykład O2 arena, O2 universum, T ARENA w Brnie, stadiony) albo światowy zespół z listy, nawet w mniejszej sali (na przykład Mastodon w Sono Centrum). Forum Karlín i Sono Centrum nie liczą się jako duże hale. 🏠 <em>gwiazda krajowa</em> = czeskie i słowackie top zespoły i artyści (np. Kabát, Ewa Farna, Monkey Business). ★ <em>ulubiony zespół</em> = zespół z twojej listy ulubionych. 🎪 <em>festiwal</em> = wydarzenie odbywające się na festiwalu; na karcie koncertu jest oznaczone odznaką 🎪 Festiwal.</p>
           <p><strong>Jakie koncerty obserwujemy:</strong> znane zespoły i większe sale. Mega, krajowe i światowe gwiazdy, ulubione zespoły i koncerty w dużych halach ponad 5 000 osób pokazują się zawsze. W średnich salach (na przykład Sono Centrum, Forum Karlín, Roxy, SaSaZu) pokazują się tylko znane zespoły. Małe klubowe koncerty zespołów, których prawie nikt nie zna, celowo nie są pokazywane, aby lista pozostała przejrzysta.</p>
           <p><strong>Ulubione zespoły:</strong> jest tylko jedna kategoria – Ulubione zespoły. Zespół dodasz wyszukiwarką w zakładce Zespoły albo gwiazdką przy koncercie. Kliknięcie zespołu na liście ulubionych otwiera jego stronę internetową (dla znanych zespołów link do oficjalnej strony jest wstępnie wypełniony; gdy aplikacja go nie zna, zapyta o niego). Usuwanie odbywa się osobnym przyciskiem <em>Usuń</em>, a aplikacja najpierw pyta o potwierdzenie, więc nic nie zniknie przez pomyłkę. Ulubione zapisują się tylko w tej przeglądarce. Wybrany kraj i miasto obowiązują zawsze, także dla ulubionych zespołów i światowych gwiazd – po przełączeniu na Słowację czeskie koncerty znikną. Wyjątkiem są 🔥 mega koncerty według przycisku Mega z zagranicy, zobacz Oznaczenia koncertów.</p>
-          <p><strong>Skąd są koncerty:</strong> świeże źródła (komunikaty Ticketportalu, Live Nation wraz z ogłoszeniami dla Niemiec i Austrii, magazyny muzyczne i program O2 areny) są sprawdzane co 2 godziny w ciągu dnia (7:00–21:00), aby ogłoszenia docierały jak najwcześniej, także na przedsprzedaż. Poranne sprawdzanie o 7:00 przechodzi dodatkowo głęboko wszystkie źródła (Songkick i programy sal), aby dane pozostały kompletne. Nowości są sortowane od ostatnio dodanych. Przycisk Bilety prowadzi do sprzedawcy. Obrazy ładują się zawsze.</p>
+          <p><strong>Skąd są koncerty:</strong> świeże źródła (komunikaty Ticketportalu, Live Nation wraz z ogłoszeniami dla Niemiec i Austrii, magazyny muzyczne i program O2 areny) są sprawdzane co 2 godziny w ciągu dnia (7:00–21:00), aby ogłoszenia docierały jak najwcześniej, także na przedsprzedaż. Poranne sprawdzanie o 7:00 przechodzi dodatkowo głęboko wszystkie źródła (Songkick i programy sal), aby dane pozostały kompletne. Nowości są sortowane od ostatnio dodanych i zostają w zakładce Nowości, dopóki nie potwierdzisz ich przyciskiem Rozumiem. Po potwierdzeniu nie pokażą się ponownie, ale koncert nadal zostaje w zakładce Koncerty. Przycisk Bilety prowadzi do sprzedawcy. Obrazy ładują się zawsze.</p>
           <p><strong>Kontakt:</strong> pomysł na zespół, festiwal lub ulepszenie wyślij na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
@@ -1075,7 +1091,8 @@
       bandFilter: "",
       ownBands: [],
       bandUrls: {},
-      removedFixedBands: []
+      removedFixedBands: [],
+      dismissedNews: []
     };
     let currentTab = "events";
 
@@ -1376,6 +1393,10 @@
         state.bandUrls = {};
       if (!Array.isArray(state.removedFixedBands))
         state.removedFixedBands = [];
+      if (!Array.isArray(state.dismissedNews))
+        state.dismissedNews = [];
+      state.dismissedNews = [...new Set(state.dismissedNews
+        .filter(x => typeof x === "string" && x))];
       document.getElementById("langSelect").value = state.lang;
       document.getElementById("countrySelect").value = state.country;
       applyLanguageTexts();
@@ -1625,11 +1646,49 @@
         `${c.band || ""} ${c.title || ""} ${c.venue || ""}`);
     }
 
+    // Stabilní identita koncertu pro odbavení novinky:
+    // kapela + datum + město + země, bez diakritiky a bez
+    // přípony turné za dvojtečkou. Schválně NE id záznamu,
+    // aby se odbavená novinka nevrátila, když ji příště
+    // přinese jiný zdroj s jiným id.
+    function normalizeNewsPart(value) {
+      return String(value || "")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/\s+/g, " ").trim();
+    }
+
+    function concertNewsKey(c) {
+      const band = normalizeNewsPart(String(c.band || "").split(":")[0]);
+      const date = String(c.date || "").slice(0, 10);
+      const city = normalizeNewsPart(normalizeCityName(c.city));
+      const country = String(c.country || "").toUpperCase();
+      return [band, date, city, country].join("|");
+    }
+
+    function isDismissedNews(c) {
+      return Array.isArray(state.dismissedNews) &&
+        state.dismissedNews.includes(concertNewsKey(c));
+    }
+
+    function dismissNews(c) {
+      const key = concertNewsKey(c);
+      if (!Array.isArray(state.dismissedNews)) state.dismissedNews = [];
+      if (!state.dismissedNews.includes(key))
+        state.dismissedNews.push(key);
+      saveState();
+      renderAll();
+    }
+
     function isRecent(c) {
+      if (isDismissedNews(c)) return false;
       if (c.isNew) return true;
       if (!c.addedAt) return false;
       const added = new Date(c.addedAt + "T00:00:00");
       return !isNaN(added) && (Date.now() - added.getTime()) < 14 * 86400000;
+    }
+
+    function isNewUndismissed(c) {
+      return !!c.isNew && !isDismissedNews(c);
     }
 
 
@@ -1802,7 +1861,7 @@
       return badges.length ? `<div>${badges.join("")}</div>` : "";
     }
 
-    function renderConcertList(el, list, t, emptyText) {
+    function renderConcertList(el, list, t, emptyText, isNewsList = false) {
       el.innerHTML = "";
       if (!list.length) {
         el.innerHTML = `<div class="panel"><div class="meta">${escapeHtml(emptyText)}</div></div>`;
@@ -1817,7 +1876,7 @@
           : "";
         const starPrefix = (c.tier === "star" || c.isBigStar)
           ? `<span class="star-red">★</span>` : "";
-        const redDot = c.isNew
+        const redDot = isNewUndismissed(c)
           ? `<span class="dot-badge" title="${t.newBadge}"></span>` : "";
         const placeLabel = c.festival ? `${c.festival} (${cityLabel(c.city)})`
           : `${c.venue}, ${cityLabel(c.city)}`;
@@ -1826,19 +1885,23 @@
           <div class="concert-body">
             <div class="concert-top">
               <div class="band-name ${(c.tier === "star" || c.isBigStar) ? "big-star" : ""}">${starPrefix}${escapeHtml(c.band)}${redDot}</div>
-              ${c.isNew ? `<span class="badge-new">${t.newBadge}</span>` : ""}
+              ${isNewUndismissed(c) ? `<span class="badge-new">${t.newBadge}</span>` : ""}
             </div>
             ${tierBadgesHtml(c, t)}
             <div class="meta">${escapeHtml(formatDate(c.date))} · ${escapeHtml(placeLabel)} (${escapeHtml(c.country || "CZ")}) · ${escapeHtml(c.genre || t.genreUnknown)} · ${escapeHtml(c.seller || "")}${(c.presaleStart || c.saleStart) && (c.presaleStart || c.saleStart) >= new Date().toISOString().slice(0,10) ? ` · 🎟️ ${escapeHtml(t.presaleFrom || "")} ${escapeHtml(formatDate(c.presaleStart || c.saleStart))}` : ""}</div>
             <div class="card-actions">
               <a class="btn-ticket" href="${escapeHtml(withUtm(c.url || "#"))}" target="_blank" rel="noopener">${t.tickets}</a>
               <button class="btn-star ${fav ? "fav" : ""}">${fav ? t.favOn : t.favOff}</button>
+              ${isNewsList ? `<button class="btn-dismiss-news">${escapeHtml(t.dismissBtn || "Beru na vědomí")}</button>` : ""}
             </div>
           </div>
         `;
         card.querySelector(".btn-ticket").addEventListener("click", () => onTicketClick(c.band, c.seller || ""));
         card.querySelector(".btn-star").addEventListener("click", () =>
           toggleFavouriteBand(c.band));
+        if (isNewsList)
+          card.querySelector(".btn-dismiss-news").addEventListener("click", () =>
+            dismissNews(c));
         el.appendChild(card);
       });
     }
@@ -1870,7 +1933,7 @@
         const entry = byBand.get(key) ||
           { band: c.band, count: 0, anyNew: false, star: false };
         entry.count += 1;
-        entry.anyNew = entry.anyNew || !!c.isNew;
+        entry.anyNew = entry.anyNew || isNewUndismissed(c);
         entry.star = entry.star || c.tier === "star" || !!c.isBigStar;
         byBand.set(key, entry);
       });
@@ -1905,7 +1968,7 @@
 
     function renderAll() {
       const t = I18N[state.lang] || I18N.cs;
-      const newCount = concerts.filter(c => c.isNew).length;
+      const newCount = concerts.filter(isRecent).length;
       const btnNew = document.getElementById("btnOnlyNew");
       btnNew.textContent = t.newFmt(newCount);
       btnNew.classList.toggle("active", currentTab === "news");
@@ -1938,7 +2001,7 @@
         (b.isMega === a.isMega ? 0 : b.isMega ? 1 : -1) ||
         String(a.date || "9999").localeCompare(String(b.date || "9999")));
       renderConcertList(document.getElementById("newsList"),
-        newsSorted, t, t.noNews);
+        newsSorted, t, t.noNews, true);
       renderBands(t);
 
       const calEl = document.getElementById("monthlyCalendar");
@@ -1953,7 +2016,7 @@
         const div = document.createElement("div");
         div.className = "month-group";
         div.innerHTML = `<div class="month-label">${ym}</div>` +
-          groups[ym].map(item => `<div class="month-item">• ${escapeHtml(formatDate(item.date))} – ${escapeHtml(item.band)} (${escapeHtml(cityLabel(item.city))})${item.isNew ? '<span class="dot-badge"></span>' : ""}</div>`).join("");
+          groups[ym].map(item => `<div class="month-item">• ${escapeHtml(formatDate(item.date))} – ${escapeHtml(item.band)} (${escapeHtml(cityLabel(item.city))})${isNewUndismissed(item) ? '<span class="dot-badge"></span>' : ""}</div>`).join("");
         calEl.appendChild(div);
       });
     }
