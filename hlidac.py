@@ -192,6 +192,36 @@ DOMACI_HVEZDY = [
     "rybicky 48", "vypsaná fixa", "vypsana fixa", "ine kafe",
     "gladiator", "hex", "team",
 ]
+# (a3) Mega hvězdy: jen úplně největší jména, zhruba první
+#      patnáctka v každém žánru. Jejich koncerty se v aplikaci
+#      ukazují ze VŠECH zemí, i když je zakliknutá jiná země
+#      (odznak „🔥 Mega koncert“), aby Jeanovi žádný mega
+#      koncert neutekl. Běžné světové kapely (Mastodon apod.)
+#      tuhle výjimku nemají. Seznam je rozšiřitelný: stačí
+#      připsat jméno malými písmeny.
+MEGA_HVEZDY = [
+    # rock (~15)
+    "ac/dc", "the rolling stones", "rolling stones",
+    "guns n' roses", "aerosmith", "bon jovi", "foo fighters",
+    "red hot chili peppers", "green day", "muse", "u2",
+    "bruce springsteen", "paul mccartney", "elton john",
+    "queen", "depeche mode",
+    # metal (~15)
+    "metallica", "iron maiden", "rammstein", "slipknot",
+    "black sabbath", "ozzy osbourne", "judas priest", "megadeth",
+    "pantera", "korn", "system of a down", "ghost", "sabaton",
+    "nightwish", "avenged sevenfold", "five finger death punch",
+    # pop (~15)
+    "taylor swift", "ed sheeran", "coldplay", "beyoncé", "beyonce",
+    "adele", "bruno mars", "dua lipa", "billie eilish",
+    "harry styles", "lady gaga", "madonna", "pink",
+    "imagine dragons", "maroon 5", "robbie williams",
+    # rap / hip hop (~15)
+    "eminem", "jay-z", "kendrick lamar", "drake", "kanye west",
+    "snoop dogg", "50 cent", "travis scott", "post malone",
+    "nicki minaj", "cardi b", "lil wayne", "wu-tang clan",
+    "cypress hill", "macklemore",
+]
 # (b) Pevný seznam oblíbených kapel (stejný jako výchozí v index.html).
 # (c) Vlastní kapely uživatele žijí jen v prohlížeči (localStorage),
 #     hlídač je nezná – úroveň "moje" přidává až aplikace.
@@ -261,7 +291,53 @@ MESTA_EN_CZ = {
     "łódź": "Lodž", "gdansk": "Gdaňsk", "gdańsk": "Gdaňsk",
     "szczecin": "Štětín", "linz": "Linec", "graz": "Štýrský Hradec",
     "salzburg": "Salcburk", "st. pölten": "Sankt Pölten",
+    "lódz": "Lodž", "gliwice": "Gliwice", "frankfurt": "Frankfurt",
+    "innsbruck": "Innsbruck", "bregenz": "Bregenz",
+    "klagenfurt": "Klagenfurt", "baden": "Baden",
+    "brünn": "Brno", "prag": "Praha", "pressburg": "Bratislava",
 }
+
+# Kanonické názvy měst, jak mají být v datech (český tvar).
+# Kromě měst se souřadnicemi i menší místa, kde se koncerty
+# opravdu konají – jinak by se do filtru města nedostala.
+ZNAMA_MESTA = set(SOURADNICE_MEST) | {
+    "Prostějov", "Velké Meziříčí", "Sudoměřice", "Slavkov u Brna",
+    "České Budějovice", "Ústí nad Labem", "Karlovy Vary",
+    "Gliwice", "Baden",
+}
+_MESTA_PODLE_MALEHO = {m.lower(): m for m in ZNAMA_MESTA}
+
+# Balast, který zdroje (hlavně Live Nation) lepí za název města
+# v textu detailu akce: „Prague Doors: 7:00 PM Show: 8:00 PM“,
+# „Kraków Tickets Line-Up Disabled access“ apod. Všechno od
+# prvního takového slova dál do pole city nepatří.
+_BALAST_ZA_MESTEM = re.compile(
+    r"\s*[-–—|/]?\s*\b(?:doors|show|tickets?|line-?up|disabled\s+access|"
+    r"support|starts?|beginn|einlass|vstupenky|začátek)\b.*$",
+    re.IGNORECASE)
+
+
+def normalizuj_mesto(city):
+    """Čistý kanonický název města z libovolného zdroje.
+
+    Odřízne balast za městem (Doors/Show/Tickets/…), časy a
+    sjednotí cizí varianty (Prague -> Praha, Kraków -> Krakov,
+    Lódz -> Lodž). Neznámé, ale čisté město nechá být."""
+    mesto = re.sub(r"\s+", " ", (city or "")).strip(" ,;-–—|/")
+    if not mesto:
+        return ""
+    mesto = _BALAST_ZA_MESTEM.sub("", mesto).strip(" ,;-–—|/")
+    # „Praha, Česká republika“ / „Prague, Czech Republic“
+    mesto = mesto.split(",")[0].strip()
+    # Samotný čas na konci: „Brno 19:00“, „Brno 7:30 PM“
+    mesto = re.sub(r"\s+\d{1,2}[:.]\d{2}\s*(?:AM|PM)?$", "",
+                   mesto, flags=re.IGNORECASE).strip(" ,;-–—|/")
+    klic = mesto.lower()
+    if klic in MESTA_EN_CZ:
+        return MESTA_EN_CZ[klic]
+    if klic in _MESTA_PODLE_MALEHO:
+        return _MESTA_PODLE_MALEHO[klic]
+    return mesto
 
 KNOWN_VENUES = [
     ("t-arena", "T ARENA", "Brno", "CZ", "https://www.t-arena.cz/cs/program/hudba"),
@@ -576,6 +652,25 @@ def je_domaci_hvezda(band: str) -> bool:
         for jmeno in DOMACI_HVEZDY)
 
 
+def je_mega(band: str) -> bool:
+    """Mega hvězda ze seznamu MEGA_HVEZDY (první patnáctka
+    v žánru). Tribute/revival/relived označení nedostanou.
+    Jméno se hledá jako celé slovo / fráze, aby krátká jména
+    (Muse, Pink, Ghost, Korn) nechytala cizí názvy."""
+    b = (band or "").lower()
+    if any(m in b for m in ("tribute", "revival", "relived",
+                            "duo jatekok")):
+        return False
+    # „Pink“ jen jako celé jméno (P!NK), jinak by chytalo
+    # např. The Australian Pink Floyd Show.
+    if b.strip() in ("pink", "p!nk"):
+        return True
+    pismeno = r"[a-záčďéěíňóřšťúůýž0-9]"
+    return any(
+        re.search(rf"(?<!{pismeno}){re.escape(jmeno)}(?!{pismeno})", b)
+        for jmeno in MEGA_HVEZDY if jmeno != "pink")
+
+
 def dopln_pole(akce: dict) -> dict:
     """Festival, úroveň kapely a souřadnice pro každou akci."""
     akce["isFestival"] = je_festival(
@@ -583,6 +678,8 @@ def dopln_pole(akce: dict) -> dict:
     akce["tier"] = urci_uroven(akce.get("band", ""), akce.get("venue", ""))
     akce["isBigStar"] = akce["tier"] == "star"
     akce["isDomesticStar"] = je_domaci_hvezda(akce.get("band", ""))
+    akce["isMega"] = je_mega(akce.get("band", ""))
+    akce["city"] = normalizuj_mesto(akce.get("city", ""))
     if not akce.get("lat") or not akce.get("lon"):
         lat, lon = SOURADNICE_MEST.get(akce.get("city", ""), (None, None))
         akce["lat"], akce["lon"] = lat, lon
@@ -646,7 +743,7 @@ def zaznam(band, title, venue, city, country, datum, genre,
         "band": band,
         "title": title,
         "venue": venue,
-        "city": city,
+        "city": normalizuj_mesto(city),
         "country": country,
         "date": datum,
         "genre": genre,
@@ -1073,6 +1170,10 @@ def main():
     # přednost má ten s odkazem na prodejce a obrázkem.
     unikatni = {}
     for akce in nalezene:
+        # I zachované staré záznamy (pojistka proti výpadku) můžou
+        # mít město s balastem z dřívějšího běhu – vyčisti před
+        # deduplikací, ať se „Prague Doors: …“ a „Praha“ slijí.
+        akce["city"] = normalizuj_mesto(akce.get("city", ""))
         if akce["date"] and akce["date"] < TODAY.isoformat():
             continue  # jen budoucí
         jadro = re.split(r"\s*\*\s*|\s+feat\.?\s+|\s+ft\.?\s+",
