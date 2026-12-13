@@ -1,6 +1,6 @@
 {
-  "updatedAt": "13.12.2026 09:31",
-  "newCount": 26,
+  "updatedAt": "13.12.2026 09:56",
+  "newCount": 0,
   "concerts": [
     {
       "id": "o2-arena-bryan-adams-2026-12-13",
@@ -13,9 +13,9 @@
       "genre": "Rock",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/bryan-adams-roll-with-the-punches/",
-      "seller": "O2 arena",
-      "ticketUrl": "https://www.o2arena.cz/events/bryan-adams-roll-with-the-punches/",
-      "url": "https://www.o2arena.cz/events/bryan-adams-roll-with-the-punches/",
+      "seller": "Ticketportal.cz",
+      "ticketUrl": "https://www.ticketportal.cz/event/BRYAN-ADAMS",
+      "url": "https://www.ticketportal.cz/event/BRYAN-ADAMS",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1080x1080-bryanadams.jpg-16ce5901decc.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -84,7 +84,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-raf-camora-2026-12-14",
@@ -367,23 +368,23 @@
       "addedAt": ""
     },
     {
-      "id": "ticketmaster-dalibor-janda-2026-12-17",
+      "id": "goout-dalibor-janda-2026-12-17",
       "band": "Dalibor Janda",
-      "title": "Dalibor Janda – Jubilejní 5000. koncert | Forum Karlín",
+      "title": "Dalibor Janda – Jubilejní 5000. koncert",
       "venue": "Forum Karlín",
       "city": "Praha",
       "country": "CZ",
       "date": "2026-12-17",
       "genre": "Pop",
-      "sourceName": "Ticketmaster",
-      "articleUrl": "https://www.ticketmaster.cz/event/dalibor-janda--jubilejni-5000-koncert-%7C-forum-karlin-vstupenky/1712012693",
-      "seller": "Ticketmaster",
-      "ticketUrl": "https://www.ticketmaster.cz/event/dalibor-janda--jubilejni-5000-koncert-%7C-forum-karlin-vstupenky/1712012693",
-      "url": "https://www.ticketmaster.cz/event/dalibor-janda--jubilejni-5000-koncert-%7C-forum-karlin-vstupenky/1712012693",
-      "poster": "https://media.ticketmaster.eu/czechrepublic/3e58e7a65c8261073988e03f161ab16f.jpg",
-      "lat": 50.09143,
-      "lon": 14.45481,
-      "announcedAt": "",
+      "sourceName": "GoOut",
+      "articleUrl": "https://goout.net/cs/dalibor-janda-jubilejni-5000-koncert/szwhbhy/",
+      "seller": "GoOut",
+      "ticketUrl": "https://goout.net/cs/dalibor-janda-jubilejni-5000-koncert/szwhbhy/",
+      "url": "https://goout.net/cs/dalibor-janda-jubilejni-5000-koncert/szwhbhy/",
+      "poster": "https://goout.net/i/053/531970-383.jpg",
+      "lat": 50.0755,
+      "lon": 14.4378,
+      "announcedAt": "2026-02-27",
       "presaleStart": "",
       "saleStart": "",
       "isFestival": false,
@@ -672,7 +673,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sido-2026-12-19",
@@ -700,7 +702,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-tsa-dream-team-piekarczyk-machel-maciwod-2026-12-19",
@@ -728,7 +731,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-ydka-grubasa-2026-12-19",
@@ -784,7 +788,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sido-2026-12-20",
@@ -812,7 +817,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-ben-cristovao-2026-12-21",
@@ -896,7 +902,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sido-2026-12-21",
@@ -924,7 +931,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-raf-camora-2026-12-22",
@@ -952,7 +960,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sido-2026-12-22",
@@ -980,7 +989,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-drupi-2026-12-27",
@@ -993,9 +1003,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/drupi/",
-      "seller": "O2 arena",
-      "ticketUrl": "https://www.o2arena.cz/events/drupi/",
-      "url": "https://www.o2arena.cz/events/drupi/",
+      "seller": "Ticketportal.cz",
+      "ticketUrl": "https://www.ticketportal.cz/event/DRUPI-129860",
+      "url": "https://www.ticketportal.cz/event/DRUPI-129860",
       "poster": "https://cdn.static-assets.cz/20261116-195541/drupi-o2-1080x1080-1.jpg-3522264507e5.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -1036,7 +1046,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-mega-silvestrovske-pecky-2026-12-31",
@@ -1092,7 +1103,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "t-arena-grand-opening-t-arena-poprve-2027-01-08",
@@ -1176,7 +1188,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-manfred-mann-s-earth-band-2027-01-14",
@@ -1204,7 +1217,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-calin-viktor-sheen-2027-01-15",
@@ -1316,7 +1330,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-manowar-2027-01-16",
@@ -1372,7 +1387,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-die-fantastischen-vier-2027-01-17",
@@ -1400,7 +1416,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "goout-michal-prokop-framus-five-live-80-2027-01-17",
@@ -1456,7 +1473,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "songkick-die-fantastischen-vier-2027-01-18",
@@ -1484,7 +1502,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-michal-prokop-framus-five-2027-01-20",
@@ -1540,7 +1559,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-manowar-2027-01-21",
@@ -1609,9 +1629,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/nothing-but-thieves-the-stray-dogs-world-tour/",
-      "seller": "O2 arena",
-      "ticketUrl": "https://www.o2universum.cz/events/nothing-but-thieves-the-stray-dogs-world-tour/",
-      "url": "https://www.o2universum.cz/events/nothing-but-thieves-the-stray-dogs-world-tour/",
+      "seller": "Ticketportal.cz",
+      "ticketUrl": "https://www.ticketportal.cz/event/Nothing-But-Thieves-The-Stray-Dogs-World-Tour",
+      "url": "https://www.ticketportal.cz/event/Nothing-But-Thieves-The-Stray-Dogs-World-Tour",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/05/ticketmaster-1080x1080-nbt-support.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -1652,7 +1672,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-concert-of-loboda-2027-01-23",
@@ -1665,9 +1686,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/concert-of-loboda/",
-      "seller": "O2 arena",
-      "ticketUrl": "https://www.o2universum.cz/events/concert-of-loboda/",
-      "url": "https://www.o2universum.cz/events/concert-of-loboda/",
+      "seller": "Ticketportal.cz",
+      "ticketUrl": "https://www.ticketportal.cz/event/Concert-of-LOBODA",
+      "url": "https://www.ticketportal.cz/event/Concert-of-LOBODA",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1080h1080-230127-praha-loboda-venue.jpg-c892915da862.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -1708,7 +1729,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-amorphis-2027-01-25",
@@ -1792,7 +1814,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-imminence-live-with-string-quartet-2027-01-26",
@@ -1960,7 +1983,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-five-finger-death-punch-20th-anniversary-2027-01-29",
@@ -1987,8 +2011,9 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
-      "addedAt": "2026-12-13"
+      "isNew": false,
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "songkick-hollywood-undead-2027-01-29",
@@ -2016,7 +2041,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-nothing-but-thieves-2027-01-29",
@@ -2044,7 +2070,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-alphaville-2027-01-30",
@@ -2156,7 +2183,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-nouvelle-vague-a-date-with-depeche-mode--2027-01-30",
@@ -2184,7 +2212,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-tublatanka-alphaville-argema-2027-01-30",
@@ -2352,7 +2381,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-rhapsody-of-fire-2027-01-31",
@@ -2380,7 +2410,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-five-finger-death-punch-2027-02-02",
@@ -2408,7 +2439,8 @@
       "isDomesticStar": false,
       "isMega": true,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-lamb-of-god-2027-02-02",
@@ -2436,7 +2468,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-napalm-death-2027-02-02",
@@ -2464,7 +2497,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-delain-2027-02-04",
@@ -2492,7 +2526,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-imt-smile-2027-02-04",
@@ -2576,7 +2611,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-hollywood-undead-2027-02-05",
@@ -2716,7 +2752,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-die-fantastischen-vier-2027-02-06",
@@ -2800,7 +2837,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-rhapsody-of-fire-2027-02-06",
@@ -2856,7 +2894,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-bury-tomorrow-2027-02-07",
@@ -2884,7 +2923,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-die-fantastischen-vier-2027-02-07",
@@ -2940,7 +2980,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-deep-purple-2027-02-08",
@@ -2968,7 +3009,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-delain-2027-02-08",
@@ -2996,7 +3038,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-editors-2027-02-08",
@@ -3080,7 +3123,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-one-vision-of-queen-2027-02-09",
@@ -3108,7 +3152,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-u-d-o-triple-anniversary-tour-europe-202-2027-02-09",
@@ -3248,7 +3293,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-editors-2027-02-11",
@@ -3276,7 +3322,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-john-summit-europe-ctrl-escape-arena-tou-2027-02-11",
@@ -3360,7 +3407,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-u-d-o-2027-02-13",
@@ -3500,7 +3548,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-bullet-for-my-valentine-very-special-gue-2027-02-16",
@@ -3556,7 +3605,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-five-finger-death-punch-2027-02-16",
@@ -3584,7 +3634,8 @@
       "isDomesticStar": false,
       "isMega": true,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-lamb-of-god-2027-02-16",
@@ -3612,7 +3663,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-whitechapel-2027-02-16",
@@ -3779,7 +3831,7 @@
       "isBigStar": false,
       "isDomesticStar": true,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -3920,7 +3972,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sleeping-with-sirens-2027-02-22",
@@ -3948,7 +4001,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-one-vision-of-queen-2027-02-23",
@@ -4004,7 +4058,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-electric-callboy-2027-02-24",
@@ -4060,7 +4115,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-james-blunt-2027-02-26",
@@ -4088,7 +4144,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-queen-relived-philharmonic-2027-02-26",
@@ -4228,7 +4285,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-madeline-juno-2027-03-01",
@@ -4256,7 +4314,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-bi-2-2027-03-02",
@@ -4312,7 +4371,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-james-blunt-2027-03-05",
@@ -4395,7 +4455,7 @@
       "isBigStar": false,
       "isDomesticStar": true,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -4452,7 +4512,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-bonobo-2027-03-10",
@@ -4480,7 +4541,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-decapitated-2027-03-10",
@@ -4508,7 +4570,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-lacuna-coil-2027-03-10",
@@ -4592,7 +4655,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-palaye-royale-2027-2027-03-11",
@@ -4648,7 +4712,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-jarek-nohavica-2027-03-12",
@@ -4760,7 +4825,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-lizzy-mcalpine-2027-03-15",
@@ -4788,7 +4854,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-the-warning-2027-03-15",
@@ -4956,7 +5023,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-tata-bojs-2027-03-18",
@@ -5012,7 +5080,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-ca-hanova-bulhar-2027-03-19",
@@ -5068,7 +5137,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-olympic-az-to-stouni-zabali-2027-03-19",
@@ -5124,7 +5194,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-kaleo-2027-03-20",
@@ -5208,7 +5279,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-teddy-swims-2027-03-20",
@@ -5264,7 +5336,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-vypsana-fixa-ideal-tour-2027-2027-03-20",
@@ -5291,7 +5364,7 @@
       "isBigStar": false,
       "isDomesticStar": true,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -5347,7 +5420,7 @@
       "isBigStar": false,
       "isDomesticStar": true,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -5376,7 +5449,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-stein27-2027-03-26",
@@ -5603,23 +5677,23 @@
       "addedAt": ""
     },
     {
-      "id": "ticketmaster-katatonia-bonnie-trash-2027-04-03",
-      "band": "KATATONIA, BONNIE TRASH",
-      "title": "KATATONIA, BONNIE TRASH",
-      "venue": "Fléda Club",
+      "id": "goout-katatonia-2027-04-03",
+      "band": "Katatonia",
+      "title": "Katatonia + Fallujah + Bonnie Trash",
+      "venue": "Fléda",
       "city": "Brno",
       "country": "CZ",
       "date": "2027-04-03",
-      "genre": "",
-      "sourceName": "Ticketmaster",
-      "articleUrl": "https://www.ticketmaster.cz/event/katatonia-bonnie-trash-vstupenky/1610077767",
-      "seller": "Ticketmaster",
-      "ticketUrl": "https://www.ticketmaster.cz/event/katatonia-bonnie-trash-vstupenky/1610077767",
-      "url": "https://www.ticketmaster.cz/event/katatonia-bonnie-trash-vstupenky/1610077767",
-      "poster": "https://media.ticketmaster.eu/czechrepublic/b6ff7b0600d625705ce65d88e663fa69.jpg",
-      "lat": 49.21001,
-      "lon": 16.60339,
-      "announcedAt": "",
+      "genre": "Metal",
+      "sourceName": "GoOut",
+      "articleUrl": "https://goout.net/cs/katatonia+fallujah+bonnie-trash/szwkepy/",
+      "seller": "GoOut",
+      "ticketUrl": "https://goout.net/cs/katatonia+fallujah+bonnie-trash/szwkepy/",
+      "url": "https://goout.net/cs/katatonia+fallujah+bonnie-trash/szwkepy/",
+      "poster": "https://goout.net/i/099/999194-383.jpg",
+      "lat": 49.1951,
+      "lon": 16.6068,
+      "announcedAt": "2026-11-06",
       "presaleStart": "",
       "saleStart": "",
       "isFestival": false,
@@ -5768,7 +5842,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-anthrax-kerry-king-sacred-reich-2027-04-07",
@@ -5852,7 +5927,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-mnaga-a-zdorp-2027-04-07",
@@ -5908,7 +5984,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-alkehol-2027-04-09",
@@ -5935,7 +6012,7 @@
       "isBigStar": false,
       "isDomesticStar": true,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -6076,7 +6153,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-morcheeba-2027-04-13",
@@ -6104,7 +6182,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-rozalie-salto-amortale-tour-2027-2027-04-13",
@@ -6188,7 +6267,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-mnaga-a-zdorp-oslavy-40-let-2027-04-14",
@@ -6272,7 +6352,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-lea-2027-04-16",
@@ -6300,7 +6381,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-passenger-2027-04-16",
@@ -6328,7 +6410,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-2hollis-2027-04-17",
@@ -6440,7 +6523,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-imany-2027-04-18",
@@ -6468,7 +6552,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-chase-atlantic-2027-04-20",
@@ -6552,7 +6637,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-ministry-die-krupps-2027-04-21",
@@ -6608,7 +6694,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-ministry-2027-04-22",
@@ -6636,7 +6723,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-sonata-arctica-rage-2027-04-22",
@@ -6664,26 +6752,27 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
-      "id": "ticketmaster-anna-k-2027-04-23",
+      "id": "goout-anna-k-2027-04-23",
       "band": "Anna K.",
       "title": "Anna K.",
       "venue": "O2 universum",
       "city": "Praha",
       "country": "CZ",
       "date": "2027-04-23",
-      "genre": "",
-      "sourceName": "Ticketmaster",
-      "articleUrl": "https://www.ticketmaster.cz/event/anna-k-vstupenky/908229667",
-      "seller": "Ticketmaster",
-      "ticketUrl": "https://www.ticketmaster.cz/event/anna-k-vstupenky/908229667",
-      "url": "https://www.ticketmaster.cz/event/anna-k-vstupenky/908229667",
-      "poster": "https://media.ticketmaster.eu/czechrepublic/3cd99f851d9833910f8317ee6acc8faa.png",
-      "lat": 50.10341,
-      "lon": 14.49352,
-      "announcedAt": "",
+      "genre": "Rock",
+      "sourceName": "GoOut",
+      "articleUrl": "https://goout.net/cs/anna-k/szlpvey/",
+      "seller": "GoOut",
+      "ticketUrl": "https://goout.net/cs/anna-k/szlpvey/",
+      "url": "https://goout.net/cs/anna-k/szlpvey/",
+      "poster": "https://goout.net/i/137/1375962-383.jpg",
+      "lat": 50.0755,
+      "lon": 14.4378,
+      "announcedAt": "2025-12-23",
       "presaleStart": "",
       "saleStart": "",
       "isFestival": false,
@@ -6748,7 +6837,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-tarja-turunen-2027-04-24",
@@ -6776,7 +6866,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-dragonforce-support-visions-of-atlantis--2027-04-25",
@@ -6804,7 +6895,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-tarja-turunen-2027-04-25",
@@ -6832,7 +6924,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-dragonforce-2027-04-26",
@@ -6888,7 +6981,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-tarja-frisson-live-2027-2027-04-28",
@@ -6907,34 +7001,6 @@
       "poster": "https://www.sono.cz/wp-content/uploads/2026/10/orig_202642395139_TARJA___Frisson_Live_2027.jpg",
       "lat": 49.1951,
       "lon": 16.6068,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": ""
-    },
-    {
-      "id": "songkick-tarja-2027-04-29",
-      "band": "Tarja",
-      "title": "Tarja @ Majestic Music Club",
-      "venue": "Majestic Music Club",
-      "city": "Bratislava",
-      "country": "SK",
-      "date": "2027-04-29",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43449752-tarja-at-majestic-music-club",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43449752-tarja-at-majestic-music-club",
-      "url": "https://www.songkick.com/concerts/43449752-tarja-at-majestic-music-club",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/92661/huge_avatar",
-      "lat": 48.15686,
-      "lon": 17.11358,
       "announcedAt": "",
       "presaleStart": "",
       "saleStart": "",
@@ -6972,7 +7038,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-sabaton-2027-05-02",
@@ -6991,34 +7058,6 @@
       "poster": "https://cdn.static-assets.cz/20261116-195541/o2a-sabaton27-1080x1080px.jpg-a1c43d74f216.webp",
       "lat": 50.0755,
       "lon": 14.4378,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": true,
-      "isNew": false,
-      "addedAt": ""
-    },
-    {
-      "id": "songkick-sabaton-2027-05-04",
-      "band": "Sabaton",
-      "title": "Sabaton @ Tipos Aréna",
-      "venue": "Tipos Aréna",
-      "city": "Bratislava",
-      "country": "SK",
-      "date": "2027-05-04",
-      "genre": "Metal",
-      "sourceName": "Songkick",
-      "articleUrl": "https://www.songkick.com/concerts/43255490-sabaton-at-tipos-arena",
-      "seller": "Songkick",
-      "ticketUrl": "https://www.songkick.com/concerts/43255490-sabaton-at-tipos-arena",
-      "url": "https://www.songkick.com/concerts/43255490-sabaton-at-tipos-arena",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/233066/huge_avatar",
-      "lat": 48.16007,
-      "lon": 17.13589,
       "announcedAt": "",
       "presaleStart": "",
       "saleStart": "",
@@ -7111,7 +7150,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -7336,7 +7375,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-morad-2027-05-18",
@@ -7559,7 +7599,7 @@
       "isBigStar": false,
       "isDomesticStar": true,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -7616,7 +7656,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-rod-stewart-2027-06-01",
@@ -7672,7 +7713,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-mnaga-a-zdorp-2027-06-03",
@@ -7699,7 +7741,7 @@
       "isBigStar": false,
       "isDomesticStar": true,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -7755,7 +7797,7 @@
       "isBigStar": false,
       "isDomesticStar": true,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -7784,7 +7826,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-bad-religion-2027-06-07",
@@ -7812,7 +7855,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-sting-3-0-tour-2027-06-07",
@@ -7840,7 +7884,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-bon-jovi-2027-06-08",
@@ -7867,7 +7912,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -7952,7 +7997,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-prago-union-2027-06-10",
@@ -7979,7 +8025,7 @@
       "isBigStar": false,
       "isDomesticStar": true,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -8008,7 +8054,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-bon-jovi-2027-06-11",
@@ -8035,7 +8082,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -8091,7 +8138,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -8148,7 +8195,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-tom-jones-2027-06-14",
@@ -8176,7 +8224,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-kansas-2027-06-15",
@@ -8204,7 +8253,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-bon-jovi-2027-06-16",
@@ -8231,7 +8281,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -8260,7 +8310,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-bon-jovi-2027-06-18",
@@ -8287,7 +8338,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -8540,7 +8591,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-kpop-all-stars-2027-06-26",
@@ -8652,7 +8704,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-u2-2027-06-30",
@@ -8679,7 +8732,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -8708,7 +8761,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-u2-2027-07-01",
@@ -8735,7 +8789,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -8791,8 +8845,9 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
-      "addedAt": "2026-12-13"
+      "isNew": false,
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "live-nation-backstreet-boys-2027-07-09",
@@ -8876,7 +8931,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-bruno-mars-2027-07-21",
@@ -8903,8 +8959,9 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
-      "addedAt": "2026-12-13"
+      "isNew": false,
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "songkick-janelle-monae-2027-07-21",
@@ -8932,7 +8989,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-bruno-mars-2027-07-23",
@@ -8959,8 +9017,9 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
-      "addedAt": "2026-12-13"
+      "isNew": false,
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "songkick-janelle-monae-2027-07-23",
@@ -8988,7 +9047,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-santana-2027-07-24",
@@ -9016,7 +9076,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-rod-stewart-2027-07-25",
@@ -9071,7 +9132,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -9099,7 +9160,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -9212,7 +9273,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-hammerfall-2027-08-12",
@@ -9268,7 +9330,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-tokio-hotel-2027-08-19",
@@ -9296,7 +9359,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-ronan-keating-2027-09-18",
@@ -9352,7 +9416,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-epica-2027-09-26",
@@ -9380,7 +9445,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketportal-ben-cristovao-2027-09-30",
@@ -9604,7 +9670,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-archive-2027-10-07",
@@ -9660,7 +9727,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-kult-2027-10-09",
@@ -9688,7 +9756,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-meshuggah-the-forty-year-anomaly-w-perip-2027-10-10",
@@ -9716,7 +9785,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-slayyyter-wor-t-man-in-the-world-tour-2027-10-10",
@@ -9743,7 +9813,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -9884,7 +9954,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-within-temptation-2027-10-21",
@@ -9999,23 +10070,23 @@
       "addedAt": ""
     },
     {
-      "id": "ticketmaster-turbo-a-kern-2027-10-27",
-      "band": "TURBO a KERN",
-      "title": "TURBO a KERN",
-      "venue": "Sono Centrum",
+      "id": "goout-turbo-2027-10-27",
+      "band": "Turbo",
+      "title": "Turbo + Kern",
+      "venue": "Sono Music Club",
       "city": "Brno",
       "country": "CZ",
       "date": "2027-10-27",
-      "genre": "",
-      "sourceName": "Ticketmaster",
-      "articleUrl": "https://www.ticketmaster.cz/event/turbo-a-kern-vstupenky/1928438455",
-      "seller": "Ticketmaster",
-      "ticketUrl": "https://www.ticketmaster.cz/event/turbo-a-kern-vstupenky/1928438455",
-      "url": "https://www.ticketmaster.cz/event/turbo-a-kern-vstupenky/1928438455",
-      "poster": "https://media.ticketmaster.eu/czechrepublic/fad908b771eea7862066349354565fa1.jpg",
-      "lat": 49.20959,
-      "lon": 16.58875,
-      "announcedAt": "",
+      "genre": "Metal",
+      "sourceName": "GoOut",
+      "articleUrl": "https://goout.net/cs/turbo+kern/szmevmy/",
+      "seller": "GoOut",
+      "ticketUrl": "https://goout.net/cs/turbo+kern/szmevmy/",
+      "url": "https://goout.net/cs/turbo+kern/szmevmy/",
+      "poster": "https://goout.net/i/139/1393964-383.jpg",
+      "lat": 49.1951,
+      "lon": 16.6068,
+      "announcedAt": "2026-09-18",
       "presaleStart": "",
       "saleStart": "",
       "isFestival": false,
@@ -10052,7 +10123,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-andreas-gabalier-2027-11-06",
@@ -10080,7 +10152,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-kult-2027-11-06",
@@ -10164,7 +10237,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-powerwolf-2027-11-12",
@@ -10220,7 +10294,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "t-arena-olympic-65-let-posledni-halove-turne-2027-11-13",
@@ -10304,7 +10379,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "t-arena-mika-live-in-cartoon-motion-2027-11-17",
@@ -10360,7 +10436,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-souly-2027-11-21",
@@ -10388,7 +10465,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-paradise-lost-2027-11-25",
@@ -10640,7 +10718,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-public-image-ltd-actual-intelligence-tou-2027-12-05",
@@ -10723,7 +10802,7 @@
       "isBigStar": false,
       "isDomesticStar": true,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
@@ -10808,7 +10887,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-sobel-2027-12-19",
@@ -10836,7 +10916,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-nimo-home-sweet-home-arena-tour-2027-12-31",
@@ -10864,7 +10945,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-tereza-maskova-2028-01-22",
@@ -10976,7 +11058,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-thomas-anders-from-modern-talking-2028-02-26",
@@ -11032,7 +11115,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-krystof-35-let-spolecne-2028-06-02",
@@ -11059,7 +11143,7 @@
       "isBigStar": true,
       "isDomesticStar": true,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-13"
     },
     {
