@@ -372,6 +372,25 @@
       margin-bottom: 10px;
     }
 
+
+    .ntfy-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+
+    .ntfy-btn {
+      display: inline-block;
+      padding: 9px 14px;
+      border: 1.5px solid var(--neon-cyan);
+      border-radius: 10px;
+      background: rgba(0, 240, 255, 0.14);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
     .copy-box {
       background: rgba(3, 12, 26, 0.9);
       border: 1px dashed var(--neon-cyan);
@@ -441,6 +460,7 @@
     .tier-badge.fav { border-color: var(--neon-cyan); color: #cffafe; }
     .tier-badge.own { border-color: #f472b6; color: #fbcfe8; }
     .tier-badge.festival { border-color: #facc15; color: #fef08a; }
+    .tier-badge.domestic { border-color: #4ade80; color: #bbf7d0; }
 
     .section-note {
       font-size: 0.8rem;
@@ -464,6 +484,12 @@
       text-align: left; padding: 0;
     }
     .band-count { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+    .btn-remove-band {
+      background: none; border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fecaca; border-radius: 999px; padding: 3px 10px;
+      font-size: 0.75rem; font-weight: 700; cursor: pointer;
+      white-space: nowrap;
+    }
 
     .nav-btn { padding: 6px 9px; }
     .dot-badge {
@@ -519,17 +545,11 @@
 
         <select id="citySelect" onchange="saveAndRender()"></select>
       </div>
-      <div class="controls-row" style="margin-bottom: 8px;">
-        <input id="ownCityInput" type="text" placeholder="Moje město" />
-        <button id="btnOwnCity" class="btn-check" onclick="setOwnCity()">Nastavit</button>
-      </div>
       <div class="chips" style="margin-bottom: 0;">
-        <button id="btnRadius" class="chip" onclick="toggleRadius()">Okolí do 20 km</button>
         <button id="btnOnlyFestivals" class="chip" onclick="toggleOnlyFestivals()">🎪 Jen festivaly</button>
         <button id="btnOnlyFavsMain" class="chip" onclick="toggleOnlyFavs()">Hledat pouze oblíbené</button>
         <button id="btnBandFilter" class="chip hidden" onclick="clearBandFilter()"></button>
       </div>
-      <div class="section-note hidden" id="radiusNote" style="margin: 8px 0 0;"></div>
     </div>
 
     <!-- 1. ZÁLOŽKA: NOVINKY -->
@@ -554,19 +574,13 @@
     <!-- 3. ZÁLOŽKA: KAPELY -->
     <section id="tab-bands" class="hidden">
       <div class="panel">
-        <div class="panel-title centered" id="labelMyBands">Moje kapely</div>
-        <div class="section-note" id="myBandsNote"></div>
+        <div class="panel-title centered" id="labelFavBands">Oblíbené kapely</div>
+        <div class="section-note" id="favBandsNote"></div>
         <div class="controls-row" style="margin-bottom: 10px;">
           <input id="newBandInput" type="text" placeholder="Např. Monkey Business nebo Judas Priest" />
           <button id="btnAddBand" class="btn-check" onclick="addBand()">Přidat</button>
         </div>
-        <div class="chips" id="bandsList"></div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title centered" id="labelFixedBands">Oblíbené kapely</div>
-        <div class="section-note" id="fixedBandsNote"></div>
-        <div class="chips" id="fixedBandsList"></div>
+        <div id="bandsList"></div>
       </div>
 
       <div class="panel">
@@ -636,37 +650,12 @@
 
     const GENRES = ["Rock", "Metal", "Pop", "Rap", "Hip hop"];
 
-    // Pevný seznam oblíbených kapel (úroveň ★). Vlastní kapely
-    // uživatele (♥) jsou v localStorage, světové hvězdy / velké
-    // haly (🌍) označuje hlidac.py polem tier="star".
+    // Jedna kategorie Oblíbené kapely (★): pevný základ níže
+    // plus kapely přidané uživatelem v localStorage. Světové
+    // hvězdy / velké haly (🌍) a domácí hvězdy (🏠) označuje
+    // hlidac.py.
     const FIXED_BANDS = ["Monkey Business", "Judas Priest", "Kabát"];
 
-    // Přibližné středy měst pro filtr okolí do ~20 km (stejná
-    // tabulka jako v hlidac.py).
-    const CITY_COORDS = {
-      "Praha": [50.0755, 14.4378], "Brno": [49.1951, 16.6068],
-      "Ostrava": [49.8209, 18.2625], "Plzeň": [49.7384, 13.3736],
-      "Olomouc": [49.5938, 17.2509], "Hradec Králové": [50.2092, 15.8328],
-      "Pardubice": [50.0343, 15.7812], "Jihlava": [49.3984, 15.5912],
-      "Zlín": [49.2265, 17.6706], "Vizovice": [49.2217, 17.8528],
-      "Liberec": [50.7663, 15.0543],
-      "Bratislava": [48.1486, 17.1077], "Košice": [48.7164, 21.2611],
-      "Žilina": [49.2231, 18.7394], "Banská Bystrica": [48.7363, 19.1462],
-      "Nitra": [48.3069, 18.0764], "Trnava": [48.3774, 17.5883],
-      "Prešov": [49.0018, 21.2393], "Trenčín": [48.8945, 18.0444],
-      "Berlín": [52.5200, 13.4050], "Mnichov": [48.1372, 11.5756],
-      "Drážďany": [51.0504, 13.7373], "Lipsko": [51.3397, 12.3731],
-      "Norimberk": [49.4521, 11.0767], "Hamburk": [53.5511, 9.9937],
-      "Kolín nad Rýnem": [50.9375, 6.9603], "Frankfurt": [50.1109, 8.6821],
-      "Varšava": [52.2297, 21.0122], "Krakov": [50.0647, 19.9450],
-      "Vratislav": [51.1079, 17.0385], "Katovice": [50.2649, 19.0238],
-      "Poznaň": [52.4064, 16.9252], "Lodž": [51.7592, 19.4560],
-      "Gdaňsk": [54.3520, 18.6466], "Štětín": [53.4285, 14.5528],
-      "Vídeň": [48.2082, 16.3738], "Linec": [48.3069, 14.2858],
-      "Štýrský Hradec": [47.0707, 15.4395], "Salcburk": [47.8095, 13.0550],
-      "Innsbruck": [47.2692, 11.4041], "Sankt Pölten": [48.2047, 15.6256],
-      "Klagenfurt": [46.6247, 14.3053], "Bregenz": [47.5031, 9.7471]
-    };
 
     const I18N = {
       cs: {
@@ -685,44 +674,43 @@
         bandPlaceholder: "Např. Monkey Business nebo Judas Priest",
         helpTitle: "Návod",
         helpHtml: `
-          <p><strong>Upozornění do mobilu (aplikace ntfy):</strong> Pokud chceš dostávat upozornění na nové koncerty i přesto, že aplikaci neotevřeš, můžeš si zdarma stáhnout aplikaci <strong>ntfy</strong>.</p>
+          <p><strong>Upozornění do mobilu (aplikace ntfy):</strong> Pokud chceš dostávat upozornění na nové koncerty i přesto, že aplikaci neotevřeš, stáhni si zdarma aplikaci <strong>ntfy</strong>:</p>
+          <div class="ntfy-links"><a class="ntfy-btn" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener noreferrer">📱 Stáhnout ntfy pro Android</a><a class="ntfy-btn" href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener noreferrer">🍎 Stáhnout ntfy pro iPhone</a></div>
           <p>Po spuštění aplikace <strong>ntfy</strong> klikni na přidání odběru (+) a vlož tento text (bez uvozovek):</p>
           <div class="copy-box">bubluv-hlidac-koncertu</div>
           <p>Server nech výchozí (ntfy.sh), odběr potvrď a poté povol oznámení. Upozornění chodí jen na nové koncerty, ne na každý běh kontroly.</p>
-          <p><strong>Oblíbené kapely i za hranicemi:</strong> Pokud si přidáš kapelu do oblíbených, bude prohledávána i v okolních zemích v případě, že vyhledáváš pouze ve své zemi.</p>
-          <p><strong>Přidání zástupce na plochu:</strong> V menu prohlížeče zvol <em>Přidat na plochu</em> (nebo <em>Instalovat aplikaci</em>) a GigRadar budeš mít přímo mezi ikonami v telefonu.</p>
+          <p><strong>Přidání ikony na plochu:</strong> V menu prohlížeče zvol <em>Přidat na plochu</em> (nebo <em>Instalovat aplikaci</em>) a GigRadar budeš mít přímo mezi ikonami v telefonu.</p>
         `,
         contactTitle: "Kontakt a zpětná vazba",
         contactHtml: 'Máš tip na kapelu, fesťák nebo vylepšení? Napiš autorovi projektu na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.',
         tickets: "Vstupenky",
         favOn: "★ Oblíbené",
-        favOff: "☆ Do oblíbených",
+        favOff: "☆ Do oblíbených", removeFavConfirm: "Opravdu odebrat kapelu {band} z oblíbených?",
         noConcerts: "Žádný koncert neodpovídá zvoleným filtrům.",
         navEvents: "Koncerty",
         navBands: "Kapely",
         navSettings: "Nápověda",
         navNews: "Novinky", navGuide: "Návod",
-        onlyFestivals: "🎪 Jen festivaly", radius20: "Okolí do 20 km",
-        ownCityPlaceholder: "Moje město (např. Brno)", setCity: "Nastavit",
-        radiusNote: "Okolí se počítá ze souřadnic sálu, kde je známe; u ostatních koncertů ze středu města, takže je to přibližné.",
+        onlyFestivals: "🎪 Jen festivaly",
         newsTitle: "Novinky",
         newsNote: "Nové koncerty z posledních kontrol (červená tečka). Filtry nahoře platí i tady.",
         noNews: "Zatím žádné nové koncerty. Kontrola běží 3× denně (9:00, 13:00 a 17:00), novinky se objeví tady.",
-        myBands: "Moje kapely",
-        myBandsNote: "Tvoje vlastní kapely (♥). Ukládají se jen v tomto prohlížeči a hledají se i v ostatních zemích. Kliknutím na kapelu ji odebereš.",
-        fixedBands: "Oblíbené kapely",
-        fixedBandsNote: "Pevný seznam oblíbených kapel (★) daný aplikací. Také se hledají i v ostatních zemích.",
+        favBands: "Oblíbené kapely",
+        favBandsNote: "Tvoje oblíbené kapely (★). Ukládají se jen v tomto prohlížeči a hledají se i v ostatních zemích. Kliknutím na kapelu otevřeš její internetové stránky, odebrat ji jde tlačítkem Odebrat kapelu.",
+        removeBandBtn: "Odebrat kapelu", addBandUrlPrompt: "Zadej adresu internetových stránek kapely {band} (nech prázdné, když ji nechceš uložit):",
         bandsInData: "Kapely z koncertů",
-        bandsInDataNote: "Kapely, které mají koncert ve zvolené zemi. Červená tečka = nový koncert. Klik na jméno ukáže její koncerty, ☆ přidá do tvých kapel.",
+        bandsInDataNote: "Kapely, které mají koncert ve zvolené zemi. Červená tečka = nový koncert. Klik na jméno ukáže její koncerty, ☆ přidá do oblíbených.",
         bandSearchPlaceholder: "Hledat kapelu",
-        tierStar: "🌍 Světová hvězda / velká hala", tierFav: "★ Oblíbená kapela",
-        tierOwn: "♥ Moje kapela", festivalBadge: "🎪 Festival",
+        tierStar: "🌍 Světová hvězda / velká hala", tierDomestic: "🏠 Domácí hvězda", tierFav: "★ Oblíbená kapela",
+        festivalBadge: "🎪 Festival",
         concertsWord: "koncertů",
         guideExtraHtml: `
-          <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledních kontrol (červená tečka u kapely), <em>Koncerty</em> = všechny budoucí koncerty od nejbližšího, <em>Kapely</em> = tvoje kapely, pevné oblíbené a kapely z dat, <em>Návod</em> = tahle stránka. Jazyk se mění vpravo nahoře (čeština, slovenština, angličtina, němčina, polština).</p>
-          <p><strong>Filtry:</strong> země je vždy právě jedna z pěti (CZ, SK, DE, PL, AT) – volba „všechny země“ schválně není. K tomu město (nebo celé území země), tvoje vlastní město, okolí do asi 20 km, žánry rock / metal / pop / rap / hip hop a tlačítko „Jen festivaly“. Festivaly se poznají podle názvu (festival, fest, open air) a ukazují se pro zvolenou zemi. Oblíbené a tvoje kapely se hledají i v ostatních zemích.</p>
-          <p><strong>Tři úrovně kapel:</strong> 🌍 světové hvězdy a velké haly (O2 arena, O2 universum, Forum Karlín a další; Sono Centrum se mezi velké haly nepočítá), ★ pevný seznam oblíbených kapel a ♥ tvoje vlastní kapely ze záložky Kapely.</p>
-          <p><strong>Odkud koncerty jsou:</strong> kontrola běží 3× denně (9:00, 13:00 a 17:00) a prochází Songkick (Praha, Brno, Ostrava, Bratislava, Vídeň, Berlín, Mnichov, Varšava, Krakov), program Sono Centra a Fora Karlín a hudební magazíny Spark, Headliner, Musicserver, iREPORT a Fakker!. Tlačítko Vstupenky vede na prodejce (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick nebo program sálu). Country, dechovka, lidovky a vážná hudba se nezobrazují. Obrázky se načítají vždy.</p>
+          <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledních kontrol (červená tečka u kapely), <em>Koncerty</em> = všechny budoucí koncerty od nejbližšího, <em>Kapely</em> = tvoje oblíbené kapely a kapely z dat, <em>Návod</em> = tahle stránka. Jazyk se mění vpravo nahoře (čeština, slovenština, angličtina, němčina, polština).</p>
+          <p><strong>Filtry:</strong> země je vždy právě jedna z pěti (CZ, SK, DE, PL, AT) – volba „všechny země“ schválně není. K tomu město ze seznamu, nebo celé území země. Změna města seznam hned přefiltruje, koncerty z jiných měst zmizí. Dále žánry rock / metal / pop / rap / hip hop a tlačítko „Jen festivaly“. Žánr se nehádá: koncert bez jasného žánru v žánrovém filtru není, takže se mezi rockem a metalem neobjeví třeba popový zpěvák. Country, dechovka, lidovky a vážná hudba se nezobrazují.</p>
+          <p><strong>Označení koncertů:</strong> 🌍 <em>světová hvězda / velká hala</em> = koncert ve velké hale nad 5 000 lidí (třeba O2 arena, O2 universum, T ARENA v Brně, stadiony) nebo světová kapela ze seznamu, i když hraje v menším sále (třeba Mastodon v Sono Centru). Forum Karlín a Sono Centrum se mezi velké haly nepočítají. 🏠 <em>domácí hvězda</em> = české a slovenské top kapely a interpreti (např. Kabát, Ewa Farna, Monkey Business). ★ <em>oblíbená kapela</em> = kapela z tvého seznamu oblíbených. 🎪 <em>festival</em> = festivalová akce.</p>
+          <p><strong>Oblíbené kapely:</strong> je jen jedna kategorie – Oblíbené kapely. Přidat kapelu můžeš vyhledáváním na záložce Kapely nebo hvězdičkou u koncertu. Kliknutím na kapelu v seznamu oblíbených otevřeš její internetové stránky (když odkaz ještě není uložený, aplikace se na něj zeptá). Odebrat kapelu jde samostatným tlačítkem <em>Odebrat kapelu</em> a aplikace se předem zeptá na potvrzení, takže se nic nesmaže omylem. Oblíbené kapely se ukládají jen v tomto prohlížeči a při volbě celé země se hledají i v ostatních zemích; zvolené město ale platí vždy.</p>
+          <p><strong>Odkud koncerty jsou:</strong> kontrola běží 3× denně (9:00, 13:00 a 17:00) a prochází Songkick, programy Sono Centra, Fora Karlín a T ARENA v Brně, Live Nation a hudební magazíny Spark, Headliner, Musicserver, iREPORT a Fakker!. Tlačítko Vstupenky vede na prodejce (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick nebo program sálu). Obrázky se načítají vždy.</p>
+          <p><strong>Kontakt:</strong> tip na kapelu, festival nebo vylepšení pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
@@ -742,44 +730,43 @@
         bandPlaceholder: "Napr. Monkey Business alebo Judas Priest",
         helpTitle: "Návod",
         helpHtml: `
-          <p><strong>Upozornenia do mobilu (aplikácia ntfy):</strong> Ak chceš dostávať upozornenia na nové koncerty aj vtedy, keď aplikáciu neotvoríš, môžeš si zadarmo stiahnuť aplikáciu <strong>ntfy</strong>.</p>
+          <p><strong>Upozornenia do mobilu (aplikácia ntfy):</strong> Ak chceš dostávať upozornenia na nové koncerty aj vtedy, keď aplikáciu neotvoríš, stiahni si zadarmo aplikáciu <strong>ntfy</strong>:</p>
+          <div class="ntfy-links"><a class="ntfy-btn" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener noreferrer">📱 Stiahnuť ntfy pre Android</a><a class="ntfy-btn" href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener noreferrer">🍎 Stiahnuť ntfy pre iPhone</a></div>
           <p>Po spustení aplikácie <strong>ntfy</strong> klikni na pridanie odberu (+) a vlož tento text (bez úvodzoviek):</p>
           <div class="copy-box">bubluv-hlidac-koncertu</div>
-          <p>Server nechaj predvolený (ntfy.sh), odber potvrď a potom povoľ oznámenia.</p>
-          <p><strong>Obľúbené kapely aj v okolí:</strong> Ak si pridáš kapelu do obľúbených, bude vyhľadávaná aj v okolitých krajinách v prípade, že vyhľadávaš iba vo svojej krajine.</p>
-          <p><strong>Pridanie zástupcu na plochu:</strong> V menu prehliadača zvoľ <em>Pridať na plochu</em> a GigRadar budeš mať priamo medzi ikonami v telefóne.</p>
+          <p>Server nechaj predvolený (ntfy.sh), odber potvrď a potom povoľ oznámenia. Upozornenia chodia len na nové koncerty, nie na každé spustenie kontroly.</p>
+          <p><strong>Pridanie ikony na plochu:</strong> V menu prehliadača zvoľ <em>Pridať na plochu</em> (alebo <em>Inštalovať aplikáciu</em>) a GigRadar budeš mať priamo medzi ikonami v telefóne.</p>
         `,
         contactTitle: "Kontakt a spätná väzba",
         contactHtml: 'Máš tip na kapelu, festival alebo vylepšenie? Napíš autorovi projektu na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.',
         tickets: "Vstupenky",
         favOn: "★ Obľúbené",
-        favOff: "☆ Do obľúbených",
+        favOff: "☆ Do obľúbených", removeFavConfirm: "Naozaj odobrať kapelu {band} z obľúbených?",
         noConcerts: "Žiadny koncert nezodpovedá zvoleným filtrom.",
         navEvents: "Koncerty",
         navBands: "Kapely",
         navSettings: "Pomocník",
         navNews: "Novinky", navGuide: "Návod",
-        onlyFestivals: "🎪 Len festivaly", radius20: "Okolie do 20 km",
-        ownCityPlaceholder: "Moje mesto (napr. Bratislava)", setCity: "Nastaviť",
-        radiusNote: "Okolie sa počíta zo súradníc sály, kde ich poznáme; pri ostatných koncertoch zo stredu mesta, takže je to približné.",
+        onlyFestivals: "🎪 Len festivaly",
         newsTitle: "Novinky",
         newsNote: "Nové koncerty z posledných kontrol (červená bodka). Filtre hore platia aj tu.",
         noNews: "Zatiaľ žiadne nové koncerty. Kontrola beží 3× denne (9:00, 13:00 a 17:00).",
-        myBands: "Moje kapely",
-        myBandsNote: "Tvoje vlastné kapely (♥). Ukladajú sa len v tomto prehliadači a hľadajú sa aj v ostatných krajinách.",
-        fixedBands: "Obľúbené kapely",
-        fixedBandsNote: "Pevný zoznam obľúbených kapiel (★) daný aplikáciou.",
+        favBands: "Obľúbené kapely",
+        favBandsNote: "Tvoje obľúbené kapely (★). Ukladajú sa len v tomto prehliadači a hľadajú sa aj v ostatných krajinách. Kliknutím na kapelu otvoríš jej internetové stránky, odobrať ju ide tlačidlom Odobrať kapelu.",
+        removeBandBtn: "Odobrať kapelu", addBandUrlPrompt: "Zadaj adresu internetových stránok kapely {band} (nechaj prázdne, keď ju nechceš uložiť):",
         bandsInData: "Kapely z koncertov",
         bandsInDataNote: "Kapely s koncertom vo zvolenej krajine. Červená bodka = nový koncert.",
         bandSearchPlaceholder: "Hľadať kapelu",
-        tierStar: "🌍 Svetová hviezda / veľká hala", tierFav: "★ Obľúbená kapela",
-        tierOwn: "♥ Moja kapela", festivalBadge: "🎪 Festival",
+        tierStar: "🌍 Svetová hviezda / veľká hala", tierDomestic: "🏠 Domáca hviezda", tierFav: "★ Obľúbená kapela",
+        festivalBadge: "🎪 Festival",
         concertsWord: "koncertov",
         guideExtraHtml: `
-          <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty (červená bodka), <em>Koncerty</em> = všetky budúce koncerty od najbližšieho, <em>Kapely</em> = tvoje kapely, pevné obľúbené a kapely z dát, <em>Návod</em> = táto stránka.</p>
-          <p><strong>Filtre:</strong> krajina je vždy práve jedna z piatich (CZ, SK, DE, PL, AT). K tomu mesto, tvoje vlastné mesto, okolie do asi 20 km, žánre rock / metal / pop / rap / hip hop a tlačidlo „Len festivaly“.</p>
-          <p><strong>Tri úrovne kapiel:</strong> 🌍 svetové hviezdy a veľké haly, ★ pevný zoznam obľúbených a ♥ tvoje vlastné kapely.</p>
-          <p><strong>Odkiaľ koncerty sú:</strong> kontrola beží 3× denne a prechádza Songkick, program Sono Centra a Fora Karlín a hudobné magazíny. Tlačidlo Vstupenky vedie na predajcu.</p>
+          <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledných kontrol (červená bodka pri kapele), <em>Koncerty</em> = všetky budúce koncerty od najbližšieho, <em>Kapely</em> = tvoje obľúbené kapely a kapely z dát, <em>Návod</em> = táto stránka. Jazyk sa mení vpravo hore (čeština, slovenčina, angličtina, nemčina, poľština).</p>
+          <p><strong>Filtre:</strong> krajina je vždy práve jedna z piatich (CZ, SK, DE, PL, AT) – voľba „všetky krajiny“ schválne nie je. K tomu mesto zo zoznamu, alebo celé územie krajiny. Zmena mesta zoznam hneď prefiltrovaním upraví, koncerty z iných miest zmiznú. Ďalej žánre rock / metal / pop / rap / hip hop a tlačidlo „Len festivaly“. Žánre sa nehádajú: koncert bez jasného žánru v žánrovom filtri nie je, takže sa medzi rockom a metalom neobjaví napríklad popový spevák. Country, dychovka, ľudovky a vážna hudba sa nezobrazujú.</p>
+          <p><strong>Označenie koncertov:</strong> 🌍 <em>svetová hviezda / veľká hala</em> = koncert vo veľkej hale nad 5 000 ľudí (napríklad O2 arena, O2 universum, T ARENA v Brne, štadióny) alebo svetová kapela zo zoznamu, aj keď hrá v menšej sále (napríklad Mastodon v Sono Centre). Forum Karlín a Sono Centrum sa medzi veľké haly nepočítajú. 🏠 <em>domáca hviezda</em> = české a slovenské top kapely a interpreti (napr. Kabát, Ewa Farna, Monkey Business). ★ <em>obľúbená kapela</em> = kapela z tvojho zoznamu obľúbených. 🎪 <em>festival</em> = festivalová akcia.</p>
+          <p><strong>Obľúbené kapely:</strong> je len jedna kategória – Obľúbené kapely. Pridať kapelu môžeš vyhľadávaním na záložke Kapely alebo hviezdičkou pri koncerte. Kliknutím na kapelu v zozname obľúbených otvoríš jej internetové stránky (keď odkaz ešte nie je uložený, aplikácia sa naň opýta). Odobrať kapelu ide samostatným tlačidlom <em>Odobrať kapelu</em> a aplikácia sa vopred opýta na potvrdenie, takže sa nič nezmaže omylom. Obľúbené kapely sa ukladajú len v tomto prehliadači a pri voľbe celej krajiny sa hľadajú aj v ostatných krajinách; zvolené mesto však platí vždy.</p>
+          <p><strong>Odkiaľ koncerty sú:</strong> kontrola beží 3× denne (9:00, 13:00 a 17:00) a prechádza Songkick, programy Sono Centra, Fora Karlín a T ARENA v Brne, Live Nation a hudobné magazíny Spark, Headliner, Musicserver, iREPORT a Fakker!. Tlačidlo Vstupenky vedie na predajcu (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick alebo program sály). Obrázky sa načítajú vždy.</p>
+          <p><strong>Kontakt:</strong> tip na kapelu, festival alebo vylepšenie pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
@@ -799,44 +786,43 @@
         bandPlaceholder: "E.g. Monkey Business or Judas Priest",
         helpTitle: "Help",
         helpHtml: `
-          <p><strong>Mobile notifications (ntfy app):</strong> If you want notifications for new concerts even when you do not open the app, download the free <strong>ntfy</strong> app.</p>
+          <p><strong>Mobile notifications (ntfy app):</strong> If you want notifications for new concerts even when you do not open the app, download the free <strong>ntfy</strong> app:</p>
+          <div class="ntfy-links"><a class="ntfy-btn" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener noreferrer">📱 Download ntfy for Android</a><a class="ntfy-btn" href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener noreferrer">🍎 Download ntfy for iPhone</a></div>
           <p>Open <strong>ntfy</strong>, tap subscribe (+), and paste this text (without quotes):</p>
           <div class="copy-box">bubluv-hlidac-koncertu</div>
-          <p>Keep the default server (ntfy.sh), confirm the subscription and allow notifications.</p>
-          <p><strong>Favourite bands across borders:</strong> When you add a band to favourites, it will also be searched in neighbouring countries even when you filter only your own country.</p>
-          <p><strong>Add shortcut to home screen:</strong> Open your browser menu and tap <em>Add to Home Screen</em> to keep GigRadar among your phone icons.</p>
+          <p>Keep the default server (ntfy.sh), confirm the subscription and allow notifications. Notifications are sent only for new concerts, not for every check.</p>
+          <p><strong>Add the icon to your home screen:</strong> Open your browser menu and tap <em>Add to Home Screen</em> (or <em>Install app</em>) to keep GigRadar among your phone icons.</p>
         `,
         contactTitle: "Contact & feedback",
         contactHtml: 'Have a tip for a band, festival, or improvement? Reach out to <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.',
         tickets: "Tickets",
         favOn: "★ Favourite",
-        favOff: "☆ Add to favourites",
+        favOff: "☆ Add to favourites", removeFavConfirm: "Really remove {band} from favourites?",
         noConcerts: "No concerts match the selected filters.",
         navEvents: "Concerts",
         navBands: "Bands",
         navSettings: "Help",
         navNews: "News", navGuide: "Guide",
-        onlyFestivals: "🎪 Festivals only", radius20: "Within 20 km",
-        ownCityPlaceholder: "My city (e.g. Prague)", setCity: "Set",
-        radiusNote: "Distance uses venue coordinates where known, otherwise the city centre, so it is approximate.",
+        onlyFestivals: "🎪 Festivals only",
         newsTitle: "News",
         newsNote: "New concerts from recent checks (red dot). The filters above apply here too.",
         noNews: "No new concerts yet. Checks run 3× a day (9:00, 13:00, 17:00).",
-        myBands: "My bands",
-        myBandsNote: "Your own bands (♥), stored only in this browser and searched in other countries too.",
-        fixedBands: "Favourite bands",
-        fixedBandsNote: "The app's fixed list of favourite bands (★).",
+        favBands: "Favourite bands",
+        favBandsNote: "Your favourite bands (★), stored only in this browser and searched in other countries too. Click a band to open its website; use the Remove band button to remove it.",
+        removeBandBtn: "Remove band", addBandUrlPrompt: "Enter the website address of {band} (leave empty if you do not want to save it):",
         bandsInData: "Bands from concerts",
         bandsInDataNote: "Bands with a concert in the selected country. Red dot = new concert.",
         bandSearchPlaceholder: "Search band",
-        tierStar: "🌍 World star / big hall", tierFav: "★ Favourite band",
-        tierOwn: "♥ My band", festivalBadge: "🎪 Festival",
+        tierStar: "🌍 World star / big hall", tierDomestic: "🏠 Domestic star", tierFav: "★ Favourite band",
+        festivalBadge: "🎪 Festival",
         concertsWord: "concerts",
         guideExtraHtml: `
-          <p><strong>Tabs:</strong> <em>News</em> = new concerts (red dot), <em>Concerts</em> = all upcoming concerts, nearest first, <em>Bands</em> = your bands, fixed favourites and bands from the data, <em>Guide</em> = this page.</p>
-          <p><strong>Filters:</strong> exactly one of five countries (CZ, SK, DE, PL, AT), plus city, your own city, within ~20 km, genres rock / metal / pop / rap / hip hop and a festivals-only button.</p>
-          <p><strong>Three band tiers:</strong> 🌍 world stars and big halls, ★ fixed favourites, ♥ your own bands.</p>
-          <p><strong>Sources:</strong> checks run 3× a day over Songkick, Sono Centrum and Forum Karlín programmes and music magazines. The Tickets button leads to the seller.</p>
+          <p><strong>Tabs:</strong> <em>News</em> = new concerts from recent checks (red dot by the band), <em>Concerts</em> = all upcoming concerts, nearest first, <em>Bands</em> = your favourite bands and bands from the data, <em>Guide</em> = this page. Change the language at the top right (Czech, Slovak, English, German, Polish).</p>
+          <p><strong>Filters:</strong> exactly one of five countries (CZ, SK, DE, PL, AT) – there is deliberately no “all countries” option. Plus a city from the list, or the whole country. Changing the city re-filters the list immediately and concerts in other cities disappear. Then genres rock / metal / pop / rap / hip hop and a “Festivals only” button. Genres are never guessed: a concert without a clear genre is not in the genre filter, so a pop singer will not show up under rock and metal. Country, brass, folk and classical music are not shown.</p>
+          <p><strong>Concert badges:</strong> 🌍 <em>world star / big hall</em> = a concert in a big hall over 5,000 people (such as O2 arena, O2 universum, T ARENA in Brno, stadiums) or a world band from the list, even in a smaller venue (such as Mastodon at Sono Centrum). Forum Karlín and Sono Centrum do not count as big halls. 🏠 <em>domestic star</em> = top Czech and Slovak bands and artists (e.g. Kabát, Ewa Farna, Monkey Business). ★ <em>favourite band</em> = a band from your favourites list. 🎪 <em>festival</em> = a festival event.</p>
+          <p><strong>Favourite bands:</strong> there is just one category – Favourite bands. Add a band by searching on the Bands tab or with the star by a concert. Clicking a band in the favourites list opens its website (if no link is saved yet, the app asks for it). Removing a band is a separate <em>Remove band</em> button and the app asks for confirmation first, so nothing is deleted by accident. Favourites are stored only in this browser and, when the whole country is selected, are also searched in other countries; a selected city always applies.</p>
+          <p><strong>Where concerts come from:</strong> checks run 3× a day (9:00, 13:00 and 17:00) over Songkick, the Sono Centrum, Forum Karlín and T ARENA Brno programmes, Live Nation and the music magazines Spark, Headliner, Musicserver, iREPORT and Fakker!. The Tickets button leads to the seller (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick or the venue programme). Images always load.</p>
+          <p><strong>Contact:</strong> send a tip for a band, festival or improvement to <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
       },
@@ -856,44 +842,43 @@
         bandPlaceholder: "Z. B. Monkey Business oder Judas Priest",
         helpTitle: "Hilfe",
         helpHtml: `
-          <p><strong>Handy-Benachrichtigungen (ntfy-App):</strong> Wenn du Benachrichtigungen über neue Konzerte erhalten möchtest, ohne die App zu öffnen, lade dir kostenlos die App <strong>ntfy</strong> herunter.</p>
+          <p><strong>Handy-Benachrichtigungen (ntfy-App):</strong> Wenn du Benachrichtigungen über neue Konzerte erhalten möchtest, ohne die App zu öffnen, lade dir kostenlos die App <strong>ntfy</strong> herunter:</p>
+          <div class="ntfy-links"><a class="ntfy-btn" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener noreferrer">📱 ntfy für Android herunterladen</a><a class="ntfy-btn" href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener noreferrer">🍎 ntfy für iPhone herunterladen</a></div>
           <p>Öffne <strong>ntfy</strong>, tippe auf Abonnement hinzufügen (+) und füge diesen Text (ohne Anführungszeichen) ein:</p>
           <div class="copy-box">bubluv-hlidac-koncertu</div>
-          <p>Lass den Standardserver (ntfy.sh), bestätige das Abonnement und erlaube Benachrichtigungen.</p>
-          <p><strong>Lieblingsbands auch im Ausland:</strong> Wenn du eine Band zu deinen Favoriten hinzufügst, wird sie auch in Nachbarländern gesucht, selbst wenn du nur in deinem Land suchst.</p>
-          <p><strong>Verknüpfung zum Startbildschirm:</strong> Wähle im Browser-Menü <em>Zum Startbildschirm hinzufügen</em>.</p>
+          <p>Lass den Standardserver (ntfy.sh), bestätige das Abonnement und erlaube Benachrichtigungen. Benachrichtigungen kommen nur bei neuen Konzerten, nicht bei jeder Prüfung.</p>
+          <p><strong>Symbol zum Startbildschirm hinzufügen:</strong> Wähle im Browser-Menü <em>Zum Startbildschirm hinzufügen</em> (oder <em>App installieren</em>), dann hast du GigRadar direkt unter den Symbolen auf deinem Handy.</p>
         `,
         contactTitle: "Kontakt & Feedback",
         contactHtml: 'Hast du einen Tipp für eine Band oder Verbesserung? Schreib an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.',
         tickets: "Tickets",
         favOn: "★ Favorit",
-        favOff: "☆ Zu Favoriten",
+        favOff: "☆ Zu Favoriten", removeFavConfirm: "{band} wirklich aus den Favoriten entfernen?",
         noConcerts: "Keine Konzerte passend zu den Filtern.",
         navEvents: "Konzerte",
         navBands: "Bands",
         navSettings: "Hilfe",
         navNews: "Neuigkeiten", navGuide: "Anleitung",
-        onlyFestivals: "🎪 Nur Festivals", radius20: "Umkreis 20 km",
-        ownCityPlaceholder: "Meine Stadt (z. B. Wien)", setCity: "Setzen",
-        radiusNote: "Die Entfernung nutzt Saalkoordinaten, wo bekannt, sonst die Stadtmitte – also ungefähr.",
+        onlyFestivals: "🎪 Nur Festivals",
         newsTitle: "Neuigkeiten",
         newsNote: "Neue Konzerte aus den letzten Prüfungen (roter Punkt).",
         noNews: "Noch keine neuen Konzerte. Prüfung 3× täglich (9:00, 13:00, 17:00).",
-        myBands: "Meine Bands",
-        myBandsNote: "Deine eigenen Bands (♥), nur in diesem Browser gespeichert.",
-        fixedBands: "Lieblingsbands",
-        fixedBandsNote: "Die feste Favoritenliste der App (★).",
+        favBands: "Lieblingsbands",
+        favBandsNote: "Deine Lieblingsbands (★), nur in diesem Browser gespeichert. Klicke auf eine Band, um ihre Website zu öffnen; zum Entfernen gibt es die Schaltfläche Band entfernen.",
+        removeBandBtn: "Band entfernen", addBandUrlPrompt: "Gib die Website-Adresse von {band} ein (leer lassen, wenn du sie nicht speichern willst):",
         bandsInData: "Bands aus Konzerten",
         bandsInDataNote: "Bands mit Konzert im gewählten Land. Roter Punkt = neues Konzert.",
         bandSearchPlaceholder: "Band suchen",
-        tierStar: "🌍 Weltstar / große Halle", tierFav: "★ Lieblingsband",
-        tierOwn: "♥ Meine Band", festivalBadge: "🎪 Festival",
+        tierStar: "🌍 Weltstar / große Halle", tierDomestic: "🏠 Heimischer Star", tierFav: "★ Lieblingsband",
+        festivalBadge: "🎪 Festival",
         concertsWord: "Konzerte",
         guideExtraHtml: `
-          <p><strong>Tabs:</strong> <em>Neuigkeiten</em> = neue Konzerte (roter Punkt), <em>Konzerte</em> = alle kommenden Konzerte, <em>Bands</em> = deine Bands und Favoriten, <em>Anleitung</em> = diese Seite.</p>
-          <p><strong>Filter:</strong> genau eines von fünf Ländern (CZ, SK, DE, PL, AT), dazu Stadt, eigene Stadt, Umkreis ~20 km, Genres und Nur-Festivals.</p>
-          <p><strong>Drei Band-Stufen:</strong> 🌍 Weltstars und große Hallen, ★ feste Favoriten, ♥ deine eigenen Bands.</p>
-          <p><strong>Quellen:</strong> Prüfung 3× täglich über Songkick, Sono Centrum, Forum Karlín und Musikmagazine.</p>
+          <p><strong>Tabs:</strong> <em>Neuigkeiten</em> = neue Konzerte aus den letzten Prüfungen (roter Punkt bei der Band), <em>Konzerte</em> = alle kommenden Konzerte, die nächsten zuerst, <em>Bands</em> = deine Lieblingsbands und Bands aus den Daten, <em>Anleitung</em> = diese Seite. Die Sprache änderst du oben rechts (Tschechisch, Slowakisch, Englisch, Deutsch, Polnisch).</p>
+          <p><strong>Filter:</strong> genau eines von fünf Ländern (CZ, SK, DE, PL, AT) – eine Option „alle Länder“ gibt es absichtlich nicht. Dazu eine Stadt aus der Liste oder das ganze Land. Wenn du die Stadt änderst, wird die Liste sofort neu gefiltert und Konzerte in anderen Städten verschwinden. Dazu Genres Rock / Metal / Pop / Rap / Hip Hop und die Schaltfläche „Nur Festivals“. Genres werden nicht geraten: Ein Konzert ohne klares Genre ist im Genre-Filter nicht enthalten, ein Popsänger taucht also nicht unter Rock und Metal auf. Country, Blasmusik, Volksmusik und klassische Musik werden nicht angezeigt.</p>
+          <p><strong>Markierungen:</strong> 🌍 <em>Weltstar / große Halle</em> = Konzert in einer großen Halle über 5.000 Menschen (zum Beispiel O2 arena, O2 universum, T ARENA in Brünn, Stadien) oder eine Weltband von der Liste, auch in einem kleineren Saal (zum Beispiel Mastodon im Sono Centrum). Forum Karlín und Sono Centrum zählen nicht als große Hallen. 🏠 <em>heimischer Star</em> = tschechische und slowakische Top-Bands und Künstler (z. B. Kabát, Ewa Farna, Monkey Business). ★ <em>Lieblingsband</em> = Band aus deiner Favoritenliste. 🎪 <em>Festival</em> = Festivalveranstaltung.</p>
+          <p><strong>Lieblingsbands:</strong> Es gibt nur eine Kategorie – Lieblingsbands. Eine Band fügst du über die Suche im Tab Bands oder mit dem Stern beim Konzert hinzu. Ein Klick auf eine Band in der Favoritenliste öffnet ihre Website (wenn noch kein Link gespeichert ist, fragt die App danach). Entfernen geht über die eigene Schaltfläche <em>Band entfernen</em>, und die App fragt vorher um Bestätigung, damit nichts versehentlich gelöscht wird. Favoriten werden nur in diesem Browser gespeichert und bei Auswahl des ganzen Landes auch in anderen Ländern gesucht; eine gewählte Stadt gilt aber immer.</p>
+          <p><strong>Woher die Konzerte kommen:</strong> Die Prüfung läuft 3× täglich (9:00, 13:00 und 17:00) über Songkick, die Programme von Sono Centrum, Forum Karlín und T ARENA Brünn, Live Nation und die Musikmagazine Spark, Headliner, Musicserver, iREPORT und Fakker!. Die Schaltfläche Tickets führt zum Verkäufer (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick oder Programm des Saals). Bilder werden immer geladen.</p>
+          <p><strong>Kontakt:</strong> Einen Tipp für eine Band, ein Festival oder eine Verbesserung schick an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
       },
@@ -913,44 +898,43 @@
         bandPlaceholder: "Np. Monkey Business lub Judas Priest",
         helpTitle: "Pomoc",
         helpHtml: `
-          <p><strong>Powiadomienia na telefon (aplikacja ntfy):</strong> Jeśli chcesz otrzymywać powiadomienia o nowych koncertach nawet bez otwierania aplikacji, pobierz darmową aplikację <strong>ntfy</strong>.</p>
+          <p><strong>Powiadomienia na telefon (aplikacja ntfy):</strong> Jeśli chcesz otrzymywać powiadomienia o nowych koncertach nawet bez otwierania aplikacji, pobierz darmową aplikację <strong>ntfy</strong>:</p>
+          <div class="ntfy-links"><a class="ntfy-btn" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener noreferrer">📱 Pobierz ntfy na Androida</a><a class="ntfy-btn" href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener noreferrer">🍎 Pobierz ntfy na iPhone'a</a></div>
           <p>Po uruchomieniu <strong>ntfy</strong> kliknij dodanie subskrypcji (+) i wklej ten tekst (bez cudzysłowów):</p>
           <div class="copy-box">bubluv-hlidac-koncertu</div>
-          <p>Zostaw domyślny serwer (ntfy.sh), potwierdź subskrypcję i zezwól na powiadomienia.</p>
-          <p><strong>Ulubione zespoły także za granicą:</strong> Gdy dodasz zespół do ulubionych, będzie wyszukiwany również w sąsiednich krajach, nawet jeśli szukasz tylko w swoim kraju.</p>
-          <p><strong>Skrót na ekranie głównym:</strong> W menu przeglądarki wybierz <em>Dodaj do ekranu głównego</em>.</p>
+          <p>Zostaw domyślny serwer (ntfy.sh), potwierdź subskrypcję i zezwól na powiadomienia. Powiadomienia przychodzą tylko o nowych koncertach, nie przy każdym sprawdzeniu.</p>
+          <p><strong>Dodanie ikony do ekranu głównego:</strong> W menu przeglądarki wybierz <em>Dodaj do ekranu głównego</em> (lub <em>Zainstaluj aplikację</em>), a GigRadar będzie bezpośrednio wśród ikon w telefonie.</p>
         `,
         contactTitle: "Kontakt i opinie",
         contactHtml: 'Masz pomysł na zespół, festiwal lub ulepszenie? Napisz na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.',
         tickets: "Bilety",
         favOn: "★ Ulubione",
-        favOff: "☆ Do ulubionych",
+        favOff: "☆ Do ulubionych", removeFavConfirm: "Naprawdę usunąć zespół {band} z ulubionych?",
         noConcerts: "Brak koncertów spełniających kryteria.",
         navEvents: "Koncerty",
         navBands: "Zespoły",
         navSettings: "Pomoc",
         navNews: "Nowości", navGuide: "Instrukcja",
-        onlyFestivals: "🎪 Tylko festiwale", radius20: "Okolica do 20 km",
-        ownCityPlaceholder: "Moje miasto (np. Warszawa)", setCity: "Ustaw",
-        radiusNote: "Odległość liczona ze współrzędnych sali, gdzie znane, inaczej ze środka miasta – w przybliżeniu.",
+        onlyFestivals: "🎪 Tylko festiwale",
         newsTitle: "Nowości",
         newsNote: "Nowe koncerty z ostatnich sprawdzeń (czerwona kropka).",
         noNews: "Brak nowych koncertów. Sprawdzanie 3× dziennie (9:00, 13:00, 17:00).",
-        myBands: "Moje zespoły",
-        myBandsNote: "Twoje własne zespoły (♥), zapisane tylko w tej przeglądarce.",
-        fixedBands: "Ulubione zespoły",
-        fixedBandsNote: "Stała lista ulubionych zespołów aplikacji (★).",
+        favBands: "Ulubione zespoły",
+        favBandsNote: "Twoje ulubione zespoły (★), zapisane tylko w tej przeglądarce. Kliknij zespół, aby otworzyć jego stronę internetową; do usunięcia służy przycisk Usuń zespół.",
+        removeBandBtn: "Usuń zespół", addBandUrlPrompt: "Podaj adres strony internetowej zespołu {band} (zostaw puste, jeśli nie chcesz go zapisać):",
         bandsInData: "Zespoły z koncertów",
         bandsInDataNote: "Zespoły z koncertem w wybranym kraju. Czerwona kropka = nowy koncert.",
         bandSearchPlaceholder: "Szukaj zespołu",
-        tierStar: "🌍 Gwiazda światowa / duża hala", tierFav: "★ Ulubiony zespół",
-        tierOwn: "♥ Mój zespół", festivalBadge: "🎪 Festiwal",
+        tierStar: "🌍 Gwiazda światowa / duża hala", tierDomestic: "🏠 Gwiazda krajowa", tierFav: "★ Ulubiony zespół",
+        festivalBadge: "🎪 Festiwal",
         concertsWord: "koncertów",
         guideExtraHtml: `
-          <p><strong>Zakładki:</strong> <em>Nowości</em> = nowe koncerty (czerwona kropka), <em>Koncerty</em> = wszystkie nadchodzące koncerty, <em>Zespoły</em> = twoje zespoły i ulubione, <em>Instrukcja</em> = ta strona.</p>
-          <p><strong>Filtry:</strong> dokładnie jeden z pięciu krajów (CZ, SK, DE, PL, AT), do tego miasto, własne miasto, okolica ~20 km, gatunki i tylko festiwale.</p>
-          <p><strong>Trzy poziomy zespołów:</strong> 🌍 gwiazdy światowe i duże hale, ★ stali ulubieńcy, ♥ twoje własne zespoły.</p>
-          <p><strong>Źródła:</strong> sprawdzanie 3× dziennie: Songkick, Sono Centrum, Forum Karlín i magazyny muzyczne.</p>
+          <p><strong>Zakładki:</strong> <em>Nowości</em> = nowe koncerty z ostatnich sprawdzeń (czerwona kropka przy zespole), <em>Koncerty</em> = wszystkie nadchodzące koncerty, najbliższe najpierw, <em>Zespoły</em> = twoje ulubione zespoły i zespoły z danych, <em>Instrukcja</em> = ta strona. Język zmienisz w prawym górnym rogu (czeski, słowacki, angielski, niemiecki, polski).</p>
+          <p><strong>Filtry:</strong> dokładnie jeden z pięciu krajów (CZ, SK, DE, PL, AT) – opcji „wszystkie kraje“ celowo nie ma. Do tego miasto z listy albo cały kraj. Zmiana miasta od razu filtruje listę od nowa i koncerty z innych miast znikają. Dalej gatunki rock / metal / pop / rap / hip hop i przycisk „Tylko festiwale“. Gatunków się nie zgaduje: koncert bez jasnego gatunku nie ma go w filtrze gatunków, więc piosenkarz pop nie pojawi się pod rockiem i metalem. Country, muzyka dęta, ludowa i klasyczna nie są pokazywane.</p>
+          <p><strong>Oznaczenia koncertów:</strong> 🌍 <em>gwiazda światowa / duża hala</em> = koncert w dużej hali ponad 5 000 osób (na przykład O2 arena, O2 universum, T ARENA w Brnie, stadiony) albo światowy zespół z listy, nawet w mniejszej sali (na przykład Mastodon w Sono Centrum). Forum Karlín i Sono Centrum nie liczą się jako duże hale. 🏠 <em>gwiazda krajowa</em> = czeskie i słowackie top zespoły i artyści (np. Kabát, Ewa Farna, Monkey Business). ★ <em>ulubiony zespół</em> = zespół z twojej listy ulubionych. 🎪 <em>festiwal</em> = wydarzenie festiwalowe.</p>
+          <p><strong>Ulubione zespoły:</strong> jest tylko jedna kategoria – Ulubione zespoły. Zespół dodasz wyszukiwarką w zakładce Zespoły albo gwiazdką przy koncercie. Kliknięcie zespołu na liście ulubionych otwiera jego stronę internetową (gdy link nie jest jeszcze zapisany, aplikacja o niego zapyta). Usuwanie odbywa się osobnym przyciskiem <em>Usuń zespół</em>, a aplikacja najpierw pyta o potwierdzenie, więc nic nie zniknie przez pomyłkę. Ulubione zapisują się tylko w tej przeglądarce i przy wyborze całego kraju są wyszukiwane także w innych krajach; wybrane miasto obowiązuje jednak zawsze.</p>
+          <p><strong>Skąd są koncerty:</strong> sprawdzanie działa 3× dziennie (9:00, 13:00 i 17:00) i przegląda Songkick, programy Sono Centrum, Forum Karlín i T ARENA w Brnie, Live Nation oraz magazyny muzyczne Spark, Headliner, Musicserver, iREPORT i Fakker!. Przycisk Bilety prowadzi do sprzedawcy (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick albo program sali). Obrazy ładują się zawsze.</p>
+          <p><strong>Kontakt:</strong> pomysł na zespół, festiwal lub ulepszenie wyślij na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
       }
@@ -966,9 +950,10 @@
       city: "",
       onlyFavs: false,
       onlyFestivals: false,
-      radius20: false,
       bandFilter: "",
-      ownBands: []
+      ownBands: [],
+      bandUrls: {},
+      removedFixedBands: []
     };
     let currentTab = "events";
 
@@ -1043,17 +1028,11 @@
       document.getElementById("labelCountryCity").textContent = t.countryCity;
       document.getElementById("btnOnlyFavsMain").textContent = t.onlyFavs;
       document.getElementById("btnOnlyFestivals").textContent = t.onlyFestivals;
-      document.getElementById("btnRadius").textContent = t.radius20;
-      document.getElementById("ownCityInput").placeholder = t.ownCityPlaceholder;
-      document.getElementById("btnOwnCity").textContent = t.setCity;
-      document.getElementById("radiusNote").textContent = t.radiusNote;
       document.getElementById("labelNews").textContent = t.newsTitle;
       document.getElementById("newsNote").textContent = t.newsNote;
       document.getElementById("labelCalendar").textContent = t.calendar;
-      document.getElementById("labelMyBands").textContent = t.myBands;
-      document.getElementById("myBandsNote").textContent = t.myBandsNote;
-      document.getElementById("labelFixedBands").textContent = t.fixedBands;
-      document.getElementById("fixedBandsNote").textContent = t.fixedBandsNote;
+      document.getElementById("labelFavBands").textContent = t.favBands;
+      document.getElementById("favBandsNote").textContent = t.favBandsNote;
       document.getElementById("labelBandsInData").textContent = t.bandsInData;
       document.getElementById("bandsInDataNote").textContent = t.bandsInDataNote;
       document.getElementById("bandSearchInput").placeholder = t.bandSearchPlaceholder;
@@ -1078,10 +1057,18 @@
     function loadState() {
       try {
         const saved = JSON.parse(localStorage.getItem("gigradar_state_v3") || "{}");
-        // z něj vypadnou, zbytek jsou vlastní kapely uživatele.
-        if (Array.isArray(saved.favBands) && !Array.isArray(saved.ownBands)) {
-          saved.ownBands = saved.favBands.filter(b =>
-            !FIXED_BANDS.some(f => f.toLowerCase() === String(b).toLowerCase()));
+        // Migrace: „Moje kapely“ a „Oblíbené kapely“ jsou nově
+        // jedna kategorie. Uložené kapely se nesmí ztratit –
+        // starý seznam favBands se sloučí do ownBands a pevný
+        // seznam FIXED_BANDS se k nim v aplikaci přidává.
+        if (Array.isArray(saved.favBands)) {
+          const sloucene = Array.isArray(saved.ownBands) ? saved.ownBands : [];
+          saved.favBands.forEach(b => {
+            if (!sloucene.some(x =>
+                String(x).toLowerCase() === String(b).toLowerCase()))
+              sloucene.push(b);
+          });
+          saved.ownBands = sloucene;
         }
         delete saved.favBands;
         delete saved.onlyNew;
@@ -1089,6 +1076,10 @@
       } catch (e) {}
       if (!COUNTRIES[state.country]) state.country = "CS";
       if (!Array.isArray(state.ownBands)) state.ownBands = [];
+      if (!state.bandUrls || typeof state.bandUrls !== "object")
+        state.bandUrls = {};
+      if (!Array.isArray(state.removedFixedBands))
+        state.removedFixedBands = [];
       document.getElementById("langSelect").value = state.lang;
       document.getElementById("countrySelect").value = state.country;
       applyLanguageTexts();
@@ -1204,20 +1195,6 @@
       renderAll();
     }
 
-    function toggleRadius() {
-      state.radius20 = !state.radius20;
-      saveState();
-      renderAll();
-    }
-
-    function setOwnCity() {
-      const val = document.getElementById("ownCityInput").value.trim();
-      if (!val) return;
-      state.city = val;
-      populateCities(val);
-      saveState();
-      renderAll();
-    }
 
     function clearBandFilter() {
       state.bandFilter = "";
@@ -1225,45 +1202,92 @@
       renderAll();
     }
 
-    function isOwnBand(bandName) {
-      const lower = (bandName || "").toLowerCase();
-      return state.ownBands.some(b => {
-        const own = b.toLowerCase();
-        return lower === own || lower.includes(own);
+    // Jedna kategorie „Oblíbené kapely“: pevný seznam FIXED_BANDS
+    // (kromě těch, které uživatel odebral) + kapely přidané
+    // uživatelem v ownBands. Uložená data z dřívějška (Moje
+    // kapely) v ownBands zůstávají, viz migrace v loadState.
+    function favouriteBands() {
+      const list = [];
+      const seen = new Set();
+      const removed = state.removedFixedBands.map(b => b.toLowerCase());
+      [...FIXED_BANDS.filter(b => !removed.includes(b.toLowerCase())),
+       ...state.ownBands].forEach(band => {
+        const key = String(band).toLowerCase();
+        if (!seen.has(key)) { seen.add(key); list.push(band); }
       });
+      return list;
     }
 
-    function isFixedFav(bandName) {
+    function isBandFav(bandName) {
       const lower = (bandName || "").toLowerCase();
-      return FIXED_BANDS.some(b => {
+      return favouriteBands().some(b => {
         const fav = b.toLowerCase();
         return lower === fav || lower.includes(fav);
       });
     }
 
-    function isBandFav(bandName) {
-      return isOwnBand(bandName) || isFixedFav(bandName);
+    function confirmRemoveBand(band) {
+      // Potvrzení před odebráním – omylem se kapela odebrat nesmí.
+      const t = I18N[state.lang] || I18N.cs;
+      const msg = (t.removeFavConfirm ||
+        "Opravdu odebrat kapelu {band} z oblíbených?").replace("{band}", band);
+      return window.confirm(msg);
     }
 
-    function toggleOwnBand(band) {
-      const exists = state.ownBands.some(b => b.toLowerCase() === band.toLowerCase());
-      if (exists) {
-        state.ownBands = state.ownBands.filter(b => b.toLowerCase() !== band.toLowerCase());
-      } else {
-        state.ownBands.push(band);
-      }
+    function removeFavouriteBand(band) {
+      if (!confirmRemoveBand(band)) return;
+      state.ownBands = state.ownBands.filter(
+        b => b.toLowerCase() !== band.toLowerCase());
+      if (FIXED_BANDS.some(b => b.toLowerCase() === band.toLowerCase()) &&
+          !state.removedFixedBands.some(
+            b => b.toLowerCase() === band.toLowerCase()))
+        state.removedFixedBands.push(band);
       saveState();
       renderAll();
+    }
+
+    function toggleFavouriteBand(band) {
+      // Hvězdička v seznamu koncertů / kapel z dat.
+      const exact = favouriteBands().find(
+        b => b.toLowerCase() === band.toLowerCase());
+      if (exact) { removeFavouriteBand(exact); return; }
+      state.removedFixedBands = state.removedFixedBands.filter(
+        b => b.toLowerCase() !== band.toLowerCase());
+      if (!state.ownBands.some(b => b.toLowerCase() === band.toLowerCase()))
+        state.ownBands.push(band);
+      saveState();
+      renderAll();
+    }
+
+    function openBandWebsite(band) {
+      // Krátké kliknutí na kapelu: otevřít její stránky, pokud
+      // je odkaz uložený. Když není, nabídnout přidání odkazu.
+      // Odebrání kapely tady nikdy nenabízíme.
+      const key = band.toLowerCase();
+      const url = state.bandUrls[key];
+      if (url) { window.open(url, "_blank", "noopener"); return; }
+      const t = I18N[state.lang] || I18N.cs;
+      const msg = (t.addBandUrlPrompt ||
+        "Zadej adresu internetových stránek kapely {band}:")
+        .replace("{band}", band);
+      const entered = window.prompt(msg, "");
+      if (!entered || !entered.trim()) return;
+      let clean = entered.trim();
+      if (!/^https?:\/\//i.test(clean)) clean = "https://" + clean;
+      state.bandUrls[key] = clean;
+      saveState();
+      window.open(clean, "_blank", "noopener");
     }
 
     function addBand() {
       const inp = document.getElementById("newBandInput");
       const val = inp.value.trim();
       if (!val) return;
-      if (!state.ownBands.some(b => b.toLowerCase() === val.toLowerCase())) {
+      state.removedFixedBands = state.removedFixedBands.filter(
+        b => b.toLowerCase() !== val.toLowerCase());
+      if (!state.ownBands.some(b => b.toLowerCase() === val.toLowerCase()))
         state.ownBands.push(val);
-        saveState();
-      }
+      saveState();
       inp.value = "";
       renderAll();
     }
@@ -1305,32 +1329,8 @@
       return !isNaN(added) && (Date.now() - added.getTime()) < 14 * 86400000;
     }
 
-    function haversineKm(lat1, lon1, lat2, lon2) {
-      const rad = x => x * Math.PI / 180;
-      const dLat = rad(lat2 - lat1), dLon = rad(lon2 - lon1);
-      const a = Math.sin(dLat / 2) ** 2 +
-        Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
 
-    function centerCoords(city) {
-      if (CITY_COORDS[city]) return CITY_COORDS[city];
-      const pts = concerts.filter(c => c.city === city && c.lat && c.lon);
-      if (!pts.length) return null;
-      return [pts.reduce((a, c) => a + c.lat, 0) / pts.length,
-              pts.reduce((a, c) => a + c.lon, 0) / pts.length];
-    }
 
-    function withinRadius(c) {
-      if (!state.radius20 || !state.city) return true;
-      if ((c.city || "").toLowerCase() === state.city.toLowerCase()) return true;
-      const center = centerCoords(state.city);
-      if (!center) return false;
-      const lat = c.lat || (CITY_COORDS[c.city] || [])[0];
-      const lon = c.lon || (CITY_COORDS[c.city] || [])[1];
-      if (!lat || !lon) return false;
-      return haversineKm(center[0], center[1], lat, lon) <= 20;
-    }
 
     function filteredConcerts() {
       const targetDbCountry = (COUNTRIES[state.country] || COUNTRIES.CS).dbCode;
@@ -1340,15 +1340,17 @@
         if (state.onlyFestivals && !isFestivalConcert(c)) return false;
         if (state.bandFilter &&
             (c.band || "").toLowerCase() !== state.bandFilter.toLowerCase()) return false;
-        if (state.selectedGenres.length && c.genre &&
+        if (state.selectedGenres.length &&
             !state.selectedGenres.includes(c.genre)) return false;
+        // Zvolené město platí VŽDY, i pro oblíbené a vlastní
+        // kapely – když je vybrané Brno, pražské koncerty
+        // (Forum Karlín) v seznamu nesmí zůstat.
+        if (state.city &&
+            (c.city || "").toLowerCase() !== state.city.toLowerCase()) return false;
         if (!fav) {
           // Jedna zvolená země; oblíbené a vlastní kapely se
-          // hledají i v ostatních zemích.
+          // při volbě celé země hledají i v ostatních zemích.
           if (c.country && c.country !== targetDbCountry) return false;
-          if (state.city && !state.radius20 &&
-              (c.city || "").toLowerCase() !== state.city.toLowerCase()) return false;
-          if (!withinRadius(c)) return false;
         }
         return true;
       }).sort((a, b) =>
@@ -1366,10 +1368,10 @@
       const badges = [];
       if (c.tier === "star" || c.isBigStar)
         badges.push(`<span class="tier-badge star">${t.tierStar}</span>`);
-      if (isFixedFav(c.band))
+      if (c.isDomesticStar)
+        badges.push(`<span class="tier-badge domestic">${t.tierDomestic}</span>`);
+      if (isBandFav(c.band))
         badges.push(`<span class="tier-badge fav">${t.tierFav}</span>`);
-      if (isOwnBand(c.band))
-        badges.push(`<span class="tier-badge own">${t.tierOwn}</span>`);
       if (isFestivalConcert(c))
         badges.push(`<span class="tier-badge festival">${t.festivalBadge}</span>`);
       return badges.length ? `<div>${badges.join("")}</div>` : "";
@@ -1382,7 +1384,6 @@
         return;
       }
       list.forEach(c => {
-        const own = isOwnBand(c.band);
         const fav = isBandFav(c.band);
         const card = document.createElement("div");
         card.className = "concert-card";
@@ -1403,7 +1404,7 @@
               ${c.isNew ? `<span class="badge-new">NOVÉ</span>` : ""}
             </div>
             ${tierBadgesHtml(c, t)}
-            <div class="meta">${escapeHtml(formatDate(c.date))} · ${escapeHtml(placeLabel)} (${escapeHtml(c.country || "CZ")}) · ${escapeHtml(c.genre || "Rock")} · ${escapeHtml(c.seller || "")}</div>
+            <div class="meta">${escapeHtml(formatDate(c.date))} · ${escapeHtml(placeLabel)} (${escapeHtml(c.country || "CZ")}) · ${escapeHtml(c.genre || "žánr neuveden")} · ${escapeHtml(c.seller || "")}</div>
             <div class="card-actions">
               <a class="btn-ticket" href="${escapeHtml(withUtm(c.url || "#"))}" target="_blank" rel="noopener">${t.tickets}</a>
               <button class="btn-star ${fav ? "fav" : ""}">${fav ? t.favOn : t.favOff}</button>
@@ -1411,34 +1412,27 @@
           </div>
         `;
         card.querySelector(".btn-ticket").addEventListener("click", () => onTicketClick(c.band, c.seller || ""));
-        card.querySelector(".btn-star").addEventListener("click", () => {
-          // Pevná oblíbená kapela se hvězdičkou neodebírá;
-          // hvězdička přidává/odebírá vlastní kapely.
-          if (isFixedFav(c.band) && !own) return;
-          toggleOwnBand(c.band);
-        });
+        card.querySelector(".btn-star").addEventListener("click", () =>
+          toggleFavouriteBand(c.band));
         el.appendChild(card);
       });
     }
 
     function renderBands(t) {
-      const ownBox = document.getElementById("bandsList");
-      ownBox.innerHTML = "";
-      state.ownBands.forEach(band => {
-        const chip = document.createElement("button");
-        chip.className = "chip selected";
-        chip.textContent = `♥ ${band} ×`;
-        chip.onclick = () => toggleOwnBand(band);
-        ownBox.appendChild(chip);
-      });
-
-      const fixedBox = document.getElementById("fixedBandsList");
-      fixedBox.innerHTML = "";
-      FIXED_BANDS.forEach(band => {
-        const chip = document.createElement("span");
-        chip.className = "chip selected";
-        chip.textContent = `★ ${band}`;
-        fixedBox.appendChild(chip);
+      const favBox = document.getElementById("bandsList");
+      favBox.innerHTML = "";
+      favouriteBands().forEach(band => {
+        const row = document.createElement("div");
+        row.className = "band-row";
+        row.innerHTML = `
+          <button class="band-link">★ ${escapeHtml(band)}</button>
+          <button class="btn-remove-band">${escapeHtml(t.removeBandBtn || "Odebrat kapelu")}</button>`;
+        // Klik na kapelu = její internetové stránky, nikdy odebrání.
+        row.querySelector(".band-link").addEventListener("click", () =>
+          openBandWebsite(band));
+        row.querySelector(".btn-remove-band").addEventListener("click", () =>
+          removeFavouriteBand(band));
+        favBox.appendChild(row);
       });
 
       // Kapely z dat pro zvolenou zemi (+ oblíbené/vlastní odkudkoli).
@@ -1468,18 +1462,18 @@
       bands.forEach(b => {
         const row = document.createElement("div");
         row.className = "band-row";
-        const marks = `${b.star ? "🌍 " : ""}${isFixedFav(b.band) ? "★ " : ""}${isOwnBand(b.band) ? "♥ " : ""}`;
+        const marks = `${b.star ? "🌍 " : ""}${isBandFav(b.band) ? "★ " : ""}`;
         row.innerHTML = `
           <button class="band-link">${marks}${escapeHtml(b.band)}${b.anyNew ? '<span class="dot-badge"></span>' : ""}</button>
           <span class="band-count">${b.count} ${t.concertsWord}</span>
-          <button class="btn-star ${isOwnBand(b.band) ? "fav" : ""}">${isOwnBand(b.band) ? "♥" : "☆"}</button>`;
+          <button class="btn-star ${isBandFav(b.band) ? "fav" : ""}">${isBandFav(b.band) ? "★" : "☆"}</button>`;
         row.querySelector(".band-link").addEventListener("click", () => {
           state.bandFilter = b.band;
           saveState();
           switchTab("events");
           renderAll();
         });
-        row.querySelector(".btn-star").addEventListener("click", () => toggleOwnBand(b.band));
+        row.querySelector(".btn-star").addEventListener("click", () => toggleFavouriteBand(b.band));
         listEl.appendChild(row);
       });
     }
@@ -1495,10 +1489,6 @@
         .classList.toggle("selected", state.onlyFavs);
       document.getElementById("btnOnlyFestivals")
         .classList.toggle("selected", state.onlyFestivals);
-      document.getElementById("btnRadius")
-        .classList.toggle("selected", state.radius20);
-      document.getElementById("radiusNote")
-        .classList.toggle("hidden", !state.radius20);
       const bandFilterBtn = document.getElementById("btnBandFilter");
       bandFilterBtn.classList.toggle("hidden", !state.bandFilter);
       bandFilterBtn.textContent = state.bandFilter ? `🎸 ${state.bandFilter} ×` : "";

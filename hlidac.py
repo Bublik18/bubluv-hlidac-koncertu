@@ -75,7 +75,9 @@ VYRADIT_SLOVA = [
     "symfonick", "symphony", "symphonic", "orchestr", "filmové hudby", "film mrazík",
     "movies symphony", "swing", "big band", "jazz", "cello quartet",
     "taneční představení", "vědecká show", "při svíčkách",
-    "ballet", "gospel", "silvesterkonzerte", "komorní recitál",
+    "ballet", "balet", "louskáček", "labutí jezero", "gospel",
+    "silvesterkonzerte", "silvestrovská", "goldies party",
+    "talkshow", "talk show", "komorní recitál",
     "mozart", "beethoven", "dvořák", "janáček", "vivaldi", "čtvero ročních dob",
     "zrušeno", "zrušený koncert",
     "zemřel", "zemřela", "úmrtí", "recenze", "nový klip", "videoklip",
@@ -102,18 +104,23 @@ TICKET_DOMAINS = [
 ]
 
 # --- Tři úrovně kapel -------------------------------------------------
-# (a) Světové hvězdy a velké haly: koncert v některé z těchto hal,
-#     nebo kapela ze seznamu známých světových jmen.
+# (a) Světové hvězdy: buď koncert ve velké hale nad ~5000 míst
+#     (O2 arena/universum, stadiony, velké open-air; Forum Karlín
+#     ~3000 a Sono Centrum se jako velká hala NEPOČÍTAJÍ), NEBO
+#     kapela z kurátorského seznamu světových jmen níže – ta se
+#     označí bez ohledu na sál (Mastodon v Sonu je světová kapela,
+#     i když Sono velká hala není). Seznam je rozšiřitelný:
+#     stačí připsat jméno malými písmeny.
 VELKE_HALY = [
-    "o2 arena", "o2 universum", "forum karlín",
+    "o2 arena", "o2 universum", "t arena", "t-arena",
     "wiener stadthalle", "stadthalle wien", "sportovní hala fortuna",
     "fortuna arena", "ostravar aréna", "tipsport arena",
-    "enteria arena", "velký sál, lucerna", "lucerna – velký sál",
+    "enteria arena",
     "letiště letňany", "letňany", "eden arena", "zimní stadion",
     "tao arena", "olympiahalle", "mercedes-benz arena",
     "uber arena", "lanxess arena", "festhalle", "barclays arena",
     "tauron arena", "atlas arena", "pge narodowy", "narodowy",
-    "ondrej nepela", "zimný štadión", "incheba", "refinery gallery",
+    "ondrej nepela", "zimný štadión",
 ]
 SVETOVE_HVEZDY = [
     "metallica", "iron maiden", "judas priest", "sabaton", "slipknot",
@@ -133,6 +140,57 @@ SVETOVE_HVEZDY = [
     "bryan adams", "sting", "elton john", "paul mccartney",
     "roger waters", "david gilmour", "eric clapton", "mark knopfler",
     "eminem", "snoop dogg", "50 cent", "jay-z", "kendrick lamar",
+    "napalm death", "dragonforce", "paradise lost", "tarja",
+    "kamelot", "igorrr", "u.d.o.", "accept", "gojira", "behemoth",
+    "cradle of filth", "children of bodom", "eluveitie", "alestorm",
+    "battle beast", "beast in black", "cannibal corpse", "deicide",
+    "kataklysm", "ministry", "die krupps", "suzi quatro", "kaleo",
+    "anthrax", "kerry king", "sacred reich", "lamb of god",
+    "machine head", "trivium", "killswitch engage", "opeth",
+    "katatonia", "amorphis", "soilwork", "dark tranquillity",
+    "ensiferum", "finntroll", "korpiklaani", "wardruna", "heilung",
+    "sabaton", "powerwolf", "avantasia", "edguy", "stratovarius",
+    "sonata arctica", "rhapsody", "blind guardian", "demons & wizards",
+    "testament", "exodus", "overkill", "death angel", "sepultura",
+    "soulfly", "cavalera", "fear factory", "static-x", "mudvayne",
+    "limp bizkit", "deftones", "system of a down", "rage against",
+    "tool", "a perfect circle", "queens of the stone age",
+    "foo fighters", "pearl jam", "red hot chili peppers",
+    "green day", "the offspring", "blink-182", "sum 41", "rise against",
+    "within temptation", "evanescence", "lacuna coil", "delain",
+    "leprous", "haken", "dream theater", "porcupine tree",
+    "steven wilson", "devin townsend", "between the buried",
+]
+# (a2) Domácí hvězdy: české a slovenské top kapely a interpreti
+#      (cca 50 jmen). Označují se odznakem „Domácí hvězda“ bez
+#      ohledu na sál, odlišeným od světové hvězdy. Seznam je
+#      rozšiřitelný: stačí připsat jméno malými písmeny, u jmen
+#      s diakritikou raději i variantu bez ní.
+DOMACI_HVEZDY = [
+    "kabát", "kabat", "kryštof", "krystof", "lucie", "chinaski",
+    "mirai", "ewa farna", "divokej bill", "tři sestry", "tri sestry",
+    "olympic", "wohnout", "horkýže slíže", "horkyze slize",
+    "imt smile", "no name", "harlej", "škwor", "skwor", "jelen",
+    "david koller", "tata bojs", "vesna", "dalibor janda",
+    "richard müller", "richard muller", "dan bárta", "dan barta",
+    "jarek nohavica", "ben cristovao", "mňága", "mnaga",
+    "michal prokop", "monkey business", "arakain", "citron",
+    "doga", "alkehol", "turbo", "kreyson", "pražský výběr",
+    "prazsky vyber", "vladimír mišík", "vladimir misik",
+    "tomáš klus", "tomas klus", "xindl x", "pokáč", "pokac",
+    "marek ztracený", "marek ztraceny", "viktor sheen", "calin", "rytmus",
+    "majk spirit", "peter nagy", "pavol habera", "elán", "elan",
+    "desmod", "polemic", "miro žbirka", "miro zbirka",
+    "jana kirschner", "meky žbirka", "meky zbirka",
+    "katarína knechtová", "katarina knechtova",
+    "lucie bílá", "lucie bila", "helena vondráčková",
+    "helena vondrackova", "marie rottrová", "marie rottrova",
+    "michal david", "anna k", "lenka dusilová", "lenka dusilova",
+    "slza", "o5 a radeček", "o5 a radecek", "lake malawi",
+    "paulie garand", "marpo", "yzomandias", "nik tendo",
+    "vladimir 518", "prago union", "skyline", "rybičky 48",
+    "rybicky 48", "vypsaná fixa", "vypsana fixa", "ine kafe",
+    "gladiator", "hex", "team",
 ]
 # (b) Pevný seznam oblíbených kapel (stejný jako výchozí v index.html).
 # (c) Vlastní kapely uživatele žijí jen v prohlížeči (localStorage),
@@ -206,6 +264,7 @@ MESTA_EN_CZ = {
 }
 
 KNOWN_VENUES = [
+    ("t-arena", "T ARENA", "Brno", "CZ", "https://www.t-arena.cz/cs/program/hudba"),
     ("sono", "Sono Centrum", "Brno", "CZ", "https://www.sono.cz/program/"),
     ("fléda", "Fléda", "Brno", "CZ", "https://www.fleda.cz/program/"),
     ("o2 universum", "O2 universum", "Praha", "CZ", "https://www.o2universum.cz/akce/"),
@@ -245,9 +304,43 @@ MESTA = [
 HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                    "AppleWebKit/537.36 (KHTML, like Gecko) "
-                   "Chrome/128.0.0.0 Safari/537.36"),
-    "Accept-Language": "cs-CZ,cs;q=0.9,en;q=0.8",
+                   "Chrome/131.0.0.0 Safari/537.36"),
+    "Accept": ("text/html,application/xhtml+xml,application/xml;q=0.9,"
+               "image/avif,image/webp,*/*;q=0.8"),
+    "Accept-Language": "cs-CZ,cs;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Upgrade-Insecure-Requests": "1",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "none",
+    "Sec-Fetch-User": "?1",
+    "sec-ch-ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": '"Windows"',
 }
+
+_SESSION = requests.Session()
+_SESSION.headers.update(HEADERS)
+
+
+def stahni(url, timeout=20, pokusu=3):
+    """GET s opakováním. Songkick aj. z datacentrových IP (GitHub
+    Actions) občas vrací 403/429/503 – jeden pokus nestačí. Při
+    trvalé blokaci vyhodí výjimku a main() zachová stará data zdroje."""
+    posledni = None
+    for pokus in range(pokusu):
+        try:
+            resp = _SESSION.get(url, timeout=timeout)
+            if resp.status_code in (403, 429, 500, 502, 503) and pokus < pokusu - 1:
+                print(f"  [stahni {resp.status_code}] {url} – opakuji...")
+                time.sleep(2 * (pokus + 1))
+                continue
+            resp.raise_for_status()
+            return resp
+        except requests.RequestException as e:
+            posledni = e
+            if pokus < pokusu - 1:
+                time.sleep(2 * (pokus + 1))
+    raise posledni
 
 MESICE = {
     "ledna": 1, "února": 2, "března": 3, "dubna": 4, "května": 5,
@@ -343,23 +436,104 @@ def urci_misto(text: str):
     return "", "Praha", "CZ", ""
 
 
-def odhadni_zanr(text: str, vychozi: str = "Rock") -> str:
+# Známí interpreti podle žánru. Jen když kapelu poznáme, nebo popis
+# obsahuje jasné žánrové slovo, žánr přidělíme. Jinak vracíme ""
+# (žánr neuveden) – takový koncert se do filtru Rock/Metal/Pop/…
+# vůbec nedostane. Dřív se hádal výchozí "Rock", takže ve filtru
+# Rock+Metal byla i Jitka Čvančarová s vánočním galavečerem.
+ZNAMI_INTERPRETI = {
+    "Metal": [
+        "mastodon", "kamelot", "tarja", "paradise lost", "igorrr",
+        "u.d.o.", "accept", "hammerfall", "helloween", "blind guardian",
+        "iron maiden", "judas priest", "metallica", "sabaton", "slayer",
+        "slipknot", "korn", "manowar", "anthrax", "meshuggah", "megadeth",
+        "pantera", "disturbed", "godsmack", "shinedown", "halestorm",
+        "within temptation", "nightwish", "epica", "powerwolf",
+        "amon amarth", "arch enemy", "in flames", "kreator", "sodom",
+        "dragonforce", "napalm death", "cannibal corpse", "gojira",
+        "lamb of god", "machine head", "trivium", "killswitch engage",
+        "five finger death punch", "avenged sevenfold", "ghost",
+        "volbeat", "rammstein", "amon", "behemoth", "cradle of filth",
+        "children of bodom", "dark tranquility", "dark tranquillity",
+        "eluveitie", "ensiferum", "finntroll", "korpiklaani", "alestorm",
+        "sabaton", "powerwolf", "battle beast", "beast in black",
+        "deloraine", "eihwar", "törr", "debustrol", "arakain",
+        "dymytry", "traktor", "alkehol",
+    ],
+    "Rock": [
+        "kabát", "škwor", "tři sestry", "divokej bill", "mňága",
+        "michal prokop", "david koller", "lucie", "chinaski", "olympic",
+        "wohnout", "horkýže slíže", "no name", "progres 2", "flamengo",
+        "dire straits", "deep purple", "purpendicular", "pink floyd",
+        "queen", "the animals", "creedence", "ac/dc", "guns n' roses",
+        "nickelback", "scorpions", "alice cooper", "europe", "whitesnake",
+        "def leppard", "bon jovi", "aerosmith", "kiss", "ozzy",
+        "black sabbath", "led zeppelin", "the rolling stones",
+        "bruce springsteen", "bryan adams", "eric clapton", "sting",
+        "muse", "coldplay", "imagine dragons", "depeche mode",
+        "linkin park", "bring me the horizon", "fall out boy",
+        "jelen", "vypsaná fixa", "mandrage", "rybičky 48", "harlej",
+        "zakázaný ovoce", "iná", "ine kafe", "polemic", "desmod",
+        "gladiátor", "tublatanka", "elán", "vidiek",
+        "purpendicular", "ian paice", "strange kind of women",
+        "dire strats", "the machine performs pink floyd",
+    ],
+    "Pop": [
+        "monkey business", "ewa farna", "kryštof", "tata bojs", "mirai",
+        "imt smile", "richard müller", "dan bárta", "ben cristovao",
+        "vojtech dyk", "vojtěch dyk", "abba", "whitney houston", "sade",
+        "adele", "ed sheeran", "bruno mars", "mika", "santana",
+        "jitka zelenková", "petr spálený", "jitka čvančarová",
+        "janek ledecký", "lucie bílá", "karel gott", "helena vondráčková",
+        "michal david", "dara rolins", "tina", "celeste buckingham",
+        "vesna", "rozálie", "bratři ebenové", "václav noid bárta",
+        "žbirka", "zbirka", "dalibor janda", "jarek nohavica",
+    ],
+    "Rap": [
+        "viktor sheen", "majk spirit", "rytmus", "separ",
+        "yzo empire", "calin", "stev", "sergei barracuda", "labello",
+        "eminem", "snoop dogg", "50 cent",
+    ],
+    "Hip hop": [
+        "psh", "prago union", "naše věc", "champion sound",
+        "kendrick lamar", "jay-z",
+    ],
+}
+
+
+def odhadni_zanr(text: str, vychozi: str = "", popis: str = "") -> str:
+    """Žánr jen z jasného důkazu: známý interpret v názvu, nebo
+    žánrové slovo v názvu/popisu. Bez důkazu "" (neuhadovat Rock).
+    `vychozi` se použije jen pro ryze metalové magazíny.
+    Známá jména se v popisu nehledají – popis zmiňuje kdekoho
+    (třeba "Lucie" v textu o někom jiném) a žánr by byl špatně."""
     lower = (text or "").lower()
-    if any(k in lower for k in ["metal", "thrash", "death metal", "black metal",
-                                 "heavy", "metalcore", "hardcore", "mastodon",
-                                 "iron maiden", "judas priest", "metallica",
-                                 "sabaton", "slayer", "slipknot", "korn",
-                                 "manowar", "anthrax", "meshuggah", "cannibal"]):
+    for zanr in ("Metal", "Rock", "Pop", "Rap", "Hip hop"):
+        if any(jmeno in lower for jmeno in ZNAMI_INTERPRETI[zanr]):
+            return zanr
+    lower = f"{lower} {(popis or '').lower()}"
+    if any(k in lower for k in [
+            "metal", "thrash", "death metal", "black metal", "metalcore",
+            "deathcore", "grindcore", "doom", "sludge", "hardcore punk",
+            "heavy metal", "power metal", "symphonic metal",
+            "symfonického metalu", "metalová kapela", "metalové kapely",
+            "metalových kapel"]):
         return "Metal"
+    if any(k in lower for k in [
+            "rocková kapela", "rockové kapely", "rockových kapel",
+            "rockový koncert", "hard rock", "punk rock", "punková",
+            "alternativní rock", "indie rock", "rock'n'roll",
+            "rock and roll", "rocková legenda", "rockové legendy"]):
+        return "Rock"
     if "hip hop" in lower or "hip-hop" in lower:
         return "Hip hop"
-    if any(k in lower for k in ["rapper", " rap ", "rapová", "rapový"]):
+    if any(k in lower for k in ["rapper", "rapová", "rapový", "rapové"]):
         return "Rap"
-    if any(k in lower for k in ["pop", "funk", "monkey business",
-                                 "ewa farna", "kryštof", "tata bojs"]):
+    if any(k in lower for k in [
+            "popová", "popový", "popové", "popstar", "popová hvězda",
+            "funk", "soul", "r&b", "muzikál", "galavečer", "šanson"]):
         return "Pop"
-    return vychozi if vychozi in ("Rock", "Metal", "Pop", "Rap", "Hip hop") else "Rock"
-
+    return vychozi if vychozi in ("Metal",) else ""
 
 FESTIVAL_VZOR = re.compile(
     r"\b(festival|open[ -]?air|fest)\b", re.IGNORECASE)
@@ -374,11 +548,32 @@ def urci_uroven(band: str, venue: str) -> str:
     oblíbených, 'other' = ostatní. Vlastní kapely přidává aplikace."""
     b = (band or "").lower()
     v = (venue or "").lower()
-    if any(h in v for h in VELKE_HALY) or any(h in b for h in SVETOVE_HVEZDY):
+    if any(h in v for h in VELKE_HALY):
+        return "star"
+    # Tribute/revival kapely nejsou světové hvězdy, i když nesou
+    # jméno slavné kapely v názvu.
+    if any(m in b for m in ("tribute", "revival", "duo jatekok")):
+        return "other"
+    if any(h in b for h in SVETOVE_HVEZDY):
         return "star"
     if any(b == o.lower() or o.lower() in b for o in OBLIBENE_KAPELY):
         return "favorite"
     return "other"
+
+
+def je_domaci_hvezda(band: str) -> bool:
+    """Česká/slovenská top kapela nebo interpret ze seznamu
+    DOMACI_HVEZDY. Tribute/revival označení nedostanou, stejně
+    jako u světových hvězd. Jméno se hledá jako celé slovo /
+    fráze, aby krátká jména (Hex, Team, Doga) nechytala cizí
+    názvy, ve kterých jsou jen jako část slova."""
+    b = (band or "").lower()
+    if any(m in b for m in ("tribute", "revival", "duo jatekok")):
+        return False
+    pismeno = r"[a-záčďéěíňóřšťúůýž0-9]"
+    return any(
+        re.search(rf"(?<!{pismeno}){re.escape(jmeno)}(?!{pismeno})", b)
+        for jmeno in DOMACI_HVEZDY)
 
 
 def dopln_pole(akce: dict) -> dict:
@@ -387,6 +582,7 @@ def dopln_pole(akce: dict) -> dict:
         akce.get("band", ""), akce.get("title", ""), akce.get("venue", ""))
     akce["tier"] = urci_uroven(akce.get("band", ""), akce.get("venue", ""))
     akce["isBigStar"] = akce["tier"] == "star"
+    akce["isDomesticStar"] = je_domaci_hvezda(akce.get("band", ""))
     if not akce.get("lat") or not akce.get("lon"):
         lat, lon = SOURADNICE_MEST.get(akce.get("city", ""), (None, None))
         akce["lat"], akce["lon"] = lat, lon
@@ -466,8 +662,7 @@ def zaznam(band, title, venue, city, country, datum, genre,
 
 
 def zkontroluj_rss(zdroj):
-    resp = requests.get(zdroj["rss"], headers=HEADERS, timeout=15)
-    resp.raise_for_status()
+    resp = stahni(zdroj["rss"], timeout=15)
     root = ET.fromstring(resp.content)
     vysledky = []
     for item in root.findall(".//item")[:35]:
@@ -497,8 +692,7 @@ def zkontroluj_rss(zdroj):
 
 
 def zkontroluj_web_clanky(zdroj):
-    resp = requests.get(zdroj["web"], headers=HEADERS, timeout=15)
-    resp.raise_for_status()
+    resp = stahni(zdroj["web"], timeout=15)
     soup = BeautifulSoup(resp.text, "html.parser")
     vysledky, videno = [], set()
     for a in soup.select("article a, h2 a, h3 a, .article a, .news-item a")[:45]:
@@ -535,11 +729,21 @@ def zkontroluj_magaziny():
     return vsechny
 
 
+def popis_z_detailu(url):
+    """Text detailu akce (pro určení žánru), při chybě prázdný."""
+    try:
+        resp = stahni(url, timeout=15, pokusu=2)
+        soup = BeautifulSoup(resp.text, "html.parser")
+        main = soup.select_one("main") or soup
+        return main.get_text(" ", strip=True)[:4000]
+    except Exception:
+        return ""
+
+
 def zkontroluj_sono():
     """Sono Centrum Brno – sono.cz/program/ (stará sonocentrum.cz je 404)."""
     url = "https://www.sono.cz/program/"
-    resp = requests.get(url, headers=HEADERS, timeout=20)
-    resp.raise_for_status()
+    resp = stahni(url, timeout=20)
     soup = BeautifulSoup(resp.text, "html.parser")
     vysledky = []
     for item in soup.select(".event-item"):
@@ -557,7 +761,8 @@ def zkontroluj_sono():
         poster = urljoin(url, img["src"]) if img and img.get("src") else ""
         vysledky.append(zaznam(
             cisti_kapelu(band), band[:160], "Sono Centrum", "Brno", "CZ",
-            datum, odhadni_zanr(band, "Rock"), "Sono Centrum",
+            datum, odhadni_zanr(band, popis=popis_z_detailu(article)),
+            "Sono Centrum",
             article, ticket, "Sono Centrum", poster))
     print(f"[Sono Centrum]: {len(vysledky)} budoucích koncertů.")
     return vysledky
@@ -566,8 +771,7 @@ def zkontroluj_sono():
 def zkontroluj_forum_karlin():
     """Forum Karlín Praha – forumkarlin.cz/program/."""
     url = "https://www.forumkarlin.cz/program/"
-    resp = requests.get(url, headers=HEADERS, timeout=20)
-    resp.raise_for_status()
+    resp = stahni(url, timeout=20)
     soup = BeautifulSoup(resp.text, "html.parser")
     vysledky = []
     for item in soup.select(".event"):
@@ -589,9 +793,59 @@ def zkontroluj_forum_karlin():
             poster = urljoin(url, img["src"])
         vysledky.append(zaznam(
             cisti_kapelu(band), band[:160], "Forum Karlín", "Praha", "CZ",
-            datum, odhadni_zanr(band, "Rock"), "Forum Karlín",
+            datum, odhadni_zanr(band, popis=popis_z_detailu(article)),
+            "Forum Karlín",
             article, article, "Forum Karlín", poster))
     print(f"[Forum Karlín]: {len(vysledky)} budoucích koncertů.")
+    return vysledky
+
+
+def zkontroluj_t_arena():
+    """T ARENA Brno – t-arena.cz/cs/program/hudba.
+
+    Nová brněnská aréna na Výstavišti, kapacita až 12 500 na stání,
+    takže je v seznamu velkých hal (VELKE_HALY) a její koncerty
+    dostanou označení světové hvězdy / velké haly. Program jde
+    číst přímo z webu: karty akcí s datem, názvem a obrázkem,
+    detail má popis a odkaz na prodejce.
+    """
+    url = "https://www.t-arena.cz/cs/program/hudba"
+    resp = stahni(url, timeout=20)
+    soup = BeautifulSoup(resp.text, "html.parser")
+    vysledky, videno = [], set()
+    for a in soup.find_all("a", href=True):
+        href = urljoin(url, a["href"].strip())
+        if "/cs/program/" not in href or href in videno:
+            continue
+        casti = [c.strip() for c in a.stripped_strings if c.strip()]
+        # Karta akce: ["#Hudba", "8. 1. 2027 19:00", "NÁZEV", "Detail akce"]
+        datum = ""
+        band = ""
+        for i, cast in enumerate(casti):
+            datum = parsuj_datum(cast)
+            if datum and i + 1 < len(casti):
+                band = casti[i + 1]
+                break
+        if not datum or not band or band.lower() == "detail akce":
+            continue
+        videno.add(href)
+        # Vážná hudba, muzikály a country sem nepatří (stejná
+        # pravidla jako jinde), i když jsou v kategorii Hudba.
+        if je_vyrazeny(band) or any(k in band.lower() for k in [
+                "philharmonic", "mamma mia", "děti ráje",
+                "stodola michala", "carreras", "domingo",
+                "lord of the rings", "muzikál"]):
+            continue
+        img = a.find("img")
+        poster = ""
+        if img and (img.get("src") or img.get("data-src")):
+            poster = urljoin(url, img.get("src") or img.get("data-src"))
+        vysledky.append(zaznam(
+            cisti_kapelu(band), band[:160], "T ARENA", "Brno", "CZ",
+            datum, odhadni_zanr(band, popis=popis_z_detailu(href)),
+            "T ARENA",
+            href, href, "T ARENA", poster))
+    print(f"[T ARENA]: {len(vysledky)} budoucích koncertů.")
     return vysledky
 
 
@@ -606,8 +860,7 @@ def zkontroluj_songkick_mesto(mesto, stat, url):
     vysledky = []
     for stranka in range(1, SONGKICK_STRANEK + 1):
         adresa = url if stranka == 1 else f"{url}?page={stranka}"
-        resp = requests.get(adresa, headers=HEADERS, timeout=20)
-        resp.raise_for_status()
+        resp = stahni(adresa, timeout=20)
         soup = BeautifulSoup(resp.text, "html.parser")
         nalezeno_na_strance = 0
         for script in soup.find_all("script", type="application/ld+json"):
@@ -674,11 +927,75 @@ def zkontroluj_songkick():
     return vsechny
 
 
+LIVENATION_ZEME = [("PL", "https://www.livenation.pl/en"),
+                   ("CZ", "https://www.livenation.cz/en")]
+MESICE_EN = {m: i + 1 for i, m in enumerate(
+    ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
+
+
+def zkontroluj_livenation():
+    """Záložní zdroj velkých koncertů PL/CZ: karty na homepage
+    Live Nation + detail (datum, sál, město v textu stránky).
+    Když Songkick z GitHubu blokuje, tohle drží aspoň velké hvězdy.
+    DE/AT homepage karty v HTML nemá (JS), SK doména neexistuje –
+    pro ně zůstává Songkick + zachování starých dat."""
+    vysledky = []
+    for stat, home in LIVENATION_ZEME:
+        try:
+            resp = stahni(home, timeout=20)
+        except Exception as e:
+            print(f"[Live Nation {stat} selhalo]: {e}")
+            continue
+        soup = BeautifulSoup(resp.text, "html.parser")
+        odkazy = []
+        for a in soup.find_all("a", href=True):
+            href = urljoin(home, a["href"])
+            if "-tickets-edp" in href and href not in odkazy:
+                odkazy.append(href)
+        for odkaz in odkazy[:20]:
+            try:
+                detail = stahni(odkaz, timeout=15, pokusu=2)
+            except Exception:
+                continue
+            text = BeautifulSoup(detail.text, "html.parser").get_text(
+                " ", strip=True)
+            m = re.search(
+                r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), (\d{1,2}) "
+                r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (202\d) "
+                r"([^,]{2,60}), ([^,]{2,40}) Tickets", text)
+            if not m:
+                continue
+            datum = (f"{m.group(3)}-{MESICE_EN[m.group(2)]:02d}-"
+                     f"{int(m.group(1)):02d}")
+            if datum < TODAY.isoformat():
+                continue
+            sal, mesto = m.group(4).strip(), m.group(5).strip()
+            mesto = MESTA_EN_CZ.get(mesto.lower(), mesto)
+            titulek = text.split(" Tickets – ")[0]
+            kapela = re.split(r" - |, ", titulek)[0].strip()
+            if not kapela or je_vyrazeny(f"{kapela} {sal}"):
+                continue
+            img = BeautifulSoup(detail.text, "html.parser").find(
+                "meta", property="og:image")
+            vysledky.append(zaznam(
+                kapela[:80], titulek[:160], sal, mesto, stat, datum,
+                odhadni_zanr(f"{kapela} {titulek}"), "Live Nation",
+                odkaz, odkaz, "Live Nation",
+                img.get("content", "") if img else ""))
+            time.sleep(0.2)
+        print(f"[Live Nation {stat}]: "
+              f"{sum(1 for v in vysledky if v['country'] == stat)} koncertů.")
+    return vysledky
+
+
 ZDROJE = [
     ("Hudební magazíny", zkontroluj_magaziny),
     ("Sono Centrum", zkontroluj_sono),
     ("Forum Karlín", zkontroluj_forum_karlin),
+    ("T ARENA", zkontroluj_t_arena),
     ("Songkick", zkontroluj_songkick),
+    ("Live Nation", zkontroluj_livenation),
 ]
 
 
@@ -710,11 +1027,47 @@ def main():
     stare, mel_predchozi = nacti_predchozi()
 
     nalezene = []
+    vysledky_zdroju = {}
     for nazev, funkce in ZDROJE:
         try:
-            nalezene.extend(funkce())
+            vysledek = funkce()
         except Exception as e:
             print(f"[{nazev} selhalo]: {e} (ostatní zdroje jedou dál)")
+            vysledek = []
+        vysledky_zdroju[nazev] = vysledek
+        nalezene.extend(vysledek)
+
+    # Pojistka proti výpadku zdroje: když zdroj vrátí 0 (typicky
+    # Songkick blokuje IP GitHub Actions), NEPŘEPISUJ jeho staré
+    # budoucí koncerty prázdnem – zachovej je z předchozího souboru.
+    # Bez tohohle spadl počet z 267 na 58 během jednoho běhu.
+    # Zachované záznamy nejsou nové a žánr se jim přepočítá novým
+    # klasifikátorem (starý hádaný "Rock" tak zmizí i z nich).
+    def zdroj_zaznamu(zaznam_stary):
+        jmeno = zaznam_stary.get("sourceName", "")
+        for nazev, _ in ZDROJE:
+            if jmeno == nazev or (nazev == "Hudební magazíny" and jmeno in
+                                  {w["name"] for w in CZ_HUDOBNI_WEBY}):
+                return nazev
+        return jmeno
+
+    zachovane = 0
+    for stary in stare.values():
+        if not stary.get("date") or stary["date"] < TODAY.isoformat():
+            continue
+        nazev_zdroje = zdroj_zaznamu(stary)
+        if vysledky_zdroju.get(nazev_zdroje):
+            continue  # zdroj žije, jeho čerstvá data platí
+        kopie = dict(stary)
+        kopie["genre"] = odhadni_zanr(
+            f"{kopie.get('band', '')} {kopie.get('title', '')}") \
+            if kopie.get("sourceName") != "Songkick" else kopie.get("genre", "")
+        kopie["stale"] = True
+        nalezene.append(kopie)
+        zachovane += 1
+    if zachovane:
+        print(f"[Pojistka: zachováno {zachovane} koncertů ze zdrojů, "
+              "které tentokrát vrátily 0.]")
 
     # Deduplikace: stejná kapela + datum + město = jeden záznam,
     # přednost má ten s odkazem na prodejce a obrázkem.
@@ -726,6 +1079,23 @@ def main():
                          akce["band"], flags=re.IGNORECASE)[0]
         klic = (slug(jadro), akce["date"], slug(akce["city"]))
         puvodni = unikatni.get(klic)
+        if puvodni is None:
+            # Stejný koncert z jiného zdroje pod delším názvem
+            # (např. „MIKA“ z Live Nation vs „MIKA LIVE IN CARTOON
+            # MOTION“ z programu T ARENY): stejné datum a město a
+            # jedno jméno je začátkem druhého = duplicita.
+            moje = slug(jadro)
+            for k2, a2 in unikatni.items():
+                # Datum musí sedět a buď město, nebo sál (město
+                # umí přijít i jako „Brno Doors: 6:30 PM…“).
+                if k2[1] != klic[1] or len(moje) < 3 or len(k2[0]) < 3:
+                    continue
+                if k2[2] != klic[2] and slug(a2.get("venue", "")) != \
+                        slug(akce.get("venue", "")):
+                    continue
+                if moje.startswith(k2[0]) or k2[0].startswith(moje):
+                    klic, puvodni = k2, a2
+                    break
         if puvodni is None:
             unikatni[klic] = akce
         else:
