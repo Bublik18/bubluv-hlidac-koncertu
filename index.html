@@ -732,6 +732,50 @@
       color: #dcfce7;
     }
 
+    /* Potvrzení zamítnutí kapely („Nezajímá mě“). */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px;
+      background: rgba(0,0,0,.78);
+    }
+    .modal-box {
+      max-width: 420px; width: 100%;
+      padding: 20px 18px 16px;
+      color: #ffffff;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.72)),
+        url("panel.jpg") center / cover;
+      border: 2px solid var(--orange);
+      box-shadow: 0 14px 44px rgba(0,0,0,.85),
+                  0 0 18px rgba(255,125,0,.45);
+      clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px),
+                         calc(100% - 16px) 100%, 0 100%, 0 16px);
+    }
+    .modal-text {
+      font-size: 1.05rem; line-height: 1.55; font-weight: 700;
+      margin: 0 0 16px; overflow-wrap: anywhere;
+    }
+    .modal-actions { display: flex; gap: 8px; }
+    .modal-actions button {
+      flex: 1 1 0; min-width: 0; min-height: 48px;
+      padding: 9px 10px; cursor: pointer;
+      font-size: .95rem; font-weight: 900; line-height: 1.2;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+    .btn-reject-confirm {
+      background: linear-gradient(180deg, var(--orange-pale), var(--orange));
+      border: 2px solid #ffb347; color: #161003;
+    }
+    .btn-reject-cancel {
+      background: linear-gradient(180deg, #33333a, #161619);
+      border: 1.5px solid #5c5c66; color: #ffffff;
+    }
+    .rejected-band-name {
+      font-weight: 800; color: #d6d6de; overflow-wrap: anywhere;
+      padding: 8px 0;
+    }
+
     button:focus-visible, a:focus-visible {
       outline: 3px solid #ffffff;
       outline-offset: 2px;
@@ -1159,6 +1203,12 @@
       </div>
 
       <div class="panel">
+        <div class="panel-title centered" id="labelRejectedBands">Zamítnuté kapely</div>
+        <div class="section-note" id="rejectedBandsNote"></div>
+        <div id="rejectedBandsList"></div>
+      </div>
+
+      <div class="panel">
         <div class="panel-title centered" id="labelBandsInData">Kapely z koncertů</div>
         <div class="section-note" id="bandsInDataNote"></div>
         <div class="controls-row" style="margin-bottom: 8px;">
@@ -1188,6 +1238,16 @@
         Nekomerční rozcestník pro fanoušky 🤘
       </footer>
     </section>
+  </div>
+
+  <div id="rejectModal" class="modal-overlay hidden">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="rejectModalText">
+      <p class="modal-text" id="rejectModalText"></p>
+      <div class="modal-actions">
+        <button class="btn-reject-confirm" id="btnRejectConfirm" onclick="confirmRejectBand()"></button>
+        <button class="btn-reject-cancel" id="btnRejectCancel" onclick="closeRejectModal()"></button>
+      </div>
+    </div>
   </div>
 
   <nav class="bottom-nav">
@@ -1372,6 +1432,11 @@
         megaAbroad: "🔥 Mega ze zahraničí",
         dismissBtn: "Beru na vědomí",
         notInterestedBtn: "✕ Nezajímá mě", unhideBtn: "Zobrazit znovu",
+        rejectConfirmText: "Pokud tě kapela {band} opravdu nezajímá, už se ti nebude nikdy načítat do koncertů. Zařadit ji mezi zamítnuté kapely?",
+        rejectConfirmBtn: "Ano, zamítnout", rejectCancelBtn: "Zrušit",
+        rejectedBands: "Zamítnuté kapely",
+        rejectedBandsNote: "Kapely, které tě nezajímají. Jejich koncerty se nezobrazují. Tlačítkem Odebrat kapelu z tohoto seznamu vrátíš a její koncerty se zase budou ukazovat.",
+        noRejectedBands: "Zatím tu žádná zamítnutá kapela není.",
         showHiddenFmt: n => `Zobrazit skryté koncerty (${n})`,
         hideHiddenFmt: n => `Skrýt skryté koncerty (${n})`,
         listTitle: "Seznam koncertů", filtersBtn: "Filtry / Řazení",
@@ -1394,7 +1459,7 @@
           <p><strong>Které koncerty hlídáme:</strong> známé kapely a větší sály. Mega, domácí a světové hvězdy, oblíbené kapely a koncerty ve velkých halách nad 5 000 lidí se ukazují vždy. Ve středních sálech (třeba Sono Centrum, Forum Karlín, Roxy, SaSaZu) se ukazují jen známé kapely. Malé klubové koncerty kapel, které skoro nikdo nezná, se schválně nezobrazují, aby seznam zůstal přehledný.</p>
           <p><strong>Oblíbené kapely:</strong> je jen jedna kategorie – Oblíbené kapely. Přidat kapelu můžeš vyhledáváním na záložce Kapely nebo hvězdičkou u koncertu. Kliknutím na kapelu v seznamu oblíbených otevřeš její internetové stránky (u známých kapel je odkaz na oficiální stránky předvyplněný; když ho aplikace nezná, zeptá se na něj). Odebrat ji jde samostatným tlačítkem <em>Odebrat</em> a aplikace se předem zeptá na potvrzení, takže se nic nesmaže omylem. Oblíbené kapely se ukládají jen v tomto prohlížeči. Zvolená země i město platí vždy, i pro oblíbené kapely a světové hvězdy – když přepneš na Slovensko, české koncerty zmizí. Výjimkou jsou 🔥 mega koncerty podle tlačítka Mega ze zahraničí, viz Označení koncertů.</p>
           <p><strong>Odkud koncerty jsou:</strong> čerstvé zdroje (tiskové zprávy Ticketportalu, Live Nation včetně oznámení pro Německo a Rakousko, hudební magazíny Spark, Headliner, Musicserver, iREPORT a Fakker! a program O2 areny) se kontrolují každé 2 hodiny přes den (7:00–21:00), aby oznámení přišlo co nejdřív a šly koupit nejlepší místa i v předprodeji. Ranní kontrola v 7:00 projde navíc hluboko všechny zdroje (Songkick a programy Sono Centra, Fora Karlín a T ARENA v Brně), aby data zůstala kompletní. Novinky jsou řazené od nejčerstvěji přidaných a zůstávají v záložce Novinky, dokud je tlačítkem Beru na vědomí neodklikneš. Po kliknutí už se znovu neukazují, ale koncert dál zůstává v záložce Koncerty. Tlačítko Vstupenky vede na prodejce (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick nebo program sálu). Obrázky se načítají vždy.</p>
-          <p><strong>Nezajímá mě:</strong> na kartě každého koncertu je tlačítko <em>✕ Nezajímá mě</em>. Když ho klikneš, koncert zmizí ze všech seznamů a už se znovu neukáže, ani po novém načtení stránky, aby v seznamu nebyl zmatek. Volba se ukládá jen v tomto prohlížeči. Skryté koncerty můžeš kdykoli vrátit: ve filtrech (tlačítko <em>Filtry / Řazení</em>) je tlačítko <em>Zobrazit skryté koncerty</em> s jejich počtem. Po kliknutí se skryté koncerty zase ukážou a u každého z nich je tlačítko <em>Zobrazit znovu</em>, kterým ho vrátíš natrvalo do seznamu. Tlačítkem <em>Skrýt skryté koncerty</em> je zase schováš.</p>
+          <p><strong>Nezajímá mě a zamítnuté kapely:</strong> na kartě každého koncertu je tlačítko <em>✕ Nezajímá mě</em>. Po kliknutí se aplikace zeptá na potvrzení: pokud tě kapela opravdu nezajímá, už se ti nebude nikdy načítat do koncertů. Po potvrzení se celá kapela zařadí mezi <em>zamítnuté kapely</em> a všechny její koncerty zmizí ze seznamů (Koncerty, Novinky i měsíční kalendář), i po novém načtení stránky. Volba se ukládá jen v tomto prohlížeči. Zamítnuté kapely najdeš na záložce <em>Kapely</em> v seznamu <em>Zamítnuté kapely</em>; tlačítkem <em>Odebrat</em> u kapely ji z tohoto seznamu vrátíš a její koncerty se zase budou zobrazovat. Jednotlivé koncerty skryté dřívější verzí aplikace můžeš pořád vrátit ve filtrech tlačítkem <em>Zobrazit skryté koncerty</em> a pak <em>Zobrazit znovu</em> u koncertu.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival nebo vylepšení pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
@@ -1438,6 +1503,11 @@
         megaAbroad: "🔥 Mega zo zahraničia",
         dismissBtn: "Beriem na vedomie",
         notInterestedBtn: "✕ Nezaujíma ma", unhideBtn: "Zobraziť znovu",
+        rejectConfirmText: "Ak ťa kapela {band} naozaj nezaujíma, už sa ti nikdy nebude načítavať do koncertov. Zaradiť ju medzi zamietnuté kapely?",
+        rejectConfirmBtn: "Áno, zamietnuť", rejectCancelBtn: "Zrušiť",
+        rejectedBands: "Zamietnuté kapely",
+        rejectedBandsNote: "Kapely, ktoré ťa nezaujímajú. Ich koncerty sa nezobrazujú. Tlačidlom Odobrať kapelu z tohto zoznamu vrátiš a jej koncerty sa zase budú ukazovať.",
+        noRejectedBands: "Zatiaľ tu nie je žiadna zamietnutá kapela.",
         showHiddenFmt: n => `Zobraziť skryté koncerty (${n})`,
         hideHiddenFmt: n => `Skryť skryté koncerty (${n})`,
         listTitle: "Zoznam koncertov", filtersBtn: "Filtre / Triedenie",
@@ -1460,7 +1530,7 @@
           <p><strong>Ktoré koncerty sledujeme:</strong> známe kapely a väčšie sály. Mega, domáce a svetové hviezdy, obľúbené kapely a koncerty vo veľkých halách nad 5 000 ľudí sa ukazujú vždy. V stredných sálach (napríklad Sono Centrum, Forum Karlín, Roxy, SaSaZu) sa ukazujú len známe kapely. Malé klubové koncerty kapiel, ktoré skoro nikto nepozná, sa schválne nezobrazujú, aby zoznam zostal prehľadný.</p>
           <p><strong>Obľúbené kapely:</strong> je len jedna kategória – Obľúbené kapely. Pridať kapelu môžeš vyhľadávaním na záložke Kapely alebo hviezdičkou pri koncerte. Kliknutím na kapelu v zozname obľúbených otvoríš jej internetové stránky (pri známych kapelách je odkaz na oficiálne stránky predvyplnený; keď ho aplikácia nepozná, opýta sa naň). Odobrať ju ide samostatným tlačidlom <em>Odobrať</em> a aplikácia sa vopred opýta na potvrdenie, takže sa nič nezmaže omylom. Obľúbené kapely sa ukladajú len v tomto prehliadači. Zvolená krajina aj mesto platia vždy, aj pre obľúbené kapely a svetové hviezdy – keď prepneš na Slovensko, české koncerty zmiznú. Výnimkou sú 🔥 mega koncerty podľa tlačidla Mega zo zahraničia, pozri Označenie koncertov.</p>
           <p><strong>Odkiaľ koncerty sú:</strong> čerstvé zdroje (tlačové správy Ticketportalu, Live Nation vrátane oznámení pre Nemecko a Rakúsko, hudobné magazíny a program O2 arény) sa kontrolujú každé 2 hodiny cez deň (7:00–21:00), ranná kontrola o 7:00 prejde navyše hlboko všetky zdroje (Songkick a programy sál), aby dáta zostali kompletné. Novinky sú zoradené od najčerstvejšie pridaných a zostávajú v záložke Novinky, kým ich tlačidlom Beriem na vedomie neodklikneš. Po kliknutí sa už znovu neukazujú, ale koncert ďalej zostáva v záložke Koncerty. Tlačidlo Vstupenky vedie na predajcu. Obrázky sa načítajú vždy.</p>
-          <p><strong>Nezaujíma ma:</strong> na karte každého koncertu je tlačidlo <em>✕ Nezaujíma ma</em>. Keď ho klikneš, koncert zmizne zo všetkých zoznamov a už sa znovu neukáže, ani po novom načítaní stránky, aby v zozname nebol zmätok. Voľba sa ukladá len v tomto prehliadači. Skryté koncerty môžeš kedykoľvek vrátiť: vo filtroch (tlačidlo <em>Filtre / Triedenie</em>) je tlačidlo <em>Zobraziť skryté koncerty</em> s ich počtom. Po kliknutí sa skryté koncerty zase ukážu a pri každom z nich je tlačidlo <em>Zobraziť znovu</em>, ktorým ho vrátiš natrvalo do zoznamu. Tlačidlom <em>Skryť skryté koncerty</em> ich zase schováš.</p>
+          <p><strong>Nezaujíma ma a zamietnuté kapely:</strong> na karte každého koncertu je tlačidlo <em>✕ Nezaujíma ma</em>. Po kliknutí sa aplikácia opýta na potvrdenie: ak ťa kapela naozaj nezaujíma, už sa ti nikdy nebude načítavať do koncertov. Po potvrdení sa celá kapela zaradí medzi <em>zamietnuté kapely</em> a všetky jej koncerty zmiznú zo zoznamov (Koncerty, Novinky aj mesačný kalendár), aj po novom načítaní stránky. Voľba sa ukladá len v tomto prehliadači. Zamietnuté kapely nájdeš na záložke <em>Kapely</em> v zozname <em>Zamietnuté kapely</em>; tlačidlom <em>Odobrať</em> pri kapele ju z tohto zoznamu vrátiš a jej koncerty sa zase budú zobrazovať. Jednotlivé koncerty skryté skoršou verziou aplikácie môžeš stále vrátiť vo filtroch tlačidlom <em>Zobraziť skryté koncerty</em> a potom <em>Zobraziť znovu</em> pri koncerte.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival alebo vylepšenie pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
@@ -1504,6 +1574,11 @@
         megaAbroad: "🔥 Mega from abroad",
         dismissBtn: "Got it",
         notInterestedBtn: "✕ Not interested", unhideBtn: "Show again",
+        rejectConfirmText: "If you really are not interested in {band}, it will never be loaded into your concerts again. Add it to your rejected bands?",
+        rejectConfirmBtn: "Yes, reject", rejectCancelBtn: "Cancel",
+        rejectedBands: "Rejected bands",
+        rejectedBandsNote: "Bands you are not interested in. Their concerts are not shown. Use the Remove button to take a band off this list and its concerts will show again.",
+        noRejectedBands: "No rejected bands yet.",
         showHiddenFmt: n => `Show hidden concerts (${n})`,
         hideHiddenFmt: n => `Hide hidden concerts (${n})`,
         listTitle: "Concert list", filtersBtn: "Filters / Sorting",
@@ -1526,7 +1601,7 @@
           <p><strong>Which concerts we watch:</strong> known bands and bigger venues. Mega, domestic and world stars, favourite bands and concerts in big halls over 5,000 people are always shown. In medium venues (such as Sono Centrum, Forum Karlín, Roxy, SaSaZu) only known bands are shown. Small club concerts by bands hardly anyone knows are deliberately not shown, so the list stays manageable.</p>
           <p><strong>Favourite bands:</strong> there is just one category – Favourite bands. Add a band by searching on the Bands tab or with the star by a concert. Clicking a band in the favourites list opens its website (for known bands the official website link is pre-filled; if the app does not know it, it asks for it). Removing a band is a separate <em>Remove</em> button and the app asks for confirmation first, so nothing is deleted by accident. Favourites are stored only in this browser. The selected country and city always apply, including favourite bands and world stars – switch to Slovakia and Czech concerts disappear. The exception is 🔥 mega concerts according to the Mega from abroad button, see Concert badges.</p>
           <p><strong>Where concerts come from:</strong> fresh sources (Ticketportal press releases, Live Nation including announcements for Germany and Austria, music magazines and the O2 arena programme) are checked every 2 hours during the day (7:00–21:00) so announcements arrive as early as possible, including for presales. The morning check at 7:00 also goes deep through all sources (Songkick and venue programmes) so the data stays complete. News is sorted by most recently added and stays on the News tab until you acknowledge it with the Got it button. Once acknowledged it will not show again, but the concert remains on the Concerts tab. The Tickets button leads to the seller. Images always load.</p>
-          <p><strong>Not interested:</strong> every concert card has a <em>✕ Not interested</em> button. Click it and the concert disappears from all lists and will not show again, even after reloading the page, so the list stays tidy. The choice is stored only in this browser. You can bring hidden concerts back at any time: in the filters (<em>Filters / Sorting</em> button) there is a <em>Show hidden concerts</em> button with their count. Click it and the hidden concerts show again, each with a <em>Show again</em> button that returns it to the list for good. The <em>Hide hidden concerts</em> button hides them again.</p>
+          <p><strong>Not interested and rejected bands:</strong> every concert card has a <em>✕ Not interested</em> button. Clicking it asks for confirmation: if you really are not interested in the band, it will never be loaded into your concerts again. Once confirmed, the whole band goes to your <em>rejected bands</em> and all its concerts disappear from the lists (Concerts, News and the monthly calendar), even after reloading the page. The choice is stored only in this browser. You will find rejected bands on the <em>Bands</em> tab in the <em>Rejected bands</em> list; use the <em>Remove</em> button by a band to take it off that list and its concerts will show again. Individual concerts hidden with an earlier version of the app can still be brought back in the filters with <em>Show hidden concerts</em> and then <em>Show again</em> on the concert.</p>
           <p><strong>Contact:</strong> send a tip for a band, festival or improvement to <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
@@ -1570,6 +1645,11 @@
         megaAbroad: "🔥 Mega aus dem Ausland",
         dismissBtn: "Verstanden",
         notInterestedBtn: "✕ Kein Interesse", unhideBtn: "Wieder zeigen",
+        rejectConfirmText: "Wenn dich die Band {band} wirklich nicht interessiert, wird sie nie wieder in deine Konzerte geladen. Zu den abgelehnten Bands hinzufügen?",
+        rejectConfirmBtn: "Ja, ablehnen", rejectCancelBtn: "Abbrechen",
+        rejectedBands: "Abgelehnte Bands",
+        rejectedBandsNote: "Bands, die dich nicht interessieren. Ihre Konzerte werden nicht gezeigt. Mit der Schaltfläche Entfernen nimmst du eine Band von dieser Liste und ihre Konzerte werden wieder gezeigt.",
+        noRejectedBands: "Noch keine abgelehnten Bands.",
         showHiddenFmt: n => `Versteckte Konzerte zeigen (${n})`,
         hideHiddenFmt: n => `Versteckte Konzerte ausblenden (${n})`,
         listTitle: "Konzertliste", filtersBtn: "Filter / Sortierung",
@@ -1592,7 +1672,7 @@
           <p><strong>Welche Konzerte wir beobachten:</strong> bekannte Bands und größere Säle. Mega-, heimische und Weltstars, Lieblingsbands und Konzerte in großen Hallen über 5.000 Menschen werden immer gezeigt. In mittleren Sälen (zum Beispiel Sono Centrum, Forum Karlín, Roxy, SaSaZu) werden nur bekannte Bands gezeigt. Kleine Clubkonzerte von Bands, die fast niemand kennt, werden absichtlich nicht gezeigt, damit die Liste übersichtlich bleibt.</p>
           <p><strong>Lieblingsbands:</strong> Es gibt nur eine Kategorie – Lieblingsbands. Eine Band fügst du über die Suche im Tab Bands oder mit dem Stern beim Konzert hinzu. Ein Klick auf eine Band in der Favoritenliste öffnet ihre Website (bei bekannten Bands ist der Link zur offiziellen Website vorausgefüllt; kennt die App ihn nicht, fragt sie danach). Entfernen geht über die eigene Schaltfläche <em>Entfernen</em>, und die App fragt vorher um Bestätigung, damit nichts versehentlich gelöscht wird. Favoriten werden nur in diesem Browser gespeichert. Das gewählte Land und die gewählte Stadt gelten immer, auch für Lieblingsbands und Weltstars – wechselst du in die Slowakei, verschwinden tschechische Konzerte. Die Ausnahme sind 🔥 Mega-Konzerte nach der Schaltfläche Mega aus dem Ausland, siehe Markierungen.</p>
           <p><strong>Woher die Konzerte kommen:</strong> Frische Quellen (Pressemitteilungen von Ticketportal, Live Nation inkl. Ankündigungen für Deutschland und Österreich, Musikmagazine und das Programm der O2 Arena) werden tagsüber alle 2 Stunden (7:00–21:00) geprüft, damit Ankündigungen möglichst früh ankommen, auch für den Vorverkauf. Die morgendliche Prüfung um 7:00 geht zusätzlich tief durch alle Quellen (Songkick und Saalprogramme), damit die Daten vollständig bleiben. Neuigkeiten sind nach zuletzt hinzugefügt sortiert und bleiben im Tab Neuigkeiten, bis du sie mit der Schaltfläche Verstanden bestätigst. Danach werden sie nicht wieder gezeigt, das Konzert bleibt aber im Tab Konzerte. Die Schaltfläche Tickets führt zum Verkäufer. Bilder werden immer geladen.</p>
-          <p><strong>Kein Interesse:</strong> auf jeder Konzertkarte gibt es eine Schaltfläche <em>✕ Kein Interesse</em>. Klickst du darauf, verschwindet das Konzert aus allen Listen und wird nicht wieder gezeigt, auch nicht nach dem Neuladen der Seite, damit die Liste übersichtlich bleibt. Die Auswahl wird nur in diesem Browser gespeichert. Versteckte Konzerte kannst du jederzeit zurückholen: in den Filtern (Schaltfläche <em>Filter / Sortierung</em>) gibt es die Schaltfläche <em>Versteckte Konzerte zeigen</em> mit ihrer Anzahl. Nach dem Klick werden die versteckten Konzerte wieder gezeigt, jedes mit einer Schaltfläche <em>Wieder zeigen</em>, die es dauerhaft in die Liste zurückbringt. Mit <em>Versteckte Konzerte ausblenden</em> versteckst du sie wieder.</p>
+          <p><strong>Kein Interesse und abgelehnte Bands:</strong> auf jeder Konzertkarte gibt es eine Schaltfläche <em>✕ Kein Interesse</em>. Nach dem Klick fragt die App um Bestätigung: Wenn dich die Band wirklich nicht interessiert, wird sie nie wieder in deine Konzerte geladen. Nach der Bestätigung kommt die ganze Band zu den <em>abgelehnten Bands</em> und alle ihre Konzerte verschwinden aus den Listen (Konzerte, Neuigkeiten und Monatskalender), auch nach dem Neuladen der Seite. Die Auswahl wird nur in diesem Browser gespeichert. Abgelehnte Bands findest du im Tab <em>Bands</em> in der Liste <em>Abgelehnte Bands</em>; mit der Schaltfläche <em>Entfernen</em> bei einer Band nimmst du sie von dieser Liste und ihre Konzerte werden wieder gezeigt. Einzelne Konzerte, die mit einer früheren Version der App versteckt wurden, kannst du weiterhin in den Filtern mit <em>Versteckte Konzerte zeigen</em> und dann <em>Wieder zeigen</em> beim Konzert zurückholen.</p>
           <p><strong>Kontakt:</strong> Einen Tipp für eine Band, ein Festival oder eine Verbesserung schick an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
@@ -1636,6 +1716,11 @@
         megaAbroad: "🔥 Mega z zagranicy",
         dismissBtn: "Rozumiem",
         notInterestedBtn: "✕ Nie interesuje mnie", unhideBtn: "Pokaż ponownie",
+        rejectConfirmText: "Jeśli zespół {band} naprawdę cię nie interesuje, nigdy więcej nie będzie wczytywany do twoich koncertów. Dodać go do odrzuconych zespołów?",
+        rejectConfirmBtn: "Tak, odrzuć", rejectCancelBtn: "Anuluj",
+        rejectedBands: "Odrzucone zespoły",
+        rejectedBandsNote: "Zespoły, które cię nie interesują. Ich koncerty nie są pokazywane. Przyciskiem Usuń zdejmiesz zespół z tej listy i jego koncerty będą pokazywane ponownie.",
+        noRejectedBands: "Nie ma jeszcze żadnych odrzuconych zespołów.",
         showHiddenFmt: n => `Pokaż ukryte koncerty (${n})`,
         hideHiddenFmt: n => `Ukryj ukryte koncerty (${n})`,
         listTitle: "Lista koncertów", filtersBtn: "Filtry / Sortowanie",
@@ -1658,7 +1743,7 @@
           <p><strong>Jakie koncerty obserwujemy:</strong> znane zespoły i większe sale. Mega, krajowe i światowe gwiazdy, ulubione zespoły i koncerty w dużych halach ponad 5 000 osób pokazują się zawsze. W średnich salach (na przykład Sono Centrum, Forum Karlín, Roxy, SaSaZu) pokazują się tylko znane zespoły. Małe klubowe koncerty zespołów, których prawie nikt nie zna, celowo nie są pokazywane, aby lista pozostała przejrzysta.</p>
           <p><strong>Ulubione zespoły:</strong> jest tylko jedna kategoria – Ulubione zespoły. Zespół dodasz wyszukiwarką w zakładce Zespoły albo gwiazdką przy koncercie. Kliknięcie zespołu na liście ulubionych otwiera jego stronę internetową (dla znanych zespołów link do oficjalnej strony jest wstępnie wypełniony; gdy aplikacja go nie zna, zapyta o niego). Usuwanie odbywa się osobnym przyciskiem <em>Usuń</em>, a aplikacja najpierw pyta o potwierdzenie, więc nic nie zniknie przez pomyłkę. Ulubione zapisują się tylko w tej przeglądarce. Wybrany kraj i miasto obowiązują zawsze, także dla ulubionych zespołów i światowych gwiazd – po przełączeniu na Słowację czeskie koncerty znikną. Wyjątkiem są 🔥 mega koncerty według przycisku Mega z zagranicy, zobacz Oznaczenia koncertów.</p>
           <p><strong>Skąd są koncerty:</strong> świeże źródła (komunikaty Ticketportalu, Live Nation wraz z ogłoszeniami dla Niemiec i Austrii, magazyny muzyczne i program O2 areny) są sprawdzane co 2 godziny w ciągu dnia (7:00–21:00), aby ogłoszenia docierały jak najwcześniej, także na przedsprzedaż. Poranne sprawdzanie o 7:00 przechodzi dodatkowo głęboko wszystkie źródła (Songkick i programy sal), aby dane pozostały kompletne. Nowości są sortowane od ostatnio dodanych i zostają w zakładce Nowości, dopóki nie potwierdzisz ich przyciskiem Rozumiem. Po potwierdzeniu nie pokażą się ponownie, ale koncert nadal zostaje w zakładce Koncerty. Przycisk Bilety prowadzi do sprzedawcy. Obrazy ładują się zawsze.</p>
-          <p><strong>Nie interesuje mnie:</strong> na karcie każdego koncertu jest przycisk <em>✕ Nie interesuje mnie</em>. Po kliknięciu koncert znika ze wszystkich list i nie pokaże się ponownie, nawet po odświeżeniu strony, żeby na liście nie było bałaganu. Wybór zapisuje się tylko w tej przeglądarce. Ukryte koncerty możesz w każdej chwili przywrócić: w filtrach (przycisk <em>Filtry / Sortowanie</em>) jest przycisk <em>Pokaż ukryte koncerty</em> z ich liczbą. Po kliknięciu ukryte koncerty pokażą się ponownie, każdy z przyciskiem <em>Pokaż ponownie</em>, który zwraca go na listę na stałe. Przyciskiem <em>Ukryj ukryte koncerty</em> ukryjesz je z powrotem.</p>
+          <p><strong>Nie interesuje mnie i odrzucone zespoły:</strong> na karcie każdego koncertu jest przycisk <em>✕ Nie interesuje mnie</em>. Po kliknięciu aplikacja pyta o potwierdzenie: jeśli zespół naprawdę cię nie interesuje, nigdy więcej nie będzie wczytywany do twoich koncertów. Po potwierdzeniu cały zespół trafia do <em>odrzuconych zespołów</em> i wszystkie jego koncerty znikają z list (Koncerty, Nowości i kalendarz miesięczny), nawet po odświeżeniu strony. Wybór zapisuje się tylko w tej przeglądarce. Odrzucone zespoły znajdziesz w zakładce <em>Zespoły</em> na liście <em>Odrzucone zespoły</em>; przyciskiem <em>Usuń</em> przy zespole zdejmiesz go z tej listy i jego koncerty będą pokazywane ponownie. Pojedyncze koncerty ukryte wcześniejszą wersją aplikacji możesz nadal przywrócić w filtrach przyciskiem <em>Pokaż ukryte koncerty</em>, a potem <em>Pokaż ponownie</em> przy koncercie.</p>
           <p><strong>Kontakt:</strong> pomysł na zespół, festiwal lub ulepszenie wyślij na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
@@ -1680,8 +1765,11 @@
       bandUrls: {},
       removedFixedBands: [],
       dismissedNews: [],
-      hiddenConcerts: []
+      hiddenConcerts: [],
+      rejectedBands: []
     };
+    // Kapela čekající na potvrzení zamítnutí (modal).
+    let pendingRejectBand = "";
     // Zobrazení skrytých koncertů platí jen pro tuhle
     // návštěvu stránky, po reloadu jsou zase skryté.
     let showHiddenConcerts = false;
@@ -1938,6 +2026,14 @@
       document.getElementById("labelCalendar").textContent = t.calendar;
       document.getElementById("labelFavBands").textContent = t.favBands;
       document.getElementById("favBandsNote").textContent = t.favBandsNote;
+      document.getElementById("labelRejectedBands").textContent =
+        t.rejectedBands || "Zamítnuté kapely";
+      document.getElementById("rejectedBandsNote").textContent =
+        t.rejectedBandsNote || "";
+      document.getElementById("btnRejectConfirm").textContent =
+        t.rejectConfirmBtn || "Ano, zamítnout";
+      document.getElementById("btnRejectCancel").textContent =
+        t.rejectCancelBtn || "Zrušit";
       document.getElementById("labelBandsInData").textContent = t.bandsInData;
       document.getElementById("bandsInDataNote").textContent = t.bandsInDataNote;
       document.getElementById("bandSearchInput").placeholder = t.bandSearchPlaceholder;
@@ -1999,6 +2095,24 @@
         state.hiddenConcerts = [];
       state.hiddenConcerts = [...new Set(state.hiddenConcerts
         .filter(x => typeof x === "string" && x))];
+      // Zamítnuté kapely: { key: normalizovaný název bez
+      // diakritiky, name: název k zobrazení }. Přijímáme i
+      // prostý řetězec, kdyby data přišla v jiném tvaru.
+      if (!Array.isArray(state.rejectedBands))
+        state.rejectedBands = [];
+      const rejectedSeen = new Set();
+      state.rejectedBands = state.rejectedBands
+        .map(x => {
+          if (typeof x === "string" && x.trim())
+            return { key: rejectedBandKey(x), name: cleanBandName(x) };
+          if (x && typeof x === "object" && (x.key || x.name)) {
+            const name = cleanBandName(x.name || x.key);
+            return { key: rejectedBandKey(x.key || x.name), name };
+          }
+          return null;
+        })
+        .filter(x => x && x.key && !rejectedSeen.has(x.key) &&
+          rejectedSeen.add(x.key));
       document.getElementById("langSelect").value = state.lang;
       document.getElementById("countrySelect").value = state.country;
       applyLanguageTexts();
@@ -2175,6 +2289,8 @@
       const exact = favouriteBands().find(
         b => b.toLowerCase() === band.toLowerCase());
       if (exact) { removeFavouriteBand(exact); return; }
+      // Oblíbená a zamítnutá zároveň být nemůže.
+      unrejectBand(rejectedBandKey(band), false);
       state.removedFixedBands = state.removedFixedBands.filter(
         b => b.toLowerCase() !== band.toLowerCase());
       if (!state.ownBands.some(b => b.toLowerCase() === band.toLowerCase()))
@@ -2209,6 +2325,7 @@
       const inp = document.getElementById("newBandInput");
       const val = inp.value.trim();
       if (!val) return;
+      unrejectBand(rejectedBandKey(val), false);
       state.removedFixedBands = state.removedFixedBands.filter(
         b => b.toLowerCase() !== val.toLowerCase());
       if (!state.ownBands.some(b => b.toLowerCase() === val.toLowerCase()))
@@ -2300,7 +2417,86 @@
       renderAll();
     }
 
-    // „Nezajímá mě“: koncert skrytý uživatelem zmizí ze
+    // „Nezajímá mě“: po potvrzení se celá KAPELA zařadí
+    // mezi zamítnuté a její koncerty se už nezobrazují.
+    // Identita kapely je normalizovaný název bez diakritiky
+    // a bez přípony turné za dvojtečkou, takže zamítnutí
+    // drží i po reloadu a změně zdroje. Jednotlivě skryté
+    // koncerty (hiddenConcerts) zůstávají jako podpora
+    // dat z dřívější verze.
+    function cleanBandName(band) {
+      return String(band || "").split(":")[0].trim();
+    }
+
+    function rejectedBandKey(band) {
+      return normalizeNewsPart(cleanBandName(band));
+    }
+
+    function isRejectedBand(band) {
+      const key = rejectedBandKey(band);
+      return !!key && Array.isArray(state.rejectedBands) &&
+        state.rejectedBands.some(x => x && x.key === key);
+    }
+
+    function openRejectModal(band) {
+      const t = I18N[state.lang] || I18N.cs;
+      pendingRejectBand = cleanBandName(band);
+      document.getElementById("rejectModalText").textContent =
+        (t.rejectConfirmText ||
+          "Pokud tě kapela {band} opravdu nezajímá, už se ti nebude nikdy načítat do koncertů. Zařadit ji mezi zamítnuté kapely?")
+          .replace("{band}", pendingRejectBand);
+      document.getElementById("btnRejectConfirm").textContent =
+        t.rejectConfirmBtn || "Ano, zamítnout";
+      document.getElementById("btnRejectCancel").textContent =
+        t.rejectCancelBtn || "Zrušit";
+      document.getElementById("rejectModal").classList.remove("hidden");
+      document.getElementById("btnRejectCancel").focus();
+    }
+
+    function closeRejectModal() {
+      pendingRejectBand = "";
+      document.getElementById("rejectModal").classList.add("hidden");
+    }
+
+    function confirmRejectBand() {
+      const band = pendingRejectBand;
+      closeRejectModal();
+      if (!band) return;
+      const key = rejectedBandKey(band);
+      if (!Array.isArray(state.rejectedBands))
+        state.rejectedBands = [];
+      if (!state.rejectedBands.some(x => x && x.key === key))
+        state.rejectedBands.push({ key, name: band });
+      // Zamítnutá kapela nemůže být zároveň oblíbená.
+      state.ownBands = state.ownBands.filter(
+        b => rejectedBandKey(b) !== key);
+      if (FIXED_BANDS.some(b => rejectedBandKey(b) === key) &&
+          !state.removedFixedBands.some(
+            b => rejectedBandKey(b) === key))
+        state.removedFixedBands.push(band);
+      // Dřív jednotlivě skryté koncerty téhle kapely
+      // uvolníme, aby po odebrání ze zamítnutých kapel
+      // koncerty opravdu zase naskočily.
+      state.hiddenConcerts = (state.hiddenConcerts || [])
+        .filter(k => !k.startsWith(key + "|"));
+      if (state.bandFilter && rejectedBandKey(state.bandFilter) === key)
+        state.bandFilter = "";
+      showHiddenConcerts = false;
+      saveState();
+      renderAll();
+    }
+
+    function unrejectBand(key, rerender = true) {
+      if (!key || !Array.isArray(state.rejectedBands)) return;
+      const before = state.rejectedBands.length;
+      state.rejectedBands = state.rejectedBands
+        .filter(x => !(x && x.key === key));
+      if (state.rejectedBands.length === before) return;
+      saveState();
+      if (rerender) renderAll();
+    }
+
+    // Jednotlivě skrytý koncert (starší verze): zmizí ze
     // všech seznamů a nevrátí se ani po reloadu ani po
     // změně zdroje – klíč je stejná stabilní identita
     // kapela+datum+město+země jako u Beru na vědomí.
@@ -2345,6 +2541,7 @@
     }
 
     function isRecent(c) {
+      if (isRejectedBand(c.band)) return false;
       if (isHiddenConcert(c) && !showHiddenConcerts) return false;
       if (isDismissedNews(c)) return false;
       if (c.isNew) return true;
@@ -2355,6 +2552,7 @@
 
     function isNewUndismissed(c) {
       return !!c.isNew && !isDismissedNews(c) &&
+        !isRejectedBand(c.band) &&
         (!isHiddenConcert(c) || showHiddenConcerts);
     }
 
@@ -2445,6 +2643,7 @@
     function filteredConcerts(mode) {
       const targetDbCountry = (COUNTRIES[state.country] || COUNTRIES.CS).dbCode;
       const passesOther = c => {
+        if (isRejectedBand(c.band)) return false;
         if (isHiddenConcert(c) && !showHiddenConcerts) return false;
         const fav = isBandFav(c.band);
         if (state.onlyFavs && !fav) return false;
@@ -2590,7 +2789,7 @@
         card.querySelector(".btn-star").addEventListener("click", () =>
           toggleFavouriteBand(c.band));
         card.querySelector(".btn-not-interested").addEventListener("click", () =>
-          isHiddenConcert(c) ? unhideConcert(c) : hideConcert(c));
+          isHiddenConcert(c) ? unhideConcert(c) : openRejectModal(c.band));
         if (isNewsList)
           card.querySelector(".btn-dismiss-news").addEventListener("click", () =>
             dismissNews(c));
@@ -2615,10 +2814,33 @@
         favBox.appendChild(row);
       });
 
+      // Zamítnuté kapely: seznam s tlačítkem Odebrat,
+      // po odebrání se koncerty kapely zase zobrazují.
+      const rejectedBox = document.getElementById("rejectedBandsList");
+      rejectedBox.innerHTML = "";
+      const rejected = [...(state.rejectedBands || [])]
+        .sort((a, b) => String(a.name || "").localeCompare(
+          String(b.name || ""), "cs"));
+      if (!rejected.length) {
+        rejectedBox.innerHTML =
+          `<div class="section-note">${escapeHtml(t.noRejectedBands || "Zatím tu žádná zamítnutá kapela není.")}</div>`;
+      }
+      rejected.forEach(entry => {
+        const row = document.createElement("div");
+        row.className = "band-row";
+        row.innerHTML = `
+          <span class="rejected-band-name">✕ ${escapeHtml(entry.name || entry.key)}</span>
+          <button class="btn-remove-band btn-unreject-band">${escapeHtml(t.removeBandBtn || "Odebrat")}</button>`;
+        row.querySelector(".btn-unreject-band")
+          .addEventListener("click", () => unrejectBand(entry.key));
+        rejectedBox.appendChild(row);
+      });
+
       // Kapely z dat jen pro zvolenou zemi, bez výjimek.
       const targetDbCountry = (COUNTRIES[state.country] || COUNTRIES.CS).dbCode;
       const byBand = new Map();
       concerts.forEach(c => {
+        if (isRejectedBand(c.band)) return;
         if (isHiddenConcert(c) && !showHiddenConcerts) return;
         if (c.country !== targetDbCountry) return;
         const key = (c.band || "").toLowerCase();
