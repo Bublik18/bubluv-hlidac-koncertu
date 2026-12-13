@@ -269,7 +269,10 @@ SONGKICK_MESTA = [
     ("Varšava", "PL", "https://www.songkick.com/metro-areas/31787-poland-warsaw"),
     ("Krakov", "PL", "https://www.songkick.com/metro-areas/34786-poland-krakow"),
 ]
-SONGKICK_STRANEK = 3  # stránky na město (50 koncertů na stránku)
+SONGKICK_STRANEK = 10  # stránky na město (50 koncertů na stránku);
+# Praha je hustá: 3 stránky sahaly jen do března 2027 a Sabaton
+# 2. 5. 2027 v O2 areně byl až na 5. stránce – proto 10, prázdná
+# stránka sběr města ukončí dřív.
 
 # Songkick žánry -> žánry aplikace. Co tu není (classical, country,
 # folk_blues, jazz, electronic, comedy…), se do aplikace nedostane.
@@ -659,7 +662,7 @@ def je_mega(band: str) -> bool:
     (Muse, Pink, Ghost, Korn) nechytala cizí názvy."""
     b = (band or "").lower()
     if any(m in b for m in ("tribute", "revival", "relived",
-                            "duo jatekok")):
+                            "one vision of", "duo jatekok")):
         return False
     # „Pink“ jen jako celé jméno (P!NK), jinak by chytalo
     # např. The Australian Pink Floyd Show.
@@ -957,7 +960,13 @@ def zkontroluj_songkick_mesto(mesto, stat, url):
     vysledky = []
     for stranka in range(1, SONGKICK_STRANEK + 1):
         adresa = url if stranka == 1 else f"{url}?page={stranka}"
-        resp = stahni(adresa, timeout=20)
+        try:
+            resp = stahni(adresa, timeout=20)
+        except Exception as e:
+            # Částečný výpadek: co už z města máme, si necháme;
+            # chybějící zbytek podrží pojistka v main().
+            print(f"  [Songkick {mesto} stránka {stranka} selhala]: {e}")
+            break
         soup = BeautifulSoup(resp.text, "html.parser")
         nalezeno_na_strance = 0
         for script in soup.find_all("script", type="application/ld+json"):
@@ -1086,11 +1095,114 @@ def zkontroluj_livenation():
     return vysledky
 
 
+# --- O2 arena + O2 universum Praha -----------------------------------
+# Program na o2arena.cz/events/ je čitelný bez JS (ověřeno
+# 13. 12. 2026): karty .event_preview s datem, názvem, perexem
+# a obrázkem, zvlášť sekce O2 arena a O2 universum. Detail akce
+# má přímý odkaz „Koupit vstupenku“ na Ticketportal/Ticketmaster.
+# Bez tohohle zdroje chyběl např. Sabaton 2. 5. 2027 v O2 areně
+# (na Live Nation CZ nebyl a Songkick Praha ho měl až na 5. stránce).
+O2_VYRADIT = [
+    "hc sparta", "oktagon", "fmx gladiator", "prohlídkové okruhy",
+    "florbal", "global champions", "štětán kozub", "štěpán kozub",
+    "šlágr", "český mejdan", "radio kiss", "festival chutí",
+    "gastro fest", "comic-con", "tiki taka", "circus", "cirkus",
+    "jeff dunham", "ledňáček", "nova festival", "in concert",
+    "harry potter", "lord of the rings", "legenda korra",
+    "legend of korra", "hans zimmer", "thomas bergersen",
+    "peter bence", "souboj klavírů", "4 tenoři", "il volo",
+    "andrea bocelli", "andré rieu", "gregorian", "carmen",
+    "nedvědi", "sám doma", "damichi", "dyk sou vánoce",
+    "simona –", "simona -", "poletíme", "monika slaví",
+]
+
+
+def zkontroluj_o2():
+    resp = stahni("https://www.o2arena.cz/events/", timeout=25)
+    soup = BeautifulSoup(resp.text, "html.parser")
+    vysledky = []
+    sal = None
+    for el in soup.find_all(["h2", "div"]):
+        if el.name == "h2":
+            nadpis = el.get_text(" ", strip=True).lower()
+            if "program o 2 arena" in nadpis or "program o2 arena" in nadpis:
+                sal = "O2 arena"
+            elif "universum" in nadpis:
+                sal = "O2 universum"
+            elif sal and "novinky" in nadpis:
+                sal = None
+            continue
+        if not sal or "event_preview" not in (el.get("class") or []):
+            continue
+        odkaz_el = el.select_one("h3 a")
+        cas_el = el.select_one(".time")
+        if not odkaz_el or not cas_el:
+            continue
+        titulek = odkaz_el.get_text(" ", strip=True)
+        odkaz = urljoin("https://www.o2arena.cz/events/",
+                        odkaz_el.get("href", ""))
+        perex_el = el.select_one(".perex")
+        perex = perex_el.get_text(" ", strip=True) if perex_el else ""
+        # Vyřazení jen podle titulku, ne perexu: perex Sabatonu
+        # zmiňuje The Legendary Orchestra a slovo „orchestr“ by
+        # koncert vyřadilo jako vážnou hudbu.
+        if je_vyrazeny(titulek) or any(
+                w in titulek.lower() for w in O2_VYRADIT):
+            continue
+        poster = ""
+        oko = el.select_one(".eye_catcher")
+        if oko:
+            m = re.search(r"url\(([^)]+)\)", oko.get("style", ""))
+            if m:
+                poster = m.group(1).strip("'\"")
+        # Více termínů v jedné kartě (např. 14.5.2027 20:00 15.5.2027)
+        data = []
+        for d, mes, r in re.findall(r"(\d{1,2})\.(\d{1,2})\.(202\d)",
+                                    cas_el.get_text(" ", strip=True)):
+            try:
+                datum = date(int(r), int(mes), int(d)).isoformat()
+            except ValueError:
+                continue
+            if datum >= TODAY.isoformat() and datum not in data:
+                data.append(datum)
+        if not data:
+            continue
+        kapela = re.split(r"\s+[-–—]\s+|:\s+", titulek)[0].strip()
+        kapela = re.sub(r"\s+202\d.*$", "", kapela).strip()
+        if not kapela:
+            continue
+        # Přímý odkaz na prodejce z detailu akce, když jde stáhnout.
+        ticket_url, seller = odkaz, "O2 arena"
+        try:
+            detail = stahni(odkaz, timeout=12, pokusu=1)
+            dsoup = BeautifulSoup(detail.text, "html.parser")
+            for a in dsoup.find_all("a", href=True):
+                href = a["href"].strip()
+                if "koupit vstupenku" in a.get_text(" ", strip=True).lower():
+                    for dom, label in TICKET_DOMAINS:
+                        if dom in href.lower():
+                            ticket_url, seller = href, label
+                            break
+                    if seller != "O2 arena":
+                        break
+        except Exception:
+            pass
+        for datum in data:
+            vysledky.append(zaznam(
+                kapela[:80], titulek[:160], sal, "Praha", "CZ", datum,
+                odhadni_zanr(f"{kapela} {titulek}", popis=perex),
+                "O2 arena", odkaz, ticket_url, seller, poster))
+        time.sleep(0.15)
+    print(f"[O2 arena + universum]: {len(vysledky)} koncertů.")
+    return vysledky
+
+
 ZDROJE = [
     ("Hudební magazíny", zkontroluj_magaziny),
     ("Sono Centrum", zkontroluj_sono),
     ("Forum Karlín", zkontroluj_forum_karlin),
     ("T ARENA", zkontroluj_t_arena),
+    ("O2 arena", zkontroluj_o2),
     ("Songkick", zkontroluj_songkick),
     ("Live Nation", zkontroluj_livenation),
 ]
@@ -1148,13 +1260,41 @@ def main():
                 return nazev
         return jmeno
 
+    # Částečný výpadek: zdroj jako celek žije, ale jedno město
+    # vypadlo (13. 12. 2026 Songkick Praha/Berlín/Vídeň = 0, zbytek
+    # jel, a data spadla z 293 na 214). Proto se počítá po
+    # skupinách (zdroj + země + město): když skupina vrátí míň
+    # než polovinu budoucích koncertů než minule (a bylo jich
+    # aspoň 5), chybějící staré záznamy se podrží.
+    def skupina(zaznam_x):
+        return (zdroj_zaznamu(zaznam_x), zaznam_x.get("country", ""),
+                normalizuj_mesto(zaznam_x.get("city", "")))
+
+    stare_pocty, nove_pocty = {}, {}
+    for stary in stare.values():
+        if stary.get("date") and stary["date"] >= TODAY.isoformat():
+            k = skupina(stary)
+            stare_pocty[k] = stare_pocty.get(k, 0) + 1
+    for nazev, vysledek in vysledky_zdroju.items():
+        for akce in vysledek:
+            k = skupina(akce)
+            nove_pocty[k] = nove_pocty.get(k, 0) + 1
+    vypadle_skupiny = {
+        k for k, pocet in stare_pocty.items()
+        if pocet >= 5 and nove_pocty.get(k, 0) * 2 < pocet}
+    if vypadle_skupiny:
+        print("[Pojistka: částečný výpadek skupin "
+              f"{sorted(vypadle_skupiny)} – chybějící staré koncerty "
+              "se podrží.]")
+
     zachovane = 0
     for stary in stare.values():
         if not stary.get("date") or stary["date"] < TODAY.isoformat():
             continue
         nazev_zdroje = zdroj_zaznamu(stary)
-        if vysledky_zdroju.get(nazev_zdroje):
-            continue  # zdroj žije, jeho čerstvá data platí
+        if vysledky_zdroju.get(nazev_zdroje) and \
+                skupina(stary) not in vypadle_skupiny:
+            continue  # zdroj i skupina žijí, čerstvá data platí
         kopie = dict(stary)
         kopie["genre"] = odhadni_zanr(
             f"{kopie.get('band', '')} {kopie.get('title', '')}") \
@@ -1163,8 +1303,9 @@ def main():
         nalezene.append(kopie)
         zachovane += 1
     if zachovane:
-        print(f"[Pojistka: zachováno {zachovane} koncertů ze zdrojů, "
-              "které tentokrát vrátily 0.]")
+        print(f"[Pojistka: zachováno {zachovane} koncertů ze zdrojů/"
+              "skupin, které tentokrát vrátily 0 nebo míň než "
+              "polovinu.]")
 
     # Deduplikace: stejná kapela + datum + město = jeden záznam,
     # přednost má ten s odkazem na prodejce a obrázkem.
