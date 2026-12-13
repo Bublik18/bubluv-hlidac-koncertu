@@ -5,8 +5,12 @@
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GigRadar – Bublův hlídač koncertů</title>
-  <link rel="icon" type="image/png" href="icon-192.png" />
-  <link rel="apple-touch-icon" href="icon-512.png" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="ikona-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#000000" />
   <style>
     /* GigRadar – návrh 5 podruhé a pořádně: těžký nýtovaný
        kovový plech, škrábance, oranžové jiskry a uhlíky,
@@ -663,7 +667,7 @@
     .btn-ticket::before { content: "🎟"; font-size: 1rem; }
     .btn-ticket::after { content: "→"; font-weight: 900; }
 
-    .btn-star, .btn-dismiss-news {
+    .btn-star, .btn-dismiss-news, .btn-not-interested {
       min-height: 46px;
       padding: 8px 12px;
       cursor: pointer;
@@ -682,6 +686,17 @@
       border-color: #ffb347;
       background: linear-gradient(180deg, var(--orange-pale), var(--orange));
       color: #161003;
+    }
+    /* „Nezajímá mě“: menší kovový štítek než Vstupenky,
+       ať se vejde do řádku vedle hvězdičky. */
+    .btn-not-interested {
+      min-height: 40px;
+      padding: 6px 10px;
+      font-size: .82rem;
+      background: linear-gradient(180deg, #2b2b31, #121214);
+      border: 1.5px solid #55555f;
+      color: #d6d6de;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
     }
     .btn-dismiss-news {
       flex: 1 1 100%;
@@ -912,6 +927,7 @@
       .meta.sub { font-size: .84rem; }
       .btn-ticket { font-size: .9rem; flex-basis: 128px; }
       .btn-star { font-size: .84rem; padding: 8px 10px; }
+      .btn-not-interested { font-size: .78rem; padding: 6px 8px; }
       .tier-badge.mega { font-size: .86rem; padding: 7px 22px 7px 12px; }
       .nav-btn { font-size: .8rem; gap: 3px; }
       .panel { padding: 13px 13px; }
@@ -946,7 +962,7 @@
         linear-gradient(rgba(4,4,7,.52), rgba(4,4,7,.7)),
         url("karta.jpg") center / cover no-repeat;
     }
-    .top-tab, .chip, .btn-star, .nav-btn, .lang-select {
+    .top-tab, .chip, .btn-star, .btn-not-interested, .nav-btn, .lang-select {
       background:
         linear-gradient(rgba(5,5,8,.42), rgba(5,5,8,.6)),
         url("panel.jpg") center / cover no-repeat;
@@ -1049,6 +1065,7 @@
       <div class="chips" style="margin-bottom: 0;">
         <button id="btnOnlyFavsMain" class="chip" onclick="toggleOnlyFavs()">Hledat pouze oblíbené</button>
         <button id="btnMegaAbroad" class="chip selected" onclick="toggleMegaAbroad()">🔥 Mega ze zahraničí</button>
+        <button id="btnShowHidden" class="chip" onclick="toggleShowHidden()"></button>
         <button id="btnBandFilter" class="chip hidden" onclick="clearBandFilter()"></button>
       </div>
     </div>
@@ -1283,7 +1300,7 @@
           <p>Po spuštění aplikace <strong>ntfy</strong> klikni na přidání odběru (+) a vlož tento text (bez uvozovek):</p>
           <div class="copy-box">bubluv-hlidac-koncertu</div>
           <p>Server nech výchozí (ntfy.sh), odběr potvrď a poté povol oznámení. Upozornění chodí jen na nové koncerty, ne na každý běh kontroly.</p>
-          <p><strong>Přidání ikony na plochu:</strong> V menu prohlížeče zvol <em>Přidat na plochu</em> (nebo <em>Instalovat aplikaci</em>) a GigRadar budeš mít přímo mezi ikonami v telefonu.</p>
+          <p><strong>Přidání ikony na plochu:</strong> V menu prohlížeče zvol <em>Přidat na plochu</em> (nebo <em>Instalovat aplikaci</em>) a GigRadar budeš mít přímo mezi ikonami v telefonu, s oranžovým paroháčem na černém nýtovaném plechu.</p>
         `,
         contactTitle: "Kontakt a zpětná vazba",
         contactHtml: 'Máš tip na kapelu, fesťák nebo vylepšení? Napiš autorovi projektu na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.',
@@ -1297,6 +1314,9 @@
         navNews: "Novinky", navGuide: "Návod",
         megaAbroad: "🔥 Mega ze zahraničí",
         dismissBtn: "Beru na vědomí",
+        notInterestedBtn: "✕ Nezajímá mě", unhideBtn: "Zobrazit znovu",
+        showHiddenFmt: n => `Zobrazit skryté koncerty (${n})`,
+        hideHiddenFmt: n => `Skrýt skryté koncerty (${n})`,
         listTitle: "Seznam koncertů", filtersBtn: "Filtry / Řazení",
         newsTitle: "Novinky",
         newsNote: "Nové koncerty z posledních kontrol (červená tečka). Novinky tu zůstávají, dokud je tlačítkem Beru na vědomí neodklikneš; pak už se znovu neukazují. Filtry nahoře platí i tady.",
@@ -1317,6 +1337,7 @@
           <p><strong>Které koncerty hlídáme:</strong> známé kapely a větší sály. Mega, domácí a světové hvězdy, oblíbené kapely a koncerty ve velkých halách nad 5 000 lidí se ukazují vždy. Ve středních sálech (třeba Sono Centrum, Forum Karlín, Roxy, SaSaZu) se ukazují jen známé kapely. Malé klubové koncerty kapel, které skoro nikdo nezná, se schválně nezobrazují, aby seznam zůstal přehledný.</p>
           <p><strong>Oblíbené kapely:</strong> je jen jedna kategorie – Oblíbené kapely. Přidat kapelu můžeš vyhledáváním na záložce Kapely nebo hvězdičkou u koncertu. Kliknutím na kapelu v seznamu oblíbených otevřeš její internetové stránky (u známých kapel je odkaz na oficiální stránky předvyplněný; když ho aplikace nezná, zeptá se na něj). Odebrat ji jde samostatným tlačítkem <em>Odebrat</em> a aplikace se předem zeptá na potvrzení, takže se nic nesmaže omylem. Oblíbené kapely se ukládají jen v tomto prohlížeči. Zvolená země i město platí vždy, i pro oblíbené kapely a světové hvězdy – když přepneš na Slovensko, české koncerty zmizí. Výjimkou jsou 🔥 mega koncerty podle tlačítka Mega ze zahraničí, viz Označení koncertů.</p>
           <p><strong>Odkud koncerty jsou:</strong> čerstvé zdroje (tiskové zprávy Ticketportalu, Live Nation včetně oznámení pro Německo a Rakousko, hudební magazíny Spark, Headliner, Musicserver, iREPORT a Fakker! a program O2 areny) se kontrolují každé 2 hodiny přes den (7:00–21:00), aby oznámení přišlo co nejdřív a šly koupit nejlepší místa i v předprodeji. Ranní kontrola v 7:00 projde navíc hluboko všechny zdroje (Songkick a programy Sono Centra, Fora Karlín a T ARENA v Brně), aby data zůstala kompletní. Novinky jsou řazené od nejčerstvěji přidaných a zůstávají v záložce Novinky, dokud je tlačítkem Beru na vědomí neodklikneš. Po kliknutí už se znovu neukazují, ale koncert dál zůstává v záložce Koncerty. Tlačítko Vstupenky vede na prodejce (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick nebo program sálu). Obrázky se načítají vždy.</p>
+          <p><strong>Nezajímá mě:</strong> na kartě každého koncertu je tlačítko <em>✕ Nezajímá mě</em>. Když ho klikneš, koncert zmizí ze všech seznamů a už se znovu neukáže, ani po novém načtení stránky, aby v seznamu nebyl zmatek. Volba se ukládá jen v tomto prohlížeči. Skryté koncerty můžeš kdykoli vrátit: ve filtrech (tlačítko <em>Filtry / Řazení</em>) je tlačítko <em>Zobrazit skryté koncerty</em> s jejich počtem. Po kliknutí se skryté koncerty zase ukážou a u každého z nich je tlačítko <em>Zobrazit znovu</em>, kterým ho vrátíš natrvalo do seznamu. Tlačítkem <em>Skrýt skryté koncerty</em> je zase schováš.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival nebo vylepšení pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
@@ -1345,7 +1366,7 @@
           <p>Po spustení aplikácie <strong>ntfy</strong> klikni na pridanie odberu (+) a vlož tento text (bez úvodzoviek):</p>
           <div class="copy-box">bubluv-hlidac-koncertu</div>
           <p>Server nechaj predvolený (ntfy.sh), odber potvrď a potom povoľ oznámenia. Upozornenia chodia len na nové koncerty, nie na každé spustenie kontroly.</p>
-          <p><strong>Pridanie ikony na plochu:</strong> V menu prehliadača zvoľ <em>Pridať na plochu</em> (alebo <em>Inštalovať aplikáciu</em>) a GigRadar budeš mať priamo medzi ikonami v telefóne.</p>
+          <p><strong>Pridanie ikony na plochu:</strong> V menu prehliadača zvoľ <em>Pridať na plochu</em> (alebo <em>Inštalovať aplikáciu</em>) a GigRadar budeš mať priamo medzi ikonami v telefóne, s oranžovým paroháčom na čiernom nitovanom plechu.</p>
         `,
         contactTitle: "Kontakt a spätná väzba",
         contactHtml: 'Máš tip na kapelu, festival alebo vylepšenie? Napíš autorovi projektu na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.',
@@ -1359,6 +1380,9 @@
         navNews: "Novinky", navGuide: "Návod",
         megaAbroad: "🔥 Mega zo zahraničia",
         dismissBtn: "Beriem na vedomie",
+        notInterestedBtn: "✕ Nezaujíma ma", unhideBtn: "Zobraziť znovu",
+        showHiddenFmt: n => `Zobraziť skryté koncerty (${n})`,
+        hideHiddenFmt: n => `Skryť skryté koncerty (${n})`,
         listTitle: "Zoznam koncertov", filtersBtn: "Filtre / Triedenie",
         newsTitle: "Novinky",
         newsNote: "Nové koncerty z posledných kontrol (červená bodka). Novinky tu zostávajú, kým ich tlačidlom Beriem na vedomie neodklikneš; potom sa už znovu neukazujú. Filtre hore platia aj tu.",
@@ -1379,6 +1403,7 @@
           <p><strong>Ktoré koncerty sledujeme:</strong> známe kapely a väčšie sály. Mega, domáce a svetové hviezdy, obľúbené kapely a koncerty vo veľkých halách nad 5 000 ľudí sa ukazujú vždy. V stredných sálach (napríklad Sono Centrum, Forum Karlín, Roxy, SaSaZu) sa ukazujú len známe kapely. Malé klubové koncerty kapiel, ktoré skoro nikto nepozná, sa schválne nezobrazujú, aby zoznam zostal prehľadný.</p>
           <p><strong>Obľúbené kapely:</strong> je len jedna kategória – Obľúbené kapely. Pridať kapelu môžeš vyhľadávaním na záložke Kapely alebo hviezdičkou pri koncerte. Kliknutím na kapelu v zozname obľúbených otvoríš jej internetové stránky (pri známych kapelách je odkaz na oficiálne stránky predvyplnený; keď ho aplikácia nepozná, opýta sa naň). Odobrať ju ide samostatným tlačidlom <em>Odobrať</em> a aplikácia sa vopred opýta na potvrdenie, takže sa nič nezmaže omylom. Obľúbené kapely sa ukladajú len v tomto prehliadači. Zvolená krajina aj mesto platia vždy, aj pre obľúbené kapely a svetové hviezdy – keď prepneš na Slovensko, české koncerty zmiznú. Výnimkou sú 🔥 mega koncerty podľa tlačidla Mega zo zahraničia, pozri Označenie koncertov.</p>
           <p><strong>Odkiaľ koncerty sú:</strong> čerstvé zdroje (tlačové správy Ticketportalu, Live Nation vrátane oznámení pre Nemecko a Rakúsko, hudobné magazíny a program O2 arény) sa kontrolujú každé 2 hodiny cez deň (7:00–21:00), ranná kontrola o 7:00 prejde navyše hlboko všetky zdroje (Songkick a programy sál), aby dáta zostali kompletné. Novinky sú zoradené od najčerstvejšie pridaných a zostávajú v záložke Novinky, kým ich tlačidlom Beriem na vedomie neodklikneš. Po kliknutí sa už znovu neukazujú, ale koncert ďalej zostáva v záložke Koncerty. Tlačidlo Vstupenky vedie na predajcu. Obrázky sa načítajú vždy.</p>
+          <p><strong>Nezaujíma ma:</strong> na karte každého koncertu je tlačidlo <em>✕ Nezaujíma ma</em>. Keď ho klikneš, koncert zmizne zo všetkých zoznamov a už sa znovu neukáže, ani po novom načítaní stránky, aby v zozname nebol zmätok. Voľba sa ukladá len v tomto prehliadači. Skryté koncerty môžeš kedykoľvek vrátiť: vo filtroch (tlačidlo <em>Filtre / Triedenie</em>) je tlačidlo <em>Zobraziť skryté koncerty</em> s ich počtom. Po kliknutí sa skryté koncerty zase ukážu a pri každom z nich je tlačidlo <em>Zobraziť znovu</em>, ktorým ho vrátiš natrvalo do zoznamu. Tlačidlom <em>Skryť skryté koncerty</em> ich zase schováš.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival alebo vylepšenie pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
@@ -1407,7 +1432,7 @@
           <p>Open <strong>ntfy</strong>, tap subscribe (+), and paste this text (without quotes):</p>
           <div class="copy-box">bubluv-hlidac-koncertu</div>
           <p>Keep the default server (ntfy.sh), confirm the subscription and allow notifications. Notifications are sent only for new concerts, not for every check.</p>
-          <p><strong>Add the icon to your home screen:</strong> Open your browser menu and tap <em>Add to Home Screen</em> (or <em>Install app</em>) to keep GigRadar among your phone icons.</p>
+          <p><strong>Add the icon to your home screen:</strong> Open your browser menu and tap <em>Add to Home Screen</em> (or <em>Install app</em>) to keep GigRadar among your phone icons, with the orange horns hand on black riveted steel.</p>
         `,
         contactTitle: "Contact & feedback",
         contactHtml: 'Have a tip for a band, festival, or improvement? Reach out to <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.',
@@ -1421,6 +1446,9 @@
         navNews: "News", navGuide: "Guide",
         megaAbroad: "🔥 Mega from abroad",
         dismissBtn: "Got it",
+        notInterestedBtn: "✕ Not interested", unhideBtn: "Show again",
+        showHiddenFmt: n => `Show hidden concerts (${n})`,
+        hideHiddenFmt: n => `Hide hidden concerts (${n})`,
         listTitle: "Concert list", filtersBtn: "Filters / Sorting",
         newsTitle: "News",
         newsNote: "New concerts from recent checks (red dot). News stays here until you acknowledge it with the Got it button; then it will not show again. The filters above apply here too.",
@@ -1441,6 +1469,7 @@
           <p><strong>Which concerts we watch:</strong> known bands and bigger venues. Mega, domestic and world stars, favourite bands and concerts in big halls over 5,000 people are always shown. In medium venues (such as Sono Centrum, Forum Karlín, Roxy, SaSaZu) only known bands are shown. Small club concerts by bands hardly anyone knows are deliberately not shown, so the list stays manageable.</p>
           <p><strong>Favourite bands:</strong> there is just one category – Favourite bands. Add a band by searching on the Bands tab or with the star by a concert. Clicking a band in the favourites list opens its website (for known bands the official website link is pre-filled; if the app does not know it, it asks for it). Removing a band is a separate <em>Remove</em> button and the app asks for confirmation first, so nothing is deleted by accident. Favourites are stored only in this browser. The selected country and city always apply, including favourite bands and world stars – switch to Slovakia and Czech concerts disappear. The exception is 🔥 mega concerts according to the Mega from abroad button, see Concert badges.</p>
           <p><strong>Where concerts come from:</strong> fresh sources (Ticketportal press releases, Live Nation including announcements for Germany and Austria, music magazines and the O2 arena programme) are checked every 2 hours during the day (7:00–21:00) so announcements arrive as early as possible, including for presales. The morning check at 7:00 also goes deep through all sources (Songkick and venue programmes) so the data stays complete. News is sorted by most recently added and stays on the News tab until you acknowledge it with the Got it button. Once acknowledged it will not show again, but the concert remains on the Concerts tab. The Tickets button leads to the seller. Images always load.</p>
+          <p><strong>Not interested:</strong> every concert card has a <em>✕ Not interested</em> button. Click it and the concert disappears from all lists and will not show again, even after reloading the page, so the list stays tidy. The choice is stored only in this browser. You can bring hidden concerts back at any time: in the filters (<em>Filters / Sorting</em> button) there is a <em>Show hidden concerts</em> button with their count. Click it and the hidden concerts show again, each with a <em>Show again</em> button that returns it to the list for good. The <em>Hide hidden concerts</em> button hides them again.</p>
           <p><strong>Contact:</strong> send a tip for a band, festival or improvement to <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
@@ -1469,7 +1498,7 @@
           <p>Öffne <strong>ntfy</strong>, tippe auf Abonnement hinzufügen (+) und füge diesen Text (ohne Anführungszeichen) ein:</p>
           <div class="copy-box">bubluv-hlidac-koncertu</div>
           <p>Lass den Standardserver (ntfy.sh), bestätige das Abonnement und erlaube Benachrichtigungen. Benachrichtigungen kommen nur bei neuen Konzerten, nicht bei jeder Prüfung.</p>
-          <p><strong>Symbol zum Startbildschirm hinzufügen:</strong> Wähle im Browser-Menü <em>Zum Startbildschirm hinzufügen</em> (oder <em>App installieren</em>), dann hast du GigRadar direkt unter den Symbolen auf deinem Handy.</p>
+          <p><strong>Symbol zum Startbildschirm hinzufügen:</strong> Wähle im Browser-Menü <em>Zum Startbildschirm hinzufügen</em> (oder <em>App installieren</em>), dann hast du GigRadar direkt unter den Symbolen auf deinem Handy, mit orangefarbener Metalhand auf schwarzem genietetem Stahlblech.</p>
         `,
         contactTitle: "Kontakt & Feedback",
         contactHtml: 'Hast du einen Tipp für eine Band oder Verbesserung? Schreib an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.',
@@ -1483,6 +1512,9 @@
         navNews: "Neuigkeiten", navGuide: "Anleitung",
         megaAbroad: "🔥 Mega aus dem Ausland",
         dismissBtn: "Verstanden",
+        notInterestedBtn: "✕ Kein Interesse", unhideBtn: "Wieder zeigen",
+        showHiddenFmt: n => `Versteckte Konzerte zeigen (${n})`,
+        hideHiddenFmt: n => `Versteckte Konzerte ausblenden (${n})`,
         listTitle: "Konzertliste", filtersBtn: "Filter / Sortierung",
         newsTitle: "Neuigkeiten",
         newsNote: "Neue Konzerte aus den letzten Prüfungen (roter Punkt). Neuigkeiten bleiben hier, bis du sie mit der Schaltfläche Verstanden bestätigst; danach werden sie nicht wieder gezeigt.",
@@ -1503,6 +1535,7 @@
           <p><strong>Welche Konzerte wir beobachten:</strong> bekannte Bands und größere Säle. Mega-, heimische und Weltstars, Lieblingsbands und Konzerte in großen Hallen über 5.000 Menschen werden immer gezeigt. In mittleren Sälen (zum Beispiel Sono Centrum, Forum Karlín, Roxy, SaSaZu) werden nur bekannte Bands gezeigt. Kleine Clubkonzerte von Bands, die fast niemand kennt, werden absichtlich nicht gezeigt, damit die Liste übersichtlich bleibt.</p>
           <p><strong>Lieblingsbands:</strong> Es gibt nur eine Kategorie – Lieblingsbands. Eine Band fügst du über die Suche im Tab Bands oder mit dem Stern beim Konzert hinzu. Ein Klick auf eine Band in der Favoritenliste öffnet ihre Website (bei bekannten Bands ist der Link zur offiziellen Website vorausgefüllt; kennt die App ihn nicht, fragt sie danach). Entfernen geht über die eigene Schaltfläche <em>Entfernen</em>, und die App fragt vorher um Bestätigung, damit nichts versehentlich gelöscht wird. Favoriten werden nur in diesem Browser gespeichert. Das gewählte Land und die gewählte Stadt gelten immer, auch für Lieblingsbands und Weltstars – wechselst du in die Slowakei, verschwinden tschechische Konzerte. Die Ausnahme sind 🔥 Mega-Konzerte nach der Schaltfläche Mega aus dem Ausland, siehe Markierungen.</p>
           <p><strong>Woher die Konzerte kommen:</strong> Frische Quellen (Pressemitteilungen von Ticketportal, Live Nation inkl. Ankündigungen für Deutschland und Österreich, Musikmagazine und das Programm der O2 Arena) werden tagsüber alle 2 Stunden (7:00–21:00) geprüft, damit Ankündigungen möglichst früh ankommen, auch für den Vorverkauf. Die morgendliche Prüfung um 7:00 geht zusätzlich tief durch alle Quellen (Songkick und Saalprogramme), damit die Daten vollständig bleiben. Neuigkeiten sind nach zuletzt hinzugefügt sortiert und bleiben im Tab Neuigkeiten, bis du sie mit der Schaltfläche Verstanden bestätigst. Danach werden sie nicht wieder gezeigt, das Konzert bleibt aber im Tab Konzerte. Die Schaltfläche Tickets führt zum Verkäufer. Bilder werden immer geladen.</p>
+          <p><strong>Kein Interesse:</strong> auf jeder Konzertkarte gibt es eine Schaltfläche <em>✕ Kein Interesse</em>. Klickst du darauf, verschwindet das Konzert aus allen Listen und wird nicht wieder gezeigt, auch nicht nach dem Neuladen der Seite, damit die Liste übersichtlich bleibt. Die Auswahl wird nur in diesem Browser gespeichert. Versteckte Konzerte kannst du jederzeit zurückholen: in den Filtern (Schaltfläche <em>Filter / Sortierung</em>) gibt es die Schaltfläche <em>Versteckte Konzerte zeigen</em> mit ihrer Anzahl. Nach dem Klick werden die versteckten Konzerte wieder gezeigt, jedes mit einer Schaltfläche <em>Wieder zeigen</em>, die es dauerhaft in die Liste zurückbringt. Mit <em>Versteckte Konzerte ausblenden</em> versteckst du sie wieder.</p>
           <p><strong>Kontakt:</strong> Einen Tipp für eine Band, ein Festival oder eine Verbesserung schick an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
@@ -1531,7 +1564,7 @@
           <p>Po uruchomieniu <strong>ntfy</strong> kliknij dodanie subskrypcji (+) i wklej ten tekst (bez cudzysłowów):</p>
           <div class="copy-box">bubluv-hlidac-koncertu</div>
           <p>Zostaw domyślny serwer (ntfy.sh), potwierdź subskrypcję i zezwól na powiadomienia. Powiadomienia przychodzą tylko o nowych koncertach, nie przy każdym sprawdzeniu.</p>
-          <p><strong>Dodanie ikony do ekranu głównego:</strong> W menu przeglądarki wybierz <em>Dodaj do ekranu głównego</em> (lub <em>Zainstaluj aplikację</em>), a GigRadar będzie bezpośrednio wśród ikon w telefonie.</p>
+          <p><strong>Dodanie ikony do ekranu głównego:</strong> W menu przeglądarki wybierz <em>Dodaj do ekranu głównego</em> (lub <em>Zainstaluj aplikację</em>), a GigRadar będzie bezpośrednio wśród ikon w telefonie, z pomarańczowym gestem rogów na czarnej nitowanej blasze.</p>
         `,
         contactTitle: "Kontakt i opinie",
         contactHtml: 'Masz pomysł na zespół, festiwal lub ulepszenie? Napisz na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.',
@@ -1545,6 +1578,9 @@
         navNews: "Nowości", navGuide: "Instrukcja",
         megaAbroad: "🔥 Mega z zagranicy",
         dismissBtn: "Rozumiem",
+        notInterestedBtn: "✕ Nie interesuje mnie", unhideBtn: "Pokaż ponownie",
+        showHiddenFmt: n => `Pokaż ukryte koncerty (${n})`,
+        hideHiddenFmt: n => `Ukryj ukryte koncerty (${n})`,
         listTitle: "Lista koncertów", filtersBtn: "Filtry / Sortowanie",
         newsTitle: "Nowości",
         newsNote: "Nowe koncerty z ostatnich sprawdzeń (czerwona kropka). Nowości zostają tutaj, dopóki nie potwierdzisz ich przyciskiem Rozumiem; potem nie pokażą się ponownie.",
@@ -1565,6 +1601,7 @@
           <p><strong>Jakie koncerty obserwujemy:</strong> znane zespoły i większe sale. Mega, krajowe i światowe gwiazdy, ulubione zespoły i koncerty w dużych halach ponad 5 000 osób pokazują się zawsze. W średnich salach (na przykład Sono Centrum, Forum Karlín, Roxy, SaSaZu) pokazują się tylko znane zespoły. Małe klubowe koncerty zespołów, których prawie nikt nie zna, celowo nie są pokazywane, aby lista pozostała przejrzysta.</p>
           <p><strong>Ulubione zespoły:</strong> jest tylko jedna kategoria – Ulubione zespoły. Zespół dodasz wyszukiwarką w zakładce Zespoły albo gwiazdką przy koncercie. Kliknięcie zespołu na liście ulubionych otwiera jego stronę internetową (dla znanych zespołów link do oficjalnej strony jest wstępnie wypełniony; gdy aplikacja go nie zna, zapyta o niego). Usuwanie odbywa się osobnym przyciskiem <em>Usuń</em>, a aplikacja najpierw pyta o potwierdzenie, więc nic nie zniknie przez pomyłkę. Ulubione zapisują się tylko w tej przeglądarce. Wybrany kraj i miasto obowiązują zawsze, także dla ulubionych zespołów i światowych gwiazd – po przełączeniu na Słowację czeskie koncerty znikną. Wyjątkiem są 🔥 mega koncerty według przycisku Mega z zagranicy, zobacz Oznaczenia koncertów.</p>
           <p><strong>Skąd są koncerty:</strong> świeże źródła (komunikaty Ticketportalu, Live Nation wraz z ogłoszeniami dla Niemiec i Austrii, magazyny muzyczne i program O2 areny) są sprawdzane co 2 godziny w ciągu dnia (7:00–21:00), aby ogłoszenia docierały jak najwcześniej, także na przedsprzedaż. Poranne sprawdzanie o 7:00 przechodzi dodatkowo głęboko wszystkie źródła (Songkick i programy sal), aby dane pozostały kompletne. Nowości są sortowane od ostatnio dodanych i zostają w zakładce Nowości, dopóki nie potwierdzisz ich przyciskiem Rozumiem. Po potwierdzeniu nie pokażą się ponownie, ale koncert nadal zostaje w zakładce Koncerty. Przycisk Bilety prowadzi do sprzedawcy. Obrazy ładują się zawsze.</p>
+          <p><strong>Nie interesuje mnie:</strong> na karcie każdego koncertu jest przycisk <em>✕ Nie interesuje mnie</em>. Po kliknięciu koncert znika ze wszystkich list i nie pokaże się ponownie, nawet po odświeżeniu strony, żeby na liście nie było bałaganu. Wybór zapisuje się tylko w tej przeglądarce. Ukryte koncerty możesz w każdej chwili przywrócić: w filtrach (przycisk <em>Filtry / Sortowanie</em>) jest przycisk <em>Pokaż ukryte koncerty</em> z ich liczbą. Po kliknięciu ukryte koncerty pokażą się ponownie, każdy z przyciskiem <em>Pokaż ponownie</em>, który zwraca go na listę na stałe. Przyciskiem <em>Ukryj ukryte koncerty</em> ukryjesz je z powrotem.</p>
           <p><strong>Kontakt:</strong> pomysł na zespół, festiwal lub ulepszenie wyślij na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
@@ -1585,8 +1622,12 @@
       ownBands: [],
       bandUrls: {},
       removedFixedBands: [],
-      dismissedNews: []
+      dismissedNews: [],
+      hiddenConcerts: []
     };
+    // Zobrazení skrytých koncertů platí jen pro tuhle
+    // návštěvu stránky, po reloadu jsou zase skryté.
+    let showHiddenConcerts = false;
     let currentTab = "events";
 
     let concerts = [];
@@ -1897,6 +1938,10 @@
         state.dismissedNews = [];
       state.dismissedNews = [...new Set(state.dismissedNews
         .filter(x => typeof x === "string" && x))];
+      if (!Array.isArray(state.hiddenConcerts))
+        state.hiddenConcerts = [];
+      state.hiddenConcerts = [...new Set(state.hiddenConcerts
+        .filter(x => typeof x === "string" && x))];
       document.getElementById("langSelect").value = state.lang;
       document.getElementById("countrySelect").value = state.country;
       applyLanguageTexts();
@@ -2198,7 +2243,52 @@
       renderAll();
     }
 
+    // „Nezajímá mě“: koncert skrytý uživatelem zmizí ze
+    // všech seznamů a nevrátí se ani po reloadu ani po
+    // změně zdroje – klíč je stejná stabilní identita
+    // kapela+datum+město+země jako u Beru na vědomí.
+    function isHiddenConcert(c) {
+      return Array.isArray(state.hiddenConcerts) &&
+        state.hiddenConcerts.includes(concertNewsKey(c));
+    }
+
+    function hideConcert(c) {
+      const key = concertNewsKey(c);
+      if (!Array.isArray(state.hiddenConcerts))
+        state.hiddenConcerts = [];
+      if (!state.hiddenConcerts.includes(key))
+        state.hiddenConcerts.push(key);
+      // Skrytý koncert má zmizet hned, i když byly
+      // skryté koncerty právě zobrazené.
+      showHiddenConcerts = false;
+      saveState();
+      renderAll();
+    }
+
+    function unhideConcert(c) {
+      const key = concertNewsKey(c);
+      state.hiddenConcerts = (state.hiddenConcerts || [])
+        .filter(k => k !== key);
+      if (!state.hiddenConcerts.length) showHiddenConcerts = false;
+      saveState();
+      renderAll();
+    }
+
+    function hiddenConcertCount() {
+      const keys = new Set();
+      concerts.forEach(c => {
+        if (isHiddenConcert(c)) keys.add(concertNewsKey(c));
+      });
+      return keys.size;
+    }
+
+    function toggleShowHidden() {
+      showHiddenConcerts = !showHiddenConcerts;
+      renderAll();
+    }
+
     function isRecent(c) {
+      if (isHiddenConcert(c) && !showHiddenConcerts) return false;
       if (isDismissedNews(c)) return false;
       if (c.isNew) return true;
       if (!c.addedAt) return false;
@@ -2207,7 +2297,8 @@
     }
 
     function isNewUndismissed(c) {
-      return !!c.isNew && !isDismissedNews(c);
+      return !!c.isNew && !isDismissedNews(c) &&
+        (!isHiddenConcert(c) || showHiddenConcerts);
     }
 
 
@@ -2297,6 +2388,7 @@
     function filteredConcerts(mode) {
       const targetDbCountry = (COUNTRIES[state.country] || COUNTRIES.CS).dbCode;
       const passesOther = c => {
+        if (isHiddenConcert(c) && !showHiddenConcerts) return false;
         const fav = isBandFav(c.band);
         if (state.onlyFavs && !fav) return false;
         if (state.bandFilter &&
@@ -2430,6 +2522,7 @@
             <div class="card-actions">
               <a class="btn-ticket" href="${escapeHtml(withUtm(c.url || "#"))}" target="_blank" rel="noopener">${t.tickets}</a>
               <button class="btn-star ${fav ? "fav" : ""}">${fav ? t.favOn : t.favOff}</button>
+              <button class="btn-not-interested">${escapeHtml(isHiddenConcert(c) ? (t.unhideBtn || "Zobrazit znovu") : (t.notInterestedBtn || "✕ Nezajímá mě"))}</button>
               ${isNewsList ? `<button class="btn-dismiss-news">${escapeHtml(t.dismissBtn || "Beru na vědomí")}</button>` : ""}
             </div>
           </div>
@@ -2437,6 +2530,8 @@
         card.querySelector(".btn-ticket").addEventListener("click", () => onTicketClick(c.band, c.seller || ""));
         card.querySelector(".btn-star").addEventListener("click", () =>
           toggleFavouriteBand(c.band));
+        card.querySelector(".btn-not-interested").addEventListener("click", () =>
+          isHiddenConcert(c) ? unhideConcert(c) : hideConcert(c));
         if (isNewsList)
           card.querySelector(".btn-dismiss-news").addEventListener("click", () =>
             dismissNews(c));
@@ -2465,6 +2560,7 @@
       const targetDbCountry = (COUNTRIES[state.country] || COUNTRIES.CS).dbCode;
       const byBand = new Map();
       concerts.forEach(c => {
+        if (isHiddenConcert(c) && !showHiddenConcerts) return;
         if (c.country !== targetDbCountry) return;
         const key = (c.band || "").toLowerCase();
         if (!key) return;
@@ -2515,6 +2611,14 @@
         .classList.toggle("selected", state.onlyFavs);
       document.getElementById("btnMegaAbroad")
         .classList.toggle("selected", state.megaAbroad);
+      const btnShowHidden = document.getElementById("btnShowHidden");
+      const hiddenCount = hiddenConcertCount();
+      btnShowHidden.textContent = showHiddenConcerts
+        ? (t.hideHiddenFmt ? t.hideHiddenFmt(hiddenCount)
+           : `Skrýt skryté koncerty (${hiddenCount})`)
+        : (t.showHiddenFmt ? t.showHiddenFmt(hiddenCount)
+           : `Zobrazit skryté koncerty (${hiddenCount})`);
+      btnShowHidden.classList.toggle("selected", showHiddenConcerts);
       const bandFilterBtn = document.getElementById("btnBandFilter");
       bandFilterBtn.classList.toggle("hidden", !state.bandFilter);
       bandFilterBtn.textContent = state.bandFilter ? `🎸 ${state.bandFilter} ×` : "";
