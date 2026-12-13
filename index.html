@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GigRadar verze 2026-12-13d (service worker pro instalaci z Chromu): záložky Novinky / Koncerty
+<!-- GigRadar verze 2026-12-13e (reflexně červené tlačítko Filtry / Řazení): záložky Novinky / Koncerty
      (paroháč) / Kapely / Návod; na Kapely jen Oblíbené
      a Zamítnuté kapely. Uložené filtry se při načtení
      validují, aby starý stav v prohlížeči nevynuloval
@@ -379,24 +379,38 @@
       clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
       box-shadow: 0 0 10px rgba(255,125,0,.55);
     }
+    /* Filtry jsou schované pod tímto tlačítkem, proto je
+       schválně reflexně červené – v oranžovo-černém vzhledu
+       musí okamžitě bít do očí, aby ho lidé našli. */
     .btn-filters {
       margin-left: auto;
       min-height: 44px;
       padding: 8px 15px;
-      background: rgba(0,0,0,.45);
-      border: 2px solid var(--orange);
-      color: var(--orange-bright);
+      background:
+        repeating-linear-gradient(103deg, rgba(255,255,255,.16) 0 1px, transparent 1px 8px),
+        linear-gradient(180deg, #ff5a4d 0%, #ff1e1e 42%, #d40000 100%);
+      border: 2px solid #ff8a7a;
+      color: #ffffff;
       font-size: .9rem;
       font-weight: 900;
       letter-spacing: .3px;
+      text-shadow: 0 1px 2px rgba(0,0,0,.75);
       cursor: pointer;
       white-space: nowrap;
       clip-path: polygon(11px 0, 100% 0, calc(100% - 11px) 100%, 0 100%);
-      box-shadow: inset 0 0 12px rgba(255,125,0,.25);
+      box-shadow: 0 0 18px rgba(255,30,30,.85),
+                  inset 0 1px 0 rgba(255,255,255,.65),
+                  inset 0 -10px 16px rgba(120,0,0,.5);
     }
     .btn-filters.open {
-      background: linear-gradient(180deg, var(--orange-pale), var(--orange));
-      color: #161003;
+      background:
+        repeating-linear-gradient(103deg, rgba(255,255,255,.16) 0 1px, transparent 1px 8px),
+        linear-gradient(180deg, #ff7a6b 0%, #ff2b1f 45%, #e00000 100%);
+      border-color: #ffb3a3;
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(255,30,30,.95),
+                  inset 0 2px 8px rgba(90,0,0,.65),
+                  inset 0 -8px 14px rgba(120,0,0,.45);
     }
 
     /* ===== Panely a filtry ===== */
@@ -1071,7 +1085,7 @@
       background-size: 10px 10px, cover;
     }
     .top-tab.active, .chip.selected, .nav-btn.active,
-    .btn-ticket, .btn-check, .btn-new.active, .btn-filters.open,
+    .btn-ticket, .btn-check, .btn-new.active,
     .tier-badge.mega, .list-count, .ntfy-btn, .btn-star.fav {
       background:
         linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
