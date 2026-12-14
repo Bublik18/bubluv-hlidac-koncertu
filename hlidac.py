@@ -132,21 +132,55 @@ TICKET_DOMAINS = [
 #     i když Sono velká hala není). Seznam je rozšiřitelný:
 #     stačí připsat jméno malými písmeny.
 VELKE_HALY = [
+    # CZ – arény, stadiony, letiště a velké open-air areály
     "o2 arena", "o2 universum", "t arena", "t-arena",
-    "wiener stadthalle", "stadthalle wien", "sportovní hala fortuna",
-    "fortuna arena", "ostravar aréna", "tipsport arena",
-    "enteria arena",
-    "letiště letňany", "letňany", "eden arena", "zimní stadion",
+    "sportovní hala fortuna", "fortuna arena", "eden arena",
+    "stadion eden", "sinobo stadium", "epet arena",
+    "letiště letňany", "letňany", "letiště milovice",
+    "milovice airfield", "letiště hradec králové", "park 360",
+    "festivalpark hradec", "vypich", "strahov",
+    "velký strahovský stadion", "letná", "letenská pláň",
+    "ostravar aréna", "tipsport arena", "enteria arena",
+    "zimní stadion", "winning group arena", "drfg arena",
+    "budvar arena", "home credit arena", "malšovická aréna",
+    "doosan arena", "andruv stadion", "mestsky stadion ostrava",
+    "vitkovice arena", "za luzankami",
+    # SK
+    "ondrej nepela", "zimný štadión", "tipos aréna",
+    "steel arena", "gopass arena", "tehelné pole",
+    "narodny futbalovy stadion", "letisko trenčín",
+    "trencin airport", "kosicka futbalova arena",
+    # AT
+    "wiener stadthalle", "stadthalle wien", "ernst-happel",
+    "donauinsel", "danube island", "krieau", "trabrennbahn",
+    "schwarzlsee", "schwarzl freizeitzentrum",
+    "messe congress graz", "merkur arena graz", "stadthalle graz",
+    "olympiaworld innsbruck", "tipsarena linz",
+    "flugfeld civitas nova", "arena nova wiener neustadt",
+    # PL
+    "tauron arena", "atlas arena", "pge narodowy", "narodowy",
+    "stadion slaski", "ergo arena", "lotnisko bemowo",
+    "bemowo airfield", "prezero arena gliwice", "arena gliwice",
+    "hala stulecia", "tarczynski arena", "stadion wroclaw",
+    "stadion wojska polskiego", "polsat plus arena gdansk",
+    "stadion gdansk", "energa gdansk", "stadion poznan",
+    "enea stadion", "lotnisko gdynia kosakowo",
+    "lotnisko rakowice",
+    # DE
     "tao arena", "olympiahalle", "mercedes-benz arena",
     "uber arena", "lanxess arena", "festhalle", "barclays arena",
-    "tauron arena", "atlas arena", "pge narodowy", "narodowy",
-    "ondrej nepela", "zimný štadión", "tipos aréna", "tipos arena",
-    "ernst-happel", "allianz arena", "olympiastadion", "waldbuhne",
-    "waldbühne", "zitadelle", "trabrennbahn", "sportovní hala",
-    "winning group arena", "drfg arena", "budvar arena",
-    "home credit arena", "steel arena", "gopass arena",
-    "letiste letnany", "letiště letňany", "stadion eden",
-    "fortuna arena", "sinobo stadium",
+    "allianz arena", "olympiastadion", "waldbühne",
+    "zitadelle", "veltins arena", "veltins-arena", "veltins", "signal iduna park",
+    "volksparkstadion", "quarterback immobilien arena",
+    "arena leipzig", "hanns-martin-schleyer", "schleyerhalle",
+    "olympiapark munchen", "konigsplatz munchen", "sap garden",
+    "psd bank dome", "mitsubishi electric halle", "zag arena",
+    "deutsche bank park", "commerzbank arena", "mhparena",
+    "rheinenergie stadion", "rudolf-harbig-stadion",
+    "red bull arena leipzig", "max-schmeling-halle",
+    "velodrom berlin", "parkbuhne wuhlheide", "wuhlheide",
+    # obecné označení velké sportovní haly
+    "sportovní hala",
 ]
 SVETOVE_HVEZDY = [
     "metallica", "iron maiden", "judas priest", "sabaton", "slipknot",
@@ -519,6 +553,47 @@ KNOWN_VENUES = [
     ("masters of rock", "Masters of Rock Café", "Zlín", "CZ",
      "https://www.mastersofrockcafe.cz/program/"),
     ("wiener stadthalle", "Wiener Stadthalle", "Vídeň", "AT", "https://www.stadthalle.com/"),
+    # Velké open-air areály, stadiony a letiště (14. 12. 2026):
+    # koncerty odtud přicházejí přes prodejce/Songkick, známé
+    # místo z oznámení správně určí město, zemi a odkaz.
+    ("milovice", "Letiště Milovice", "Milovice", "CZ", "https://www.ticketportal.cz/"),
+    ("park 360", "Park 360", "Hradec Králové", "CZ", "https://park360.cz/"),
+    ("letiště hradec", "Park 360", "Hradec Králové", "CZ", "https://park360.cz/"),
+    ("letiste hradec", "Park 360", "Hradec Králové", "CZ", "https://park360.cz/"),
+    ("vypich", "Vypich", "Praha", "CZ", "https://www.livenation.cz/event/allevents"),
+    ("strahov", "Strahov", "Praha", "CZ", "https://www.ticketportal.cz/"),
+    ("eden", "Fortuna Arena", "Praha", "CZ", "https://www.ticketportal.cz/"),
+    ("tehelné pole", "Tehelné pole", "Bratislava", "SK", "https://www.ticketportal.sk/"),
+    ("tehelne pole", "Tehelné pole", "Bratislava", "SK", "https://www.ticketportal.sk/"),
+    ("letisko trenčín", "Letisko Trenčín", "Trenčín", "SK", "https://www.ticketportal.sk/"),
+    ("letisko trencin", "Letisko Trenčín", "Trenčín", "SK", "https://www.ticketportal.sk/"),
+    ("tipos", "Tipos aréna", "Bratislava", "SK", "https://www.ticketportal.sk/"),
+    ("ernst-happel", "Ernst-Happel-Stadion", "Vídeň", "AT", "https://www.oeticket.com/"),
+    ("donauinsel", "Donauinsel", "Vídeň", "AT", "https://www.oeticket.com/"),
+    ("krieau", "Krieau", "Vídeň", "AT", "https://www.oeticket.com/"),
+    ("schwarzlsee", "Schwarzlsee", "Štýrský Hradec", "AT", "https://www.oeticket.com/"),
+    ("pge narodowy", "PGE Narodowy", "Varšava", "PL", "https://www.ticketmaster.pl/"),
+    ("stadion śląski", "Stadion Śląski", "Chorzów", "PL", "https://www.ticketmaster.pl/"),
+    ("stadion slaski", "Stadion Śląski", "Chorzów", "PL", "https://www.ticketmaster.pl/"),
+    ("tauron arena", "Tauron Arena", "Krakov", "PL", "https://www.ticketmaster.pl/"),
+    ("atlas arena", "Atlas Arena", "Lodž", "PL", "https://www.ticketmaster.pl/"),
+    ("ergo arena", "Ergo Arena", "Gdaňsk", "PL", "https://www.ticketmaster.pl/"),
+    ("lotnisko bemowo", "Lotnisko Bemowo", "Varšava", "PL", "https://www.ticketmaster.pl/"),
+    ("bemowo", "Lotnisko Bemowo", "Varšava", "PL", "https://www.ticketmaster.pl/"),
+    ("olympiastadion berlin", "Olympiastadion", "Berlín", "DE", "https://www.ticketmaster.de/"),
+    ("waldbühne", "Waldbühne", "Berlín", "DE", "https://www.ticketmaster.de/"),
+    ("waldbuehne", "Waldbühne", "Berlín", "DE", "https://www.ticketmaster.de/"),
+    ("uber arena", "Uber Arena", "Berlín", "DE", "https://www.ticketmaster.de/"),
+    ("veltins", "Veltins Arena", "Gelsenkirchen", "DE", "https://www.ticketmaster.de/"),
+    ("signal iduna", "Signal Iduna Park", "Dortmund", "DE", "https://www.ticketmaster.de/"),
+    ("volksparkstadion", "Volksparkstadion", "Hamburk", "DE", "https://www.ticketmaster.de/"),
+    ("barclays arena", "Barclays Arena", "Hamburk", "DE", "https://www.ticketmaster.de/"),
+    ("lanxess", "Lanxess Arena", "Kolín nad Rýnem", "DE", "https://www.ticketmaster.de/"),
+    ("festhalle", "Festhalle", "Frankfurt", "DE", "https://www.ticketmaster.de/"),
+    ("schleyer", "Hanns-Martin-Schleyer-Halle", "Stuttgart", "DE", "https://www.ticketmaster.de/"),
+    ("arena leipzig", "Arena Lipsko", "Lipsko", "DE", "https://www.ticketmaster.de/"),
+    ("olympiapark", "Olympiapark", "Mnichov", "DE", "https://www.ticketmaster.de/"),
+    ("allianz arena", "Allianz Arena", "Mnichov", "DE", "https://www.ticketmaster.de/"),
 ]
 
 MESTA = [
@@ -934,6 +1009,35 @@ def projde_filtrem(akce: dict) -> bool:
     return False
 
 
+
+# Obrázky, které se v GigRadaru nesmí ukázat. GoOut i Songkick
+# u Manowar nabízejí starou fotku s Karlem Loganem, který už
+# dávno není členem kapely a byl obviněn z pedofilie – taková
+# fotka koncert propagovat nemá. Manowar proto plakát nedostane
+# (karta ukáže 🎸), dokud zdroj nenabídne současnou sestavu.
+BLOKOVANE_PLAKATY = (
+    "962905",  # GoOut: goout.net/i/096/962905-383.jpg (Karl Logan)
+    "images.sk-static.com/images/media/profile_images/artists/539429",
+)
+# Kapely bez plakátu ze zdrojů (slug názvu -> náhradní obrázek,
+# prázdný řetězec = žádný plakát).
+PLAKAT_OVERRIDE = {
+    "manowar": "",
+}
+
+
+def uprav_poster(band, poster):
+    """Zablokuj nevhodný plakát / použij náhradu pro kapelu."""
+    jadro = re.split(r"\s*\*\s*|\s+feat\.?\s+|\s+ft\.?\s+|\s*[:–-]\s+",
+                     band or "", flags=re.IGNORECASE)[0]
+    klic = slug(jadro)
+    if klic in PLAKAT_OVERRIDE:
+        return PLAKAT_OVERRIDE[klic]
+    if poster and any(b in poster for b in BLOKOVANE_PLAKATY):
+        return ""
+    return poster or ""
+
+
 def dopln_pole(akce: dict) -> dict:
     """Festival, úroveň kapely a souřadnice pro každou akci."""
     akce["isFestival"] = je_festival(
@@ -943,6 +1047,8 @@ def dopln_pole(akce: dict) -> dict:
     akce["isDomesticStar"] = je_domaci_hvezda(akce.get("band", ""))
     akce["isMega"] = je_mega(akce.get("band", ""))
     akce["city"] = normalizuj_mesto(akce.get("city", ""))
+    akce["poster"] = uprav_poster(akce.get("band", ""),
+                                   akce.get("poster", ""))
     if not akce.get("lat") or not akce.get("lon"):
         lat, lon = SOURADNICE_MEST.get(akce.get("city", ""), (None, None))
         akce["lat"], akce["lon"] = lat, lon
@@ -1016,7 +1122,7 @@ def zaznam(band, title, venue, city, country, datum, genre,
         "seller": seller,
         "ticketUrl": ticket_url,
         "url": ticket_url or article_url,
-        "poster": poster,
+        "poster": uprav_poster(band, poster),
         "lat": lat,
         "lon": lon,
         # announcedAt: kdy zdroj koncert oznámil (když to víme),
