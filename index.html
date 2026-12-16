@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GigRadar verze 2026-12-16b (QR kód pro sdílení, abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
+<!-- GigRadar verze 2026-12-16d (start na Novinkách, hledání kapely nahoře na Novinkách kdekoliv/kdykoliv, QR kód pro sdílení, abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
      (paroháč) / Kapely / Návod; na Kapely jen Oblíbené
      a Zamítnuté kapely. Uložené filtry se při načtení
      validují, aby starý stav v prohlížeči nevynuloval
@@ -365,10 +365,48 @@
     /* ===== Proužek Filtry + počet koncertů ===== */
     .list-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 9px;
       padding: 9px 14px;
       margin-bottom: 12px;
+    }
+    /* Hledání kapely: lupa + políčko + křížek nahoře na
+       stránce Novinky, na místě dřívějšího boxu Novinky. */
+    .search-panel { padding: 12px 14px; }
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-icon { font-size: 1.25rem; line-height: 1; }
+    .search-box input[type="text"] { min-width: 0; }
+    .btn-search-clear {
+      flex: 0 0 auto;
+      width: 46px;
+      min-height: 46px;
+      background: linear-gradient(180deg, #ff5a4d 0%, #ff1e1e 42%, #d40000 100%);
+      border: 2px solid #ff8a7a;
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+      box-shadow: 0 0 12px rgba(255,30,30,.6);
+    }
+    .btn-clear-search {
+      display: inline-block;
+      margin-top: 12px;
+      min-height: 46px;
+      padding: 10px 18px;
+      background: linear-gradient(180deg, var(--orange-pale), var(--orange-bright) 45%, var(--orange));
+      border: 2px solid #ffb347;
+      color: #161003;
+      font-size: .98rem;
+      font-weight: 900;
+      cursor: pointer;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+      box-shadow: 0 0 13px rgba(255,125,0,.6);
     }
     .list-count {
       margin-left: auto;
@@ -1355,8 +1393,8 @@
 
     <!-- Horní záložky jako na návrhu; spodní navigace zůstává. -->
     <nav class="top-tabs" aria-label="GigRadar">
-      <button class="top-tab" id="top-news" data-icon="📰" onclick="switchTab('news')">Novinky</button>
-      <button class="top-tab active" id="top-events" onclick="switchTab('events')">Koncerty</button>
+      <button class="top-tab active" id="top-news" data-icon="📰" onclick="switchTab('news')">Novinky</button>
+      <button class="top-tab" id="top-events" onclick="switchTab('events')">Koncerty</button>
       <button class="top-tab" id="top-bands" data-icon="🎸" onclick="switchTab('bands')">Kapely</button>
       <button class="top-tab" id="top-guide" data-icon="❓" onclick="switchTab('guide')">Návod</button>
     </nav>
@@ -1392,15 +1430,23 @@
     </div>
 
     <!-- 1. ZÁLOŽKA: NOVINKY -->
-    <section id="tab-news" class="hidden">
-      <div class="panel">
-        <div class="panel-title centered" id="labelNews">Novinky</div>
+    <section id="tab-news">
+      <div class="panel search-panel">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input id="bandSearchInput" type="text" placeholder="Hledat kapelu…"
+                 autocomplete="off" autocapitalize="off" spellcheck="false"
+                 oninput="onBandSearchInput()" />
+          <button class="btn-search-clear hidden" id="btnSearchClear"
+                  onclick="clearBandSearch()" aria-label="Vymazat hledání"
+                  title="Vymazat hledání">✕</button>
+        </div>
       </div>
       <div id="newsList"></div>
     </section>
 
     <!-- 2. ZÁLOŽKA: KONCERTY -->
-    <section id="tab-events">
+    <section id="tab-events" class="hidden">
       <div id="concertsList"></div>
 
       <div class="panel">
@@ -1445,7 +1491,7 @@
       </div>
 
       <footer class="footer-note" id="footerNote">
-        © 2026 GigRadar · verze 16. 12. 2026b · Autor: Bubla<br />
+        © 2026 GigRadar · verze 16. 12. 2026d · Autor: Bubla<br />
         Nekomerční rozcestník pro fanoušky 🤘
       </footer>
     </section>
@@ -1471,8 +1517,8 @@
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn" id="nav-news" data-icon="📰" onclick="switchTab('news')">Novinky</button>
-    <button class="nav-btn active" id="nav-events" onclick="switchTab('events')">Koncerty</button>
+    <button class="nav-btn active" id="nav-news" data-icon="📰" onclick="switchTab('news')">Novinky</button>
+    <button class="nav-btn" id="nav-events" onclick="switchTab('events')">Koncerty</button>
     <button class="nav-btn" id="nav-bands" data-icon="🎸" onclick="switchTab('bands')">Kapely</button>
     <button class="nav-btn" id="nav-guide" data-icon="❓" onclick="switchTab('guide')">Návod</button>
   </nav>
@@ -1672,6 +1718,10 @@
         newDateLabel: "nový termín",
         themeToLight: "Světlé pozadí", themeToDark: "Tmavé pozadí",
         qrBtn: "📷 QR kód pro sdílení", qrHint: "Namiř na kód foťák v mobilu, nebo si adresu opiš:",
+        searchPlaceholder: "Hledat kapelu…", searchClear: "Vymazat hledání",
+        searchClearBtn: "Zrušit hledání",
+        searchNoResultsFmt: q => `Kapela „${q}“ se nikde nenašla. Zkontroluj název, nebo hledání zruš a uvidíš zase novinky.`,
+        guideSearchHtml: `<p><strong>Hledání kapely:</strong> aplikace se po spuštění otevírá na stránce <strong>Novinky</strong> a nahoře na ní je políčko s lupou 🔍. Když do něj začneš psát název kapely, ukážou se její koncerty <strong>kdekoliv a kdykoliv</strong> – bez ohledu na zvolenou zemi, město a žánr (nezáleží na velikosti písmen ani na diakritice). Křížkem ✕ vedle políčka hledání vymažeš a zase uvidíš novinky. Po novém načtení stránky je hledání vždy prázdné.</p>`,
         guideQrHtml: `<p><strong>Sdílení s kamarády:</strong> dole na stránce je tlačítko <em>QR kód pro sdílení</em>. Po kliknutí se ukáže QR kód, kamarád na něj namíří foťák v mobilu a GigRadar se mu otevře. Pod kódem je i adresa jako prostý text, kdyby si ji chtěl opsat.</p>`,
         guideThemeHtml: `<p><strong>Světlé / tmavé pozadí:</strong> tlačítkem ☀️ / 🌙 vpravo nahoře vedle jazyka přepneš pozadí mezi tmavým a světlým. Volba se pamatuje v prohlížeči.</p><p><strong>Zrušené a přesunuté koncerty:</strong> koncert, který pořadatel zrušil nebo přesunul, ze seznamu nemizí – karta je přeškrtnutá a označená razítkem ZRUŠENO, případně PŘESUNUTO i s novým termínem, když je známý.</p>`,
         guideExtraHtml: `
@@ -1685,7 +1735,7 @@
           <p><strong>Nezajímá mě a zamítnuté kapely:</strong> na kartě každého koncertu je tlačítko <em>✕ Nezajímá mě</em>. Po kliknutí se aplikace zeptá na potvrzení: pokud tě kapela opravdu nezajímá, už se ti nebude nikdy načítat do koncertů. Po potvrzení se celá kapela zařadí mezi <em>zamítnuté kapely</em> a všechny její koncerty zmizí ze seznamů (Koncerty, Novinky i měsíční kalendář), i po novém načtení stránky. Volba se ukládá jen v tomto prohlížeči. Zamítnuté kapely najdeš na záložce <em>Kapely</em> v seznamu <em>Zamítnuté kapely</em>; tlačítkem <em>Odebrat</em> u kapely ji z tohoto seznamu vrátíš a její koncerty se zase budou zobrazovat. Jednotlivé koncerty skryté dřívější verzí aplikace můžeš pořád vrátit ve filtrech tlačítkem <em>Zobrazit skryté koncerty</em> a pak <em>Zobrazit znovu</em> u koncertu.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival nebo vylepšení pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026b · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026d · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       sk: {
         title: "GigRadar",
@@ -1746,6 +1796,10 @@
         newDateLabel: "nový termín",
         themeToLight: "Svetlé pozadie", themeToDark: "Tmavé pozadie",
         qrBtn: "📷 QR kód na zdieľanie", qrHint: "Namier na kód fotoaparát v mobile, alebo si adresu odpíš:",
+        searchPlaceholder: "Hľadať kapelu…", searchClear: "Vymazať hľadanie",
+        searchClearBtn: "Zrušiť hľadanie",
+        searchNoResultsFmt: q => `Kapela „${q}“ sa nikde nenašla. Skontroluj názov, alebo hľadanie zruš a uvidíš zase novinky.`,
+        guideSearchHtml: `<p><strong>Hľadanie kapely:</strong> aplikácia sa po spustení otvára na stránke <strong>Novinky</strong> a hore na nej je políčko s lupou 🔍. Keď doň začneš písať názov kapely, ukážu sa jej koncerty <strong>kdekoľvek a kedykoľvek</strong> – bez ohľadu na zvolenú krajinu, mesto a žáner (nezáleží na veľkosti písmen ani na diakritike). Krížikom ✕ vedľa políčka hľadanie vymažeš a zase uvidíš novinky. Po novom načítaní stránky je hľadanie vždy prázdne.</p>`,
         guideQrHtml: `<p><strong>Zdieľanie s kamarátmi:</strong> dole na stránke je tlačidlo <em>QR kód na zdieľanie</em>. Po kliknutí sa ukáže QR kód, kamarát naň namieri fotoaparát v mobile a GigRadar sa mu otvorí. Pod kódom je aj adresa ako prostý text, keby si ju chcel odpísať.</p>`,
         guideThemeHtml: `<p><strong>Svetlé / tmavé pozadie:</strong> tlačidlom ☀️ / 🌙 vpravo hore vedľa jazyka prepneš pozadie medzi tmavým a svetlým. Voľba sa pamätá v prehliadači.</p><p><strong>Zrušené a presunuté koncerty:</strong> koncert, ktorý usporiadateľ zrušil alebo presunul, zo zoznamu nezmizne – karta je prečiarknutá a označená pečiatkou ZRUŠENÉ, prípadne PRESUNUTÉ aj s novým termínom, keď je známy.</p>`,
         guideExtraHtml: `
@@ -1759,7 +1813,7 @@
           <p><strong>Nezaujíma ma a zamietnuté kapely:</strong> na karte každého koncertu je tlačidlo <em>✕ Nezaujíma ma</em>. Po kliknutí sa aplikácia opýta na potvrdenie: ak ťa kapela naozaj nezaujíma, už sa ti nikdy nebude načítavať do koncertov. Po potvrdení sa celá kapela zaradí medzi <em>zamietnuté kapely</em> a všetky jej koncerty zmiznú zo zoznamov (Koncerty, Novinky aj mesačný kalendár), aj po novom načítaní stránky. Voľba sa ukladá len v tomto prehliadači. Zamietnuté kapely nájdeš na záložke <em>Kapely</em> v zozname <em>Zamietnuté kapely</em>; tlačidlom <em>Odobrať</em> pri kapele ju z tohto zoznamu vrátiš a jej koncerty sa zase budú zobrazovať. Jednotlivé koncerty skryté skoršou verziou aplikácie môžeš stále vrátiť vo filtroch tlačidlom <em>Zobraziť skryté koncerty</em> a potom <em>Zobraziť znovu</em> pri koncerte.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival alebo vylepšenie pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026b · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026d · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       en: {
         title: "GigRadar",
@@ -1820,6 +1874,10 @@
         newDateLabel: "new date",
         themeToLight: "Light background", themeToDark: "Dark background",
         qrBtn: "📷 QR code to share", qrHint: "Point your phone camera at the code, or copy the address:",
+        searchPlaceholder: "Search for a band…", searchClear: "Clear search",
+        searchClearBtn: "Clear the search",
+        searchNoResultsFmt: q => `No band matching “${q}” was found anywhere. Check the name, or clear the search to see the news again.`,
+        guideSearchHtml: `<p><strong>Searching for a band:</strong> the app opens on the <strong>News</strong> page and at the top of it there is a field with a magnifier 🔍. Start typing a band name and its concerts are shown <strong>anywhere and anytime</strong> – regardless of the selected country, city and genre (letter case and accents do not matter). Tap the ✕ next to the field to clear the search and see the news again. The search is always empty when the page is reloaded.</p>`,
         guideQrHtml: `<p><strong>Sharing with friends:</strong> at the bottom of the page there is a <em>QR code to share</em> button. Tap it and a QR code appears; a friend points their phone camera at it and GigRadar opens. The address is also shown as plain text under the code if they want to type it in.</p>`,
         guideThemeHtml: `<p><strong>Light / dark background:</strong> use the ☀️ / 🌙 button at the top right, next to the language, to switch between the dark and light background. Your choice is remembered in the browser.</p><p><strong>Cancelled and postponed concerts:</strong> a concert the organiser cancelled or postponed does not disappear from the list – its card is crossed out and stamped CANCELLED, or POSTPONED with the new date when known.</p>`,
         guideExtraHtml: `
@@ -1833,7 +1891,7 @@
           <p><strong>Not interested and rejected bands:</strong> every concert card has a <em>✕ Not interested</em> button. Clicking it asks for confirmation: if you really are not interested in the band, it will never be loaded into your concerts again. Once confirmed, the whole band goes to your <em>rejected bands</em> and all its concerts disappear from the lists (Concerts, News and the monthly calendar), even after reloading the page. The choice is stored only in this browser. You will find rejected bands on the <em>Bands</em> tab in the <em>Rejected bands</em> list; use the <em>Remove</em> button by a band to take it off that list and its concerts will show again. Individual concerts hidden with an earlier version of the app can still be brought back in the filters with <em>Show hidden concerts</em> and then <em>Show again</em> on the concert.</p>
           <p><strong>Contact:</strong> send a tip for a band, festival or improvement to <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · version 16 Dec 2026b · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
+        footerHtml: "© 2026 GigRadar · version 16 Dec 2026d · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
       },
       de: {
         title: "GigRadar",
@@ -1894,6 +1952,10 @@
         newDateLabel: "neuer Termin",
         themeToLight: "Heller Hintergrund", themeToDark: "Dunkler Hintergrund",
         qrBtn: "📷 QR-Code zum Teilen", qrHint: "Richte die Handykamera auf den Code oder schreibe die Adresse ab:",
+        searchPlaceholder: "Band suchen…", searchClear: "Suche löschen",
+        searchClearBtn: "Suche aufheben",
+        searchNoResultsFmt: q => `Keine Band „${q}“ irgendwo gefunden. Prüfe den Namen oder hebe die Suche auf, dann siehst du wieder die Neuigkeiten.`,
+        guideSearchHtml: `<p><strong>Band suchen:</strong> die App öffnet sich auf der Seite <strong>Neuigkeiten</strong> und oben auf ihr ist ein Feld mit Lupe 🔍. Sobald du einen Bandnamen eintippst, werden ihre Konzerte <strong>überall und jederzeit</strong> gezeigt – unabhängig vom gewählten Land, der Stadt und dem Genre (Groß- und Kleinschreibung sowie Akzente spielen keine Rolle). Mit dem ✕ neben dem Feld löschst du die Suche und siehst wieder die Neuigkeiten. Nach dem Neuladen der Seite ist die Suche immer leer.</p>`,
         guideQrHtml: `<p><strong>Mit Freunden teilen:</strong> unten auf der Seite gibt es die Schaltfläche <em>QR-Code zum Teilen</em>. Nach dem Tippen erscheint ein QR-Code; ein Freund richtet die Handykamera darauf und GigRadar öffnet sich. Unter dem Code steht die Adresse auch als einfacher Text zum Abschreiben.</p>`,
         guideThemeHtml: `<p><strong>Heller / dunkler Hintergrund:</strong> mit der Schaltfläche ☀️ / 🌙 oben rechts neben der Sprache schaltest du zwischen dunklem und hellem Hintergrund um. Die Wahl wird im Browser gespeichert.</p><p><strong>Abgesagte und verschobene Konzerte:</strong> ein Konzert, das der Veranstalter abgesagt oder verschoben hat, verschwindet nicht aus der Liste – seine Karte ist durchgestrichen und mit ABGESAGT gestempelt, oder mit VERSCHOBEN samt neuem Termin, wenn er bekannt ist.</p>`,
         guideExtraHtml: `
@@ -1907,7 +1969,7 @@
           <p><strong>Kein Interesse und abgelehnte Bands:</strong> auf jeder Konzertkarte gibt es eine Schaltfläche <em>✕ Kein Interesse</em>. Nach dem Klick fragt die App um Bestätigung: Wenn dich die Band wirklich nicht interessiert, wird sie nie wieder in deine Konzerte geladen. Nach der Bestätigung kommt die ganze Band zu den <em>abgelehnten Bands</em> und alle ihre Konzerte verschwinden aus den Listen (Konzerte, Neuigkeiten und Monatskalender), auch nach dem Neuladen der Seite. Die Auswahl wird nur in diesem Browser gespeichert. Abgelehnte Bands findest du im Tab <em>Bands</em> in der Liste <em>Abgelehnte Bands</em>; mit der Schaltfläche <em>Entfernen</em> bei einer Band nimmst du sie von dieser Liste und ihre Konzerte werden wieder gezeigt. Einzelne Konzerte, die mit einer früheren Version der App versteckt wurden, kannst du weiterhin in den Filtern mit <em>Versteckte Konzerte zeigen</em> und dann <em>Wieder zeigen</em> beim Konzert zurückholen.</p>
           <p><strong>Kontakt:</strong> Einen Tipp für eine Band, ein Festival oder eine Verbesserung schick an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026b · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026d · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
       },
       pl: {
         title: "GigRadar",
@@ -1968,6 +2030,10 @@
         newDateLabel: "nowy termin",
         themeToLight: "Jasne tło", themeToDark: "Ciemne tło",
         qrBtn: "📷 Kod QR do udostępnienia", qrHint: "Skieruj na kod aparat w telefonie albo przepisz adres:",
+        searchPlaceholder: "Szukaj zespołu…", searchClear: "Wyczyść wyszukiwanie",
+        searchClearBtn: "Anuluj wyszukiwanie",
+        searchNoResultsFmt: q => `Zespołu „${q}“ nie ma nigdzie na liście. Sprawdź nazwę albo anuluj wyszukiwanie, a zobaczysz znowu nowości.`,
+        guideSearchHtml: `<p><strong>Wyszukiwanie zespołu:</strong> aplikacja otwiera się na stronie <strong>Nowości</strong>, a u góry tej strony jest pole z lupą 🔍. Gdy zaczniesz wpisywać nazwę zespołu, pokażą się jego koncerty <strong>gdziekolwiek i kiedykolwiek</strong> – bez względu na wybrany kraj, miasto i gatunek (wielkość liter i znaki diakrytyczne nie mają znaczenia). Krzyżykiem ✕ obok pola wyczyścisz wyszukiwanie i znowu zobaczysz nowości. Po odświeżeniu strony wyszukiwanie jest zawsze puste.</p>`,
         guideQrHtml: `<p><strong>Udostępnianie znajomym:</strong> na dole strony jest przycisk <em>Kod QR do udostępnienia</em>. Po kliknięciu pokaże się kod QR; znajomy skieruje na niego aparat w telefonie i GigRadar się otworzy. Pod kodem jest też adres jako zwykły tekst, gdyby chciał go przepisać.</p>`,
         guideThemeHtml: `<p><strong>Jasne / ciemne tło:</strong> przyciskiem ☀️ / 🌙 w prawym górnym rogu, obok języka, przełączysz tło między ciemnym a jasnym. Wybór zapisuje się w przeglądarce.</p><p><strong>Odwołane i przełożone koncerty:</strong> koncert odwołany lub przełożony przez organizatora nie znika z listy – jego karta jest przekreślona i oznaczona stemplem ODWOŁANY, albo PRZEŁOŻONY wraz z nowym terminem, gdy jest znany.</p>`,
         guideExtraHtml: `
@@ -1981,7 +2047,7 @@
           <p><strong>Nie interesuje mnie i odrzucone zespoły:</strong> na karcie każdego koncertu jest przycisk <em>✕ Nie interesuje mnie</em>. Po kliknięciu aplikacja pyta o potwierdzenie: jeśli zespół naprawdę cię nie interesuje, nigdy więcej nie będzie wczytywany do twoich koncertów. Po potwierdzeniu cały zespół trafia do <em>odrzuconych zespołów</em> i wszystkie jego koncerty znikają z list (Koncerty, Nowości i kalendarz miesięczny), nawet po odświeżeniu strony. Wybór zapisuje się tylko w tej przeglądarce. Odrzucone zespoły znajdziesz w zakładce <em>Zespoły</em> na liście <em>Odrzucone zespoły</em>; przyciskiem <em>Usuń</em> przy zespole zdejmiesz go z tej listy i jego koncerty będą pokazywane ponownie. Pojedyncze koncerty ukryte wcześniejszą wersją aplikacji możesz nadal przywrócić w filtrach przyciskiem <em>Pokaż ukryte koncerty</em>, a potem <em>Pokaż ponownie</em> przy koncercie.</p>
           <p><strong>Kontakt:</strong> pomysł na zespół, festiwal lub ulepszenie wyślij na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026b · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026d · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
       }
     };
 
@@ -2008,12 +2074,16 @@
     // Zobrazení skrytých koncertů platí jen pro tuhle
     // návštěvu stránky, po reloadu jsou zase skryté.
     let showHiddenConcerts = false;
+    // Hledání kapely platí jen pro tuhle návštěvu stránky,
+    // neukládá se do localStorage – po načtení je vždy
+    // prázdné, aby nikoho neuvěznilo v prázdném seznamu.
+    let bandSearchQuery = "";
     // Pojistka proti prázdnému seznamu po prvním načtení
     // dat (viz ensureInitialConcertsVisible) běží jen jednou
     // za návštěvu stránky, aby nerušila pozdější vědomé
     // filtrování uživatele.
     let initialFilterSafeguardDone = false;
-    let currentTab = "events";
+    let currentTab = "news";
 
     let concerts = [];
 
@@ -2261,7 +2331,6 @@
       });
       document.getElementById("btnOnlyFavsMain").textContent = t.onlyFavs;
       document.getElementById("btnMegaAbroad").textContent = t.megaAbroad || "🔥 Mega";
-      document.getElementById("labelNews").textContent = t.newsTitle;
       document.getElementById("labelCalendar").textContent = t.calendar;
       document.getElementById("labelFavBands").textContent = t.favBands;
       document.getElementById("favBandsNote").textContent = t.favBandsNote;
@@ -2276,7 +2345,7 @@
       document.getElementById("btnAddBand").textContent = t.addBtn;
       document.getElementById("newBandInput").placeholder = t.bandPlaceholder;
       document.getElementById("labelHelp").textContent = t.helpTitle;
-      document.getElementById("helpContent").innerHTML = t.helpHtml + (t.guideExtraHtml || "") + (t.guideThemeHtml || "") + (t.guideQrHtml || "");
+      document.getElementById("helpContent").innerHTML = t.helpHtml + (t.guideExtraHtml || "") + (t.guideSearchHtml || "") + (t.guideThemeHtml || "") + (t.guideQrHtml || "");
       document.getElementById("labelContact").textContent = t.contactTitle;
       document.getElementById("contactText").innerHTML = t.contactHtml;
       document.getElementById("nav-news").textContent = t.navNews;
@@ -2290,6 +2359,7 @@
       document.getElementById("nav-guide").textContent = t.navGuide;
       document.getElementById("footerNote").innerHTML = t.footerHtml;
       document.getElementById("btnQr").textContent = t.qrBtn || "📷 QR kód pro sdílení";
+      updateBandSearchUi(t);
       document.getElementById("qrHint").textContent = t.qrHint || "";
 
       updateThemeButton(t);
@@ -2941,6 +3011,61 @@
       return 6371 * 2 * Math.asin(Math.sqrt(h));
     }
 
+    // Hledání kapely: shoda v názvu kapely bez ohledu na
+    // diakritiku a velikost písmen (normalizeNewsPart).
+    // Prázdné hledání = všechny koncerty podle ostatních
+    // filtrů.
+    function isBandSearching() {
+      return !!normalizeNewsPart(bandSearchQuery);
+    }
+
+    function matchesBandSearch(c) {
+      const q = normalizeNewsPart(bandSearchQuery);
+      if (!q) return true;
+      return normalizeNewsPart(c.band).includes(q);
+    }
+
+    // Hledání kapely kdekoliv a kdykoliv: všechny koncerty
+    // kapely bez ohledu na zvolenou zemi, město, žánr,
+    // oblíbené i pravidlo jednoho mega termínu. Zamítnuté
+    // kapely a skryté koncerty se respektují dál.
+    function bandSearchResults() {
+      return concerts.filter(c => matchesBandSearch(c) &&
+        !isRejectedBand(c.band) &&
+        !(isHiddenConcert(c) && !showHiddenConcerts))
+        .sort((a, b) =>
+          (a.date || "9999-12-31").localeCompare(b.date || "9999-12-31") ||
+          (a.band || "").localeCompare(b.band || "", "cs"));
+    }
+
+    function updateBandSearchUi(t) {
+      t = t || I18N[state.lang] || I18N.cs;
+      const input = document.getElementById("bandSearchInput");
+      const clearBtn = document.getElementById("btnSearchClear");
+      if (!input || !clearBtn) return;
+      input.placeholder = t.searchPlaceholder || "Hledat kapelu…";
+      const clearLabel = t.searchClear || "Vymazat hledání";
+      clearBtn.setAttribute("aria-label", clearLabel);
+      clearBtn.title = clearLabel;
+      clearBtn.classList.toggle("hidden", !bandSearchQuery);
+    }
+
+    function onBandSearchInput() {
+      bandSearchQuery =
+        document.getElementById("bandSearchInput").value;
+      updateBandSearchUi();
+      renderAll();
+    }
+
+    function clearBandSearch() {
+      bandSearchQuery = "";
+      const input = document.getElementById("bandSearchInput");
+      if (input) input.value = "";
+      updateBandSearchUi();
+      renderAll();
+      if (input) input.focus();
+    }
+
     // Klíč kapely pro pravidlo „jeden mega termín na kapelu“:
     // bez diakritiky a velikosti písmen, bez přípony turné
     // za dvojtečkou (např. „Five Finger Death Punch: 20th
@@ -2963,10 +3088,14 @@
     // ale čerstvé 🔥 mega koncerty procházejí ze všech
     // zemí, aby Jeanovi neutekl předprodej.
     // Ostatní filtry (žánr, oblíbené)
-    // platí ve všech režimech.
+    // platí ve všech režimech. Výjimka: hledání kapely
+    // (políčko nahoře na Novinkách) hledá kdekoliv a
+    // kdykoliv, tedy bez ohledu na zemi/město/žánr.
     function filteredConcerts(mode) {
+      if (isBandSearching()) return bandSearchResults();
       const targetDbCountry = (COUNTRIES[state.country] || COUNTRIES.CS).dbCode;
       const passesOther = c => {
+        if (!matchesBandSearch(c)) return false;
         if (isRejectedBand(c.band)) return false;
         if (isHiddenConcert(c) && !showHiddenConcerts) return false;
         const fav = isBandFav(c.band);
@@ -3041,7 +3170,7 @@
     function ensureInitialConcertsVisible() {
       if (initialFilterSafeguardDone || !concerts.length) return;
       initialFilterSafeguardDone = true;
-      if (filteredConcerts("events").length) return;
+      if (isBandSearching() || filteredConcerts("events").length) return;
       const savedFilters = {
         country: state.country,
         city: state.city,
@@ -3104,7 +3233,17 @@
     function renderConcertList(el, list, t, emptyText, isNewsList = false) {
       el.innerHTML = "";
       if (!list.length) {
-        el.innerHTML = `<div class="panel"><div class="meta">${escapeHtml(emptyText)}</div></div>`;
+        // Prázdný seznam kvůli hledání: srozumitelná hláška
+        // a tlačítko pro zrušení hledání, ať v něm uživatel
+        // neuvízne.
+        const searching = !!normalizeNewsPart(bandSearchQuery);
+        const text = searching && t.searchNoResultsFmt
+          ? t.searchNoResultsFmt(bandSearchQuery.trim()) : emptyText;
+        el.innerHTML = `<div class="panel"><div class="meta">${escapeHtml(text)}</div>` +
+          (searching
+            ? `<button class="btn-clear-search" onclick="clearBandSearch()">${escapeHtml(t.searchClearBtn || "Zrušit hledání")}</button>`
+            : "") +
+          `</div>`;
         return;
       }
       list.forEach(c => {
@@ -3246,12 +3385,15 @@
         filtered, t, t.noConcerts);
       // Novinky od nejčerstvěji přidaných, ne podle data koncertu –
       // čerstvě oznámený prosincový koncert nesmí zapadnout dole.
-      const newsSorted = filteredConcerts("news").filter(isRecent).slice().sort((a, b) =>
-        String(b.addedAt || "").localeCompare(String(a.addedAt || "")) ||
-        (b.isMega === a.isMega ? 0 : b.isMega ? 1 : -1) ||
-        String(a.date || "9999").localeCompare(String(b.date || "9999")));
+      const searchingBand = isBandSearching();
+      const newsSorted = searchingBand
+        ? filteredConcerts("news")
+        : filteredConcerts("news").filter(isRecent).slice().sort((a, b) =>
+            String(b.addedAt || "").localeCompare(String(a.addedAt || "")) ||
+            (b.isMega === a.isMega ? 0 : b.isMega ? 1 : -1) ||
+            String(a.date || "9999").localeCompare(String(b.date || "9999")));
       renderConcertList(document.getElementById("newsList"),
-        newsSorted, t, t.noNews, true);
+        newsSorted, t, t.noNews, !searchingBand);
       const shownCount = currentTab === "news"
         ? newsSorted.length : filtered.length;
       document.getElementById("listCount").textContent =
@@ -3282,8 +3424,8 @@
     }
 
     loadState();
-    // Aplikace se vždy otevře na záložce Koncerty.
-    switchTab("events");
+    // Aplikace se vždy otevře na záložce Novinky.
+    switchTab("news");
     sendTelemetry("Otevření aplikace", "", "");
     runCheck(false);
   </script>
