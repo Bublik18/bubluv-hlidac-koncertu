@@ -1,6 +1,6 @@
 {
-  "updatedAt": "16.12.2026 12:43",
-  "newCount": 0,
+  "updatedAt": "16.12.2026 14:44",
+  "newCount": 1,
   "concerts": [
     {
       "id": "goout-face-tour-face-rybicky-48-2026-12-16",
@@ -7759,6 +7759,34 @@
       "isMega": true,
       "isNew": false,
       "addedAt": "2026-12-13"
+    },
+    {
+      "id": "o2-arena-jennifer-lopez-2027-06-08",
+      "band": "Jennifer Lopez",
+      "title": "Jennifer Lopez – Space Angel Summer Tour 2027",
+      "venue": "O2 arena",
+      "city": "Praha",
+      "country": "CZ",
+      "date": "2027-06-08",
+      "genre": "Pop",
+      "sourceName": "O2 arena",
+      "articleUrl": "https://www.o2arena.cz/events/jennifer-lopez-space-angel-summer-tour-2027/",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/jennifer-lopez-space-angel-summer-tour-2027/",
+      "url": "https://www.o2arena.cz/events/jennifer-lopez-space-angel-summer-tour-2027/",
+      "poster": "https://www.o2arena.cz/wp-content/uploads/2026/12/jl-1080x1080-1.jpg",
+      "lat": 50.0755,
+      "lon": 14.4378,
+      "announcedAt": "",
+      "presaleStart": "",
+      "saleStart": "",
+      "isFestival": false,
+      "tier": "star",
+      "isBigStar": true,
+      "isDomesticStar": false,
+      "isMega": false,
+      "isNew": true,
+      "addedAt": "2026-12-16"
     },
     {
       "id": "o2-arena-roger-waters-presents-legacy-2027-06-08",
