@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GigRadar verze 2026-12-14a (červené tlačítko Filtry / Řazení vlevo pod Novinkami): záložky Novinky / Koncerty
+<!-- GigRadar verze 2026-12-16 (abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
      (paroháč) / Kapely / Návod; na Kapely jen Oblíbené
      a Zamítnuté kapely. Uložené filtry se při načtení
      validují, aby starý stav v prohlížeči nevynuloval
@@ -17,6 +17,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#000000" />
+  <script>
+    // Světlé pozadí hned při načtení, ať stránka neblikne tmavě.
+    try {
+      var _st = JSON.parse(localStorage.getItem("gigradar_state_v3") || "{}");
+      if (_st && _st.theme === "light")
+        document.addEventListener("DOMContentLoaded", function () {
+          document.body.classList.add("light");
+        });
+    } catch (e) {}
+  </script>
   <style>
     /* GigRadar – návrh 5 podruhé a pořádně: těžký nýtovaný
        kovový plech, škrábance, oranžové jiskry a uhlíky,
@@ -44,7 +54,9 @@
       --bg-deep: #080809;
       --bg-mid: #111113;
       --bg-light: #1d1d20;
-      --rivet: radial-gradient(circle, #c9c9d1 0 1.6px, #55555e 2.6px, #101012 3.6px, transparent 4.4px);
+      /* Šestihranný ocelový šroub s odleskem a stínem (Jean 16. 12.:
+         místo bílých teček, větší, min. ~2 mm). */
+      --rivet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='80%25'%3E%3Cstop offset='0%25' stop-color='%23f4f4f8'/%3E%3Cstop offset='35%25' stop-color='%23b9b9c4'/%3E%3Cstop offset='70%25' stop-color='%236a6a76'/%3E%3Cstop offset='100%25' stop-color='%232b2b31'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpolygon points='12,1.5 21,6.7 21,17.3 12,22.5 3,17.3 3,6.7' fill='url(%23g)' stroke='%23101214' stroke-width='1.6'/%3E%3Cpolygon points='12,4.6 18.2,8.2 18.2,15.8 12,19.4 5.8,15.8 5.8,8.2' fill='none' stroke='rgba(255,255,255,.55)' stroke-width='1'/%3E%3Ccircle cx='12' cy='12' r='3.4' fill='%233a3a42' stroke='%23101214' stroke-width='1.2'/%3E%3Ccircle cx='10.8' cy='10.6' r='1.3' fill='rgba(255,255,255,.85)'/%3E%3C/svg%3E");
       --scratches:
         repeating-linear-gradient(103deg, rgba(255,255,255,.045) 0 1px, transparent 1px 7px),
         repeating-linear-gradient(11deg, rgba(0,0,0,.5) 0 2px, transparent 2px 15px),
@@ -131,12 +143,13 @@
       z-index: 3;
       background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet),
         var(--rivet), var(--rivet), var(--rivet), var(--rivet);
-      background-size: 10px 10px;
+      background-size: 14px 14px;
       background-repeat: no-repeat;
       background-position:
-        7px 7px, calc(100% - 7px) 7px, 7px calc(100% - 7px),
-        calc(100% - 7px) calc(100% - 7px),
-        50% 7px, 50% calc(100% - 7px), 7px 50%, calc(100% - 7px) 50%;
+        6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px),
+        calc(100% - 6px) calc(100% - 6px),
+        50% 6px, 50% calc(100% - 6px), 6px 50%, calc(100% - 6px) 50%;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,.8));
       opacity: .95;
     }
 
@@ -332,9 +345,10 @@
       inset: 0;
       pointer-events: none;
       background-image: var(--rivet), var(--rivet);
-      background-size: 8px 8px;
+      background-size: 12px 12px;
       background-repeat: no-repeat;
-      background-position: 5px 5px, calc(100% - 5px) calc(100% - 5px);
+      background-position: 4px 4px, calc(100% - 4px) calc(100% - 4px);
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,.8));
     }
     .top-tab.active {
       background:
@@ -513,7 +527,7 @@
       background:
         var(--rivet),
         linear-gradient(145deg, #55555f, #232329 70%);
-      background-size: 10px 10px, 100% 100%;
+      background-size: 14px 14px, 100% 100%;
       background-repeat: no-repeat;
       border: 1.5px solid #74747f;
       box-shadow: 0 2px 6px rgba(0,0,0,.75);
@@ -940,7 +954,7 @@
       inset: 0;
       pointer-events: none;
       background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet);
-      background-size: 9px 9px;
+      background-size: 12px 12px;
       background-repeat: no-repeat;
       background-position: 8px 6px, calc(100% - 8px) 6px,
         8px calc(100% - 6px), calc(100% - 8px) calc(100% - 6px);
@@ -1048,7 +1062,7 @@
       background:
         var(--rivet),
         url("panel.jpg") center / cover no-repeat;
-      background-size: 10px 10px, cover;
+      background-size: 14px 14px, cover;
     }
     .top-tab.active, .chip.selected, .nav-btn.active,
     .btn-ticket, .btn-check, .btn-new.active,
@@ -1089,6 +1103,208 @@
     @media (max-width: 360px) {
       #nav-events::before { display: block; width: 11px; height: 18px; }
     }
+
+    /* ===== Přepínač tmavé / světlé pozadí (16. 12. 2026) ===== */
+    .btn-theme {
+      min-width: 48px; min-height: 44px;
+      padding: 7px 9px;
+      font-size: 1.15rem; line-height: 1;
+      border: 2px solid var(--orange);
+      background: linear-gradient(180deg, #2e2e34, #121214);
+      color: #ffffff; cursor: pointer;
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px),
+        calc(100% - 10px) 100%, 0 100%, 0 10px);
+      box-shadow: 0 0 10px rgba(255,125,0,.4);
+    }
+
+    /* ===== Zrušený / přesunutý koncert: přeškrtnutý + razítko ===== */
+    .concert-card.cancelled .band-name,
+    .concert-card.cancelled .concert-date,
+    .concert-card.cancelled .meta,
+    .concert-card.postponed .band-name,
+    .concert-card.postponed .concert-date,
+    .concert-card.postponed .meta {
+      text-decoration: line-through;
+      text-decoration-color: #e62e1b;
+      text-decoration-thickness: 3px;
+    }
+    .concert-card.cancelled .poster-thumb,
+    .concert-card.postponed .poster-thumb {
+      filter: grayscale(1); opacity: .55;
+    }
+    .status-stamp {
+      position: absolute;
+      top: 42%; left: 50%;
+      transform: translate(-50%, -50%) rotate(-9deg);
+      z-index: 7;
+      pointer-events: none;
+      padding: 4px 18px;
+      border: 4px solid #e62e1b;
+      color: #e62e1b;
+      background: rgba(255,255,255,.88);
+      font-size: clamp(1.5rem, 7vw, 2.3rem);
+      font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0,0,0,.55);
+    }
+    .status-stamp.postponed { border-color: #d97706; color: #b45309; }
+    .status-note {
+      align-self: flex-start;
+      margin: 0 0 8px;
+      padding: 4px 12px;
+      border: 2px solid #e62e1b; color: #ffb3ab;
+      background: rgba(120,10,0,.45);
+      font-weight: 900; font-size: .92rem; text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .status-note.postponed { border-color: #d97706; color: #ffd9a0;
+      background: rgba(120,60,0,.4); }
+    .month-item.cancelled-item { text-decoration: line-through;
+      text-decoration-color: #e62e1b; text-decoration-thickness: 2px; }
+    .month-item .cancelled-word { color: #ff6b5e; font-weight: 900;
+      text-decoration: none; }
+
+    /* ===== Světlé pozadí podle varianty 4 (Jean 16. 12.):
+       světle šedý slzičkový (diamantový) plech, velké
+       ocelové nýty/šrouby, tmavý text, oranžová a
+       červené Filtry zůstávají. ===== */
+    body.light {
+      --text: #17191c;
+      --muted: #454b52;
+      --edge: #8f979f;
+      --card-bg: #f4f6f7;
+      /* Slzičky diamantového plechu: střídavé šikmé
+         výstupky se světlem nahoře a stínem dole. */
+      --diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%239aa2a9' stroke-width='5.5' opacity='.45'%3E%3Cpath d='M9 23 L23 9'/%3E%3Cpath d='M37 51 L51 37'/%3E%3Cpath d='M37 9 L51 23'/%3E%3Cpath d='M9 51 L23 37'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='5.5' opacity='.75'%3E%3Cpath d='M7 21 L21 7'/%3E%3Cpath d='M35 49 L49 35'/%3E%3Cpath d='M35 7 L49 21'/%3E%3Cpath d='M7 49 L21 35'/%3E%3C/g%3E%3Cg stroke='%23ccd1d6' stroke-width='3.4'%3E%3Cpath d='M8 22 L22 8'/%3E%3Cpath d='M36 50 L50 36'/%3E%3Cpath d='M36 8 L50 22'/%3E%3Cpath d='M8 50 L22 36'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    html:has(body.light), body.light {
+      background:
+        var(--diamond),
+        radial-gradient(ellipse 80% 42% at 50% -6%, rgba(255,125,0,.14), transparent 62%),
+        linear-gradient(180deg, #e9ecee 0%, #d7dbde 55%, #c9ced3 100%);
+      background-size: 56px 56px, auto, auto;
+      background-attachment: fixed;
+      color: #17191c;
+    }
+    body.light::before { opacity: .12; }
+    body.light::after {
+      background: radial-gradient(ellipse 105% 90% at 50% 42%,
+        transparent 62%, rgba(70,78,86,.30) 100%);
+    }
+    body.light .header-card, body.light .panel, body.light .list-bar {
+      background:
+        linear-gradient(rgba(255,255,255,.38), rgba(255,255,255,.10)),
+        var(--diamond),
+        linear-gradient(158deg, #f2f4f5 0%, #dde1e4 45%, #cdd2d7 100%);
+      background-size: auto, 56px 56px, auto;
+      border-color: #8f979f;
+      outline-color: #6d757d;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9),
+        inset 0 -12px 22px rgba(90,100,110,.22),
+        0 6px 18px rgba(60,68,76,.35);
+    }
+    body.light .concert-card {
+      background:
+        linear-gradient(rgba(255,255,255,.62), rgba(255,255,255,.30)),
+        var(--diamond),
+        linear-gradient(158deg, #f7f8f9 0%, #e6e9eb 50%, #d8dde0 100%);
+      background-size: auto, 56px 56px, auto;
+      border-color: #8f979f;
+      outline-color: #6d757d;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9),
+        0 6px 18px rgba(60,68,76,.35);
+    }
+    /* Velké ocelové šrouby jako na náhledu. */
+    body.light .header-card::before, body.light .panel::before,
+    body.light .concert-card::before, body.light .list-bar::before {
+      background-size: 17px 17px;
+      filter: drop-shadow(0 2px 2px rgba(40,46,52,.55));
+      opacity: 1;
+    }
+    body.light .top-tab, body.light .chip, body.light .btn-star,
+    body.light .btn-not-interested, body.light .nav-btn,
+    body.light .lang-select, body.light .btn-theme,
+    body.light .btn-new {
+      background:
+        linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.12)),
+        var(--diamond),
+        linear-gradient(180deg, #f0f2f3, #d9dde0);
+      background-size: auto, 56px 56px, auto;
+      color: #17191c;
+      border-color: #8f979f;
+    }
+    body.light .top-tab.active, body.light .chip.selected,
+    body.light .nav-btn.active, body.light .btn-star.fav {
+      background:
+        linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
+        url("oranzova.jpg") center / cover no-repeat;
+      color: #161003;
+    }
+    body.light .bottom-nav {
+      background:
+        linear-gradient(rgba(255,255,255,.42), rgba(255,255,255,.14)),
+        var(--diamond),
+        linear-gradient(180deg, #eef0f1, #d5d9dc);
+      background-size: auto, 56px 56px, auto;
+      box-shadow: 0 -5px 20px rgba(60,68,76,.35);
+    }
+    body.light .poster-frame {
+      background:
+        linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.10)),
+        var(--diamond),
+        linear-gradient(180deg, #e8ebec, #cfd4d8);
+      background-size: auto, 56px 56px, auto;
+    }
+    body.light .app-title {
+      background: linear-gradient(180deg, #2b2f34 0%, #101214 55%, #3a4046 100%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(255,255,255,.8));
+    }
+    body.light .band-name, body.light .meta, body.light .month-item,
+    body.light .help-box, body.light .band-row .band-link,
+    body.light .rejected-band-name, body.light .modal-box {
+      color: #17191c;
+      text-shadow: none;
+    }
+    body.light .meta.sub, body.light .section-note,
+    body.light .check-status-text, body.light .footer-note {
+      color: #454b52;
+    }
+    body.light select, body.light input[type="text"] {
+      background: linear-gradient(180deg, #ffffff, #e7eaec);
+      color: #17191c;
+      border-color: #8f979f;
+    }
+    body.light input[type="text"]::placeholder { color: #6b727a; }
+    body.light .tier-badge {
+      color: #17191c;
+      background: linear-gradient(180deg, rgba(255,255,255,.95),
+        rgba(225,229,232,.95));
+      border-color: #8f979f;
+    }
+    body.light .tier-badge.star { color: #9a4a00; }
+    body.light .tier-badge.fav { color: #8a4d00; }
+    body.light .tier-badge.domestic { color: #166534; }
+    body.light .copy-box { background: #ffffff; color: #17191c; }
+    body.light .month-group { border-bottom-color: rgba(90,100,110,.35); }
+    body.light .band-row { border-bottom-color: rgba(90,100,110,.35); }
+    body.light .status-note { color: #b91c1c; background: rgba(255,230,225,.92); }
+    body.light .status-note.postponed { color: #92400e;
+      background: rgba(255,240,214,.94); }
+    body.light .btn-remove-band { color: #991b1b;
+      background: linear-gradient(180deg, #fde8e4, #f6cfc8); }
+    body.light .btn-dismiss-news { color: #14532d;
+      background: linear-gradient(180deg, #dcfce7, #bbf7d0); }
+    body.light .btn-reject-cancel { color: #17191c;
+      background: linear-gradient(180deg, #ffffff, #e2e6e9); }
+    body.light .modal-box {
+      background:
+        linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,.25)),
+        var(--diamond),
+        linear-gradient(180deg, #f2f4f5, #dde1e4);
+      background-size: auto, 56px 56px, auto;
+    }
   </style>
 </head>
 <body class="notranslate">
@@ -1097,6 +1313,7 @@
       <div class="header-row-1">
         <div class="header-spacer"></div>
         <div class="app-title" id="appTitle">GigRadar</div>
+        <button id="btnTheme" class="btn-theme" onclick="toggleTheme()" aria-label="Světlé pozadí" title="Světlé pozadí">☀️</button>
         <select id="langSelect" class="lang-select" aria-label="Language" onchange="changeLanguage()">
           <option value="cs">CS</option>
           <option value="sk">SK</option>
@@ -1208,7 +1425,7 @@
       </div>
 
       <footer class="footer-note" id="footerNote">
-        © 2026 GigRadar · Autor: Bubla<br />
+        © 2026 GigRadar · verze 16. 12. 2026 · Autor: Bubla<br />
         Nekomerční rozcestník pro fanoušky 🤘
       </footer>
     </section>
@@ -1422,6 +1639,10 @@
         tierMega: "🔥 Mega koncert", tierStar: "🌍 Světová hvězda / velká hala", tierDomestic: "🏠 Domácí hvězda", tierFav: "★ Oblíbená kapela",
         festivalBadge: "🎪 Festival",
         concertsWord: "koncertů",
+        cancelledBadge: "ZRUŠENO", postponedBadge: "PŘESUNUTO",
+        newDateLabel: "nový termín",
+        themeToLight: "Světlé pozadí", themeToDark: "Tmavé pozadí",
+        guideThemeHtml: `<p><strong>Světlé / tmavé pozadí:</strong> tlačítkem ☀️ / 🌙 vpravo nahoře vedle jazyka přepneš pozadí mezi tmavým a světlým. Volba se pamatuje v prohlížeči.</p><p><strong>Zrušené a přesunuté koncerty:</strong> koncert, který pořadatel zrušil nebo přesunul, ze seznamu nemizí – karta je přeškrtnutá a označená razítkem ZRUŠENO, případně PŘESUNUTO i s novým termínem, když je známý.</p>`,
         guideExtraHtml: `
           <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledních kontrol (červená tečka u kapely), <em>Koncerty</em> = všechny budoucí koncerty od nejbližšího, <em>Kapely</em> = tvoje oblíbené a zamítnuté kapely, <em>Návod</em> = tahle stránka. Jazyk se mění vpravo nahoře (čeština, slovenština, angličtina, němčina, polština).</p>
           <p><strong>Filtry:</strong> otevřeš je tlačítkem <em>Filtry / Řazení</em> nad seznamem koncertů. Země je vždy právě jedna z pěti (CZ, SK, DE, PL, AT) – volba „všechny země“ schválně není. K tomu jedno z osmi největších měst země (seřazených podle velikosti), nebo celé území země. Koncerty z menších měst se ukazují při volbě celé země. Změna města seznam hned přefiltruje, koncerty z jiných měst zmizí. Dále žánry rock / metal / pop / rap / hip hop. Žánr se nehádá: koncert bez jasného žánru v žánrovém filtru není, takže se mezi rockem a metalem neobjeví třeba popový zpěvák. Country, dechovka, lidovky a vážná hudba se nezobrazují.</p>
@@ -1433,7 +1654,7 @@
           <p><strong>Nezajímá mě a zamítnuté kapely:</strong> na kartě každého koncertu je tlačítko <em>✕ Nezajímá mě</em>. Po kliknutí se aplikace zeptá na potvrzení: pokud tě kapela opravdu nezajímá, už se ti nebude nikdy načítat do koncertů. Po potvrzení se celá kapela zařadí mezi <em>zamítnuté kapely</em> a všechny její koncerty zmizí ze seznamů (Koncerty, Novinky i měsíční kalendář), i po novém načtení stránky. Volba se ukládá jen v tomto prohlížeči. Zamítnuté kapely najdeš na záložce <em>Kapely</em> v seznamu <em>Zamítnuté kapely</em>; tlačítkem <em>Odebrat</em> u kapely ji z tohoto seznamu vrátíš a její koncerty se zase budou zobrazovat. Jednotlivé koncerty skryté dřívější verzí aplikace můžeš pořád vrátit ve filtrech tlačítkem <em>Zobrazit skryté koncerty</em> a pak <em>Zobrazit znovu</em> u koncertu.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival nebo vylepšení pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026 · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       sk: {
         title: "GigRadar",
@@ -1490,6 +1711,10 @@
         tierMega: "🔥 Mega koncert", tierStar: "🌍 Svetová hviezda / veľká hala", tierDomestic: "🏠 Domáca hviezda", tierFav: "★ Obľúbená kapela",
         festivalBadge: "🎪 Festival",
         concertsWord: "koncertov",
+        cancelledBadge: "ZRUŠENÉ", postponedBadge: "PRESUNUTÉ",
+        newDateLabel: "nový termín",
+        themeToLight: "Svetlé pozadie", themeToDark: "Tmavé pozadie",
+        guideThemeHtml: `<p><strong>Svetlé / tmavé pozadie:</strong> tlačidlom ☀️ / 🌙 vpravo hore vedľa jazyka prepneš pozadie medzi tmavým a svetlým. Voľba sa pamätá v prehliadači.</p><p><strong>Zrušené a presunuté koncerty:</strong> koncert, ktorý usporiadateľ zrušil alebo presunul, zo zoznamu nezmizne – karta je prečiarknutá a označená pečiatkou ZRUŠENÉ, prípadne PRESUNUTÉ aj s novým termínom, keď je známy.</p>`,
         guideExtraHtml: `
           <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledných kontrol (červená bodka pri kapele), <em>Koncerty</em> = všetky budúce koncerty od najbližšieho, <em>Kapely</em> = tvoje obľúbené a zamietnuté kapely, <em>Návod</em> = táto stránka. Jazyk sa mení vpravo hore (čeština, slovenčina, angličtina, nemčina, poľština).</p>
           <p><strong>Filtre:</strong> otvoríš ich tlačidlom <em>Filtre / Triedenie</em> nad zoznamom koncertov. Krajina je vždy práve jedna z piatich (CZ, SK, DE, PL, AT) – voľba „všetky krajiny“ schválne nie je. K tomu jedno z ôsmich najväčších miest krajiny (zoradených podľa veľkosti), alebo celé územie krajiny. Koncerty z menších miest sa ukazujú pri voľbe celej krajiny. Zmena mesta zoznam hneď prefiltrovaním upraví, koncerty z iných miest zmiznú. Ďalej žánre rock / metal / pop / rap / hip hop. Žánre sa nehádajú: koncert bez jasného žánru v žánrovom filtri nie je, takže sa medzi rockom a metalom neobjaví napríklad popový spevák. Country, dychovka, ľudovky a vážna hudba sa nezobrazujú.</p>
@@ -1501,7 +1726,7 @@
           <p><strong>Nezaujíma ma a zamietnuté kapely:</strong> na karte každého koncertu je tlačidlo <em>✕ Nezaujíma ma</em>. Po kliknutí sa aplikácia opýta na potvrdenie: ak ťa kapela naozaj nezaujíma, už sa ti nikdy nebude načítavať do koncertov. Po potvrdení sa celá kapela zaradí medzi <em>zamietnuté kapely</em> a všetky jej koncerty zmiznú zo zoznamov (Koncerty, Novinky aj mesačný kalendár), aj po novom načítaní stránky. Voľba sa ukladá len v tomto prehliadači. Zamietnuté kapely nájdeš na záložke <em>Kapely</em> v zozname <em>Zamietnuté kapely</em>; tlačidlom <em>Odobrať</em> pri kapele ju z tohto zoznamu vrátiš a jej koncerty sa zase budú zobrazovať. Jednotlivé koncerty skryté skoršou verziou aplikácie môžeš stále vrátiť vo filtroch tlačidlom <em>Zobraziť skryté koncerty</em> a potom <em>Zobraziť znovu</em> pri koncerte.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival alebo vylepšenie pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026 · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       en: {
         title: "GigRadar",
@@ -1558,6 +1783,10 @@
         tierMega: "🔥 Mega concert", tierStar: "🌍 World star / big hall", tierDomestic: "🏠 Domestic star", tierFav: "★ Favourite band",
         festivalBadge: "🎪 Festival",
         concertsWord: "concerts",
+        cancelledBadge: "CANCELLED", postponedBadge: "POSTPONED",
+        newDateLabel: "new date",
+        themeToLight: "Light background", themeToDark: "Dark background",
+        guideThemeHtml: `<p><strong>Light / dark background:</strong> use the ☀️ / 🌙 button at the top right, next to the language, to switch between the dark and light background. Your choice is remembered in the browser.</p><p><strong>Cancelled and postponed concerts:</strong> a concert the organiser cancelled or postponed does not disappear from the list – its card is crossed out and stamped CANCELLED, or POSTPONED with the new date when known.</p>`,
         guideExtraHtml: `
           <p><strong>Tabs:</strong> <em>News</em> = new concerts from recent checks (red dot by the band), <em>Concerts</em> = all upcoming concerts, nearest first, <em>Bands</em> = your favourite and rejected bands, <em>Guide</em> = this page. Change the language at the top right (Czech, Slovak, English, German, Polish).</p>
           <p><strong>Filters:</strong> open them with the <em>Filters / Sorting</em> button above the concert list. Exactly one of five countries (CZ, SK, DE, PL, AT) – there is deliberately no “all countries” option. Plus one of the country's eight largest cities (listed by size), or the whole country. Concerts in smaller cities show when the whole country is selected. Changing the city re-filters the list immediately and concerts in other cities disappear. Then genres rock / metal / pop / rap / hip hop. Genres are never guessed: a concert without a clear genre is not in the genre filter, so a pop singer will not show up under rock and metal. Country, brass, folk and classical music are not shown.</p>
@@ -1569,7 +1798,7 @@
           <p><strong>Not interested and rejected bands:</strong> every concert card has a <em>✕ Not interested</em> button. Clicking it asks for confirmation: if you really are not interested in the band, it will never be loaded into your concerts again. Once confirmed, the whole band goes to your <em>rejected bands</em> and all its concerts disappear from the lists (Concerts, News and the monthly calendar), even after reloading the page. The choice is stored only in this browser. You will find rejected bands on the <em>Bands</em> tab in the <em>Rejected bands</em> list; use the <em>Remove</em> button by a band to take it off that list and its concerts will show again. Individual concerts hidden with an earlier version of the app can still be brought back in the filters with <em>Show hidden concerts</em> and then <em>Show again</em> on the concert.</p>
           <p><strong>Contact:</strong> send a tip for a band, festival or improvement to <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
+        footerHtml: "© 2026 GigRadar · version 16 Dec 2026 · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
       },
       de: {
         title: "GigRadar",
@@ -1626,6 +1855,10 @@
         tierMega: "🔥 Mega-Konzert", tierStar: "🌍 Weltstar / große Halle", tierDomestic: "🏠 Heimischer Star", tierFav: "★ Lieblingsband",
         festivalBadge: "🎪 Festival",
         concertsWord: "Konzerte",
+        cancelledBadge: "ABGESAGT", postponedBadge: "VERSCHOBEN",
+        newDateLabel: "neuer Termin",
+        themeToLight: "Heller Hintergrund", themeToDark: "Dunkler Hintergrund",
+        guideThemeHtml: `<p><strong>Heller / dunkler Hintergrund:</strong> mit der Schaltfläche ☀️ / 🌙 oben rechts neben der Sprache schaltest du zwischen dunklem und hellem Hintergrund um. Die Wahl wird im Browser gespeichert.</p><p><strong>Abgesagte und verschobene Konzerte:</strong> ein Konzert, das der Veranstalter abgesagt oder verschoben hat, verschwindet nicht aus der Liste – seine Karte ist durchgestrichen und mit ABGESAGT gestempelt, oder mit VERSCHOBEN samt neuem Termin, wenn er bekannt ist.</p>`,
         guideExtraHtml: `
           <p><strong>Tabs:</strong> <em>Neuigkeiten</em> = neue Konzerte aus den letzten Prüfungen (roter Punkt bei der Band), <em>Konzerte</em> = alle kommenden Konzerte, die nächsten zuerst, <em>Bands</em> = deine Lieblingsbands und abgelehnten Bands, <em>Anleitung</em> = diese Seite. Die Sprache änderst du oben rechts (Tschechisch, Slowakisch, Englisch, Deutsch, Polnisch).</p>
           <p><strong>Filter:</strong> öffne sie mit der Schaltfläche <em>Filter / Sortierung</em> über der Konzertliste. Genau eines von fünf Ländern (CZ, SK, DE, PL, AT) – eine Option „alle Länder“ gibt es absichtlich nicht. Dazu eine der acht größten Städte des Landes (nach Größe sortiert) oder das ganze Land. Konzerte in kleineren Städten erscheinen bei Auswahl des ganzen Landes. Wenn du die Stadt änderst, wird die Liste sofort neu gefiltert und Konzerte in anderen Städten verschwinden. Dazu Genres Rock / Metal / Pop / Rap / Hip Hop. Genres werden nicht geraten: Ein Konzert ohne klares Genre ist im Genre-Filter nicht enthalten, ein Popsänger taucht also nicht unter Rock und Metal auf. Country, Blasmusik, Volksmusik und klassische Musik werden nicht angezeigt.</p>
@@ -1637,7 +1870,7 @@
           <p><strong>Kein Interesse und abgelehnte Bands:</strong> auf jeder Konzertkarte gibt es eine Schaltfläche <em>✕ Kein Interesse</em>. Nach dem Klick fragt die App um Bestätigung: Wenn dich die Band wirklich nicht interessiert, wird sie nie wieder in deine Konzerte geladen. Nach der Bestätigung kommt die ganze Band zu den <em>abgelehnten Bands</em> und alle ihre Konzerte verschwinden aus den Listen (Konzerte, Neuigkeiten und Monatskalender), auch nach dem Neuladen der Seite. Die Auswahl wird nur in diesem Browser gespeichert. Abgelehnte Bands findest du im Tab <em>Bands</em> in der Liste <em>Abgelehnte Bands</em>; mit der Schaltfläche <em>Entfernen</em> bei einer Band nimmst du sie von dieser Liste und ihre Konzerte werden wieder gezeigt. Einzelne Konzerte, die mit einer früheren Version der App versteckt wurden, kannst du weiterhin in den Filtern mit <em>Versteckte Konzerte zeigen</em> und dann <em>Wieder zeigen</em> beim Konzert zurückholen.</p>
           <p><strong>Kontakt:</strong> Einen Tipp für eine Band, ein Festival oder eine Verbesserung schick an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026 · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
       },
       pl: {
         title: "GigRadar",
@@ -1694,6 +1927,10 @@
         tierMega: "🔥 Mega koncert", tierStar: "🌍 Gwiazda światowa / duża hala", tierDomestic: "🏠 Gwiazda krajowa", tierFav: "★ Ulubiony zespół",
         festivalBadge: "🎪 Festiwal",
         concertsWord: "koncertów",
+        cancelledBadge: "ODWOŁANY", postponedBadge: "PRZEŁOŻONY",
+        newDateLabel: "nowy termin",
+        themeToLight: "Jasne tło", themeToDark: "Ciemne tło",
+        guideThemeHtml: `<p><strong>Jasne / ciemne tło:</strong> przyciskiem ☀️ / 🌙 w prawym górnym rogu, obok języka, przełączysz tło między ciemnym a jasnym. Wybór zapisuje się w przeglądarce.</p><p><strong>Odwołane i przełożone koncerty:</strong> koncert odwołany lub przełożony przez organizatora nie znika z listy – jego karta jest przekreślona i oznaczona stemplem ODWOŁANY, albo PRZEŁOŻONY wraz z nowym terminem, gdy jest znany.</p>`,
         guideExtraHtml: `
           <p><strong>Zakładki:</strong> <em>Nowości</em> = nowe koncerty z ostatnich sprawdzeń (czerwona kropka przy zespole), <em>Koncerty</em> = wszystkie nadchodzące koncerty, najbliższe najpierw, <em>Zespoły</em> = twoje ulubione i odrzucone zespoły, <em>Instrukcja</em> = ta strona. Język zmienisz w prawym górnym rogu (czeski, słowacki, angielski, niemiecki, polski).</p>
           <p><strong>Filtry:</strong> otworzysz je przyciskiem <em>Filtry / Sortowanie</em> nad listą koncertów. Dokładnie jeden z pięciu krajów (CZ, SK, DE, PL, AT) – opcji „wszystkie kraje“ celowo nie ma. Do tego jedno z ośmiu największych miast kraju (posortowanych według wielkości) albo cały kraj. Koncerty w mniejszych miastach pokazują się przy wyborze całego kraju. Zmiana miasta od razu filtruje listę od nowa i koncerty z innych miast znikają. Dalej gatunki rock / metal / pop / rap / hip hop. Gatunków się nie zgaduje: koncert bez jasnego gatunku nie ma go w filtrze gatunków, więc piosenkarz pop nie pojawi się pod rockiem i metalem. Country, muzyka dęta, ludowa i klasyczna nie są pokazywane.</p>
@@ -1705,7 +1942,7 @@
           <p><strong>Nie interesuje mnie i odrzucone zespoły:</strong> na karcie każdego koncertu jest przycisk <em>✕ Nie interesuje mnie</em>. Po kliknięciu aplikacja pyta o potwierdzenie: jeśli zespół naprawdę cię nie interesuje, nigdy więcej nie będzie wczytywany do twoich koncertów. Po potwierdzeniu cały zespół trafia do <em>odrzuconych zespołów</em> i wszystkie jego koncerty znikają z list (Koncerty, Nowości i kalendarz miesięczny), nawet po odświeżeniu strony. Wybór zapisuje się tylko w tej przeglądarce. Odrzucone zespoły znajdziesz w zakładce <em>Zespoły</em> na liście <em>Odrzucone zespoły</em>; przyciskiem <em>Usuń</em> przy zespole zdejmiesz go z tej listy i jego koncerty będą pokazywane ponownie. Pojedyncze koncerty ukryte wcześniejszą wersją aplikacji możesz nadal przywrócić w filtrach przyciskiem <em>Pokaż ukryte koncerty</em>, a potem <em>Pokaż ponownie</em> przy koncercie.</p>
           <p><strong>Kontakt:</strong> pomysł na zespół, festiwal lub ulepszenie wyślij na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026 · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
       }
     };
 
@@ -1724,7 +1961,8 @@
       removedFixedBands: [],
       dismissedNews: [],
       hiddenConcerts: [],
-      rejectedBands: []
+      rejectedBands: [],
+      theme: "dark"
     };
     // Kapela čekající na potvrzení zamítnutí (modal).
     let pendingRejectBand = "";
@@ -1999,7 +2237,7 @@
       document.getElementById("btnAddBand").textContent = t.addBtn;
       document.getElementById("newBandInput").placeholder = t.bandPlaceholder;
       document.getElementById("labelHelp").textContent = t.helpTitle;
-      document.getElementById("helpContent").innerHTML = t.helpHtml + (t.guideExtraHtml || "");
+      document.getElementById("helpContent").innerHTML = t.helpHtml + (t.guideExtraHtml || "") + (t.guideThemeHtml || "");
       document.getElementById("labelContact").textContent = t.contactTitle;
       document.getElementById("contactText").innerHTML = t.contactHtml;
       document.getElementById("nav-news").textContent = t.navNews;
@@ -2013,7 +2251,33 @@
       document.getElementById("nav-guide").textContent = t.navGuide;
       document.getElementById("footerNote").innerHTML = t.footerHtml;
 
+      updateThemeButton(t);
       renderCheckStatus();
+    }
+
+    // Tmavé / světlé pozadí: volba v state (localStorage),
+    // tlačítko ☀️/🌙 v hlavičce vedle výběru jazyka.
+    function applyTheme() {
+      document.body.classList.toggle("light", state.theme === "light");
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content",
+        state.theme === "light" ? "#dfe3e6" : "#000000");
+    }
+    function updateThemeButton(t) {
+      const btn = document.getElementById("btnTheme");
+      if (!btn) return;
+      const light = state.theme === "light";
+      btn.textContent = light ? "🌙" : "☀️";
+      const label = light ? (t.themeToDark || "Tmavé pozadí")
+                          : (t.themeToLight || "Světlé pozadí");
+      btn.setAttribute("aria-label", label);
+      btn.title = label;
+    }
+    function toggleTheme() {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      saveState();
+      applyTheme();
+      updateThemeButton(I18N[state.lang] || I18N.cs);
     }
 
     function loadState() {
@@ -2090,6 +2354,7 @@
       // Uživatel si ho může během návštěvy zase zapnout.
       state.onlyFavs = false;
       if (typeof state.megaAbroad !== "boolean") state.megaAbroad = true;
+      if (state.theme !== "light") state.theme = "dark";
       if (!Array.isArray(state.ownBands)) state.ownBands = [];
       state.ownBands = state.ownBands
         .filter(b => typeof b === "string" && b.trim())
@@ -2129,6 +2394,7 @@
           rejectedSeen.add(x.key));
       document.getElementById("langSelect").value = state.lang;
       document.getElementById("countrySelect").value = state.country;
+      applyTheme();
       applyLanguageTexts();
       populateCities(state.city);
       // Vyčištěný stav hned uložit, ať se poškozené filtry
@@ -2266,7 +2532,10 @@
         const key = String(band).toLowerCase();
         if (!seen.has(key)) { seen.add(key); list.push(band); }
       });
-      return list;
+      // Abecedně podle ABCD, bez ohledu na velikost písmen
+      // (Jean 14.+16. 12. 2026: oblíbené i zamítnuté).
+      return list.sort((a, b) => String(a).localeCompare(
+        String(b), "cs", { sensitivity: "base" }));
     }
 
     function isBandFav(bandName) {
@@ -2797,7 +3066,21 @@
       list.forEach(c => {
         const fav = isBandFav(c.band);
         const card = document.createElement("div");
-        card.className = "concert-card";
+        const isCancelled = !!(c.cancelled || c.status === "cancelled");
+        const isPostponed = !isCancelled &&
+          !!(c.postponed || c.status === "postponed");
+        card.className = "concert-card" +
+          (isCancelled ? " cancelled" : isPostponed ? " postponed" : "");
+        const statusStamp = isCancelled
+          ? `<div class="status-stamp">${escapeHtml(t.cancelledBadge || "ZRUŠENO")}</div>`
+          : isPostponed
+          ? `<div class="status-stamp postponed">${escapeHtml(t.postponedBadge || "PŘESUNUTO")}</div>`
+          : "";
+        const statusNote = isCancelled
+          ? `<span class="status-note">✕ ${escapeHtml(t.cancelledBadge || "ZRUŠENO")}</span>`
+          : isPostponed
+          ? `<span class="status-note postponed">↪ ${escapeHtml(t.postponedBadge || "PŘESUNUTO")}${c.newDate ? ` · ${escapeHtml(t.newDateLabel || "nový termín")}: ${escapeHtml(formatDateLong(c.newDate))}` : ""}</span>`
+          : "";
         const posterHtml = c.poster
           ? `<div class="poster-frame"><img class="poster-thumb" src="${escapeHtml(c.poster)}" alt="${escapeHtml(c.band)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('no-poster');this.remove()" /><span class="poster-placeholder">🎸</span></div>`
           : `<div class="poster-frame no-poster"><span class="poster-placeholder">🎸</span></div>`;
@@ -2808,9 +3091,11 @@
         const placeLabel = c.festival ? `${c.festival} (${cityLabel(c.city)})`
           : `${c.venue}, ${cityLabel(c.city)}`;
         card.innerHTML = `
+          ${statusStamp}
           ${posterHtml}
           <div class="concert-body">
             <span class="concert-date">${escapeHtml(formatDateLong(c.date))}</span>
+            ${statusNote}
             <div class="concert-top">
               <div class="band-name ${(c.tier === "star" || c.isBigStar) ? "big-star" : ""}">${starPrefix}${escapeHtml(c.band)}${redDot}</div>
               ${isNewUndismissed(c) ? `<span class="badge-new">${t.newBadge}</span>` : ""}
@@ -2862,8 +3147,9 @@
       const rejectedBox = document.getElementById("rejectedBandsList");
       rejectedBox.innerHTML = "";
       const rejected = [...(state.rejectedBands || [])]
-        .sort((a, b) => String(a.name || "").localeCompare(
-          String(b.name || ""), "cs"));
+        .sort((a, b) => String(a.name || a.key || "").localeCompare(
+          String(b.name || b.key || ""), "cs",
+          { sensitivity: "base" }));
       if (!rejected.length) {
         rejectedBox.innerHTML =
           `<div class="section-note">${escapeHtml(t.noRejectedBands || "Zatím tu žádná zamítnutá kapela není.")}</div>`;
@@ -2940,7 +3226,13 @@
         const div = document.createElement("div");
         div.className = "month-group";
         div.innerHTML = `<div class="month-label">${ym}</div>` +
-          groups[ym].map(item => `<div class="month-item">• ${escapeHtml(formatDate(item.date))} – ${escapeHtml(item.band)} (${escapeHtml(cityLabel(item.city))})${isNewUndismissed(item) ? '<span class="dot-badge"></span>' : ""}</div>`).join("");
+          groups[ym].map(item => {
+            const cx = !!(item.cancelled || item.status === "cancelled");
+            const px = !cx && !!(item.postponed || item.status === "postponed");
+            const word = cx ? (t.cancelledBadge || "ZRUŠENO")
+              : px ? (t.postponedBadge || "PŘESUNUTO") : "";
+            return `<div class="month-item${cx || px ? " cancelled-item" : ""}">• ${escapeHtml(formatDate(item.date))} – ${escapeHtml(item.band)} (${escapeHtml(cityLabel(item.city))})${word ? ` <span class="cancelled-word">${escapeHtml(word)}${px && item.newDate ? ` · ${escapeHtml(formatDate(item.newDate))}` : ""}</span>` : ""}${isNewUndismissed(item) ? '<span class="dot-badge"></span>' : ""}</div>`;
+          }).join("");
         calEl.appendChild(div);
       });
     }

@@ -1049,6 +1049,14 @@ def dopln_pole(akce: dict) -> dict:
     akce["city"] = normalizuj_mesto(akce.get("city", ""))
     akce["poster"] = uprav_poster(akce.get("band", ""),
                                    akce.get("poster", ""))
+    akce["cancelled"] = bool(akce.get("cancelled") or
+                             akce.get("status") == "cancelled")
+    akce["postponed"] = bool(not akce["cancelled"] and
+                             (akce.get("postponed") or
+                              akce.get("status") == "postponed"))
+    akce["status"] = ("cancelled" if akce["cancelled"] else
+                      "postponed" if akce["postponed"] else "")
+    akce["newDate"] = akce.get("newDate") or ""
     if not akce.get("lat") or not akce.get("lon"):
         lat, lon = SOURADNICE_MEST.get(akce.get("city", ""), (None, None))
         akce["lat"], akce["lon"] = lat, lon
@@ -1107,7 +1115,8 @@ def obohat_z_detailu(article_url, fallback_poster, venue_url):
 def zaznam(band, title, venue, city, country, datum, genre,
            source, article_url, ticket_url, seller, poster,
            lat=None, lon=None, announced_at="", presale_start="",
-           sale_start=""):
+           sale_start="", cancelled=False, postponed=False,
+           new_date=""):
     return {
         "id": f"{slug(source, 12)}-{slug(band)}-{datum or 'bez-data'}",
         "band": band,
@@ -1130,6 +1139,13 @@ def zaznam(band, title, venue, city, country, datum, genre,
         "announcedAt": announced_at,
         "presaleStart": presale_start,
         "saleStart": sale_start,
+        # Zrušený/přesunutý koncert se nemaže, jen označí
+        # (Jean 16. 12. 2026: přeškrtnutý + nápis ZRUŠENO).
+        "cancelled": bool(cancelled),
+        "postponed": bool(postponed),
+        "status": ("cancelled" if cancelled else
+                   "postponed" if postponed else ""),
+        "newDate": new_date or "",
     }
 
 
@@ -1353,8 +1369,10 @@ def zkontroluj_songkick_mesto(mesto, stat, url):
                 datum = (ev.get("startDate") or "")[:10]
                 if not datum or datum < TODAY.isoformat():
                     continue
-                if "cancel" in (ev.get("eventStatus") or "").lower():
-                    continue
+                zruseno_tm = "cancel" in \
+                    (ev.get("eventStatus") or "").lower()
+                presunuto_tm = "postpon" in \
+                    (ev.get("eventStatus") or "").lower()
                 misto = ev.get("location") or {}
                 sal = (misto.get("name") or "").strip()
                 adresa_mista = misto.get("address") or {}
@@ -2024,7 +2042,8 @@ def zkontroluj_ticketmaster_web():
                     stat, datum, zanr, "Ticketmaster",
                     ev.get("url", ""), ev.get("url", ""),
                     "Ticketmaster", poster,
-                    lat=geo.get("latitude"), lon=geo.get("longitude")))
+                    lat=geo.get("latitude"), lon=geo.get("longitude"),
+                    cancelled=zruseno_tm, postponed=presunuto_tm))
             time.sleep(0.3)
         print(f"[Ticketmaster web {stat}]: "
               f"{len(vysledky) - pocet_pred} koncertů.")
@@ -2081,8 +2100,9 @@ def zkontroluj_goout():
             akce = data.get("events") or {}
             saly = data.get("venues") or {}
             for polozka in rozvrh:
-                if polozka.get("cancelled") or polozka.get("isLongTerm"):
+                if polozka.get("isLongTerm"):
                     continue
+                zruseno_go = bool(polozka.get("cancelled"))
                 datum = (polozka.get("start") or "")[:10]
                 if not datum or datum < TODAY.isoformat():
                     continue
@@ -2133,12 +2153,184 @@ def zkontroluj_goout():
                 vysledky.append(zaznam(
                     kapela[:80], titulek[:160], sal, mesto, stat, datum,
                     zanr, "GoOut", odkaz, odkaz, "GoOut", poster,
-                    announced_at=(polozka.get("announced") or "")[:10]))
+                    announced_at=(polozka.get("announced") or "")[:10],
+                    cancelled=zruseno_go))
             if not data.get("hasNext"):
                 break
             time.sleep(0.3)
         print(f"[GoOut {lokalita}]: {len(vysledky) - pocet_pred} koncertů.")
     return vysledky
+
+
+# --- Zrušené / přesunuté koncerty (Ticketportal Změny a zrušení) ----
+# Jean 16. 12. 2026: zrušený koncert ze seznamu nemizí, karta je
+# přeškrtnutá s nápisem ZRUŠENO (přesunutý PŘESUNUTO + nový termín).
+# GoOut takové akce často dál ukazuje bez označení (Dalibor Janda
+# 17. 12. 2026 Forum Karlín přesunut na 22. 2. 2027, Mega
+# silvestrovské pecky 31. 12. 2026 O2 arena zrušeny), proto se čte
+# ticketportal.cz/Articles/13 (stejná struktura .timeline-body jako
+# tiskové zprávy, ověřeno 16. 12. 2026) a shodné koncerty se označí
+# polem cancelled/postponed + newDate v koncerty.json.
+# Ruční seznam je pojistka, kdyby stránka nešla načíst, a zároveň
+# vzor pro další ručně přidané případy: (název, původní datum,
+# "cancelled"/"postponed", nový termín nebo "").
+RUCNI_ZMENY = [
+    ("Dalibor Janda", "2026-12-17", "postponed", "2027-02-22"),
+    ("Mega silvestrovské pecky", "2026-12-31", "cancelled", ""),
+    ("Silvestrovské pecky", "2026-12-31", "cancelled", ""),
+]
+
+
+def _datum_z_textu(text):
+    """První datum DD.MM.RRRR z textu jako ISO, jinak ''."""
+    m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(202\d)", text or "")
+    if not m:
+        return ""
+    try:
+        return date(int(m.group(3)), int(m.group(2)),
+                    int(m.group(1))).isoformat()
+    except ValueError:
+        return ""
+
+
+def _nazev_ze_zmeny(nadpis):
+    """Z nadpisu změny vytáhni název akce bez prefixu a data."""
+    t = re.sub(r"\s+", " ", nadpis or "").strip()
+    # Prefix „PŘESUNUTO:“ / „ZRUŠENO:“ / „ZMĚNA TERMÍNU…:“ pryč.
+    if ":" in t:
+        prefix, zbytek = t.split(":", 1)
+        if any(w in bez_diakritiky(prefix).lower() for w in
+               ("zrus", "presun", "zmena", "odloz")):
+            t = zbytek.strip()
+    t = re.sub(r"^akce\s+", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"\s+plánovan[áýé]\s+na\s+.*$", "", t,
+               flags=re.IGNORECASE)
+    t = re.sub(r"\s*[-–—]\s*oznámení o zrušení.*$", "", t,
+               flags=re.IGNORECASE)
+    t = re.sub(r"\s*[-–—]\s*\d{1,2}\.\s*\d{1,2}\.\s*202\d.*$",
+               "", t)
+    t = re.sub(r"\s+\d{1,2}\.\s*\d{1,2}\.\s*202\d.*$", "", t)
+    t = re.sub(r"^zrušení koncertu\s+", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"\s+v\s+(praze|brně|ostravě|plzni|olomouci|"
+               r"bratislavě|vídni)\b.*$", "", t, flags=re.IGNORECASE)
+    return t.strip(" -–—|:")
+
+
+def parsuj_zmeny_ticketportal(html_text):
+    """Z HTML stránky Změny a zrušení vytáhni seznam změn:
+    [{name, date, status, newDate}]. Čistá funkce bez sítě,
+    aby šla otestovat na uloženém HTML."""
+    soup = BeautifulSoup(html_text or "", "html.parser")
+    zmeny = []
+    for telo in soup.select(".timeline-body"):
+        nadpis_el = telo.find("h1")
+        if not nadpis_el:
+            continue
+        nadpis = nadpis_el.get_text(" ", strip=True)
+        text = telo.get_text(" ", strip=True)
+        nadpis_norm = bez_diakritiky(nadpis).lower()
+        if any(w in nadpis_norm for w in
+               ("zruseno", "zrusena", "zruseni", "zruseny")):
+            status = "cancelled"
+        elif any(w in nadpis_norm for w in
+                 ("presunuto", "presun", "zmena terminu",
+                  "odlozeno", "novy termin")):
+            status = "postponed"
+        else:
+            continue  # změna programu apod. nás nezajímá
+        datum = _datum_z_textu(nadpis)
+        if not datum:
+            # Datum v textu: „plánovaný na …“, „konat dne …“.
+            m = re.search(
+                r"(?:plánovan\w* na|konat dne|uskutečnit dne|"
+                r"termínu)\s*(\d{1,2}\.\s*\d{1,2}\.\s*202\d)",
+                text, flags=re.IGNORECASE)
+            datum = _datum_z_textu(m.group(1)) if m else ""
+        if not datum:
+            continue
+        nazev = _nazev_ze_zmeny(nadpis)
+        if len(slug(nazev)) < 3:
+            continue
+        novy_termin = ""
+        if status == "postponed":
+            for vzor in (r"nově uskuteční dne\s*"
+                         r"(\d{1,2}\.\s*\d{1,2}\.\s*202\d)",
+                         r"nový termín[^0-9]{0,40}"
+                         r"(\d{1,2}\.\s*\d{1,2}\.\s*202\d)",
+                         r"přesouvá[^0-9]{0,60}"
+                         r"(\d{1,2}\.\s*\d{1,2}\.\s*202\d)"):
+                m = re.search(vzor, text, flags=re.IGNORECASE)
+                if m:
+                    novy_termin = _datum_z_textu(m.group(1))
+                    if novy_termin and novy_termin != datum:
+                        break
+                    novy_termin = ""
+        zmeny.append({"name": nazev, "date": datum,
+                      "status": status, "newDate": novy_termin})
+    return zmeny
+
+
+def nacti_zmeny():
+    """Změny z Ticketportalu + ruční seznam (pojistka)."""
+    zmeny = [{"name": n, "date": d, "status": st, "newDate": nd}
+             for n, d, st, nd in RUCNI_ZMENY]
+    try:
+        resp = stahni("https://www.ticketportal.cz/Articles/13?count=240",
+                      timeout=25, pokusu=2)
+        z_webu = parsuj_zmeny_ticketportal(resp.text)
+        print(f"[Ticketportal Změny a zrušení]: {len(z_webu)} změn.")
+        zmeny.extend(z_webu)
+    except Exception as e:
+        print(f"[Ticketportal Změny a zrušení selhalo]: {e} "
+              "(platí ruční seznam)")
+    return zmeny
+
+
+def _shoda_zmeny(akce, zmena):
+    """Stejné datum + název se překrývá s kapelou/titulkem."""
+    if not akce.get("date") or akce["date"] != zmena["date"]:
+        return False
+    jmeno = slug(zmena["name"])
+    if len(jmeno) < 3:
+        return False
+    for kandidat in (akce.get("band", ""), akce.get("title", "")):
+        k = slug(kandidat)
+        if not k:
+            continue
+        if jmeno in k or k in jmeno:
+            return True
+        # Překryv slov: všechna slova kapely v názvu změny
+        # (nebo aspoň 60 % delšího názvu).
+        slova_j = set(jmeno.split("-"))
+        slova_k = set(k.split("-"))
+        if slova_k and slova_k <= slova_j:
+            return True
+        if len(slova_j & slova_k) >= 2 and \
+                len(slova_j & slova_k) >= 0.6 * max(len(slova_j),
+                                                    len(slova_k)):
+            return True
+    return False
+
+
+def oznac_zrusene(akce_list, zmeny):
+    """Označ shodné koncerty cancelled/postponed, nic nemaže.
+    Vrací počet označených."""
+    oznaceno = 0
+    for akce in akce_list:
+        for zmena in zmeny:
+            if _shoda_zmeny(akce, zmena):
+                if zmena["status"] == "cancelled":
+                    akce["cancelled"] = True
+                    akce["postponed"] = False
+                    akce["status"] = "cancelled"
+                elif not akce.get("cancelled"):
+                    akce["postponed"] = True
+                    akce["status"] = "postponed"
+                    if zmena.get("newDate"):
+                        akce["newDate"] = zmena["newDate"]
+                oznaceno += 1
+                break
+    return oznaceno
 
 
 ZDROJE = [
@@ -2334,9 +2526,36 @@ def main():
                 return body
             if skore(akce) > skore(puvodni):
                 unikatni[klic] = akce
+                vitez, porazeny = akce, puvodni
+            else:
+                vitez, porazeny = puvodni, akce
+            # Zrušení/přesunutí z kteréhokoli zdroje platí,
+            # i když vítězný záznam je z jiného zdroje.
+            if porazeny.get("cancelled") and not vitez.get("cancelled"):
+                vitez["cancelled"] = True
+                vitez["postponed"] = False
+                vitez["status"] = "cancelled"
+            elif porazeny.get("postponed") and \
+                    not vitez.get("cancelled") and \
+                    not vitez.get("postponed"):
+                vitez["postponed"] = True
+                vitez["status"] = "postponed"
+                vitez["newDate"] = porazeny.get("newDate") or \
+                    vitez.get("newDate") or ""
 
     for akce in unikatni.values():
         dopln_pole(akce)
+
+    # Zrušené/přesunuté označit (nemazat) podle Ticketportal
+    # stránky Změny a zrušení + ručního seznamu.
+    try:
+        pocet_zmen = oznac_zrusene(list(unikatni.values()),
+                                   nacti_zmeny())
+        if pocet_zmen:
+            print(f"[Zrušené/přesunuté označeno: {pocet_zmen} "
+                  "koncertů (zůstávají v seznamu).]")
+    except Exception as e:
+        print(f"[Označení zrušených selhalo]: {e}")
 
     # Pojistka filtru i po deduplikaci (kdyby se záznam dostal
     # do dat jinou cestou): vyřazené koncerty se do novinek
@@ -2422,7 +2641,8 @@ def main():
         json.dump(vystup, f, ensure_ascii=False, indent=2)
 
     print(f"=== HOTOVO: {len(serazene)} unikátních akcí, nových: {len(nove)} ===")
-    odesli_ntfy(nove)
+    odesli_ntfy([a for a in nove
+                 if not a.get("cancelled") and not a.get("postponed")])
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 // Ostatní soubory (obrázky, ikony) cache-first s aktualizací
 // na pozadí. Při změně vzhledu zvýšit verzi cache, stará se
 // při aktivaci smaže.
-const CACHE = "gigradar-v2";
+const CACHE = "gigradar-v3";
 const ASSETS = [
   "./",
   "index.html",
