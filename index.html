@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GigRadar verze 2026-12-16e (oprava hledání kapely: menší pole mimo šrouby, tlačítko Vyhledat, hledání při psaní i Enterem, rychlé překreslení jen výsledků; start na Novinkách, hledání kdekoliv/kdykoliv, QR kód pro sdílení, abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
+<!-- GigRadar verze 2026-12-16i (tlačítko Filtry posunuté kousek doprava od kraje, kontrolka se posouvá s ním; kontrolka na tlačítku Filtry při jiné zemi než jazyk nebo zvoleném městě; menší vyhledávací pole posunuté doprava od šroubu; sjednocená tlačítka Vyhledat a QR kód jako VSTUPENKY; oprava hledání kapely: menší pole mimo šrouby, tlačítko Vyhledat, hledání při psaní i Enterem, rychlé překreslení jen výsledků; start na Novinkách, hledání kdekoliv/kdykoliv, QR kód pro sdílení, abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
      (paroháč) / Kapely / Návod; na Kapely jen Oblíbené
      a Zamítnuté kapely. Uložené filtry se při načtení
      validují, aby starý stav v prohlížeči nevynuloval
@@ -373,10 +373,12 @@
     }
     /* Hledání kapely: jen okýnko + tlačítko Vyhledat +
        křížek nahoře na stránce Novinky. Panel má po
-       stranách velký odstup (30px), aby pole nezasahovalo
-       do ocelových šroubů/nýtků na hranách panelu
-       (Jean 16. 12. večer: pole o něco menší). */
-    .search-panel { padding: 14px 30px; }
+       stranách velký odstup, aby pole nezasahovalo
+       do ocelových šroubů/nýtků na hranách panelu.
+       Jean 16. 12. večer: pole ještě kapičku menší a
+       stažené asi o 2 mm (8px) doprava od levého šroubu,
+       proto levý odstup 38px místo 30px. */
+    .search-panel { padding: 14px 30px 14px 38px; }
     .search-box {
       display: flex;
       align-items: center;
@@ -385,27 +387,37 @@
     .search-box input[type="text"] {
       flex: 1 1 auto;
       min-width: 0;
-      min-height: 40px;
-      padding: 7px 10px;
-      font-size: .92rem;
+      min-height: 38px;
+      padding: 6px 9px;
+      font-size: .88rem;
     }
+    /* Vyhledat: přesně stejné tlačítko jako VSTUPENKY
+       (oranžová textura oranzova.jpg níže, zkosený tvar,
+       písmo i stín), jen výška podle okýnka. */
     .btn-search {
       flex: 0 0 auto;
-      min-height: 40px;
-      padding: 7px 13px;
-      background: linear-gradient(180deg, var(--orange-pale), var(--orange-bright) 45%, var(--orange));
+      min-height: 38px;
+      padding: 7px 14px;
+      background:
+        repeating-linear-gradient(103deg, rgba(255,255,255,.16) 0 1px, transparent 1px 9px),
+        linear-gradient(180deg, var(--orange-pale) 0%, var(--orange-bright) 42%, var(--orange) 100%);
       border: 2px solid #ffb347;
       color: #161003;
-      font-size: .92rem;
+      font-size: .98rem;
       font-weight: 900;
+      letter-spacing: .9px;
+      text-transform: uppercase;
+      white-space: nowrap;
       cursor: pointer;
-      clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
-      box-shadow: 0 0 12px rgba(255,125,0,.55);
+      clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7),
+                  inset 0 -9px 14px rgba(140,60,0,.4);
+      filter: drop-shadow(0 0 9px rgba(255,125,0,.55));
     }
     .btn-search-clear {
       flex: 0 0 auto;
-      width: 40px;
-      min-height: 40px;
+      width: 38px;
+      min-height: 38px;
       background: linear-gradient(180deg, #ff5a4d 0%, #ff1e1e 42%, #d40000 100%);
       border: 2px solid #ff8a7a;
       color: #ffffff;
@@ -463,6 +475,25 @@
                   inset 0 1px 0 rgba(255,255,255,.65),
                   inset 0 -10px 16px rgba(120,0,0,.5);
     }
+    /* Jean 16. 12. večer: tlačítko Filtry kousek doprava,
+       ať není tak moc u kraje. Počet koncertů vpravo
+       zůstává, kde je (margin-left: auto). Kontrolka je
+       uvnitř obalu, takže se posune spolu s tlačítkem. */
+    .filters-wrap { position: relative; flex: 0 0 auto; display: inline-flex; margin-left: 10px; }
+    /* Kontrolka na tlačítku Filtry: svítí, když zvolená
+       země neodpovídá jazyku aplikace nebo je zvolené
+       konkrétní město místo celé země. Je mimo tlačítko,
+       aby ji zkosení (clip-path) neschovalo. */
+    .filter-led {
+      position: absolute; top: -6px; right: -6px; z-index: 3;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fff3b0 28%, #ffd60a 58%, #e09f00 100%);
+      border: 2px solid #3a2c00;
+      box-shadow: 0 0 10px 3px rgba(255,214,10,.95), 0 0 22px 6px rgba(255,180,0,.55);
+      pointer-events: none; display: none;
+    }
+    .filter-led.on { display: block; }
+    body.light .filter-led { border-color: #17191c; }
     .btn-filters.open {
       background:
         repeating-linear-gradient(103deg, rgba(255,255,255,.16) 0 1px, transparent 1px 8px),
@@ -959,12 +990,22 @@
     }
 
     .qr-share { text-align: center; padding: 6px 6px 18px; }
+    /* QR kód pro sdílení: přesně stejné tlačítko jako
+       VSTUPENKY (oranžová textura oranzova.jpg níže,
+       zkosený tvar, písmo i stín). */
     .btn-qr {
-      min-height: 44px; padding: 10px 18px; cursor: pointer;
-      background: linear-gradient(180deg, var(--orange-pale), var(--orange));
+      min-height: 46px; padding: 9px 14px; cursor: pointer;
+      background:
+        repeating-linear-gradient(103deg, rgba(255,255,255,.16) 0 1px, transparent 1px 9px),
+        linear-gradient(180deg, var(--orange-pale) 0%, var(--orange-bright) 42%, var(--orange) 100%);
       border: 2px solid #ffb347; color: #161003;
-      font-size: .95rem; font-weight: 900;
-      clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+      font-size: .98rem; font-weight: 900;
+      letter-spacing: .9px; text-transform: uppercase;
+      white-space: nowrap;
+      clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7),
+                  inset 0 -9px 14px rgba(140,60,0,.4);
+      filter: drop-shadow(0 0 9px rgba(255,125,0,.55));
     }
     .qr-box { margin-top: 12px; }
     .qr-box img {
@@ -1144,7 +1185,7 @@
       background-size: 14px 14px, cover;
     }
     .top-tab.active, .chip.selected, .nav-btn.active,
-    .btn-ticket, .btn-check, .btn-new.active,
+    .btn-ticket, .btn-search, .btn-qr, .btn-check, .btn-new.active,
     .tier-badge.mega, .list-count, .ntfy-btn, .btn-star.fav {
       background:
         linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
@@ -1313,7 +1354,9 @@
       border-color: #8f979f;
     }
     body.light .top-tab.active, body.light .chip.selected,
-    body.light .nav-btn.active, body.light .btn-star.fav {
+    body.light .nav-btn.active, body.light .btn-star.fav,
+    body.light .btn-ticket, body.light .btn-search,
+    body.light .btn-qr {
       background:
         linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
         url("oranzova.jpg") center / cover no-repeat;
@@ -1421,7 +1464,7 @@
     </nav>
 
     <div class="list-bar" id="listBar">
-      <button class="btn-filters" id="btnFiltersToggle" onclick="toggleFilters()">▼ Filtry / Řazení</button>
+      <span class="filters-wrap"><button class="btn-filters" id="btnFiltersToggle" onclick="toggleFilters()">▼ Filtry / Řazení</button><span class="filter-led" id="filterLed" aria-hidden="true"></span></span>
       <span class="list-count" id="listCount"></span>
     </div>
 
@@ -1517,7 +1560,7 @@
       </div>
 
       <footer class="footer-note" id="footerNote">
-        © 2026 GigRadar · verze 16. 12. 2026e · Autor: Bubla<br />
+        © 2026 GigRadar · verze 16. 12. 2026i · Autor: Bubla<br />
         Nekomerční rozcestník pro fanoušky 🤘
       </footer>
     </section>
@@ -1753,7 +1796,7 @@
         guideExtraHtml: `
           <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledních kontrol (červená tečka u kapely), <em>Koncerty</em> = všechny budoucí koncerty od nejbližšího, <em>Kapely</em> = tvoje oblíbené a zamítnuté kapely, <em>Návod</em> = tahle stránka. Jazyk se mění vpravo nahoře (čeština, slovenština, angličtina, němčina, polština).</p>
           <p><strong>Filtry:</strong> otevřeš je tlačítkem <em>Filtry / Řazení</em> nad seznamem koncertů. Země je vždy právě jedna z pěti (CZ, SK, DE, PL, AT) – volba „všechny země“ schválně není. K tomu jedno z osmi největších měst země (seřazených podle velikosti), nebo celé území země. Koncerty z menších měst se ukazují při volbě celé země. Změna města seznam hned přefiltruje, koncerty z jiných měst zmizí. Dále žánry rock / metal / pop / rap / hip hop. Žánr se nehádá: koncert bez jasného žánru v žánrovém filtru není, takže se mezi rockem a metalem neobjeví třeba popový zpěvák. Country, dechovka, lidovky a vážná hudba se nezobrazují.</p>
-          <p><strong>⚠️ Filtry jsou velice důležité:</strong> když něco zaklikneš a potom to neodklikneš, koncerty, které se předtím zobrazovaly, se přestanou zobrazovat. Může to působit jako vada aplikace, ale většina problémů se skrývá ve špatném nastavení filtrů. Když ti nějaký koncert chybí, nejdřív zkontroluj filtry.</p>
+          <p><strong>⚠️ Filtry jsou velice důležité:</strong> když něco zaklikneš a potom to neodklikneš, koncerty, které se předtím zobrazovaly, se přestanou zobrazovat. Může to působit jako vada aplikace, ale většina problémů se skrývá ve špatném nastavení filtrů. Když ti nějaký koncert chybí, nejdřív zkontroluj filtry. Na červeném tlačítku Filtry je kontrolka: rozsvítí se, když zvolená země neodpovídá jazyku aplikace (například jazyk čeština, ale země Německo), nebo když je zvolené jen jedno město místo celé země. Když máš jazyk i zemi stejné a celou zemi, kontrolka nesvítí.</p>
           <p><strong>Označení koncertů:</strong> 🔥 <em>mega koncert</em> = jen úplně největší hvězdy, zhruba první patnáctka v každém žánru (třeba Metallica, AC/DC, Taylor Swift, Eminem). V Koncertech je od každé mega kapely jen jeden termín: přednostně ve zvolené zemi, jinak nejbližší z okolní země. Pokud je tlačítko zapnuté, zobrazují se mega koncerty v okolních zemích, pokud stejný koncert není ve tvé zemi. Když tlačítko vypneš, cizí mega termíny se v Koncertech neukazují. V Novinkách se čerstvé mega koncerty ukazují ze všech zemí, aby ti neutekl předprodej. 🌍 <em>světová hvězda / velká hala</em> = koncert ve velké hale nad 5 000 lidí (třeba O2 arena, O2 universum, T ARENA v Brně, stadiony) nebo světová kapela ze seznamu, i když hraje v menším sále (třeba Mastodon v Sono Centru). Forum Karlín a Sono Centrum se mezi velké haly nepočítají. 🏠 <em>domácí hvězda</em> = české a slovenské top kapely a interpreti (např. Kabát, Ewa Farna, Monkey Business). ★ <em>oblíbená kapela</em> = kapela z tvého seznamu oblíbených. 🎪 <em>festival</em> = akce odehrávající se na festivalu; na kartě koncertu je označená odznakem 🎪 Festival.</p>
           <p><strong>Které koncerty hlídáme:</strong> známé kapely a větší sály. Mega, domácí a světové hvězdy, oblíbené kapely a koncerty ve velkých halách nad 5 000 lidí se ukazují vždy. Ve středních sálech (třeba Sono Centrum, Forum Karlín, Roxy, SaSaZu) se ukazují jen známé kapely. Malé klubové koncerty kapel, které skoro nikdo nezná, se schválně nezobrazují, aby seznam zůstal přehledný.</p>
           <p><strong>Oblíbené kapely:</strong> je jen jedna kategorie – Oblíbené kapely. Přidat kapelu můžeš zadáním jejího názvu na záložce Kapely nebo tlačítkem ☆ Do oblíbených u koncertu. Kliknutím na kapelu v seznamu oblíbených otevřeš její internetové stránky (u známých kapel je odkaz na oficiální stránky předvyplněný; když ho aplikace nezná, zeptá se na něj). Odebrat ji jde samostatným tlačítkem <em>Odebrat</em> a aplikace se předem zeptá na potvrzení, takže se nic nesmaže omylem. Oblíbené kapely se ukládají jen v tomto prohlížeči. Zvolená země i město platí vždy, i pro oblíbené kapely a světové hvězdy – když přepneš na Slovensko, české koncerty zmizí. Výjimkou jsou 🔥 mega koncerty podle tlačítka Mega ze zahraničí, viz Označení koncertů.</p>
@@ -1761,7 +1804,7 @@
           <p><strong>Nezajímá mě a zamítnuté kapely:</strong> na kartě každého koncertu je tlačítko <em>✕ Nezajímá mě</em>. Po kliknutí se aplikace zeptá na potvrzení: pokud tě kapela opravdu nezajímá, už se ti nebude nikdy načítat do koncertů. Po potvrzení se celá kapela zařadí mezi <em>zamítnuté kapely</em> a všechny její koncerty zmizí ze seznamů (Koncerty, Novinky i měsíční kalendář), i po novém načtení stránky. Volba se ukládá jen v tomto prohlížeči. Zamítnuté kapely najdeš na záložce <em>Kapely</em> v seznamu <em>Zamítnuté kapely</em>; tlačítkem <em>Odebrat</em> u kapely ji z tohoto seznamu vrátíš a její koncerty se zase budou zobrazovat. Jednotlivé koncerty skryté dřívější verzí aplikace můžeš pořád vrátit ve filtrech tlačítkem <em>Zobrazit skryté koncerty</em> a pak <em>Zobrazit znovu</em> u koncertu.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival nebo vylepšení pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026e · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026i · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       sk: {
         title: "GigRadar",
@@ -1831,7 +1874,7 @@
         guideExtraHtml: `
           <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledných kontrol (červená bodka pri kapele), <em>Koncerty</em> = všetky budúce koncerty od najbližšieho, <em>Kapely</em> = tvoje obľúbené a zamietnuté kapely, <em>Návod</em> = táto stránka. Jazyk sa mení vpravo hore (čeština, slovenčina, angličtina, nemčina, poľština).</p>
           <p><strong>Filtre:</strong> otvoríš ich tlačidlom <em>Filtre / Triedenie</em> nad zoznamom koncertov. Krajina je vždy práve jedna z piatich (CZ, SK, DE, PL, AT) – voľba „všetky krajiny“ schválne nie je. K tomu jedno z ôsmich najväčších miest krajiny (zoradených podľa veľkosti), alebo celé územie krajiny. Koncerty z menších miest sa ukazujú pri voľbe celej krajiny. Zmena mesta zoznam hneď prefiltrovaním upraví, koncerty z iných miest zmiznú. Ďalej žánre rock / metal / pop / rap / hip hop. Žánre sa nehádajú: koncert bez jasného žánru v žánrovom filtri nie je, takže sa medzi rockom a metalom neobjaví napríklad popový spevák. Country, dychovka, ľudovky a vážna hudba sa nezobrazujú.</p>
-          <p><strong>⚠️ Filtre sú veľmi dôležité:</strong> keď niečo zaklikneš a potom to neodklikneš, koncerty, ktoré sa predtým zobrazovali, sa prestanú zobrazovať. Môže to pôsobiť ako chyba aplikácie, ale väčšina problémov sa skrýva v zlom nastavení filtrov. Keď ti nejaký koncert chýba, najprv skontroluj filtre.</p>
+          <p><strong>⚠️ Filtre sú veľmi dôležité:</strong> keď niečo zaklikneš a potom to neodklikneš, koncerty, ktoré sa predtým zobrazovali, sa prestanú zobrazovať. Môže to pôsobiť ako chyba aplikácie, ale väčšina problémov sa skrýva v zlom nastavení filtrov. Keď ti nejaký koncert chýba, najprv skontroluj filtre. Na červenom tlačidle Filtre je kontrolka: rozsvieti sa, keď zvolená krajina nezodpovedá jazyku aplikácie (napríklad jazyk slovenčina, ale krajina Nemecko), alebo keď je zvolené len jedno mesto namiesto celej krajiny. Keď máš jazyk aj krajinu rovnaké a celú krajinu, kontrolka nesvieti.</p>
           <p><strong>Označenie koncertov:</strong> 🔥 <em>mega koncert</em> = len úplne najväčšie hviezdy, zhruba prvá pätnástka v každom žánri (napríklad Metallica, AC/DC, Taylor Swift, Eminem). V Koncertoch je od každej mega kapely len jeden termín: prednostne vo zvolenej krajine, inak najbližší z okolitej krajiny. Ak je tlačidlo zapnuté, zobrazujú sa mega koncerty v okolitých krajinách, ak rovnaký koncert nie je v tvojej krajine. Keď tlačidlo vypneš, cudzie mega termíny sa v Koncertoch neukazujú. V Novinkách sa čerstvé mega koncerty ukazujú zo všetkých krajín, aby ti neušiel predpredaj. 🌍 <em>svetová hviezda / veľká hala</em> = koncert vo veľkej hale nad 5 000 ľudí (napríklad O2 arena, O2 universum, T ARENA v Brne, štadióny) alebo svetová kapela zo zoznamu, aj keď hrá v menšej sále (napríklad Mastodon v Sono Centre). Forum Karlín a Sono Centrum sa medzi veľké haly nepočítajú. 🏠 <em>domáca hviezda</em> = české a slovenské top kapely a interpreti (napr. Kabát, Ewa Farna, Monkey Business). ★ <em>obľúbená kapela</em> = kapela z tvojho zoznamu obľúbených. 🎪 <em>festival</em> = akcia odohrávajúca sa na festivale; na karte koncertu je označená odznakom 🎪 Festival.</p>
           <p><strong>Ktoré koncerty sledujeme:</strong> známe kapely a väčšie sály. Mega, domáce a svetové hviezdy, obľúbené kapely a koncerty vo veľkých halách nad 5 000 ľudí sa ukazujú vždy. V stredných sálach (napríklad Sono Centrum, Forum Karlín, Roxy, SaSaZu) sa ukazujú len známe kapely. Malé klubové koncerty kapiel, ktoré skoro nikto nepozná, sa schválne nezobrazujú, aby zoznam zostal prehľadný.</p>
           <p><strong>Obľúbené kapely:</strong> je len jedna kategória – Obľúbené kapely. Pridať kapelu môžeš zadaním jej názvu na záložke Kapely alebo tlačidlom ☆ Do obľúbených pri koncerte. Kliknutím na kapelu v zozname obľúbených otvoríš jej internetové stránky (pri známych kapelách je odkaz na oficiálne stránky predvyplnený; keď ho aplikácia nepozná, opýta sa naň). Odobrať ju ide samostatným tlačidlom <em>Odobrať</em> a aplikácia sa vopred opýta na potvrdenie, takže sa nič nezmaže omylom. Obľúbené kapely sa ukladajú len v tomto prehliadači. Zvolená krajina aj mesto platia vždy, aj pre obľúbené kapely a svetové hviezdy – keď prepneš na Slovensko, české koncerty zmiznú. Výnimkou sú 🔥 mega koncerty podľa tlačidla Mega zo zahraničia, pozri Označenie koncertov.</p>
@@ -1839,7 +1882,7 @@
           <p><strong>Nezaujíma ma a zamietnuté kapely:</strong> na karte každého koncertu je tlačidlo <em>✕ Nezaujíma ma</em>. Po kliknutí sa aplikácia opýta na potvrdenie: ak ťa kapela naozaj nezaujíma, už sa ti nikdy nebude načítavať do koncertov. Po potvrdení sa celá kapela zaradí medzi <em>zamietnuté kapely</em> a všetky jej koncerty zmiznú zo zoznamov (Koncerty, Novinky aj mesačný kalendár), aj po novom načítaní stránky. Voľba sa ukladá len v tomto prehliadači. Zamietnuté kapely nájdeš na záložke <em>Kapely</em> v zozname <em>Zamietnuté kapely</em>; tlačidlom <em>Odobrať</em> pri kapele ju z tohto zoznamu vrátiš a jej koncerty sa zase budú zobrazovať. Jednotlivé koncerty skryté skoršou verziou aplikácie môžeš stále vrátiť vo filtroch tlačidlom <em>Zobraziť skryté koncerty</em> a potom <em>Zobraziť znovu</em> pri koncerte.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival alebo vylepšenie pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026e · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026i · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       en: {
         title: "GigRadar",
@@ -1909,7 +1952,7 @@
         guideExtraHtml: `
           <p><strong>Tabs:</strong> <em>News</em> = new concerts from recent checks (red dot by the band), <em>Concerts</em> = all upcoming concerts, nearest first, <em>Bands</em> = your favourite and rejected bands, <em>Guide</em> = this page. Change the language at the top right (Czech, Slovak, English, German, Polish).</p>
           <p><strong>Filters:</strong> open them with the <em>Filters / Sorting</em> button above the concert list. Exactly one of five countries (CZ, SK, DE, PL, AT) – there is deliberately no “all countries” option. Plus one of the country's eight largest cities (listed by size), or the whole country. Concerts in smaller cities show when the whole country is selected. Changing the city re-filters the list immediately and concerts in other cities disappear. Then genres rock / metal / pop / rap / hip hop. Genres are never guessed: a concert without a clear genre is not in the genre filter, so a pop singer will not show up under rock and metal. Country, brass, folk and classical music are not shown.</p>
-          <p><strong>⚠️ Filters are very important:</strong> if you tick something and do not untick it afterwards, concerts that showed before will stop showing. It may look like a fault in the app, but most problems hide in wrong filter settings. If a concert is missing, check the filters first.</p>
+          <p><strong>⚠️ Filters are very important:</strong> if you tick something and do not untick it afterwards, concerts that showed before will stop showing. It may look like a fault in the app, but most problems hide in wrong filter settings. If a concert is missing, check the filters first. There is an indicator light on the red Filters button: it lights up when the selected country does not match the app language, or when a single city is selected instead of the whole country. When language and country match and the whole country is selected, the light stays off.</p>
           <p><strong>Concert badges:</strong> 🔥 <em>mega concert</em> = only the very biggest stars, roughly the top fifteen in each genre (such as Metallica, AC/DC, Taylor Swift, Eminem). On the Concerts tab there is only one date per mega band: preferably in the selected country, otherwise the nearest date from a neighbouring country. If the button is switched on, mega concerts in neighbouring countries are shown if the same concert is not in your country. If you switch the button off, foreign mega dates are not shown on the Concerts tab. In News, fresh mega concerts are shown from all countries so you do not miss a presale. 🌍 <em>world star / big hall</em> = a concert in a big hall over 5,000 people (such as O2 arena, O2 universum, T ARENA in Brno, stadiums) or a world band from the list, even in a smaller venue (such as Mastodon at Sono Centrum). Forum Karlín and Sono Centrum do not count as big halls. 🏠 <em>domestic star</em> = top Czech and Slovak bands and artists (e.g. Kabát, Ewa Farna, Monkey Business). ★ <em>favourite band</em> = a band from your favourites list. 🎪 <em>festival</em> = an event taking place at a festival; it is marked with a 🎪 Festival badge on the concert card.</p>
           <p><strong>Which concerts we watch:</strong> known bands and bigger venues. Mega, domestic and world stars, favourite bands and concerts in big halls over 5,000 people are always shown. In medium venues (such as Sono Centrum, Forum Karlín, Roxy, SaSaZu) only known bands are shown. Small club concerts by bands hardly anyone knows are deliberately not shown, so the list stays manageable.</p>
           <p><strong>Favourite bands:</strong> there is just one category – Favourite bands. Add a band by typing its name on the Bands tab or with the ☆ Favourite button by a concert. Clicking a band in the favourites list opens its website (for known bands the official website link is pre-filled; if the app does not know it, it asks for it). Removing a band is a separate <em>Remove</em> button and the app asks for confirmation first, so nothing is deleted by accident. Favourites are stored only in this browser. The selected country and city always apply, including favourite bands and world stars – switch to Slovakia and Czech concerts disappear. The exception is 🔥 mega concerts according to the Mega from abroad button, see Concert badges.</p>
@@ -1917,7 +1960,7 @@
           <p><strong>Not interested and rejected bands:</strong> every concert card has a <em>✕ Not interested</em> button. Clicking it asks for confirmation: if you really are not interested in the band, it will never be loaded into your concerts again. Once confirmed, the whole band goes to your <em>rejected bands</em> and all its concerts disappear from the lists (Concerts, News and the monthly calendar), even after reloading the page. The choice is stored only in this browser. You will find rejected bands on the <em>Bands</em> tab in the <em>Rejected bands</em> list; use the <em>Remove</em> button by a band to take it off that list and its concerts will show again. Individual concerts hidden with an earlier version of the app can still be brought back in the filters with <em>Show hidden concerts</em> and then <em>Show again</em> on the concert.</p>
           <p><strong>Contact:</strong> send a tip for a band, festival or improvement to <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · version 16 Dec 2026e · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
+        footerHtml: "© 2026 GigRadar · version 16 Dec 2026i · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
       },
       de: {
         title: "GigRadar",
@@ -1987,7 +2030,7 @@
         guideExtraHtml: `
           <p><strong>Tabs:</strong> <em>Neuigkeiten</em> = neue Konzerte aus den letzten Prüfungen (roter Punkt bei der Band), <em>Konzerte</em> = alle kommenden Konzerte, die nächsten zuerst, <em>Bands</em> = deine Lieblingsbands und abgelehnten Bands, <em>Anleitung</em> = diese Seite. Die Sprache änderst du oben rechts (Tschechisch, Slowakisch, Englisch, Deutsch, Polnisch).</p>
           <p><strong>Filter:</strong> öffne sie mit der Schaltfläche <em>Filter / Sortierung</em> über der Konzertliste. Genau eines von fünf Ländern (CZ, SK, DE, PL, AT) – eine Option „alle Länder“ gibt es absichtlich nicht. Dazu eine der acht größten Städte des Landes (nach Größe sortiert) oder das ganze Land. Konzerte in kleineren Städten erscheinen bei Auswahl des ganzen Landes. Wenn du die Stadt änderst, wird die Liste sofort neu gefiltert und Konzerte in anderen Städten verschwinden. Dazu Genres Rock / Metal / Pop / Rap / Hip Hop. Genres werden nicht geraten: Ein Konzert ohne klares Genre ist im Genre-Filter nicht enthalten, ein Popsänger taucht also nicht unter Rock und Metal auf. Country, Blasmusik, Volksmusik und klassische Musik werden nicht angezeigt.</p>
-          <p><strong>⚠️ Die Filter sind sehr wichtig:</strong> Wenn du etwas anhakst und es danach nicht wieder abhakst, werden Konzerte, die vorher angezeigt wurden, nicht mehr angezeigt. Das kann wie ein Fehler der App wirken, aber die meisten Probleme stecken in falschen Filtereinstellungen. Wenn dir ein Konzert fehlt, prüfe zuerst die Filter.</p>
+          <p><strong>⚠️ Die Filter sind sehr wichtig:</strong> Wenn du etwas anhakst und es danach nicht wieder abhakst, werden Konzerte, die vorher angezeigt wurden, nicht mehr angezeigt. Das kann wie ein Fehler der App wirken, aber die meisten Probleme stecken in falschen Filtereinstellungen. Wenn dir ein Konzert fehlt, prüfe zuerst die Filter. Auf der roten Schaltfläche Filter ist eine Kontrollleuchte: Sie leuchtet, wenn das gewählte Land nicht zur Sprache der App passt (zum Beispiel Sprache Deutsch, aber Land Tschechien), oder wenn nur eine Stadt statt des ganzen Landes gewählt ist. Wenn Sprache und Land übereinstimmen und das ganze Land gewählt ist, leuchtet sie nicht.</p>
           <p><strong>Markierungen:</strong> 🔥 <em>Mega-Konzert</em> = nur die allergrößten Stars, ungefähr die ersten fünfzehn in jedem Genre (zum Beispiel Metallica, AC/DC, Taylor Swift, Eminem). Im Tab Konzerte gibt es von jeder Mega-Band nur einen Termin: vorzugsweise im gewählten Land, sonst den nächsten Termin aus einem Nachbarland. Wenn die Schaltfläche eingeschaltet ist, werden Mega-Konzerte in den Nachbarländern gezeigt, wenn dasselbe Konzert nicht in deinem Land stattfindet. Wenn du die Schaltfläche ausschaltest, werden ausländische Mega-Termine im Tab Konzerte nicht gezeigt. In den Neuigkeiten werden frische Mega-Konzerte aus allen Ländern gezeigt, damit du keinen Vorverkauf verpasst. 🌍 <em>Weltstar / große Halle</em> = Konzert in einer großen Halle über 5.000 Menschen (zum Beispiel O2 arena, O2 universum, T ARENA in Brünn, Stadien) oder eine Weltband von der Liste, auch in einem kleineren Saal (zum Beispiel Mastodon im Sono Centrum). Forum Karlín und Sono Centrum zählen nicht als große Hallen. 🏠 <em>heimischer Star</em> = tschechische und slowakische Top-Bands und Künstler (z. B. Kabát, Ewa Farna, Monkey Business). ★ <em>Lieblingsband</em> = Band aus deiner Favoritenliste. 🎪 <em>Festival</em> = Veranstaltung auf einem Festival; sie ist auf der Konzertkarte mit dem Abzeichen 🎪 Festival markiert.</p>
           <p><strong>Welche Konzerte wir beobachten:</strong> bekannte Bands und größere Säle. Mega-, heimische und Weltstars, Lieblingsbands und Konzerte in großen Hallen über 5.000 Menschen werden immer gezeigt. In mittleren Sälen (zum Beispiel Sono Centrum, Forum Karlín, Roxy, SaSaZu) werden nur bekannte Bands gezeigt. Kleine Clubkonzerte von Bands, die fast niemand kennt, werden absichtlich nicht gezeigt, damit die Liste übersichtlich bleibt.</p>
           <p><strong>Lieblingsbands:</strong> Es gibt nur eine Kategorie – Lieblingsbands. Eine Band fügst du durch Eingabe ihres Namens im Tab Bands oder mit der Schaltfläche ☆ Zu Favoriten beim Konzert hinzu. Ein Klick auf eine Band in der Favoritenliste öffnet ihre Website (bei bekannten Bands ist der Link zur offiziellen Website vorausgefüllt; kennt die App ihn nicht, fragt sie danach). Entfernen geht über die eigene Schaltfläche <em>Entfernen</em>, und die App fragt vorher um Bestätigung, damit nichts versehentlich gelöscht wird. Favoriten werden nur in diesem Browser gespeichert. Das gewählte Land und die gewählte Stadt gelten immer, auch für Lieblingsbands und Weltstars – wechselst du in die Slowakei, verschwinden tschechische Konzerte. Die Ausnahme sind 🔥 Mega-Konzerte nach der Schaltfläche Mega aus dem Ausland, siehe Markierungen.</p>
@@ -1995,7 +2038,7 @@
           <p><strong>Kein Interesse und abgelehnte Bands:</strong> auf jeder Konzertkarte gibt es eine Schaltfläche <em>✕ Kein Interesse</em>. Nach dem Klick fragt die App um Bestätigung: Wenn dich die Band wirklich nicht interessiert, wird sie nie wieder in deine Konzerte geladen. Nach der Bestätigung kommt die ganze Band zu den <em>abgelehnten Bands</em> und alle ihre Konzerte verschwinden aus den Listen (Konzerte, Neuigkeiten und Monatskalender), auch nach dem Neuladen der Seite. Die Auswahl wird nur in diesem Browser gespeichert. Abgelehnte Bands findest du im Tab <em>Bands</em> in der Liste <em>Abgelehnte Bands</em>; mit der Schaltfläche <em>Entfernen</em> bei einer Band nimmst du sie von dieser Liste und ihre Konzerte werden wieder gezeigt. Einzelne Konzerte, die mit einer früheren Version der App versteckt wurden, kannst du weiterhin in den Filtern mit <em>Versteckte Konzerte zeigen</em> und dann <em>Wieder zeigen</em> beim Konzert zurückholen.</p>
           <p><strong>Kontakt:</strong> Einen Tipp für eine Band, ein Festival oder eine Verbesserung schick an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026e · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026i · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
       },
       pl: {
         title: "GigRadar",
@@ -2065,7 +2108,7 @@
         guideExtraHtml: `
           <p><strong>Zakładki:</strong> <em>Nowości</em> = nowe koncerty z ostatnich sprawdzeń (czerwona kropka przy zespole), <em>Koncerty</em> = wszystkie nadchodzące koncerty, najbliższe najpierw, <em>Zespoły</em> = twoje ulubione i odrzucone zespoły, <em>Instrukcja</em> = ta strona. Język zmienisz w prawym górnym rogu (czeski, słowacki, angielski, niemiecki, polski).</p>
           <p><strong>Filtry:</strong> otworzysz je przyciskiem <em>Filtry / Sortowanie</em> nad listą koncertów. Dokładnie jeden z pięciu krajów (CZ, SK, DE, PL, AT) – opcji „wszystkie kraje“ celowo nie ma. Do tego jedno z ośmiu największych miast kraju (posortowanych według wielkości) albo cały kraj. Koncerty w mniejszych miastach pokazują się przy wyborze całego kraju. Zmiana miasta od razu filtruje listę od nowa i koncerty z innych miast znikają. Dalej gatunki rock / metal / pop / rap / hip hop. Gatunków się nie zgaduje: koncert bez jasnego gatunku nie ma go w filtrze gatunków, więc piosenkarz pop nie pojawi się pod rockiem i metalem. Country, muzyka dęta, ludowa i klasyczna nie są pokazywane.</p>
-          <p><strong>⚠️ Filtry są bardzo ważne:</strong> jeśli coś zaznaczysz i potem tego nie odznaczysz, koncerty, które wcześniej się pokazywały, przestaną się pokazywać. Może to wyglądać jak błąd aplikacji, ale większość problemów kryje się w złych ustawieniach filtrów. Jeśli brakuje ci jakiegoś koncertu, najpierw sprawdź filtry.</p>
+          <p><strong>⚠️ Filtry są bardzo ważne:</strong> jeśli coś zaznaczysz i potem tego nie odznaczysz, koncerty, które wcześniej się pokazywały, przestaną się pokazywać. Może to wyglądać jak błąd aplikacji, ale większość problemów kryje się w złych ustawieniach filtrów. Jeśli brakuje ci jakiegoś koncertu, najpierw sprawdź filtry. Na czerwonym przycisku Filtry jest kontrolka: zapala się, gdy wybrany kraj nie odpowiada językowi aplikacji (na przykład język polski, ale kraj Niemcy), albo gdy wybrane jest tylko jedno miasto zamiast całego kraju. Gdy język i kraj są takie same i wybrany jest cały kraj, kontrolka nie świeci.</p>
           <p><strong>Oznaczenia koncertów:</strong> 🔥 <em>mega koncert</em> = tylko największe gwiazdy, mniej więcej pierwsza piętnastka w każdym gatunku (na przykład Metallica, AC/DC, Taylor Swift, Eminem). W zakładce Koncerty jest tylko jeden termin każdego mega zespołu: najlepiej w wybranym kraju, w przeciwnym razie najbliższy termin z sąsiedniego kraju. Jeśli przycisk jest włączony, mega koncerty w sąsiednich krajach pokazują się, jeśli tego samego koncertu nie ma w twoim kraju. Gdy wyłączysz przycisk, zagraniczne terminy mega nie pokazują się w zakładce Koncerty. W Nowościach świeże mega koncerty pokazują się ze wszystkich krajów, żeby nie uciekła ci przedsprzedaż. 🌍 <em>gwiazda światowa / duża hala</em> = koncert w dużej hali ponad 5 000 osób (na przykład O2 arena, O2 universum, T ARENA w Brnie, stadiony) albo światowy zespół z listy, nawet w mniejszej sali (na przykład Mastodon w Sono Centrum). Forum Karlín i Sono Centrum nie liczą się jako duże hale. 🏠 <em>gwiazda krajowa</em> = czeskie i słowackie top zespoły i artyści (np. Kabát, Ewa Farna, Monkey Business). ★ <em>ulubiony zespół</em> = zespół z twojej listy ulubionych. 🎪 <em>festiwal</em> = wydarzenie odbywające się na festiwalu; na karcie koncertu jest oznaczone odznaką 🎪 Festiwal.</p>
           <p><strong>Jakie koncerty obserwujemy:</strong> znane zespoły i większe sale. Mega, krajowe i światowe gwiazdy, ulubione zespoły i koncerty w dużych halach ponad 5 000 osób pokazują się zawsze. W średnich salach (na przykład Sono Centrum, Forum Karlín, Roxy, SaSaZu) pokazują się tylko znane zespoły. Małe klubowe koncerty zespołów, których prawie nikt nie zna, celowo nie są pokazywane, aby lista pozostała przejrzysta.</p>
           <p><strong>Ulubione zespoły:</strong> jest tylko jedna kategoria – Ulubione zespoły. Zespół dodasz, wpisując jego nazwę w zakładce Zespoły, albo przyciskiem ☆ Do ulubionych przy koncercie. Kliknięcie zespołu na liście ulubionych otwiera jego stronę internetową (dla znanych zespołów link do oficjalnej strony jest wstępnie wypełniony; gdy aplikacja go nie zna, zapyta o niego). Usuwanie odbywa się osobnym przyciskiem <em>Usuń</em>, a aplikacja najpierw pyta o potwierdzenie, więc nic nie zniknie przez pomyłkę. Ulubione zapisują się tylko w tej przeglądarce. Wybrany kraj i miasto obowiązują zawsze, także dla ulubionych zespołów i światowych gwiazd – po przełączeniu na Słowację czeskie koncerty znikną. Wyjątkiem są 🔥 mega koncerty według przycisku Mega z zagranicy, zobacz Oznaczenia koncertów.</p>
@@ -2073,7 +2116,7 @@
           <p><strong>Nie interesuje mnie i odrzucone zespoły:</strong> na karcie każdego koncertu jest przycisk <em>✕ Nie interesuje mnie</em>. Po kliknięciu aplikacja pyta o potwierdzenie: jeśli zespół naprawdę cię nie interesuje, nigdy więcej nie będzie wczytywany do twoich koncertów. Po potwierdzeniu cały zespół trafia do <em>odrzuconych zespołów</em> i wszystkie jego koncerty znikają z list (Koncerty, Nowości i kalendarz miesięczny), nawet po odświeżeniu strony. Wybór zapisuje się tylko w tej przeglądarce. Odrzucone zespoły znajdziesz w zakładce <em>Zespoły</em> na liście <em>Odrzucone zespoły</em>; przyciskiem <em>Usuń</em> przy zespole zdejmiesz go z tej listy i jego koncerty będą pokazywane ponownie. Pojedyncze koncerty ukryte wcześniejszą wersją aplikacji możesz nadal przywrócić w filtrach przyciskiem <em>Pokaż ukryte koncerty</em>, a potem <em>Pokaż ponownie</em> przy koncercie.</p>
           <p><strong>Kontakt:</strong> pomysł na zespół, festiwal lub ulepszenie wyślij na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026e · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026i · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
       }
     };
 
@@ -2763,6 +2806,22 @@
       renderAll();
     }
 
+    // Kontrolka filtrů: svítí, když zvolená země
+    // neodpovídá jazyku aplikace (cs→CS, sk→SK, de→DE,
+    // pl→PL; angličtina vlastní zemi z pěti nemá, takže
+    // země sama ji nerozsvítí) nebo je zvolené konkrétní
+    // město místo celé země. Jinak nesvítí.
+    const LANG_HOME_COUNTRY = { cs: "CS", sk: "SK", de: "DE", pl: "PL" };
+    function locationFilterActive() {
+      if (state.city) return true;
+      const home = LANG_HOME_COUNTRY[state.lang];
+      return !!home && state.country !== home;
+    }
+    function updateFilterIndicator() {
+      const led = document.getElementById("filterLed");
+      if (led) led.classList.toggle("on", locationFilterActive());
+    }
+
     function updateFiltersToggleLabel(t) {
       const panel = document.getElementById("filtersPanel");
       const btn = document.getElementById("btnFiltersToggle");
@@ -2771,6 +2830,7 @@
       btn.textContent = (open ? "▲ " : "▼ ") +
         ((t && t.filtersBtn) || "Filtry / Řazení");
       btn.classList.toggle("open", open);
+      updateFilterIndicator();
     }
 
     function toggleFilters() {
@@ -3442,6 +3502,7 @@
     }
 
     function renderAll() {
+      updateFilterIndicator();
       searchRenderPending = false;
       const t = I18N[state.lang] || I18N.cs;
       const newCount = concerts.filter(isRecent).length;
