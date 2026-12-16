@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GigRadar verze 2026-12-16 (abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
+<!-- GigRadar verze 2026-12-16b (QR kód pro sdílení, abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
      (paroháč) / Kapely / Návod; na Kapely jen Oblíbené
      a Zamítnuté kapely. Uložené filtry se při načtení
      validují, aby starý stav v prohlížeči nevynuloval
@@ -899,6 +899,26 @@
       line-height: 1.55;
     }
 
+    .qr-share { text-align: center; padding: 6px 6px 18px; }
+    .btn-qr {
+      min-height: 44px; padding: 10px 18px; cursor: pointer;
+      background: linear-gradient(180deg, var(--orange-pale), var(--orange));
+      border: 2px solid #ffb347; color: #161003;
+      font-size: .95rem; font-weight: 900;
+      clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+    }
+    .qr-box { margin-top: 12px; }
+    .qr-box img {
+      width: min(280px, 80vw); height: auto; background: #ffffff;
+      padding: 10px; border: 2px solid var(--orange);
+    }
+    .qr-hint { color: var(--muted); font-size: .9rem; margin: 10px 0 6px; }
+    body.light .qr-hint { color: #33383e; }
+    .qr-url {
+      font-family: ui-monospace, monospace; font-weight: 700;
+      overflow-wrap: anywhere; user-select: all; padding: 4px 8px;
+    }
+
     .section-note {
       font-size: .94rem;
       color: var(--muted);
@@ -1425,10 +1445,19 @@
       </div>
 
       <footer class="footer-note" id="footerNote">
-        © 2026 GigRadar · verze 16. 12. 2026 · Autor: Bubla<br />
+        © 2026 GigRadar · verze 16. 12. 2026b · Autor: Bubla<br />
         Nekomerční rozcestník pro fanoušky 🤘
       </footer>
     </section>
+
+    <div class="qr-share">
+      <button class="btn-qr" id="btnQr" onclick="toggleQr()">📷 QR kód pro sdílení</button>
+      <div class="qr-box hidden" id="qrBox">
+        <img src="qr.png" alt="QR kód GigRadar" />
+        <p class="qr-hint" id="qrHint">Namiř na kód foťák v mobilu, nebo si adresu opiš:</p>
+        <p class="qr-url">https://bublik18.github.io/bubluv-hlidac-koncertu/</p>
+      </div>
+    </div>
   </div>
 
   <div id="rejectModal" class="modal-overlay hidden">
@@ -1642,6 +1671,8 @@
         cancelledBadge: "ZRUŠENO", postponedBadge: "PŘESUNUTO",
         newDateLabel: "nový termín",
         themeToLight: "Světlé pozadí", themeToDark: "Tmavé pozadí",
+        qrBtn: "📷 QR kód pro sdílení", qrHint: "Namiř na kód foťák v mobilu, nebo si adresu opiš:",
+        guideQrHtml: `<p><strong>Sdílení s kamarády:</strong> dole na stránce je tlačítko <em>QR kód pro sdílení</em>. Po kliknutí se ukáže QR kód, kamarád na něj namíří foťák v mobilu a GigRadar se mu otevře. Pod kódem je i adresa jako prostý text, kdyby si ji chtěl opsat.</p>`,
         guideThemeHtml: `<p><strong>Světlé / tmavé pozadí:</strong> tlačítkem ☀️ / 🌙 vpravo nahoře vedle jazyka přepneš pozadí mezi tmavým a světlým. Volba se pamatuje v prohlížeči.</p><p><strong>Zrušené a přesunuté koncerty:</strong> koncert, který pořadatel zrušil nebo přesunul, ze seznamu nemizí – karta je přeškrtnutá a označená razítkem ZRUŠENO, případně PŘESUNUTO i s novým termínem, když je známý.</p>`,
         guideExtraHtml: `
           <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledních kontrol (červená tečka u kapely), <em>Koncerty</em> = všechny budoucí koncerty od nejbližšího, <em>Kapely</em> = tvoje oblíbené a zamítnuté kapely, <em>Návod</em> = tahle stránka. Jazyk se mění vpravo nahoře (čeština, slovenština, angličtina, němčina, polština).</p>
@@ -1654,7 +1685,7 @@
           <p><strong>Nezajímá mě a zamítnuté kapely:</strong> na kartě každého koncertu je tlačítko <em>✕ Nezajímá mě</em>. Po kliknutí se aplikace zeptá na potvrzení: pokud tě kapela opravdu nezajímá, už se ti nebude nikdy načítat do koncertů. Po potvrzení se celá kapela zařadí mezi <em>zamítnuté kapely</em> a všechny její koncerty zmizí ze seznamů (Koncerty, Novinky i měsíční kalendář), i po novém načtení stránky. Volba se ukládá jen v tomto prohlížeči. Zamítnuté kapely najdeš na záložce <em>Kapely</em> v seznamu <em>Zamítnuté kapely</em>; tlačítkem <em>Odebrat</em> u kapely ji z tohoto seznamu vrátíš a její koncerty se zase budou zobrazovat. Jednotlivé koncerty skryté dřívější verzí aplikace můžeš pořád vrátit ve filtrech tlačítkem <em>Zobrazit skryté koncerty</em> a pak <em>Zobrazit znovu</em> u koncertu.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival nebo vylepšení pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026 · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026b · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       sk: {
         title: "GigRadar",
@@ -1714,6 +1745,8 @@
         cancelledBadge: "ZRUŠENÉ", postponedBadge: "PRESUNUTÉ",
         newDateLabel: "nový termín",
         themeToLight: "Svetlé pozadie", themeToDark: "Tmavé pozadie",
+        qrBtn: "📷 QR kód na zdieľanie", qrHint: "Namier na kód fotoaparát v mobile, alebo si adresu odpíš:",
+        guideQrHtml: `<p><strong>Zdieľanie s kamarátmi:</strong> dole na stránke je tlačidlo <em>QR kód na zdieľanie</em>. Po kliknutí sa ukáže QR kód, kamarát naň namieri fotoaparát v mobile a GigRadar sa mu otvorí. Pod kódom je aj adresa ako prostý text, keby si ju chcel odpísať.</p>`,
         guideThemeHtml: `<p><strong>Svetlé / tmavé pozadie:</strong> tlačidlom ☀️ / 🌙 vpravo hore vedľa jazyka prepneš pozadie medzi tmavým a svetlým. Voľba sa pamätá v prehliadači.</p><p><strong>Zrušené a presunuté koncerty:</strong> koncert, ktorý usporiadateľ zrušil alebo presunul, zo zoznamu nezmizne – karta je prečiarknutá a označená pečiatkou ZRUŠENÉ, prípadne PRESUNUTÉ aj s novým termínom, keď je známy.</p>`,
         guideExtraHtml: `
           <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledných kontrol (červená bodka pri kapele), <em>Koncerty</em> = všetky budúce koncerty od najbližšieho, <em>Kapely</em> = tvoje obľúbené a zamietnuté kapely, <em>Návod</em> = táto stránka. Jazyk sa mení vpravo hore (čeština, slovenčina, angličtina, nemčina, poľština).</p>
@@ -1726,7 +1759,7 @@
           <p><strong>Nezaujíma ma a zamietnuté kapely:</strong> na karte každého koncertu je tlačidlo <em>✕ Nezaujíma ma</em>. Po kliknutí sa aplikácia opýta na potvrdenie: ak ťa kapela naozaj nezaujíma, už sa ti nikdy nebude načítavať do koncertov. Po potvrdení sa celá kapela zaradí medzi <em>zamietnuté kapely</em> a všetky jej koncerty zmiznú zo zoznamov (Koncerty, Novinky aj mesačný kalendár), aj po novom načítaní stránky. Voľba sa ukladá len v tomto prehliadači. Zamietnuté kapely nájdeš na záložke <em>Kapely</em> v zozname <em>Zamietnuté kapely</em>; tlačidlom <em>Odobrať</em> pri kapele ju z tohto zoznamu vrátiš a jej koncerty sa zase budú zobrazovať. Jednotlivé koncerty skryté skoršou verziou aplikácie môžeš stále vrátiť vo filtroch tlačidlom <em>Zobraziť skryté koncerty</em> a potom <em>Zobraziť znovu</em> pri koncerte.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival alebo vylepšenie pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026 · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026b · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       en: {
         title: "GigRadar",
@@ -1786,6 +1819,8 @@
         cancelledBadge: "CANCELLED", postponedBadge: "POSTPONED",
         newDateLabel: "new date",
         themeToLight: "Light background", themeToDark: "Dark background",
+        qrBtn: "📷 QR code to share", qrHint: "Point your phone camera at the code, or copy the address:",
+        guideQrHtml: `<p><strong>Sharing with friends:</strong> at the bottom of the page there is a <em>QR code to share</em> button. Tap it and a QR code appears; a friend points their phone camera at it and GigRadar opens. The address is also shown as plain text under the code if they want to type it in.</p>`,
         guideThemeHtml: `<p><strong>Light / dark background:</strong> use the ☀️ / 🌙 button at the top right, next to the language, to switch between the dark and light background. Your choice is remembered in the browser.</p><p><strong>Cancelled and postponed concerts:</strong> a concert the organiser cancelled or postponed does not disappear from the list – its card is crossed out and stamped CANCELLED, or POSTPONED with the new date when known.</p>`,
         guideExtraHtml: `
           <p><strong>Tabs:</strong> <em>News</em> = new concerts from recent checks (red dot by the band), <em>Concerts</em> = all upcoming concerts, nearest first, <em>Bands</em> = your favourite and rejected bands, <em>Guide</em> = this page. Change the language at the top right (Czech, Slovak, English, German, Polish).</p>
@@ -1798,7 +1833,7 @@
           <p><strong>Not interested and rejected bands:</strong> every concert card has a <em>✕ Not interested</em> button. Clicking it asks for confirmation: if you really are not interested in the band, it will never be loaded into your concerts again. Once confirmed, the whole band goes to your <em>rejected bands</em> and all its concerts disappear from the lists (Concerts, News and the monthly calendar), even after reloading the page. The choice is stored only in this browser. You will find rejected bands on the <em>Bands</em> tab in the <em>Rejected bands</em> list; use the <em>Remove</em> button by a band to take it off that list and its concerts will show again. Individual concerts hidden with an earlier version of the app can still be brought back in the filters with <em>Show hidden concerts</em> and then <em>Show again</em> on the concert.</p>
           <p><strong>Contact:</strong> send a tip for a band, festival or improvement to <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · version 16 Dec 2026 · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
+        footerHtml: "© 2026 GigRadar · version 16 Dec 2026b · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
       },
       de: {
         title: "GigRadar",
@@ -1858,6 +1893,8 @@
         cancelledBadge: "ABGESAGT", postponedBadge: "VERSCHOBEN",
         newDateLabel: "neuer Termin",
         themeToLight: "Heller Hintergrund", themeToDark: "Dunkler Hintergrund",
+        qrBtn: "📷 QR-Code zum Teilen", qrHint: "Richte die Handykamera auf den Code oder schreibe die Adresse ab:",
+        guideQrHtml: `<p><strong>Mit Freunden teilen:</strong> unten auf der Seite gibt es die Schaltfläche <em>QR-Code zum Teilen</em>. Nach dem Tippen erscheint ein QR-Code; ein Freund richtet die Handykamera darauf und GigRadar öffnet sich. Unter dem Code steht die Adresse auch als einfacher Text zum Abschreiben.</p>`,
         guideThemeHtml: `<p><strong>Heller / dunkler Hintergrund:</strong> mit der Schaltfläche ☀️ / 🌙 oben rechts neben der Sprache schaltest du zwischen dunklem und hellem Hintergrund um. Die Wahl wird im Browser gespeichert.</p><p><strong>Abgesagte und verschobene Konzerte:</strong> ein Konzert, das der Veranstalter abgesagt oder verschoben hat, verschwindet nicht aus der Liste – seine Karte ist durchgestrichen und mit ABGESAGT gestempelt, oder mit VERSCHOBEN samt neuem Termin, wenn er bekannt ist.</p>`,
         guideExtraHtml: `
           <p><strong>Tabs:</strong> <em>Neuigkeiten</em> = neue Konzerte aus den letzten Prüfungen (roter Punkt bei der Band), <em>Konzerte</em> = alle kommenden Konzerte, die nächsten zuerst, <em>Bands</em> = deine Lieblingsbands und abgelehnten Bands, <em>Anleitung</em> = diese Seite. Die Sprache änderst du oben rechts (Tschechisch, Slowakisch, Englisch, Deutsch, Polnisch).</p>
@@ -1870,7 +1907,7 @@
           <p><strong>Kein Interesse und abgelehnte Bands:</strong> auf jeder Konzertkarte gibt es eine Schaltfläche <em>✕ Kein Interesse</em>. Nach dem Klick fragt die App um Bestätigung: Wenn dich die Band wirklich nicht interessiert, wird sie nie wieder in deine Konzerte geladen. Nach der Bestätigung kommt die ganze Band zu den <em>abgelehnten Bands</em> und alle ihre Konzerte verschwinden aus den Listen (Konzerte, Neuigkeiten und Monatskalender), auch nach dem Neuladen der Seite. Die Auswahl wird nur in diesem Browser gespeichert. Abgelehnte Bands findest du im Tab <em>Bands</em> in der Liste <em>Abgelehnte Bands</em>; mit der Schaltfläche <em>Entfernen</em> bei einer Band nimmst du sie von dieser Liste und ihre Konzerte werden wieder gezeigt. Einzelne Konzerte, die mit einer früheren Version der App versteckt wurden, kannst du weiterhin in den Filtern mit <em>Versteckte Konzerte zeigen</em> und dann <em>Wieder zeigen</em> beim Konzert zurückholen.</p>
           <p><strong>Kontakt:</strong> Einen Tipp für eine Band, ein Festival oder eine Verbesserung schick an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026 · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026b · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
       },
       pl: {
         title: "GigRadar",
@@ -1930,6 +1967,8 @@
         cancelledBadge: "ODWOŁANY", postponedBadge: "PRZEŁOŻONY",
         newDateLabel: "nowy termin",
         themeToLight: "Jasne tło", themeToDark: "Ciemne tło",
+        qrBtn: "📷 Kod QR do udostępnienia", qrHint: "Skieruj na kod aparat w telefonie albo przepisz adres:",
+        guideQrHtml: `<p><strong>Udostępnianie znajomym:</strong> na dole strony jest przycisk <em>Kod QR do udostępnienia</em>. Po kliknięciu pokaże się kod QR; znajomy skieruje na niego aparat w telefonie i GigRadar się otworzy. Pod kodem jest też adres jako zwykły tekst, gdyby chciał go przepisać.</p>`,
         guideThemeHtml: `<p><strong>Jasne / ciemne tło:</strong> przyciskiem ☀️ / 🌙 w prawym górnym rogu, obok języka, przełączysz tło między ciemnym a jasnym. Wybór zapisuje się w przeglądarce.</p><p><strong>Odwołane i przełożone koncerty:</strong> koncert odwołany lub przełożony przez organizatora nie znika z listy – jego karta jest przekreślona i oznaczona stemplem ODWOŁANY, albo PRZEŁOŻONY wraz z nowym terminem, gdy jest znany.</p>`,
         guideExtraHtml: `
           <p><strong>Zakładki:</strong> <em>Nowości</em> = nowe koncerty z ostatnich sprawdzeń (czerwona kropka przy zespole), <em>Koncerty</em> = wszystkie nadchodzące koncerty, najbliższe najpierw, <em>Zespoły</em> = twoje ulubione i odrzucone zespoły, <em>Instrukcja</em> = ta strona. Język zmienisz w prawym górnym rogu (czeski, słowacki, angielski, niemiecki, polski).</p>
@@ -1942,7 +1981,7 @@
           <p><strong>Nie interesuje mnie i odrzucone zespoły:</strong> na karcie każdego koncertu jest przycisk <em>✕ Nie interesuje mnie</em>. Po kliknięciu aplikacja pyta o potwierdzenie: jeśli zespół naprawdę cię nie interesuje, nigdy więcej nie będzie wczytywany do twoich koncertów. Po potwierdzeniu cały zespół trafia do <em>odrzuconych zespołów</em> i wszystkie jego koncerty znikają z list (Koncerty, Nowości i kalendarz miesięczny), nawet po odświeżeniu strony. Wybór zapisuje się tylko w tej przeglądarce. Odrzucone zespoły znajdziesz w zakładce <em>Zespoły</em> na liście <em>Odrzucone zespoły</em>; przyciskiem <em>Usuń</em> przy zespole zdejmiesz go z tej listy i jego koncerty będą pokazywane ponownie. Pojedyncze koncerty ukryte wcześniejszą wersją aplikacji możesz nadal przywrócić w filtrach przyciskiem <em>Pokaż ukryte koncerty</em>, a potem <em>Pokaż ponownie</em> przy koncercie.</p>
           <p><strong>Kontakt:</strong> pomysł na zespół, festiwal lub ulepszenie wyślij na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026 · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026b · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
       }
     };
 
@@ -2237,7 +2276,7 @@
       document.getElementById("btnAddBand").textContent = t.addBtn;
       document.getElementById("newBandInput").placeholder = t.bandPlaceholder;
       document.getElementById("labelHelp").textContent = t.helpTitle;
-      document.getElementById("helpContent").innerHTML = t.helpHtml + (t.guideExtraHtml || "") + (t.guideThemeHtml || "");
+      document.getElementById("helpContent").innerHTML = t.helpHtml + (t.guideExtraHtml || "") + (t.guideThemeHtml || "") + (t.guideQrHtml || "");
       document.getElementById("labelContact").textContent = t.contactTitle;
       document.getElementById("contactText").innerHTML = t.contactHtml;
       document.getElementById("nav-news").textContent = t.navNews;
@@ -2250,6 +2289,8 @@
       document.getElementById("nav-bands").textContent = t.navBands;
       document.getElementById("nav-guide").textContent = t.navGuide;
       document.getElementById("footerNote").innerHTML = t.footerHtml;
+      document.getElementById("btnQr").textContent = t.qrBtn || "📷 QR kód pro sdílení";
+      document.getElementById("qrHint").textContent = t.qrHint || "";
 
       updateThemeButton(t);
       renderCheckStatus();
@@ -2272,6 +2313,9 @@
                           : (t.themeToLight || "Světlé pozadí");
       btn.setAttribute("aria-label", label);
       btn.title = label;
+    }
+    function toggleQr() {
+      document.getElementById("qrBox").classList.toggle("hidden");
     }
     function toggleTheme() {
       state.theme = state.theme === "light" ? "dark" : "light";

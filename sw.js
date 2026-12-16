@@ -4,7 +4,7 @@
 // Ostatní soubory (obrázky, ikony) cache-first s aktualizací
 // na pozadí. Při změně vzhledu zvýšit verzi cache, stará se
 // při aktivaci smaže.
-const CACHE = "gigradar-v3";
+const CACHE = "gigradar-v4";
 const ASSETS = [
   "./",
   "index.html",
@@ -20,7 +20,8 @@ const ASSETS = [
   "ikona-512.png",
   "apple-touch-icon.png",
   "favicon-32.png",
-  "favicon.ico"
+  "favicon.ico",
+  "qr.png"
 ];
 
 self.addEventListener("install", (event) => {
