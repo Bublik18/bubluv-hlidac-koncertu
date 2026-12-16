@@ -1,6 +1,6 @@
 {
-  "updatedAt": "16.12.2026 14:44",
-  "newCount": 1,
+  "updatedAt": "16.12.2026 16:31",
+  "newCount": 0,
   "concerts": [
     {
       "id": "goout-face-tour-face-rybicky-48-2026-12-16",
@@ -7785,7 +7785,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-16"
     },
     {
