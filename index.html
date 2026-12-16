@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GigRadar verze 2026-12-16s (dokončení podle kontroly: počet koncertů doleva od šroubku, slovenský zdroj Ticketportal.sk, doplněné žánry známých kapel, hlídání podobných duplicit, plakáty z jiného termínu téže kapely, menší svislé odsazení, aria popisek kontrolky Filtry; tip autorovi jen nápad/vylepšení, bez verze v patičce; tlačítka Sdílet odkaz a Zkopírovat odkaz v Návodu pro poslání kamarádovi na WhatsApp; klikací QR kód i adresa v Návodu; QR kód jen v Návodu, tlačítko QR dole na stránce odstraněné; zelená kontrolka na tlačítku Filtry a její vysvětlení v Návodu; šrouby jen v rozích, prostřední na každé straně pryč, ještě větší; tlačítko Zrušit hledání stejné jako ostatní tlačítka; šrouby jen v rozích a kapičku větší; kontrolka uvnitř tlačítka Filtry vedle textu; tlačítko Filtry posunuté kousek doprava od kraje, kontrolka se posouvá s ním; kontrolka na tlačítku Filtry při jiné zemi než jazyk nebo zvoleném městě; menší vyhledávací pole posunuté doprava od šroubu; sjednocená tlačítka Vyhledat a QR kód jako VSTUPENKY; oprava hledání kapely: menší pole mimo šrouby, tlačítko Vyhledat, hledání při psaní i Enterem, rychlé překreslení jen výsledků; start na Novinkách, hledání kdekoliv/kdykoliv, QR kód pro sdílení, abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
+<!-- GigRadar verze 2026-12-16w (spodní navigace zpět do původního funkčního stavu: tlačítka původní velikost, malé mezery, ikona vedle nápisu, celé nápisy a celý paroháč; celý paroháč ve spodních Koncertech bez ořezu; dokončení podle kontroly: počet koncertů doleva od šroubku, slovenský zdroj Ticketportal.sk, doplněné žánry známých kapel, hlídání podobných duplicit, plakáty z jiného termínu téže kapely, menší svislé odsazení, aria popisek kontrolky Filtry; tip autorovi jen nápad/vylepšení, bez verze v patičce; tlačítka Sdílet odkaz a Zkopírovat odkaz v Návodu pro poslání kamarádovi na WhatsApp; klikací QR kód i adresa v Návodu; QR kód jen v Návodu, tlačítko QR dole na stránce odstraněné; zelená kontrolka na tlačítku Filtry a její vysvětlení v Návodu; šrouby jen v rozích, prostřední na každé straně pryč, ještě větší; tlačítko Zrušit hledání stejné jako ostatní tlačítka; šrouby jen v rozích a kapičku větší; kontrolka uvnitř tlačítka Filtry vedle textu; tlačítko Filtry posunuté kousek doprava od kraje, kontrolka se posouvá s ním; kontrolka na tlačítku Filtry při jiné zemi než jazyk nebo zvoleném městě; menší vyhledávací pole posunuté doprava od šroubu; sjednocená tlačítka Vyhledat a QR kód jako VSTUPENKY; oprava hledání kapely: menší pole mimo šrouby, tlačítko Vyhledat, hledání při psaní i Enterem, rychlé překreslení jen výsledků; start na Novinkách, hledání kdekoliv/kdykoliv, QR kód pro sdílení, abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
      (paroháč) / Kapely / Návod; na Kapely jen Oblíbené
      a Zamítnuté kapely. Uložené filtry se při načtení
      validují, aby starý stav v prohlížeči nevynuloval
@@ -1524,6 +1524,66 @@
       .concert-date { font-size: .98rem; }
       .top-tab { padding-left: 20px; padding-right: 20px; }
       .bottom-nav { padding-left: 30px; padding-right: 30px; }
+    }
+
+    /* Spodní navigace zpět do původního funkčního stavu
+       (Jean 16. 12.: dřív se spodní tlačítka zobrazovala
+       úplně v pořádku; teprve zmenšení tlačítek a větší
+       mezery mezi nimi způsobily, že se nápisy a paroháč
+       nevešly). Tlačítka tedy zpět na původní velikost,
+       mezery mezi nimi původní malé (6 px), ikona vedle
+       nápisu jako dřív. Boční odsazení drží tlačítka mimo
+       rohové šrouby (14 px v rozích), aby šrouby netlačily
+       do tlačítek ani nápisů, a písmo se na úzkém telefonu
+       plynule zmenšuje, aby celé nápisy ve všech 5 jazycích
+       (i Neuigkeiten / Instrukcja) a celý paroháč (contain)
+       zůstaly vidět. Platí tmavý i světlý režim. */
+    .bottom-nav {
+      padding: 10px 24px calc(10px + env(safe-area-inset-bottom));
+      gap: 6px;
+      justify-content: space-around;
+    }
+    .bottom-nav::before {
+      background-size: 14px 14px;
+      background-position: 3px 4px, calc(100% - 3px) 4px,
+        3px calc(100% - 4px), calc(100% - 3px) calc(100% - 4px);
+    }
+    .nav-btn {
+      flex: 1;
+      max-width: none;
+      min-height: 48px;
+      flex-direction: row;
+      gap: clamp(3px, 1vw, 5px);
+      padding: 8px 3px;
+      font-size: clamp(.58rem, 3.2vw, .88rem);
+      letter-spacing: -.2px;
+      overflow: hidden;
+      clip-path: polygon(11px 0, 100% 0, calc(100% - 11px) 100%, 0 100%);
+    }
+    /* Německé a polské nápisy jsou nejdelší
+       (Neuigkeiten / Instrukcja), proto o něco menší
+       písmo, aby se vešly celé i s ikonou. */
+    html[lang="de"] .nav-btn { font-size: clamp(.48rem, 2.55vw, .8rem); }
+    html[lang="pl"] .nav-btn { font-size: clamp(.54rem, 2.8vw, .84rem); }
+    .nav-btn::before { display: block; font-size: 1.05em; }
+    #nav-events::before {
+      width: 14px; height: 23px; flex: none;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    @media (max-width: 430px) {
+      .bottom-nav { padding-left: 20px; padding-right: 20px; }
+      #nav-events::before { width: 12px; height: 20px; }
+    }
+    @media (max-width: 360px) {
+      .bottom-nav { padding-left: 19px; padding-right: 19px; }
+      #nav-events::before { width: 11px; height: 18px; }
+    }
+    @media (max-width: 320px) {
+      .bottom-nav { padding-left: 18px; padding-right: 18px; }
+      .nav-btn { gap: 3px; letter-spacing: -.4px; }
+      #nav-events::before { width: 10px; height: 16px; }
     }
   </style>
 </head>
