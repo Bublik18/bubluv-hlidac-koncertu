@@ -1,5 +1,5 @@
 {
-  "updatedAt": "16.12.2026 06:47",
+  "updatedAt": "16.12.2026 08:50",
   "newCount": 2,
   "concerts": [
     {
@@ -84,7 +84,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sido-2026-12-16",
@@ -112,7 +113,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-vaclav-noid-barta-2026-12-16",
@@ -125,9 +127,9 @@
       "genre": "Pop",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/vaclav-noid-barta-kapitoly/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Vaclav_Noid_Barta",
-      "url": "https://www.ticketportal.cz/event/Vaclav_Noid_Barta",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/vaclav-noid-barta-kapitoly/",
+      "url": "https://www.o2universum.cz/events/vaclav-noid-barta-kapitoly/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/vnb-o2u-fb-app-1080x1080-1.jpg-6db9364a0b3f.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -196,7 +198,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-maryla-rodowicz-2026-12-17",
@@ -224,7 +227,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-monkey-business-2026-12-17",
@@ -308,7 +312,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sido-2026-12-18",
@@ -336,7 +341,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-tri-sestry-2026-12-18",
@@ -476,7 +482,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sido-2026-12-19",
@@ -504,7 +511,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-tsa-dream-team-piekarczyk-machel-maciwod-2026-12-19",
@@ -561,7 +569,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-accept-2026-12-20",
@@ -589,7 +598,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sido-2026-12-20",
@@ -617,7 +627,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-ben-cristovao-2026-12-21",
@@ -645,7 +656,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-raf-camora-2026-12-21",
@@ -673,7 +685,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sido-2026-12-21",
@@ -701,7 +714,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-raf-camora-2026-12-22",
@@ -729,7 +743,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-sido-2026-12-22",
@@ -757,7 +772,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-drupi-2026-12-27",
@@ -770,9 +786,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/drupi/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/DRUPI-129860",
-      "url": "https://www.ticketportal.cz/event/DRUPI-129860",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/drupi/",
+      "url": "https://www.o2arena.cz/events/drupi/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/drupi-o2-1080x1080-1.jpg-3522264507e5.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -813,7 +829,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-mega-silvestrovske-pecky-2026-12-31",
@@ -880,7 +897,7 @@
       "city": "Brno",
       "country": "CZ",
       "date": "2027-01-08",
-      "genre": "Pop",
+      "genre": "",
       "sourceName": "T ARENA",
       "articleUrl": "https://www.t-arena.cz/cs/program/grand-opening-t-arena-poprve",
       "seller": "T ARENA",
@@ -898,7 +915,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "forum-karlin-adela-2027-01-11",
@@ -908,7 +926,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-01-11",
-      "genre": "Pop",
+      "genre": "",
       "sourceName": "Forum Karlín",
       "articleUrl": "https://www.forumkarlin.cz/udalost/adela",
       "seller": "Forum Karlín",
@@ -926,7 +944,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-u-d-o-2027-01-11",
@@ -1040,7 +1059,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-manowar-2027-01-15",
@@ -1382,7 +1402,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "t-arena-k-pop-fever-2027-01-22",
@@ -1392,7 +1413,7 @@
       "city": "Brno",
       "country": "CZ",
       "date": "2027-01-22",
-      "genre": "Pop",
+      "genre": "",
       "sourceName": "T ARENA",
       "articleUrl": "https://www.t-arena.cz/cs/program/k-pop-fever",
       "seller": "T ARENA",
@@ -1410,7 +1431,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "o2-arena-nothing-but-thieves-2027-01-22",
@@ -1423,9 +1445,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/nothing-but-thieves-the-stray-dogs-world-tour/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Nothing-But-Thieves-The-Stray-Dogs-World-Tour",
-      "url": "https://www.ticketportal.cz/event/Nothing-But-Thieves-The-Stray-Dogs-World-Tour",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/nothing-but-thieves-the-stray-dogs-world-tour/",
+      "url": "https://www.o2universum.cz/events/nothing-but-thieves-the-stray-dogs-world-tour/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/05/ticketmaster-1080x1080-nbt-support.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -1480,9 +1502,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/concert-of-loboda/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Concert-of-LOBODA",
-      "url": "https://www.ticketportal.cz/event/Concert-of-LOBODA",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/concert-of-loboda/",
+      "url": "https://www.o2universum.cz/events/concert-of-loboda/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1080h1080-230127-praha-loboda-venue.jpg-c892915da862.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -1552,7 +1574,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-nothing-but-thieves-2027-01-25",
@@ -1620,7 +1643,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-01-26",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/dave-hause-and-the-mermaid+support/szflqiy/",
       "seller": "GoOut",
@@ -1638,7 +1661,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-imminence-live-with-string-quartet-2027-01-26",
@@ -1648,7 +1672,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-01-26",
-      "genre": "Metal",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/imminence-live-with-string-quartet+special-guest-august-burns-red/szmwuly/",
       "seller": "GoOut",
@@ -1666,7 +1690,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-black-veil-brides-2027-01-27",
@@ -1763,7 +1788,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-01-28",
-      "genre": "Metal",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/black-veil-brides+support-the-funeral-portrait+the-howling/szqiwjy/",
       "seller": "GoOut",
@@ -1781,7 +1806,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-amorphis-2027-01-29",
@@ -1953,7 +1979,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "t-arena-calin-viktor-sheen-arena-tour-2027-01-30",
@@ -1981,7 +2008,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "songkick-napalm-death-2027-01-30",
@@ -2052,9 +2080,9 @@
       "genre": "Rock",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/tublatanka-alphaville-argema/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Tublatanka-Alphaville-Argema",
-      "url": "https://www.ticketportal.cz/event/Tublatanka-Alphaville-Argema",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/tublatanka-alphaville-argema/",
+      "url": "https://www.o2arena.cz/events/tublatanka-alphaville-argema/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/02/1080x1080-2.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -2095,7 +2123,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "o2-arena-five-finger-death-punch-2027-01-31",
@@ -2108,9 +2137,9 @@
       "genre": "Metal",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/five-finger-death-punch-20th-anniversary-world-tour/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/FIVE-FINGER-DEATH-PUNCH--2147477601",
-      "url": "https://www.ticketportal.cz/event/FIVE-FINGER-DEATH-PUNCH--2147477601",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/five-finger-death-punch-20th-anniversary-world-tour/",
+      "url": "https://www.o2arena.cz/events/five-finger-death-punch-20th-anniversary-world-tour/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/ffdp-2027-1080x1080-1.jpg-2c3a8a8ead46.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -2180,7 +2209,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-napalm-death-2027-01-31",
@@ -2382,7 +2412,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-napalm-death-2027-02-04",
@@ -2453,9 +2484,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/hollywood-undead-eu-uk-2027/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Hollywood-Undead-EUUK-2027",
-      "url": "https://www.ticketportal.cz/event/Hollywood-Undead-EUUK-2027",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/hollywood-undead-eu-uk-2027/",
+      "url": "https://www.o2universum.cz/events/hollywood-undead-eu-uk-2027/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/10/ticketmaster-1080x1080-hu-support.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -2496,7 +2527,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-rhapsody-of-fire-2027-02-05",
@@ -2593,7 +2625,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-02-06",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/editors+support-big-sleep/szxopiy/",
       "seller": "GoOut",
@@ -2611,7 +2643,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-motocultor-across-europe-tour-2027-02-06",
@@ -2957,7 +2990,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-bury-tomorrow-2027-02-10",
@@ -2996,7 +3030,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-02-10",
-      "genre": "Hip hop",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/ecco2k/sznwoqy/",
       "seller": "GoOut",
@@ -3014,7 +3048,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-editors-2027-02-10",
@@ -3110,7 +3145,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-02-11",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/mothers-cake+yeast-machine/szffmmy/",
       "seller": "GoOut",
@@ -3128,7 +3163,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-bullet-for-my-valentine-2027-02-13",
@@ -3344,9 +3380,9 @@
       "genre": "Metal",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/bullet-for-my-valentine-very-special-guests-pendulum/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Bullet-For-My-Valentine-Very-Special-Guests-Pendulum",
-      "url": "https://www.ticketportal.cz/event/Bullet-For-My-Valentine-Very-Special-Guests-Pendulum",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/bullet-for-my-valentine-very-special-guests-pendulum/",
+      "url": "https://www.o2universum.cz/events/bullet-for-my-valentine-very-special-guests-pendulum/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/bfmv-1080x1080live.png-a25462fb7ed2.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -3398,7 +3434,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-02-16",
-      "genre": "Metal",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/whitechapel+sylosis+more/sziojhy/",
       "seller": "GoOut",
@@ -3416,7 +3452,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-the-rasmus-2027-02-17",
@@ -3426,7 +3463,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-02-17",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/the-rasmus/szsflly/",
       "seller": "GoOut",
@@ -3444,7 +3481,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-whitechapel-2027-02-17",
@@ -3540,7 +3578,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-02-18",
-      "genre": "",
+      "genre": "Rock",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/polemic/szflopy/",
       "seller": "GoOut",
@@ -3558,7 +3596,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "goout-prago-union-live-band-2027-02-18",
@@ -3643,7 +3682,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "goout-prago-union-live-band-2027-02-20",
@@ -3742,9 +3782,9 @@
       "genre": "Rock",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/one-vision-of-queen-2027/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/One-Vision-of-Queen-2027",
-      "url": "https://www.ticketportal.cz/event/One-Vision-of-Queen-2027",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/one-vision-of-queen-2027/",
+      "url": "https://www.o2universum.cz/events/one-vision-of-queen-2027/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/ovoq-o2-1080x1080-1.jpg-0f0b441e708a.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -3799,9 +3839,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/electric-callboy-tanzneid-world-tour/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/ELECTRIC-CALLBOY--2147477466",
-      "url": "https://www.ticketportal.cz/event/ELECTRIC-CALLBOY--2147477466",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/electric-callboy-tanzneid-world-tour/",
+      "url": "https://www.o2arena.cz/events/electric-callboy-tanzneid-world-tour/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/o2a-electriccallboy27-1080x1080px.jpg-6d63415c47ad.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -3885,9 +3925,9 @@
       "genre": "Rock",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/queen-relived-philharmonic-2027/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Queen-Relived-Philharmonic--2147477725",
-      "url": "https://www.ticketportal.cz/event/Queen-Relived-Philharmonic--2147477725",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/queen-relived-philharmonic-2027/",
+      "url": "https://www.o2arena.cz/events/queen-relived-philharmonic-2027/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/queen-relived-praha-2027-1080x1080px.jpg-b991a212996d.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -3942,9 +3982,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/michael-lives-forever/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Michael-Lives-Forever",
-      "url": "https://www.ticketportal.cz/event/Michael-Lives-Forever",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/michael-lives-forever/",
+      "url": "https://www.o2arena.cz/events/michael-lives-forever/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/11/mj-praha-1080x1080px-prelepka-2.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -3985,7 +4025,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-bi-2-2027-02-28",
@@ -4114,9 +4155,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/james-blunt-airplane-mode/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/James-Blunt",
-      "url": "https://www.ticketportal.cz/event/James-Blunt",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/james-blunt-airplane-mode/",
+      "url": "https://www.o2universum.cz/events/james-blunt-airplane-mode/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/08/james-blunt-1080x1080-1.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -4139,7 +4180,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-03-05",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "Forum Karlín",
       "articleUrl": "https://www.forumkarlin.cz/udalost/suzi-quatro",
       "seller": "Forum Karlín",
@@ -4157,7 +4198,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-peter-nagy-indigo-2027-03-07",
@@ -4167,7 +4209,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-03-07",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/peter-nagy-and-indigo/szulpqy/",
       "seller": "GoOut",
@@ -4185,7 +4227,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "goout-carcass-2027-03-09",
@@ -4195,7 +4238,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-03-09",
-      "genre": "Metal",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/carcass+rotten-sound+bat/szqghqy/",
       "seller": "GoOut",
@@ -4213,7 +4256,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-palaye-royale-2027-03-09",
@@ -4357,7 +4401,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-lacuna-coil-2027-03-11",
@@ -4414,7 +4459,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-the-halo-effect-lacuna-coil-omnium-gathe-2027-03-11",
@@ -4471,7 +4517,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-lizzy-mcalpine-2027-03-12",
@@ -4513,9 +4560,9 @@
       "genre": "Rap",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/kali-20-let-na-scene/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Kali",
-      "url": "https://www.ticketportal.cz/event/Kali",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/kali-20-let-na-scene/",
+      "url": "https://www.o2universum.cz/events/kali-20-let-na-scene/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/kali-peterpan-1200x1200-ticketportal-compressed-1080x1080.jpg-4d6bc1649005.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -4625,7 +4672,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-03-16",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/hex-girlfriend/sztsooy/",
       "seller": "GoOut",
@@ -4643,7 +4690,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "forum-karlin-bonobo-2027-03-17",
@@ -4653,7 +4701,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-03-17",
-      "genre": "Pop",
+      "genre": "",
       "sourceName": "Forum Karlín",
       "articleUrl": "https://www.forumkarlin.cz/udalost/bonobo",
       "seller": "Forum Karlín",
@@ -4671,7 +4719,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-palaye-royale-2027-03-17",
@@ -4739,7 +4788,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-03-18",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/grade-2/szqhjqy/",
       "seller": "GoOut",
@@ -4757,7 +4806,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "stale": true
     },
     {
       "id": "ticketmaster-hex-girlfriend-2027-03-18",
@@ -4856,9 +4906,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/cashanova-bulhar/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Cahanova-Bulhar--2147476823",
-      "url": "https://www.ticketportal.cz/event/Cahanova-Bulhar--2147476823",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/cashanova-bulhar/",
+      "url": "https://www.o2universum.cz/events/cashanova-bulhar/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/11/1080-x-1080-px-72-dpi-rgb.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -4967,7 +5017,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-03-20",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "Forum Karlín",
       "articleUrl": "https://www.forumkarlin.cz/udalost/kaleo",
       "seller": "Forum Karlín",
@@ -4985,7 +5035,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-kamelot-2027-03-20",
@@ -5013,7 +5064,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-loreena-mckennitt-the-mask-and-mirror-2027-03-20",
@@ -5055,9 +5107,9 @@
       "genre": "Pop",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/teddy-swims-the-ugly-tour/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Teddy-Swims",
-      "url": "https://www.ticketportal.cz/event/Teddy-Swims",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/teddy-swims-the-ugly-tour/",
+      "url": "https://www.o2arena.cz/events/teddy-swims-the-ugly-tour/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1080x1080-teddyswims.jpg-933f709080ff.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -5165,7 +5217,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-03-25",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/prazsky-vyber/szmcpqy/",
       "seller": "GoOut",
@@ -5183,7 +5235,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "ticketmaster-kaleo-2027-03-26",
@@ -5253,9 +5306,9 @@
       "genre": "Rock",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/the-australian-pink-floyd-show-2027-greatest-hits-world-tour/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/The_Australian_Pink_Floyd_Show",
-      "url": "https://www.ticketportal.cz/event/The_Australian_Pink_Floyd_Show",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/the-australian-pink-floyd-show-2027-greatest-hits-world-tour/",
+      "url": "https://www.o2universum.cz/events/the-australian-pink-floyd-show-2027-greatest-hits-world-tour/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/o2u-tapfs27-1080x1080px.jpg-0195da1efd74.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -5300,23 +5353,23 @@
       "stale": true
     },
     {
-      "id": "sono-centrum-igorrr-secret-chiefs-3-fange-2027-03-28",
-      "band": "IGORRR + SECRET CHIEFS 3 + FANGE",
-      "title": "IGORRR + SECRET CHIEFS 3 + FANGE",
-      "venue": "Sono Centrum",
+      "id": "goout-igorrr-2027-03-28",
+      "band": "Igorrr",
+      "title": "Igorrr + Secret Chiefs 3 + Fange",
+      "venue": "Sono Music Club",
       "city": "Brno",
       "country": "CZ",
       "date": "2027-03-28",
       "genre": "Metal",
-      "sourceName": "Sono Centrum",
-      "articleUrl": "https://www.sono.cz/event/igorrr-secret-chiefs-3-fange/",
-      "seller": "Sono Centrum",
-      "ticketUrl": "https://www.sono.cz/event/igorrr-secret-chiefs-3-fange/#vstupenka",
-      "url": "https://www.sono.cz/event/igorrr-secret-chiefs-3-fange/#vstupenka",
-      "poster": "https://www.sono.cz/wp-content/uploads/2026/10/orig_extimg_1352791-800.jpg",
+      "sourceName": "GoOut",
+      "articleUrl": "https://goout.net/cs/igorrr+secret-chiefs-3+fange/szidjny/",
+      "seller": "GoOut",
+      "ticketUrl": "https://goout.net/cs/igorrr+secret-chiefs-3+fange/szidjny/",
+      "url": "https://goout.net/cs/igorrr+secret-chiefs-3+fange/szidjny/",
+      "poster": "https://goout.net/i/135/1352791-383.jpg",
       "lat": 49.1951,
       "lon": 16.6068,
-      "announcedAt": "",
+      "announcedAt": "2026-10-06",
       "presaleStart": "",
       "saleStart": "",
       "isFestival": false,
@@ -5324,8 +5377,8 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
-      "addedAt": "2026-12-16"
+      "isNew": false,
+      "addedAt": ""
     },
     {
       "id": "songkick-the-australian-pink-floyd-show-2027-03-30",
@@ -5382,7 +5435,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-vesna-morava-tour-2027-04-01",
@@ -5410,7 +5464,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-megadeth-2027-04-02",
@@ -5524,7 +5579,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-mnaga-a-zdorp-2027-04-05",
@@ -5552,7 +5608,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-mnaga-a-zdorp-2027-04-06",
@@ -5580,7 +5637,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-underoath-2027-04-06",
@@ -5637,7 +5695,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-david-koller-nebudem-se-bat-tour-2027-2027-04-07",
@@ -5665,7 +5724,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-moonspell-2027-04-07",
@@ -5722,7 +5782,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-vesna-2027-04-07",
@@ -5782,20 +5843,20 @@
       "addedAt": "2026-12-13"
     },
     {
-      "id": "sono-centrum-harlej-2027-04-09",
+      "id": "goout-harlej-2027-04-09",
       "band": "Harlej",
       "title": "Harlej",
-      "venue": "Sono Centrum",
+      "venue": "Sono Music Club",
       "city": "Brno",
       "country": "CZ",
       "date": "2027-04-09",
       "genre": "Rock",
-      "sourceName": "Sono Centrum",
-      "articleUrl": "https://www.sono.cz/event/harlej/",
-      "seller": "Sono Centrum",
-      "ticketUrl": "https://www.sono.cz/event/harlej/#vstupenka",
-      "url": "https://www.sono.cz/event/harlej/#vstupenka",
-      "poster": "https://www.sono.cz/wp-content/uploads/2026/10/320-7904225ae5424a188ad2c1f673aa348c.jpg",
+      "sourceName": "GoOut",
+      "articleUrl": "https://goout.net/cs/harlej/szoojny/",
+      "seller": "GoOut",
+      "ticketUrl": "https://goout.net/cs/harlej/szoojny/",
+      "url": "https://goout.net/cs/harlej/szoojny/",
+      "poster": "https://goout.net/i/111/1118909-383.jpg",
       "lat": 49.1951,
       "lon": 16.6068,
       "announcedAt": "2026-10-07",
@@ -5893,7 +5954,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-vesna-2027-04-12",
@@ -5979,7 +6041,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-katatonia-2027-04-14",
@@ -6065,7 +6128,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-prazsky-vyber-2027-04-15",
@@ -6190,7 +6254,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-04-17",
-      "genre": "Pop",
+      "genre": "",
       "sourceName": "Forum Karlín",
       "articleUrl": "https://www.forumkarlin.cz/udalost/2hollis",
       "seller": "Forum Karlín",
@@ -6208,7 +6272,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "sono-centrum-michal-prokop-framus-five-2027-04-17",
@@ -6236,7 +6301,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-chase-atlantic-don-t-look-down-tour-2027-04-18",
@@ -6335,9 +6401,9 @@
       "genre": "Pop",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/chase-atlantic-dont-look-down-tour/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Chase-Atlantic-Dont-look-down-tour",
-      "url": "https://www.ticketportal.cz/event/Chase-Atlantic-Dont-look-down-tour",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/chase-atlantic-dont-look-down-tour/",
+      "url": "https://www.o2arena.cz/events/chase-atlantic-dont-look-down-tour/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/11/chaseatlantic-1080x1080-1.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -6363,9 +6429,9 @@
       "genre": "Metal",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/in-flames-x-trivium/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/IN-FLAMES-x-TRIVIUM",
-      "url": "https://www.ticketportal.cz/event/IN-FLAMES-x-TRIVIUM",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/in-flames-x-trivium/",
+      "url": "https://www.o2universum.cz/events/in-flames-x-trivium/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/11/ift-1080x1080media-2media.png",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -6417,7 +6483,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-04-21",
-      "genre": "Metal",
+      "genre": "",
       "sourceName": "Forum Karlín",
       "articleUrl": "https://www.forumkarlin.cz/udalost/ministry-die-krupps",
       "seller": "Forum Karlín",
@@ -6435,7 +6501,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-vesna-2027-04-21",
@@ -6532,7 +6599,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-04-23",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/anna-k/szlpvey/",
       "seller": "GoOut",
@@ -6550,7 +6617,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-anna-k-2027-04-24",
@@ -6723,7 +6791,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-vesna-2027-04-29",
@@ -6765,9 +6834,9 @@
       "genre": "Metal",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/sabaton-the-legendary-tour-part-2-europe-2027/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/SABATON--2147477484",
-      "url": "https://www.ticketportal.cz/event/SABATON--2147477484",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/sabaton-the-legendary-tour-part-2-europe-2027/",
+      "url": "https://www.o2arena.cz/events/sabaton-the-legendary-tour-part-2-europe-2027/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/o2a-sabaton27-1080x1080px.jpg-a1c43d74f216.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -6821,9 +6890,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/adam-30/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/ADAM-30",
-      "url": "https://www.ticketportal.cz/event/ADAM-30",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/adam-30/",
+      "url": "https://www.o2universum.cz/events/adam-30/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/adam-30-1080x1080-2.jpg-545c5a09d70b.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -6846,7 +6915,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-05-10",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/carmen-20-let/szjbpqy/",
       "seller": "GoOut",
@@ -6864,7 +6933,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "forum-karlin-vesna-2027-05-11",
@@ -6892,7 +6962,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "live-nation-eric-clapton-2027-05-12",
@@ -6958,7 +7029,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-05-13",
-      "genre": "Pop",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/noga-erez-duck-season-tour-2027/szklmpy/",
       "seller": "GoOut",
@@ -6976,7 +7047,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-skwor-2027-05-13",
@@ -6989,9 +7061,9 @@
       "genre": "Rock",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/skwor-na-hrane-tour/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/SKWOR-NA-HRANE-Tour-2027",
-      "url": "https://www.ticketportal.cz/event/SKWOR-NA-HRANE-Tour-2027",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/skwor-na-hrane-tour/",
+      "url": "https://www.o2universum.cz/events/skwor-na-hrane-tour/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1080x1080.jpg-e16ca810a56b.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -7014,7 +7086,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-05-14",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/colour-haze/szwlepy/",
       "seller": "GoOut",
@@ -7032,7 +7104,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-fall-out-boy-2027-05-17",
@@ -7045,9 +7118,9 @@
       "genre": "Rock",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/fall-out-boy-twilight-of-the-punks/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Fall-Out-Boy-Twilight-of-the-Punks--2147476924",
-      "url": "https://www.ticketportal.cz/event/Fall-Out-Boy-Twilight-of-the-Punks--2147476924",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/fall-out-boy-twilight-of-the-punks/",
+      "url": "https://www.o2arena.cz/events/fall-out-boy-twilight-of-the-punks/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1080x1080-falloutboy.jpg-a95f55bfb580.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -7158,9 +7231,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/thirty-seconds-to-mars/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Thirty-Seconds-to-Mars",
-      "url": "https://www.ticketportal.cz/event/Thirty-Seconds-to-Mars",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/thirty-seconds-to-mars/",
+      "url": "https://www.o2arena.cz/events/thirty-seconds-to-mars/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1080x1080-thirtysecondstomars.jpg-4468291187fe.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -7214,9 +7287,9 @@
       "genre": "Pop",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/sombr/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Sombr--2147477218",
-      "url": "https://www.ticketportal.cz/event/Sombr--2147477218",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/sombr/",
+      "url": "https://www.o2arena.cz/events/sombr/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1080x1080-sombr.jpg-fd07eaad5212.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -7298,9 +7371,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/greta-van-fleet-into-the-beginning/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Greta-Van-Fleet-Into-The-Beginning--2147477092",
-      "url": "https://www.ticketportal.cz/event/Greta-Van-Fleet-Into-The-Beginning--2147477092",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/greta-van-fleet-into-the-beginning/",
+      "url": "https://www.o2arena.cz/events/greta-van-fleet-into-the-beginning/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/gretavanfleet-1080x1080-1.jpg-2f8d930873e9.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -7323,7 +7396,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-05-24",
-      "genre": "Metal",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/trha/szfleqy/",
       "seller": "GoOut",
@@ -7341,7 +7414,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-15"
+      "addedAt": "2026-12-15",
+      "stale": true
     },
     {
       "id": "o2-arena-richard-krajco-50-2027-05-29",
@@ -7354,9 +7428,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/richard-krajco-50-narozeninovy-koncert/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Richard-Krajco-50--2147477901",
-      "url": "https://www.ticketportal.cz/event/Richard-Krajco-50--2147477901",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/richard-krajco-50-narozeninovy-koncert/",
+      "url": "https://www.o2arena.cz/events/richard-krajco-50-narozeninovy-koncert/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1080x1080-1.jpg-967f7fac2f15.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -7397,7 +7471,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "live-nation-roger-waters-presents-legacy-2027-05-30",
@@ -7696,9 +7771,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/roger-waters-presents-legacy/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Roger-Waters-Presents-Legacy",
-      "url": "https://www.ticketportal.cz/event/Roger-Waters-Presents-Legacy",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/roger-waters-presents-legacy/",
+      "url": "https://www.o2universum.cz/events/roger-waters-presents-legacy/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/rw-2027-1080x1080-2.jpg-3c1beffd3365.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -7724,9 +7799,9 @@
       "genre": "Rock",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/scorpions-2027/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Scorpions--2147476957",
-      "url": "https://www.ticketportal.cz/event/Scorpions--2147476957",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/scorpions-2027/",
+      "url": "https://www.o2arena.cz/events/scorpions-2027/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/scorpions-1080x1080-1.jpg-e69c0b34d405.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -8094,9 +8169,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/alt-j/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/alt-J--2147476848",
-      "url": "https://www.ticketportal.cz/event/alt-J--2147476848",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/alt-j/",
+      "url": "https://www.o2universum.cz/events/alt-j/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/11/alt-j-1080x1080-1.png",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -8122,9 +8197,9 @@
       "genre": "Rock",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/kansas-european-tour/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/KANSAS-European-Tour--2147476852",
-      "url": "https://www.ticketportal.cz/event/KANSAS-European-Tour--2147476852",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/kansas-european-tour/",
+      "url": "https://www.o2universum.cz/events/kansas-european-tour/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/11/kansas-o2-1080x1080-1.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -8206,9 +8281,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/rod-stewart-2027/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Rod-Stewart",
-      "url": "https://www.ticketportal.cz/event/Rod-Stewart",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/rod-stewart-2027/",
+      "url": "https://www.o2arena.cz/events/rod-stewart-2027/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/rodstewart-1080x1080-1.jpg-883c8b043206.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -8319,9 +8394,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/kpop-all-stars-2027/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/KPOP-ALL-STARS--2147476818",
-      "url": "https://www.ticketportal.cz/event/KPOP-ALL-STARS--2147476818",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/kpop-all-stars-2027/",
+      "url": "https://www.o2universum.cz/events/kpop-all-stars-2027/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/12/nazev-o2-banner-1080x1080-1.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -8347,9 +8422,9 @@
       "genre": "Rock",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/nickelback-everything-under-the-sun-tour/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Nickelback-Everything-Under-The-Sun-Tour",
-      "url": "https://www.ticketportal.cz/event/Nickelback-Everything-Under-The-Sun-Tour",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/nickelback-everything-under-the-sun-tour/",
+      "url": "https://www.o2arena.cz/events/nickelback-everything-under-the-sun-tour/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/nickelback-2027-1080x1080-1.jpg-e3bd5db6a092.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -9088,9 +9163,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/ronan-keating-just-getting-started-world-tour/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/RONAN-KEATING",
-      "url": "https://www.ticketportal.cz/event/RONAN-KEATING",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/ronan-keating-just-getting-started-world-tour/",
+      "url": "https://www.o2universum.cz/events/ronan-keating-just-getting-started-world-tour/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/ronan-keating-o2-1080x1080-1.jpg-e35c9e6b1fb9.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -9230,9 +9305,9 @@
       "genre": "Pop",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/ben-cristovao-2027-big-bang/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/BEN-CRISTOVAO-2027",
-      "url": "https://www.ticketportal.cz/event/BEN-CRISTOVAO-2027",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/ben-cristovao-2027-big-bang/",
+      "url": "https://www.o2arena.cz/events/ben-cristovao-2027-big-bang/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/o2-fb-aplikace-1080x1080px.jpg-be351ca192a1.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -9273,7 +9348,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-ben-cristovao-2027-10-02",
@@ -9286,9 +9362,9 @@
       "genre": "Pop",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/ben-cristovao-2027-big-bang-2/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/BEN-CRISTOVAO-2027",
-      "url": "https://www.ticketportal.cz/event/BEN-CRISTOVAO-2027",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/ben-cristovao-2027-big-bang-2/",
+      "url": "https://www.o2arena.cz/events/ben-cristovao-2027-big-bang-2/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/o2-o2-fb-aplikace-1080x1080px-1.jpg-cf08da81d660.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -9342,9 +9418,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/jean-michel-jarre/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Jean-Michel-Jarre",
-      "url": "https://www.ticketportal.cz/event/Jean-Michel-Jarre",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/jean-michel-jarre/",
+      "url": "https://www.o2arena.cz/events/jean-michel-jarre/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/jmj-1080x1080-1.jpg-8446c9432dd3.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -9540,7 +9616,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-10-10",
-      "genre": "Rap",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/slayyyter-worst-man-in-the-world-tour+support-pretty-sick+sextile/szsbiqy/",
       "seller": "GoOut",
@@ -9558,7 +9634,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "forum-karlin-meshuggah-2027-10-12",
@@ -9586,7 +9663,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-smokie-2027-10-14",
@@ -9596,7 +9674,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-10-14",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/smokie/szrevmy/",
       "seller": "GoOut",
@@ -9614,7 +9692,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "goout-smokie-2027-10-16",
@@ -9652,7 +9731,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-10-16",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/cesky-mejdan-s-impulsem-2027/szasvny/",
       "seller": "GoOut",
@@ -9670,7 +9749,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "songkick-il-volo-2027-10-18",
@@ -9740,9 +9820,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/renne-dang/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/RENNE-DANG",
-      "url": "https://www.ticketportal.cz/event/RENNE-DANG",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/renne-dang/",
+      "url": "https://www.o2universum.cz/events/renne-dang/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1080x1080.jpg-bd2f2eb8e607.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -9765,7 +9845,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-10-25",
-      "genre": "Pop",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/monika-slavi-50+/szhoony/",
       "seller": "GoOut",
@@ -9783,7 +9863,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-dream-theater-2027-10-27",
@@ -9796,9 +9877,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/dream-theater/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Dream-Theater--2147476838",
-      "url": "https://www.ticketportal.cz/event/Dream-Theater--2147476838",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/dream-theater/",
+      "url": "https://www.o2arena.cz/events/dream-theater/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/11/dt-1080x1080-1.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -9997,9 +10078,9 @@
       "genre": "Metal",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/powerwolf-moral-madness-world-tour/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/POWERWOLF--2147476904",
-      "url": "https://www.ticketportal.cz/event/POWERWOLF--2147476904",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/powerwolf-moral-madness-world-tour/",
+      "url": "https://www.o2arena.cz/events/powerwolf-moral-madness-world-tour/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/o2-powerwolf27-1080x1080px.jpg-06fb8d4a2cf2.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10069,7 +10150,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "forum-karlin-purple-disco-machine-2027-11-13",
@@ -10079,7 +10161,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-11-13",
-      "genre": "Pop",
+      "genre": "",
       "sourceName": "Forum Karlín",
       "articleUrl": "https://www.forumkarlin.cz/udalost/purple-disco-machine",
       "seller": "Forum Karlín",
@@ -10097,7 +10179,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "ticketmaster-placebo-2027-11-15",
@@ -10129,20 +10212,20 @@
       "stale": true
     },
     {
-      "id": "t-arena-mika-live-in-cartoon-motion-2027-11-17",
-      "band": "MIKA LIVE IN CARTOON MOTION",
-      "title": "MIKA LIVE IN CARTOON MOTION",
+      "id": "live-nation-mika-2027-11-17",
+      "band": "MIKA",
+      "title": "MIKA - Live In Cartoon Motion, Brno, Wed, 17 Nov 2027, 18:30,",
       "venue": "T ARENA",
       "city": "Brno",
       "country": "CZ",
       "date": "2027-11-17",
       "genre": "Pop",
-      "sourceName": "T ARENA",
-      "articleUrl": "https://www.t-arena.cz/cs/program/mika-live-in-cartoon-motion",
-      "seller": "T ARENA",
-      "ticketUrl": "https://www.t-arena.cz/cs/program/mika-live-in-cartoon-motion",
-      "url": "https://www.t-arena.cz/cs/program/mika-live-in-cartoon-motion",
-      "poster": "https://www.t-arena.cz/uploads/media/hero-320x/03/323-MIKA_640x640.jpg?v=1-0",
+      "sourceName": "Live Nation",
+      "articleUrl": "https://www.livenation.cz/en/event/mika-live-in-cartoon-motion-brno-tickets-edp1713160",
+      "seller": "Live Nation",
+      "ticketUrl": "https://www.livenation.cz/en/event/mika-live-in-cartoon-motion-brno-tickets-edp1713160",
+      "url": "https://www.livenation.cz/en/event/mika-live-in-cartoon-motion-brno-tickets-edp1713160",
+      "poster": "https://dynamicmedia.livenationinternational.com/s/w/g/b5bc302c-2916-4cba-bf05-e89ede4b83d7.jpg",
       "lat": 49.1951,
       "lon": 16.6068,
       "announcedAt": "",
@@ -10215,20 +10298,20 @@
       "stale": true
     },
     {
-      "id": "sono-centrum-paradise-lost-2027-11-25",
-      "band": "PARADISE LOST",
-      "title": "PARADISE LOST",
-      "venue": "Sono Centrum",
+      "id": "goout-paradise-lost-2027-11-25",
+      "band": "Paradise Lost",
+      "title": "Paradise Lost + Voivod + Dool",
+      "venue": "Sono Music Club",
       "city": "Brno",
       "country": "CZ",
       "date": "2027-11-25",
       "genre": "Metal",
-      "sourceName": "Sono Centrum",
-      "articleUrl": "https://www.sono.cz/event/paradise-lost/",
-      "seller": "Sono Centrum",
-      "ticketUrl": "https://www.sono.cz/event/paradise-lost/#vstupenka",
-      "url": "https://www.sono.cz/event/paradise-lost/#vstupenka",
-      "poster": "https://www.sono.cz/wp-content/uploads/2026/11/poster-2026-11-24T113929.966-700x988.jpg",
+      "sourceName": "GoOut",
+      "articleUrl": "https://goout.net/cs/paradise-lost+voivod+dool/szeyfqy/",
+      "seller": "GoOut",
+      "ticketUrl": "https://goout.net/cs/paradise-lost+voivod+dool/szeyfqy/",
+      "url": "https://goout.net/cs/paradise-lost+voivod+dool/szeyfqy/",
+      "poster": "https://goout.net/i/109/1091409-383.jpg",
       "lat": 49.1951,
       "lon": 16.6068,
       "announcedAt": "2026-11-25",
@@ -10253,9 +10336,9 @@
       "genre": "Rock",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/horkyze-slize-35-nejvetsi-koncert-v-historii-kapely/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/HORKYZE-SLIZE-35",
-      "url": "https://www.ticketportal.cz/event/HORKYZE-SLIZE-35",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/horkyze-slize-35-nejvetsi-koncert-v-historii-kapely/",
+      "url": "https://www.o2arena.cz/events/horkyze-slize-35-nejvetsi-koncert-v-historii-kapely/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/09/1080x1080-v01-o2.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10296,7 +10379,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "o2-arena-ptk-2027-12-01",
@@ -10309,9 +10393,9 @@
       "genre": "Rap",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/ptk/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/PTK",
-      "url": "https://www.ticketportal.cz/event/PTK",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/ptk/",
+      "url": "https://www.o2arena.cz/events/ptk/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/11/o2arena-1080x1080-vyprodano.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10337,9 +10421,9 @@
       "genre": "Rap",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/ptk/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/PTK",
-      "url": "https://www.ticketportal.cz/event/PTK",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/ptk/",
+      "url": "https://www.o2arena.cz/events/ptk/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/11/o2arena-1080x1080-vyprodano.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10365,9 +10449,9 @@
       "genre": "Rap",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/ptk/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/PTK",
-      "url": "https://www.ticketportal.cz/event/PTK",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/ptk/",
+      "url": "https://www.o2arena.cz/events/ptk/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/11/o2arena-1080x1080-vyprodano.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10393,9 +10477,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/sebastian/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Sebastian--2147476837",
-      "url": "https://www.ticketportal.cz/event/Sebastian--2147476837",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/sebastian/",
+      "url": "https://www.o2universum.cz/events/sebastian/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/11/o2-1080-x-1080.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10475,7 +10559,7 @@
       "city": "Praha",
       "country": "CZ",
       "date": "2027-12-05",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "GoOut",
       "articleUrl": "https://goout.net/cs/public-image-ltd-actual-intelligence-tour-2027/szpsspy/",
       "seller": "GoOut",
@@ -10493,7 +10577,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": ""
+      "addedAt": "",
+      "stale": true
     },
     {
       "id": "o2-arena-habera-team-2027-12-11",
@@ -10506,9 +10591,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/habera-team/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Habera-Team",
-      "url": "https://www.ticketportal.cz/event/Habera-Team",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/habera-team/",
+      "url": "https://www.o2arena.cz/events/habera-team/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1080x1080-1-654f137cf2e5.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10562,9 +10647,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/till-lindemann-world-tour-2027/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/-2147477005",
-      "url": "https://www.ticketportal.cz/event/-2147477005",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/till-lindemann-world-tour-2027/",
+      "url": "https://www.o2arena.cz/events/till-lindemann-world-tour-2027/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/o2-till-lindemann27-1080x1080px.jpg-febee783978d.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10590,9 +10675,9 @@
       "genre": "Pop",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/petr-kolar-60/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Petr-Kolar-60",
-      "url": "https://www.ticketportal.cz/event/Petr-Kolar-60",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/petr-kolar-60/",
+      "url": "https://www.o2universum.cz/events/petr-kolar-60/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1080x1080.jpg-c134eeda5fff.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10666,6 +10751,34 @@
       "stale": true
     },
     {
+      "id": "o2-arena-masters-ve-standardnich-a-latinskoameric-2027-12-27",
+      "band": "MASTERS ve standardních a latinskoamerických tancích",
+      "title": "MASTERS ve standardních a latinskoamerických tancích",
+      "venue": "O2 universum",
+      "city": "Praha",
+      "country": "CZ",
+      "date": "2027-12-27",
+      "genre": "",
+      "sourceName": "O2 arena",
+      "articleUrl": "https://www.o2universum.cz/events/masters-ve-standardnich-a-latinskoamerickych-tancich/",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/masters-ve-standardnich-a-latinskoamerickych-tancich/",
+      "url": "https://www.o2universum.cz/events/masters-ve-standardnich-a-latinskoamerickych-tancich/",
+      "poster": "https://www.o2arena.cz/wp-content/uploads/2026/12/masters-o2-1080x1080-1.jpg",
+      "lat": 50.0755,
+      "lon": 14.4378,
+      "announcedAt": "",
+      "presaleStart": "",
+      "saleStart": "",
+      "isFestival": false,
+      "tier": "star",
+      "isBigStar": true,
+      "isDomesticStar": false,
+      "isMega": false,
+      "isNew": true,
+      "addedAt": "2026-12-16"
+    },
+    {
       "id": "ticketmaster-nimo-home-sweet-home-arena-tour-2027-12-31",
       "band": "NIMO: Home Sweet Home Arena Tour",
       "title": "NIMO: Home Sweet Home Arena Tour 2026 -16.12.2026",
@@ -10705,9 +10818,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/tereza-maskova-ruzova-o2-arena/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/TEREZA-MASKOVA--2147477276",
-      "url": "https://www.ticketportal.cz/event/TEREZA-MASKOVA--2147477276",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/tereza-maskova-ruzova-o2-arena/",
+      "url": "https://www.o2arena.cz/events/tereza-maskova-ruzova-o2-arena/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/tm-o2-arena-1080x1080-1.jpg-3798c388caa1.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10761,9 +10874,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/adam-durica/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Adam-Durica--2147476813",
-      "url": "https://www.ticketportal.cz/event/Adam-Durica--2147476813",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/adam-durica/",
+      "url": "https://www.o2arena.cz/events/adam-durica/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/12/ad-o2-1080x1080-1.jpg",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10818,9 +10931,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2universum.cz/events/thomas-anders-from-modern-talking-2028/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Thomas-Anders-from-Modern-Talking--2147476891",
-      "url": "https://www.ticketportal.cz/event/Thomas-Anders-from-Modern-Talking--2147476891",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2universum.cz/events/thomas-anders-from-modern-talking-2028/",
+      "url": "https://www.o2universum.cz/events/thomas-anders-from-modern-talking-2028/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/thomas-anders-1080x1080-1.jpg-b98d04c2fe74.webp",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10890,7 +11003,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-13"
+      "addedAt": "2026-12-13",
+      "stale": true
     },
     {
       "id": "o2-arena-krystof-35-spolecne-2028-06-02",
@@ -10903,9 +11017,9 @@
       "genre": "Pop",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/krystof-35-spolecne/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/Krystof-35-let-spolecne--2147476785",
-      "url": "https://www.ticketportal.cz/event/Krystof-35-let-spolecne--2147476785",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/krystof-35-spolecne/",
+      "url": "https://www.o2arena.cz/events/krystof-35-spolecne/",
       "poster": "https://www.o2arena.cz/wp-content/uploads/2026/12/35-some-1080x1080-1.png",
       "lat": 50.0755,
       "lon": 14.4378,
@@ -10931,9 +11045,9 @@
       "genre": "",
       "sourceName": "O2 arena",
       "articleUrl": "https://www.o2arena.cz/events/refew-2028/",
-      "seller": "Ticketportal.cz",
-      "ticketUrl": "https://www.ticketportal.cz/event/REFEW--2147476965",
-      "url": "https://www.ticketportal.cz/event/REFEW--2147476965",
+      "seller": "O2 arena",
+      "ticketUrl": "https://www.o2arena.cz/events/refew-2028/",
+      "url": "https://www.o2arena.cz/events/refew-2028/",
       "poster": "https://cdn.static-assets.cz/20261116-195541/1800x1800-1080x1080.jpg-9dcd42ea95b6.webp",
       "lat": 50.0755,
       "lon": 14.4378,
