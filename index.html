@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GigRadar verze 2026-12-16i (tlačítko Filtry posunuté kousek doprava od kraje, kontrolka se posouvá s ním; kontrolka na tlačítku Filtry při jiné zemi než jazyk nebo zvoleném městě; menší vyhledávací pole posunuté doprava od šroubu; sjednocená tlačítka Vyhledat a QR kód jako VSTUPENKY; oprava hledání kapely: menší pole mimo šrouby, tlačítko Vyhledat, hledání při psaní i Enterem, rychlé překreslení jen výsledků; start na Novinkách, hledání kdekoliv/kdykoliv, QR kód pro sdílení, abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
+<!-- GigRadar verze 2026-12-16j (tlačítko Zrušit hledání stejné jako ostatní tlačítka; šrouby jen v rozích a kapičku větší; kontrolka uvnitř tlačítka Filtry vedle textu; tlačítko Filtry posunuté kousek doprava od kraje, kontrolka se posouvá s ním; kontrolka na tlačítku Filtry při jiné zemi než jazyk nebo zvoleném městě; menší vyhledávací pole posunuté doprava od šroubu; sjednocená tlačítka Vyhledat a QR kód jako VSTUPENKY; oprava hledání kapely: menší pole mimo šrouby, tlačítko Vyhledat, hledání při psaní i Enterem, rychlé překreslení jen výsledků; start na Novinkách, hledání kdekoliv/kdykoliv, QR kód pro sdílení, abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
      (paroháč) / Kapely / Návod; na Kapely jen Oblíbené
      a Zamítnuté kapely. Uložené filtry se při načtení
      validují, aby starý stav v prohlížeči nevynuloval
@@ -134,21 +134,20 @@
       clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px),
         calc(100% - 16px) 100%, 0 100%, 0 16px);
     }
-    /* Nýty v rozích a uprostřed hran. */
+    /* Šrouby jen v rozích, kapičku větší (Jean 16. 12.
+       večer: odjinud pryč, jen rohy). */
     .header-card::before, .panel::before, .concert-card::before, .list-bar::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 3;
-      background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet),
-        var(--rivet), var(--rivet), var(--rivet), var(--rivet);
-      background-size: 14px 14px;
+      background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet);
+      background-size: 17px 17px;
       background-repeat: no-repeat;
       background-position:
         6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px),
-        calc(100% - 6px) calc(100% - 6px),
-        50% 6px, 50% calc(100% - 6px), 6px 50%, calc(100% - 6px) 50%;
+        calc(100% - 6px) calc(100% - 6px);
       filter: drop-shadow(0 1px 1px rgba(0,0,0,.8));
       opacity: .95;
     }
@@ -345,7 +344,7 @@
       inset: 0;
       pointer-events: none;
       background-image: var(--rivet), var(--rivet);
-      background-size: 12px 12px;
+      background-size: 14px 14px;
       background-repeat: no-repeat;
       background-position: 4px 4px, calc(100% - 4px) calc(100% - 4px);
       filter: drop-shadow(0 1px 1px rgba(0,0,0,.8));
@@ -427,19 +426,29 @@
       clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
       box-shadow: 0 0 12px rgba(255,30,30,.6);
     }
+    /* Zrušit hledání: přesně stejné tlačítko jako
+       VSTUPENKY / Vyhledat / QR (oranžová textura
+       oranzova.jpg níže, zkosený tvar, písmo i stín). */
     .btn-clear-search {
       display: inline-block;
       margin-top: 12px;
       min-height: 46px;
-      padding: 10px 18px;
-      background: linear-gradient(180deg, var(--orange-pale), var(--orange-bright) 45%, var(--orange));
+      padding: 9px 14px;
+      background:
+        repeating-linear-gradient(103deg, rgba(255,255,255,.16) 0 1px, transparent 1px 9px),
+        linear-gradient(180deg, var(--orange-pale) 0%, var(--orange-bright) 42%, var(--orange) 100%);
       border: 2px solid #ffb347;
       color: #161003;
       font-size: .98rem;
       font-weight: 900;
+      letter-spacing: .9px;
+      text-transform: uppercase;
+      white-space: nowrap;
       cursor: pointer;
-      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-      box-shadow: 0 0 13px rgba(255,125,0,.6);
+      clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7),
+                  inset 0 -9px 14px rgba(140,60,0,.4);
+      filter: drop-shadow(0 0 9px rgba(255,125,0,.55));
     }
     .list-count {
       margin-left: auto;
@@ -457,6 +466,9 @@
        musí okamžitě bít do očí, aby ho lidé našli. */
     .btn-filters {
       flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       min-height: 44px;
       padding: 8px 15px;
       background:
@@ -477,22 +489,23 @@
     }
     /* Jean 16. 12. večer: tlačítko Filtry kousek doprava,
        ať není tak moc u kraje. Počet koncertů vpravo
-       zůstává, kde je (margin-left: auto). Kontrolka je
-       uvnitř obalu, takže se posune spolu s tlačítkem. */
-    .filters-wrap { position: relative; flex: 0 0 auto; display: inline-flex; margin-left: 10px; }
-    /* Kontrolka na tlačítku Filtry: svítí, když zvolená
-       země neodpovídá jazyku aplikace nebo je zvolené
-       konkrétní město místo celé země. Je mimo tlačítko,
-       aby ji zkosení (clip-path) neschovalo. */
+       zůstává, kde je (margin-left: auto). */
+    .filters-wrap { flex: 0 0 auto; display: inline-flex; margin-left: 10px; }
+    /* Kontrolka uvnitř tlačítka Filtry vedle textu
+       (Jean 16. 12. večer: dovnitř, aby nezasahovala do
+       šroubku). Svítí, když zvolená země neodpovídá
+       jazyku aplikace nebo je zvolené konkrétní město
+       místo celé země. Uvnitř tlačítka, daleko od
+       zkosených rohů, takže ji clip-path neschová. */
     .filter-led {
-      position: absolute; top: -6px; right: -6px; z-index: 3;
-      width: 16px; height: 16px; border-radius: 50%;
+      flex: none;
+      width: 14px; height: 14px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fff3b0 28%, #ffd60a 58%, #e09f00 100%);
       border: 2px solid #3a2c00;
-      box-shadow: 0 0 10px 3px rgba(255,214,10,.95), 0 0 22px 6px rgba(255,180,0,.55);
+      box-shadow: 0 0 8px 2px rgba(255,214,10,.95), 0 0 16px 4px rgba(255,180,0,.55);
       pointer-events: none; display: none;
     }
-    .filter-led.on { display: block; }
+    .filter-led.on { display: inline-block; }
     body.light .filter-led { border-color: #17191c; }
     .btn-filters.open {
       background:
@@ -617,7 +630,7 @@
       background:
         var(--rivet),
         linear-gradient(145deg, #55555f, #232329 70%);
-      background-size: 14px 14px, 100% 100%;
+      background-size: 16px 16px, 100% 100%;
       background-repeat: no-repeat;
       border: 1.5px solid #74747f;
       box-shadow: 0 2px 6px rgba(0,0,0,.75);
@@ -1074,7 +1087,7 @@
       inset: 0;
       pointer-events: none;
       background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet);
-      background-size: 12px 12px;
+      background-size: 15px 15px;
       background-repeat: no-repeat;
       background-position: 8px 6px, calc(100% - 8px) 6px,
         8px calc(100% - 6px), calc(100% - 8px) calc(100% - 6px);
@@ -1182,10 +1195,11 @@
       background:
         var(--rivet),
         url("panel.jpg") center / cover no-repeat;
-      background-size: 14px 14px, cover;
+      background-size: 16px 16px, cover;
     }
     .top-tab.active, .chip.selected, .nav-btn.active,
-    .btn-ticket, .btn-search, .btn-qr, .btn-check, .btn-new.active,
+    .btn-ticket, .btn-search, .btn-qr, .btn-clear-search,
+    .btn-check, .btn-new.active,
     .tier-badge.mega, .list-count, .ntfy-btn, .btn-star.fav {
       background:
         linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
@@ -1334,10 +1348,10 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,.9),
         0 6px 18px rgba(60,68,76,.35);
     }
-    /* Velké ocelové šrouby jako na náhledu. */
+    /* Velké ocelové šrouby jako na náhledu, jen v rozích. */
     body.light .header-card::before, body.light .panel::before,
     body.light .concert-card::before, body.light .list-bar::before {
-      background-size: 17px 17px;
+      background-size: 20px 20px;
       filter: drop-shadow(0 2px 2px rgba(40,46,52,.55));
       opacity: 1;
     }
@@ -1356,7 +1370,7 @@
     body.light .top-tab.active, body.light .chip.selected,
     body.light .nav-btn.active, body.light .btn-star.fav,
     body.light .btn-ticket, body.light .btn-search,
-    body.light .btn-qr {
+    body.light .btn-qr, body.light .btn-clear-search {
       background:
         linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
         url("oranzova.jpg") center / cover no-repeat;
@@ -1464,7 +1478,7 @@
     </nav>
 
     <div class="list-bar" id="listBar">
-      <span class="filters-wrap"><button class="btn-filters" id="btnFiltersToggle" onclick="toggleFilters()">▼ Filtry / Řazení</button><span class="filter-led" id="filterLed" aria-hidden="true"></span></span>
+      <span class="filters-wrap"><button class="btn-filters" id="btnFiltersToggle" onclick="toggleFilters()"><span id="btnFiltersLabel">▼ Filtry / Řazení</span><span class="filter-led" id="filterLed" aria-hidden="true"></span></button></span>
       <span class="list-count" id="listCount"></span>
     </div>
 
@@ -1560,7 +1574,7 @@
       </div>
 
       <footer class="footer-note" id="footerNote">
-        © 2026 GigRadar · verze 16. 12. 2026i · Autor: Bubla<br />
+        © 2026 GigRadar · verze 16. 12. 2026j · Autor: Bubla<br />
         Nekomerční rozcestník pro fanoušky 🤘
       </footer>
     </section>
@@ -1804,7 +1818,7 @@
           <p><strong>Nezajímá mě a zamítnuté kapely:</strong> na kartě každého koncertu je tlačítko <em>✕ Nezajímá mě</em>. Po kliknutí se aplikace zeptá na potvrzení: pokud tě kapela opravdu nezajímá, už se ti nebude nikdy načítat do koncertů. Po potvrzení se celá kapela zařadí mezi <em>zamítnuté kapely</em> a všechny její koncerty zmizí ze seznamů (Koncerty, Novinky i měsíční kalendář), i po novém načtení stránky. Volba se ukládá jen v tomto prohlížeči. Zamítnuté kapely najdeš na záložce <em>Kapely</em> v seznamu <em>Zamítnuté kapely</em>; tlačítkem <em>Odebrat</em> u kapely ji z tohoto seznamu vrátíš a její koncerty se zase budou zobrazovat. Jednotlivé koncerty skryté dřívější verzí aplikace můžeš pořád vrátit ve filtrech tlačítkem <em>Zobrazit skryté koncerty</em> a pak <em>Zobrazit znovu</em> u koncertu.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival nebo vylepšení pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026i · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026j · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       sk: {
         title: "GigRadar",
@@ -1882,7 +1896,7 @@
           <p><strong>Nezaujíma ma a zamietnuté kapely:</strong> na karte každého koncertu je tlačidlo <em>✕ Nezaujíma ma</em>. Po kliknutí sa aplikácia opýta na potvrdenie: ak ťa kapela naozaj nezaujíma, už sa ti nikdy nebude načítavať do koncertov. Po potvrdení sa celá kapela zaradí medzi <em>zamietnuté kapely</em> a všetky jej koncerty zmiznú zo zoznamov (Koncerty, Novinky aj mesačný kalendár), aj po novom načítaní stránky. Voľba sa ukladá len v tomto prehliadači. Zamietnuté kapely nájdeš na záložke <em>Kapely</em> v zozname <em>Zamietnuté kapely</em>; tlačidlom <em>Odobrať</em> pri kapele ju z tohto zoznamu vrátiš a jej koncerty sa zase budú zobrazovať. Jednotlivé koncerty skryté skoršou verziou aplikácie môžeš stále vrátiť vo filtroch tlačidlom <em>Zobraziť skryté koncerty</em> a potom <em>Zobraziť znovu</em> pri koncerte.</p>
           <p><strong>Kontakt:</strong> tip na kapelu, festival alebo vylepšenie pošli na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026i · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026j · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       en: {
         title: "GigRadar",
@@ -1960,7 +1974,7 @@
           <p><strong>Not interested and rejected bands:</strong> every concert card has a <em>✕ Not interested</em> button. Clicking it asks for confirmation: if you really are not interested in the band, it will never be loaded into your concerts again. Once confirmed, the whole band goes to your <em>rejected bands</em> and all its concerts disappear from the lists (Concerts, News and the monthly calendar), even after reloading the page. The choice is stored only in this browser. You will find rejected bands on the <em>Bands</em> tab in the <em>Rejected bands</em> list; use the <em>Remove</em> button by a band to take it off that list and its concerts will show again. Individual concerts hidden with an earlier version of the app can still be brought back in the filters with <em>Show hidden concerts</em> and then <em>Show again</em> on the concert.</p>
           <p><strong>Contact:</strong> send a tip for a band, festival or improvement to <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · version 16 Dec 2026i · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
+        footerHtml: "© 2026 GigRadar · version 16 Dec 2026j · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
       },
       de: {
         title: "GigRadar",
@@ -2038,7 +2052,7 @@
           <p><strong>Kein Interesse und abgelehnte Bands:</strong> auf jeder Konzertkarte gibt es eine Schaltfläche <em>✕ Kein Interesse</em>. Nach dem Klick fragt die App um Bestätigung: Wenn dich die Band wirklich nicht interessiert, wird sie nie wieder in deine Konzerte geladen. Nach der Bestätigung kommt die ganze Band zu den <em>abgelehnten Bands</em> und alle ihre Konzerte verschwinden aus den Listen (Konzerte, Neuigkeiten und Monatskalender), auch nach dem Neuladen der Seite. Die Auswahl wird nur in diesem Browser gespeichert. Abgelehnte Bands findest du im Tab <em>Bands</em> in der Liste <em>Abgelehnte Bands</em>; mit der Schaltfläche <em>Entfernen</em> bei einer Band nimmst du sie von dieser Liste und ihre Konzerte werden wieder gezeigt. Einzelne Konzerte, die mit einer früheren Version der App versteckt wurden, kannst du weiterhin in den Filtern mit <em>Versteckte Konzerte zeigen</em> und dann <em>Wieder zeigen</em> beim Konzert zurückholen.</p>
           <p><strong>Kontakt:</strong> Einen Tipp für eine Band, ein Festival oder eine Verbesserung schick an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026i · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026j · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
       },
       pl: {
         title: "GigRadar",
@@ -2116,7 +2130,7 @@
           <p><strong>Nie interesuje mnie i odrzucone zespoły:</strong> na karcie każdego koncertu jest przycisk <em>✕ Nie interesuje mnie</em>. Po kliknięciu aplikacja pyta o potwierdzenie: jeśli zespół naprawdę cię nie interesuje, nigdy więcej nie będzie wczytywany do twoich koncertów. Po potwierdzeniu cały zespół trafia do <em>odrzuconych zespołów</em> i wszystkie jego koncerty znikają z list (Koncerty, Nowości i kalendarz miesięczny), nawet po odświeżeniu strony. Wybór zapisuje się tylko w tej przeglądarce. Odrzucone zespoły znajdziesz w zakładce <em>Zespoły</em> na liście <em>Odrzucone zespoły</em>; przyciskiem <em>Usuń</em> przy zespole zdejmiesz go z tej listy i jego koncerty będą pokazywane ponownie. Pojedyncze koncerty ukryte wcześniejszą wersją aplikacji możesz nadal przywrócić w filtrach przyciskiem <em>Pokaż ukryte koncerty</em>, a potem <em>Pokaż ponownie</em> przy koncercie.</p>
           <p><strong>Kontakt:</strong> pomysł na zespół, festiwal lub ulepszenie wyślij na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
-        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026i · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
+        footerHtml: "© 2026 GigRadar · verze 16. 12. 2026j · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
       }
     };
 
@@ -2827,7 +2841,8 @@
       const btn = document.getElementById("btnFiltersToggle");
       if (!panel || !btn) return;
       const open = !panel.classList.contains("filters-collapsed");
-      btn.textContent = (open ? "▲ " : "▼ ") +
+      const label = document.getElementById("btnFiltersLabel");
+      if (label) label.textContent = (open ? "▲ " : "▼ ") +
         ((t && t.filtersBtn) || "Filtry / Řazení");
       btn.classList.toggle("open", open);
       updateFilterIndicator();
