@@ -3363,14 +3363,23 @@
     }
 
     // Zkratky psané s tečkami („J.A.R.“, „U.S.A.“) se
-    // hledají přesně včetně teček. Vrací písmena zkratek
+    // hledají přesně včetně teček. Stačí i neúplné
+    // tečky, jak je napíše klávesnice v mobilu:
+    // „J a.r“, „J.AR“, „JA.R“ i „J.A R“ jsou pořád
+    // zkratka J.A.R. a nesmí najít Jarka Nohavicu.
+    // Proto se za zkratku bere každá posloupnost
+    // krátkých kousků (1–2 písmena) oddělených
+    // tečkami nebo mezerami, ve které je aspoň jedna
+    // tečka. Bez tečky („jar“, „ja r“) se hledá jako
+    // dřív souvislý text. Vrací písmena zkratek
     // a zbytek dotazu bez nich, aby šlo hledat i
     // „J.A.R. Praha“.
     function dottedAbbreviations(value) {
       const abbreviations = [];
       const rest = normalizeNewsPart(value).replace(
-        /(^|[^a-z0-9])((?:[a-z0-9]\s*\.\s*){2,}[a-z0-9]?)(?![a-z0-9])/g,
+        /(^|[^a-z0-9])((?:[a-z0-9]{1,2}(?:\s*\.\s*|\s+))+[a-z0-9]{1,2}\.?)(?![a-z0-9])/g,
         (match, prefix, abbreviation) => {
+          if (!abbreviation.includes(".")) return match;
           abbreviations.push(
             abbreviation.replace(/[^a-z0-9]/g, ""));
           return prefix + " ";
