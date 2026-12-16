@@ -1330,23 +1330,27 @@
     .concert-card.postponed .poster-thumb {
       filter: grayscale(1); opacity: .55;
     }
+    /* Razítko pod plakátem (Jean 16. 12. večer): přes
+       název umělce se nedává, ani poloprůhledné pod ním
+       nešlo přečíst. Je v levém sloupci pod fotkou,
+       poloprůhlednost zůstává. */
+    .poster-column {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      align-self: start;
+      min-width: 0;
+    }
     .status-stamp {
-      position: absolute;
-      top: 42%; left: 50%;
-      transform: translate(-50%, -50%) rotate(-9deg);
-      z-index: 7;
       pointer-events: none;
-      padding: 4px 18px;
-      /* Poloprůhledné razítko (Jean 16. 12. večer): název
-         umělce pod razítkem musí zůstat čitelný, proto jen
-         slabé bílé pozadí a mírně průhledný rámeček i písmo.
-         Razítko je přesto jasně viditelné v tmavém i světlém
-         režimu. */
-      border: 4px solid rgba(230,46,27,.72);
+      padding: 3px 4px;
+      text-align: center;
+      transform: rotate(-3deg);
+      border: 3px solid rgba(230,46,27,.72);
       color: rgba(230,46,27,.82);
       background: rgba(255,255,255,.30);
-      font-size: clamp(1.5rem, 7vw, 2.3rem);
-      font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
+      font-size: clamp(.55rem, 2.8vw, .95rem);
+      font-weight: 900; letter-spacing: .3px; text-transform: uppercase;
       white-space: nowrap;
       text-shadow: 0 1px 0 rgba(255,255,255,.35);
       box-shadow: 0 2px 8px rgba(0,0,0,.28);
@@ -3328,10 +3332,12 @@
     // Víceslovný dotaz dál funguje i v jiném pořadí
     // slov, ale každé slovo musí být začátkem některého
     // slova v názvu, ne libovolným kouskem uvnitř něj.
-    // Zkratky s tečkami nebo mezerami se sjednotí:
-    // „J.A.R.“, „J A R“ i „JAR“ jsou pro hledání totéž,
-    // stejně se sjednotí i název kapely „J.A.R.“ v datech.
-    // Jednotlivá písmena se proto nesmí hledat zvlášť,
+    // Tečky v zkratce se rozlišují (Jean 16. 12. večer):
+    // kapela J.A.R. se píše s tečkami, takže dotaz
+    // „J.A.R.“ hledá přesně tuhle zkratku v názvu a
+    // nesmí najít Jarka Nohavicu. Bez teček „JAR“ dál
+    // hledá souvislý text a Jarka i Jean-Michela Jarreho
+    // najde. Jednotlivá písmena se nesmí hledat zvlášť,
     // jinak by „J.A.R.“ našlo Dalibora Jandu (j, a i r
     // se v jeho jménu někde vyskytují).
     function normalizeSearchText(value) {
@@ -3356,11 +3362,34 @@
       return !!normalizeSearchText(bandSearchQuery);
     }
 
-    function matchesBandSearch(c) {
-      const q = normalizeSearchText(bandSearchQuery);
-      if (!q) return true;
-      const haystack = normalizeSearchText(
-        `${c.band || ""} ${c.title || ""}`);
+    // Zkratky psané s tečkami („J.A.R.“, „U.S.A.“) se
+    // hledají přesně včetně teček. Vrací písmena zkratek
+    // a zbytek dotazu bez nich, aby šlo hledat i
+    // „J.A.R. Praha“.
+    function dottedAbbreviations(value) {
+      const abbreviations = [];
+      const rest = normalizeNewsPart(value).replace(
+        /(^|[^a-z0-9])((?:[a-z0-9]\s*\.\s*){2,}[a-z0-9]?)(?![a-z0-9])/g,
+        (match, prefix, abbreviation) => {
+          abbreviations.push(
+            abbreviation.replace(/[^a-z0-9]/g, ""));
+          return prefix + " ";
+        });
+      return { abbreviations, rest };
+    }
+
+    function hasDottedAbbreviation(c, letters) {
+      const haystack = normalizeNewsPart(
+        `${c.band || ""} ${c.title || ""}`)
+        .replace(/\s*\.\s*/g, ".");
+      const pattern = new RegExp(
+        "(^|[^a-z0-9])" +
+        letters.split("").join("\\.") +
+        "\\.?(?!\\.?[a-z0-9])");
+      return pattern.test(haystack);
+    }
+
+    function matchesNormalizedQuery(q, haystack) {
       // Souvislý text dotazu v názvu (i když uživatel
       // omylem rozdělí slovo mezerou, např. „JA R“).
       if (haystack.includes(q)) return true;
@@ -3375,6 +3404,22 @@
         hayWords.some(hayWord => word.length === 1
           ? hayWord === word
           : hayWord.startsWith(word)));
+    }
+
+    function matchesBandSearch(c) {
+      const { abbreviations, rest } =
+        dottedAbbreviations(bandSearchQuery);
+      // Zkratka s tečkami musí být v názvu přesně tak,
+      // jinak koncert neprojde – „J.A.R.“ tak nenajde
+      // Jarka Nohavicu ani Jean-Michela Jarreho.
+      if (!abbreviations.every(letters =>
+          hasDottedAbbreviation(c, letters)))
+        return false;
+      const q = normalizeSearchText(rest);
+      if (!q) return true;
+      const haystack = normalizeSearchText(
+        `${c.band || ""} ${c.title || ""}`);
+      return matchesNormalizedQuery(q, haystack);
     }
 
     // Hledání kapely kdekoliv a kdykoliv: všechny koncerty
@@ -3740,8 +3785,10 @@
         const placeLabel = c.festival ? `${c.festival} (${cityLabel(c.city)})`
           : `${c.venue}, ${cityLabel(c.city)}`;
         card.innerHTML = `
-          ${statusStamp}
-          ${posterHtml}
+          <div class="poster-column">
+            ${posterHtml}
+            ${statusStamp}
+          </div>
           <div class="concert-body">
             <span class="concert-date">${escapeHtml(formatDateLong(c.date))}</span>
             ${statusNote}
