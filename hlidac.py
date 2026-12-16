@@ -199,7 +199,9 @@ SVETOVE_HVEZDY = [
     "europe", "whitesnake", "def leppard", "mötley crüe", "poison",
     "bryan adams", "sting", "elton john", "paul mccartney",
     "roger waters", "david gilmour", "eric clapton", "mark knopfler",
-    "eminem", "snoop dogg", "50 cent", "jay-z", "kendrick lamar",
+    "eminem", "snoop dogg", "50 cent", "ecco2k", "2hollis",
+        "cashanova bulhar", "ca$hanova bulhar", "renne dang",
+        "refew", "sobel", "nimo", "ego", "jay-z", "kendrick lamar",
     "napalm death", "dragonforce", "paradise lost", "tarja",
     "kamelot", "igorrr", "u.d.o.", "accept", "gojira", "behemoth",
     "cradle of filth", "children of bodom", "eluveitie", "alestorm",
@@ -311,7 +313,9 @@ STREDNI_SALY = [
     "mestanska beseda", "amfiteatr", "stvanice", "ledarny branik",
     "zlute lazne", "vystaviste holesovice", "hala rondo",
     # SK
-    "majestic music club", "refinery gallery",
+    "majestic music club", "refinery gallery", "peugeot arena",
+    "koncertne studio", "incheba", "expo arena", "amfiteater",
+    "novea trznica", "nova trznica", "randal club", "pink whale",
     # DE
     "muffathalle", "columbiahalle", "zenith", "tonhalle",
     "uber eats music hall", "circus krone", "palladium koln",
@@ -335,7 +339,8 @@ ZNAME_KAPELY = {
         "sodoma gomora", "rest", "katastrofa", "ironkap",
         "tublatanka", "vidiek", "sui vesan", "korben dallas",
         "billy barman", "para", "medial banana", "druzina",
-        "cermaque", "kittchen", "zoufalci",
+        "cermaque", "kittchen", "zoufalci", "jitka zelenkova",
+        "petr spaleny", "ricchi e poveri",
     ],
     "SK": [
         "billy barman", "korben dallas", "medial banana", "gleb",
@@ -774,7 +779,12 @@ ZNAMI_INTERPRETI = {
         "eluveitie", "ensiferum", "finntroll", "korpiklaani", "alestorm",
         "sabaton", "powerwolf", "battle beast", "beast in black",
         "deloraine", "eihwar", "törr", "debustrol", "arakain",
-        "dymytry", "traktor", "alkehol",
+        "dymytry", "traktor", "alkehol", "tsa", "imminence",
+        "black veil brides", "hollywood undead", "whitechapel",
+        "electric callboy", "carcass", "the halo effect",
+        "omnium gatherum", "sonata arctica", "dream theater",
+        "till lindemann", "trha", "trhä", "avatar", "karnivool",
+        "august burns red", "sylosis", "ministry", "die krupps",
     ],
     "Rock": [
         "kabát", "škwor", "tři sestry", "divokej bill", "mňága",
@@ -793,6 +803,14 @@ ZNAMI_INTERPRETI = {
         "gladiátor", "tublatanka", "elán", "vidiek",
         "purpendicular", "ian paice", "strange kind of women",
         "dire strats", "the machine performs pink floyd",
+        "nothing but thieves", "dave hause", "editors",
+        "the rasmus", "palaye royale", "mother's cake",
+        "grade 2", "voyage 35", "kaleo", "thirty seconds to mars",
+        "greta van fleet", "roger waters", "rod stewart",
+        "placebo", "public image ltd", "smokie", "suzi quatro",
+        "alt-j", "colour haze", "eagle-eye cherry", "joker out",
+        "tornado lue", "tornádo lue", "prazsky vyber",
+        "pražský výběr",
     ],
     "Pop": [
         "monkey business", "ewa farna", "kryštof", "tata bojs", "mirai",
@@ -804,15 +822,30 @@ ZNAMI_INTERPRETI = {
         "michal david", "dara rolins", "tina", "celeste buckingham",
         "vesna", "rozálie", "bratři ebenové", "václav noid bárta",
         "žbirka", "zbirka", "dalibor janda", "jarek nohavica",
+        "drupi", "adela", "adéla", "loboda", "james blunt",
+        "peter nagy", "anna k", "richard krajco", "richard krajčo",
+        "tom jones", "eros ramazzotti", "ronan keating",
+        "jean-michel jarre", "purple disco machine", "lea",
+        "xavier naidoo", "chase atlantic", "loreena mckennitt",
+        "noga erez", "slayyyter", "habera", "sebastian",
+        "tereza maskova", "tereza mašková", "adam durica",
+        "adam Ďurica", "o5 a radec", "thomas anders",
+        "andreas gabalier", "k-pop", "kpop", "enrique iglesias",
+        "ricchi e poveri", "marie rottrova", "marie rottrová",
+        "jitka zelenkova", "jitka zelenková", "petr spalený",
+        "petr spaleny", "jiri korn", "jiří korn", "kandracovci",
+        "kandráčovci", "bonobo", "hex girlfriend",
+        "o5 a radecek", "o5 a radeček",
     ],
     "Rap": [
         "viktor sheen", "majk spirit", "rytmus", "separ",
         "yzo empire", "calin", "stev", "sergei barracuda", "labello",
-        "eminem", "snoop dogg", "50 cent",
+        "eminem", "snoop dogg", "50 cent", "ecco2k", "2hollis",
+        "hanova bulhar", "renne dang", "refew", "sobel", "nimo",
     ],
     "Hip hop": [
         "psh", "prago union", "naše věc", "champion sound",
-        "kendrick lamar", "jay-z",
+        "kendrick lamar", "jay-z", "chase and status",
     ],
 }
 
@@ -824,8 +857,14 @@ def odhadni_zanr(text: str, vychozi: str = "", popis: str = "") -> str:
     Známá jména se v popisu nehledají – popis zmiňuje kdekoho
     (třeba "Lucie" v textu o někom jiném) a žánr by byl špatně."""
     lower = (text or "").lower()
+    # Porovnávej bez diakritiky: „ADAM ĎURICA“ i „Pražský výběr“
+    # se jinak v seznamu bez diakritiky nenajdou.
+    norm = _normalizuj_text(text)
+    if "jiri korn" in norm:
+        return "Pop"  # Jiří Korn není metaloví Korn
     for zanr in ("Metal", "Rock", "Pop", "Rap", "Hip hop"):
-        if any(jmeno in lower for jmeno in ZNAMI_INTERPRETI[zanr]):
+        if any(_normalizuj_text(jmeno) in norm
+               for jmeno in ZNAMI_INTERPRETI[zanr]):
             return zanr
     lower = f"{lower} {(popis or '').lower()}"
     if any(k in lower for k in [
@@ -1047,6 +1086,12 @@ def dopln_pole(akce: dict) -> dict:
     akce["isDomesticStar"] = je_domaci_hvezda(akce.get("band", ""))
     akce["isMega"] = je_mega(akce.get("band", ""))
     akce["city"] = normalizuj_mesto(akce.get("city", ""))
+    if not akce.get("genre"):
+        # Některé zdroje žánr nedodají (Songkick mimo mapování,
+        # Ticketmaster web). Doplň jen známého interpreta,
+        # u neznámých zůstane žánr neuveden – nehádat.
+        akce["genre"] = odhadni_zanr(
+            f"{akce.get('band', '')} {akce.get('title', '')}")
     akce["poster"] = uprav_poster(akce.get("band", ""),
                                    akce.get("poster", ""))
     akce["cancelled"] = bool(akce.get("cancelled") or
@@ -1110,6 +1155,48 @@ def obohat_z_detailu(article_url, fallback_poster, venue_url):
     if not ticket_url and venue_url:
         ticket_url, seller = venue_url, "Program sálu"
     return poster, ticket_url, seller, datum_z_clanku
+
+
+def poster_z_detailu(url):
+    """Plakát z og:image detailu akce (Ticketportal apod.).
+    Když detail nejde přečíst (Ticketmaster vrací 401), vrátí ''."""
+    if not url or not url.startswith("http"):
+        return ""
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=12)
+        if r.status_code != 200:
+            return ""
+        soup = BeautifulSoup(r.text, "html.parser")
+        og = (soup.find("meta", property="og:image")
+              or soup.find("meta", attrs={"name": "twitter:image"}))
+        if og and og.get("content"):
+            return urljoin(url, og["content"].strip())
+    except Exception:
+        pass
+    return ""
+
+
+def _tokeny_nazvu(text):
+    obecna = {"tour", "live", "concert", "koncert", "let", "roku",
+              "roky", "anniversary", "vyroci", "the", "a", "an",
+              "and", "feat", "ft", "support", "host", "hoste",
+              "spolecne", "spolocne"}
+    return {t for t in slug(text).split("-")
+            if t and t not in obecna and not re.fullmatch(r"202\d", t)}
+
+
+def podobny_nazev(a, b):
+    """Podobný název akce pro deduplikaci: stejná kapela pod
+    delším/jiným názvem turné, např. „Kryštof 35 let společně“
+    vs „KRYŠTOF 35 SPOLEČNĚ“ (stejné datum i sál)."""
+    ta, tb = _tokeny_nazvu(a), _tokeny_nazvu(b)
+    if len(ta) < 2 or len(tb) < 2:
+        return False
+    spolecne = ta & tb
+    if len(spolecne) < 2:
+        return False
+    return (ta <= tb or tb <= ta
+            or len(spolecne) / len(ta | tb) >= 0.6)
 
 
 def zaznam(band, title, venue, city, country, datum, genre,
@@ -1700,6 +1787,8 @@ def zkontroluj_ticketportal():
         if img:
             poster = img.get("data-src") or img.get("src") or ""
             poster = urljoin("https://www.ticketportal.cz/", poster)
+        if not poster and odkaz_akce:
+            poster = poster_z_detailu(odkaz_akce)
         vysledky.append(zaznam(
             kapela[:80], titulek[:160], sal or "Ticketportal", mesto,
             stat, datum, odhadni_zanr(f"{kapela} {titulek}", popis=text),
@@ -1708,6 +1797,124 @@ def zkontroluj_ticketportal():
             announced_at=vydano.isoformat() if vydano else ""))
     print(f"[Ticketportal tiskové zprávy]: {len(vysledky)} oznámení.")
     return vysledky
+
+
+# --- Ticketportal SK: homepage + články, detaily akcí -------------
+# Ověřeno 16. 12. 2026: ticketportal.sk čte bez JS (200), detaily
+# akcí mají termíny (itemprop startDate), sál, město i og:image.
+# Predpredaj.sk a Ticketmaster.sk z této sítě nešly načíst
+# (proxy/remote closed), Live Nation SK doména neexistuje a
+# GoOut feeder zná pro SK jen Bratislavu (9 akcí, po filtru 2).
+# Proto se čtou odkazy na akce z homepage a článků a detail se
+# stahuje jen pro známá jména / festivaly, ať běh netrvá dlouho.
+SK_MESTA = [
+    "Banská Bystrica", "Bratislava", "Košice", "Žilina", "Nitra",
+    "Trnava", "Prešov", "Trenčín", "Martin", "Poprad", "Zvolen",
+    "Detva", "Vinné", "Východná", "Piešťany", "Prievidza",
+    "Nové Zámky", "Michalovce", "Spišská Nová Ves", "Komárno",
+    "Levice", "Bardejov", "Liptovský Mikuláš", "Lučenec",
+    "Ružomberok", "Partizánske", "Šaľa", "Dunajská Streda",
+    "Pezinok", "Trebišov", "Bánovce nad Bebravou", "Dubnica",
+    "Čadca", "Rimavská Sobota", "Hlohovec", "Brezno", "Senica",
+    "Nová Dubnica", "Púchov", "Malacky", "Humenné", "Snina",
+]
+SK_VYRADIT = TICKETPORTAL_VYRADIT + [
+    "slovan", "oktagon", "balet", "muzikal", "muzikál", "divadlo",
+    "rozpravk", "rozprávk", "detske", "detské", "vianoce kandr",
+    "banksy", "ladova sou", "ľadová šou", "disney hits",
+    "oscarova noc", "filmova hudba", "filmová hudba",
+]
+
+
+def _sk_znama_akce(text):
+    t = (text or "").lower()
+    if any(w in t for w in SK_VYRADIT) or je_vyrazeny(text):
+        return False
+    kapela = cisti_kapelu(text)
+    return bool(odhadni_zanr(text) or je_mega(kapela)
+                or je_domaci_hvezda(kapela)
+                or urci_uroven(kapela, "") == "star"
+                or je_znama_kapela(kapela)
+                or "festival" in t)
+
+
+def zkontroluj_ticketportal_sk():
+    odkazy = []
+    for url in ("https://www.ticketportal.sk/",
+                "https://www.ticketportal.sk/Articles/1?count=60"):
+        try:
+            resp = stahni(url, timeout=20, pokusu=2)
+        except Exception as e:
+            print(f"[Ticketportal SK {url} selhalo]: {e}")
+            continue
+        soup = BeautifulSoup(resp.text, "html.parser")
+        for a in soup.select('a[href*="/event/"]'):
+            href = urljoin(url, a["href"]).split("?")[0]
+            slug_akce = href.rstrip("/").rsplit("/", 1)[-1]
+            if href in odkazy or "darcekovy" in slug_akce.lower():
+                continue
+            if re.fullmatch(r"\d+", slug_akce):
+                continue
+            # Předfiltr podle slugu: detail stahuj jen pro známá
+            # jména, jinak by se četly desítky sportů a divadel.
+            if _sk_znama_akce(slug_akce.replace("-", " ")):
+                odkazy.append(href)
+    vysledky = []
+    for odkaz in odkazy[:30]:
+        try:
+            resp = stahni(odkaz, timeout=15, pokusu=1)
+        except Exception as e:
+            print(f"[Ticketportal SK detail selhal]: {odkaz} {e}")
+            continue
+        soup = BeautifulSoup(resp.text, "html.parser")
+        og_t = soup.find("meta", property="og:title")
+        titulek = re.sub(r"\s+", " ",
+                         (og_t.get("content") if og_t else "")).strip()
+        if not titulek or not _sk_znama_akce(titulek):
+            continue
+        og_i = soup.find("meta", property="og:image")
+        poster = urljoin(odkaz, og_i["content"].strip()) \
+            if og_i and og_i.get("content") else ""
+        kapela = cisti_kapelu(titulek)
+        zanr = odhadni_zanr(f"{kapela} {titulek}")
+        for d in soup.select('[itemprop="startDate"]'):
+            datum = (d.get("content") or "")[:10]
+            if not re.fullmatch(r"202\d-\d\d-\d\d", datum) \
+                    or datum < TODAY.isoformat():
+                continue
+            # Kontejner termínu: text obsahuje název, sál, město
+            # a tlačítko Kúpiť. Lez nahoru, dokud se neobjeví.
+            text, uzel = "", d
+            titulek_norm = re.sub(r"\s+", " ", titulek)
+            for _ in range(8):
+                uzel = uzel.parent
+                if uzel is None:
+                    break
+                text = re.sub(r"\s+", " ",
+                              uzel.get_text(" ", strip=True))
+                if "Kúpiť" in text and titulek_norm in text:
+                    break
+            sal, mesto = "", "Bratislava"
+            if titulek_norm in text:
+                zbytek = text.split(titulek_norm, 1)[1]
+                zbytek = zbytek.replace("Kúpiť", "").strip(" -–—|")
+                for kandidat in sorted(SK_MESTA, key=len, reverse=True):
+                    if zbytek.lower().endswith(kandidat.lower()):
+                        mesto = kandidat
+                        sal = zbytek[:len(zbytek) - len(kandidat)]
+                        sal = sal.strip(" -–—,")
+                        break
+                if not sal:
+                    sal = zbytek
+            vysledky.append(zaznam(
+                kapela[:80], titulek[:160], sal or "Ticketportal SK",
+                mesto, "SK", datum, zanr, "Ticketportal SK",
+                odkaz, odkaz, "Ticketportal.sk", poster))
+        time.sleep(0.1)
+    print(f"[Ticketportal SK]: {len(vysledky)} koncertů "
+          f"z {len(odkazy[:30])} detailů.")
+    return vysledky
+
 
 
 # --- Live Nation DE/AT: What's new (oznámení + spuštěné prodeje) -----
@@ -2005,8 +2212,10 @@ def zkontroluj_ticketmaster_web():
                 if not titulek or not datum or \
                         datum < TODAY.isoformat():
                     continue
-                if "cancel" in (ev.get("eventStatus") or "").lower():
-                    continue
+                zruseno_tm = "cancel" in \
+                    (ev.get("eventStatus") or "").lower()
+                presunuto_tm = "postpon" in \
+                    (ev.get("eventStatus") or "").lower()
                 misto = ev.get("location") or {}
                 sal = (misto.get("name") or "").strip()
                 adresa = misto.get("address") or {}
@@ -2034,8 +2243,20 @@ def zkontroluj_ticketmaster_web():
                                      or urci_uroven(kapela, sal) == "star"):
                     continue
                 obrazek = ev.get("image") or {}
-                poster = (obrazek.get("url", "")
-                          if isinstance(obrazek, dict) else "")
+                if isinstance(obrazek, list):
+                    obrazek = next(
+                        (x for x in obrazek if isinstance(x, dict)), {})
+                poster = ""
+                if isinstance(obrazek, dict):
+                    # Obrázek bývá plán míst v sále, ne plakát –
+                    # takový na kartu nepatří.
+                    popis_obr = (f"{obrazek.get('name', '')} "
+                                 f"{obrazek.get('caption', '')}").lower()
+                    if "plán míst" not in popis_obr and \
+                            "seating" not in popis_obr:
+                        poster = obrazek.get("url", "")
+                elif isinstance(obrazek, str):
+                    poster = obrazek
                 geo = misto.get("geo") or {}
                 vysledky.append(zaznam(
                     kapela[:80], titulek[:160], sal or mesto, mesto,
@@ -2336,6 +2557,7 @@ def oznac_zrusene(akce_list, zmeny):
 ZDROJE = [
     ("Hudební magazíny", zkontroluj_magaziny),
     ("Ticketportal", zkontroluj_ticketportal),
+    ("Ticketportal SK", zkontroluj_ticketportal_sk),
     ("Sono Centrum", zkontroluj_sono),
     ("Forum Karlín", zkontroluj_forum_karlin),
     ("T ARENA", zkontroluj_t_arena),
@@ -2351,7 +2573,8 @@ ZDROJE = [
 # Rychlý režim každé 2 hodiny: jen čerstvé a levné zdroje.
 # Songkick (hluboký výpis podle data koncertu) a programy sálů
 # jedou jen ve full režimu (ráno v 7:00); jejich data mezitím drží pojistka.
-RYCHLE_ZDROJE = {"Hudební magazíny", "Ticketportal", "O2 arena",
+RYCHLE_ZDROJE = {"Hudební magazíny", "Ticketportal",
+                 "Ticketportal SK", "O2 arena",
                  "Live Nation", "Ticketmaster", "GoOut", "Bandsintown"}
 
 
@@ -2509,7 +2732,11 @@ def main():
                 if k2[2] != klic[2] and slug(a2.get("venue", "")) != \
                         slug(akce.get("venue", "")):
                     continue
-                if moje.startswith(k2[0]) or k2[0].startswith(moje):
+                if moje.startswith(k2[0]) or k2[0].startswith(moje) \
+                        or podobny_nazev(akce.get("band", ""),
+                                         a2.get("band", "")) \
+                        or podobny_nazev(akce.get("title", ""),
+                                         a2.get("title", "")):
                     klic, puvodni = k2, a2
                     break
         if puvodni is None:
@@ -2529,6 +2756,10 @@ def main():
                 vitez, porazeny = akce, puvodni
             else:
                 vitez, porazeny = puvodni, akce
+            for pole in ("poster", "genre", "announcedAt",
+                         "presaleStart", "saleStart"):
+                if not vitez.get(pole) and porazeny.get(pole):
+                    vitez[pole] = porazeny[pole]
             # Zrušení/přesunutí z kteréhokoli zdroje platí,
             # i když vítězný záznam je z jiného zdroje.
             if porazeny.get("cancelled") and not vitez.get("cancelled"):
@@ -2545,6 +2776,26 @@ def main():
 
     for akce in unikatni.values():
         dopln_pole(akce)
+
+    # Chybějící plakát doplň z jiného termínu téže kapely
+    # (turné má stejný plakát; např. VESNA Hodonín, Dream
+    # Theater Lodž, BEN CRISTOVAO Praha). Manowar má plakát
+    # blokovaný záměrně, ten se nedoplňuje.
+    plakaty_kapel = {}
+    for akce in unikatni.values():
+        if akce.get("poster"):
+            jadro = re.split(r"\s*\*\s*|\s+feat\.?\s+|\s+ft\.?\s+|"
+                             r"\s*[:–-]\s+|\s+\+\s+", akce.get("band", ""),
+                             flags=re.IGNORECASE)[0]
+            plakaty_kapel.setdefault(slug(jadro), akce["poster"])
+    for akce in unikatni.values():
+        if not akce.get("poster"):
+            jadro = re.split(r"\s*\*\s*|\s+feat\.?\s+|\s+ft\.?\s+|"
+                             r"\s*[:–-]\s+|\s+\+\s+", akce.get("band", ""),
+                             flags=re.IGNORECASE)[0]
+            akce["poster"] = uprav_poster(
+                akce.get("band", ""),
+                plakaty_kapel.get(slug(jadro), ""))
 
     # Zrušené/přesunuté označit (nemazat) podle Ticketportal
     # stránky Změny a zrušení + ručního seznamu.
