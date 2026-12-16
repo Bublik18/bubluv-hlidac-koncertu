@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- GigRadar verze 2026-12-16x (spodní tlačítka jako vrchní záložky: ikona nad nápisem, tlačítka původní velikost, malé mezery, celé nápisy a celý paroháč; spodní navigace zpět do původního funkčního stavu: tlačítka původní velikost, malé mezery, celé nápisy a celý paroháč; celý paroháč ve spodních Koncertech bez ořezu; dokončení podle kontroly: počet koncertů doleva od šroubku, slovenský zdroj Ticketportal.sk, doplněné žánry známých kapel, hlídání podobných duplicit, plakáty z jiného termínu téže kapely, menší svislé odsazení, aria popisek kontrolky Filtry; tip autorovi jen nápad/vylepšení, bez verze v patičce; tlačítka Sdílet odkaz a Zkopírovat odkaz v Návodu pro poslání kamarádovi na WhatsApp; klikací QR kód i adresa v Návodu; QR kód jen v Návodu, tlačítko QR dole na stránce odstraněné; zelená kontrolka na tlačítku Filtry a její vysvětlení v Návodu; šrouby jen v rozích, prostřední na každé straně pryč, ještě větší; tlačítko Zrušit hledání stejné jako ostatní tlačítka; šrouby jen v rozích a kapičku větší; kontrolka uvnitř tlačítka Filtry vedle textu; tlačítko Filtry posunuté kousek doprava od kraje, kontrolka se posouvá s ním; kontrolka na tlačítku Filtry při jiné zemi než jazyk nebo zvoleném městě; menší vyhledávací pole posunuté doprava od šroubu; sjednocená tlačítka Vyhledat a QR kód jako VSTUPENKY; oprava hledání kapely: menší pole mimo šrouby, tlačítko Vyhledat, hledání při psaní i Enterem, rychlé překreslení jen výsledků; start na Novinkách, hledání kdekoliv/kdykoliv, QR kód pro sdílení, abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
+<!-- GigRadar verze 2026-12-16y (volič měst zpátky vedle volby země v jednom řádku, filtry se neprodlužují; spodní tlačítka jako vrchní záložky: ikona nad nápisem, tlačítka původní velikost, malé mezery, celé nápisy a celý paroháč; spodní navigace zpět do původního funkčního stavu: tlačítka původní velikost, malé mezery, celé nápisy a celý paroháč; celý paroháč ve spodních Koncertech bez ořezu; dokončení podle kontroly: počet koncertů doleva od šroubku, slovenský zdroj Ticketportal.sk, doplněné žánry známých kapel, hlídání podobných duplicit, plakáty z jiného termínu téže kapely, menší svislé odsazení, aria popisek kontrolky Filtry; tip autorovi jen nápad/vylepšení, bez verze v patičce; tlačítka Sdílet odkaz a Zkopírovat odkaz v Návodu pro poslání kamarádovi na WhatsApp; klikací QR kód i adresa v Návodu; QR kód jen v Návodu, tlačítko QR dole na stránce odstraněné; zelená kontrolka na tlačítku Filtry a její vysvětlení v Návodu; šrouby jen v rozích, prostřední na každé straně pryč, ještě větší; tlačítko Zrušit hledání stejné jako ostatní tlačítka; šrouby jen v rozích a kapičku větší; kontrolka uvnitř tlačítka Filtry vedle textu; tlačítko Filtry posunuté kousek doprava od kraje, kontrolka se posouvá s ním; kontrolka na tlačítku Filtry při jiné zemi než jazyk nebo zvoleném městě; menší vyhledávací pole posunuté doprava od šroubu; sjednocená tlačítka Vyhledat a QR kód jako VSTUPENKY; oprava hledání kapely: menší pole mimo šrouby, tlačítko Vyhledat, hledání při psaní i Enterem, rychlé překreslení jen výsledků; start na Novinkách, hledání kdekoliv/kdykoliv, QR kód pro sdílení, abecední kapely, ocelové šestihranné šrouby, světlé pozadí, označení zrušených/přesunutých koncertů): záložky Novinky / Koncerty
      (paroháč) / Kapely / Návod; na Kapely jen Oblíbené
      a Zamítnuté kapely. Uložené filtry se při načtení
      validují, aby starý stav v prohlížeči nevynuloval
@@ -54,9 +54,9 @@
       --bg-deep: #080809;
       --bg-mid: #111113;
       --bg-light: #1d1d20;
-      /* Šestihranný ocelový šroub s odleskem a stínem (Jean 16. 12.:
-         místo bílých teček, větší, min. ~2 mm). */
-      --rivet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='80%25'%3E%3Cstop offset='0%25' stop-color='%23f4f4f8'/%3E%3Cstop offset='35%25' stop-color='%23b9b9c4'/%3E%3Cstop offset='70%25' stop-color='%236a6a76'/%3E%3Cstop offset='100%25' stop-color='%232b2b31'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpolygon points='12,1.5 21,6.7 21,17.3 12,22.5 3,17.3 3,6.7' fill='url(%23g)' stroke='%23101214' stroke-width='1.6'/%3E%3Cpolygon points='12,4.6 18.2,8.2 18.2,15.8 12,19.4 5.8,15.8 5.8,8.2' fill='none' stroke='rgba(255,255,255,.55)' stroke-width='1'/%3E%3Ccircle cx='12' cy='12' r='3.4' fill='%233a3a42' stroke='%23101214' stroke-width='1.2'/%3E%3Ccircle cx='10.8' cy='10.6' r='1.3' fill='rgba(255,255,255,.85)'/%3E%3C/svg%3E");
+      /* Kulatý černošedý ocelový nýt jako na pozadí (Jean 16. 12.:
+         vystínovaný, světlo zleva shora, tmavý okraj a stín). */
+      --rivet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='34%25' cy='28%25' r='82%25'%3E%3Cstop offset='0%25' stop-color='%23e8e9ee'/%3E%3Cstop offset='22%25' stop-color='%239a9ca6'/%3E%3Cstop offset='52%25' stop-color='%2352525c'/%3E%3Cstop offset='80%25' stop-color='%2326262c'/%3E%3Cstop offset='100%25' stop-color='%230d0d10'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='16.8' cy='17.6' rx='13.4' ry='13' fill='rgba(0,0,0,.55)'/%3E%3Ccircle cx='16' cy='16' r='13.2' fill='url(%23g)' stroke='%23070809' stroke-width='1.6'/%3E%3Cpath d='M5.2 11.5 A12 12 0 0 1 20.5 4.6' fill='none' stroke='rgba(255,255,255,.75)' stroke-width='1.7' stroke-linecap='round'/%3E%3Cpath d='M7 24.8 A12.4 12.4 0 0 0 25.6 22.6' fill='none' stroke='rgba(0,0,0,.65)' stroke-width='1.6' stroke-linecap='round'/%3E%3Cellipse cx='11' cy='9.6' rx='4.6' ry='3' fill='rgba(255,255,255,.55)' transform='rotate(-28 11 9.6)'/%3E%3C/svg%3E");
       --scratches:
         repeating-linear-gradient(103deg, rgba(255,255,255,.045) 0 1px, transparent 1px 7px),
         repeating-linear-gradient(11deg, rgba(0,0,0,.5) 0 2px, transparent 2px 15px),
@@ -134,7 +134,7 @@
       clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px),
         calc(100% - 16px) 100%, 0 100%, 0 16px);
     }
-    /* Šrouby jen ve čtyřech rozích, žádný uprostřed
+    /* Nýty jen ve čtyřech rozích, žádný uprostřed
        hrany, ještě větší (Jean 16. 12. večer: tři na
        jedné straně nechce, prostřední vždy pryč). */
     .header-card::before, .panel::before, .concert-card::before, .list-bar::before {
@@ -144,7 +144,7 @@
       pointer-events: none;
       z-index: 3;
       background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet);
-      background-size: 20px 20px;
+      background-size: 24px 24px;
       background-repeat: no-repeat;
       background-position:
         6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px),
@@ -345,7 +345,7 @@
       inset: 0;
       pointer-events: none;
       background-image: var(--rivet), var(--rivet);
-      background-size: 16px 16px;
+      background-size: 19px 19px;
       background-repeat: no-repeat;
       background-position: 4px 4px, calc(100% - 4px) calc(100% - 4px);
       filter: drop-shadow(0 1px 1px rgba(0,0,0,.8));
@@ -570,6 +570,27 @@
       align-items: center;
     }
 
+    /* Země a město vedle sebe v jednom řádku (Jean 16. 12.
+       večer): volič měst zpátky vedle volby země, aby se
+       filtry zbytečně neprodlužovaly. Řádek se nikdy
+       nezalomí, oba voliče se pružně zmenší a vejdou se
+       i na úzký telefon. */
+    .country-city-row { flex-wrap: nowrap; }
+    .country-city-row select {
+      min-width: 0;
+      width: auto;
+      text-overflow: ellipsis;
+    }
+    #countrySelect { flex: 0 1 42%; }
+    #citySelect { flex: 1 1 58%; }
+    @media (max-width: 430px) {
+      .country-city-row { gap: 6px; }
+      .country-city-row select {
+        padding: 8px 6px;
+        font-size: .86rem;
+      }
+    }
+
     select, input[type="text"] {
       min-height: 46px;
       background: linear-gradient(180deg, #17171a, #0b0b0d);
@@ -637,7 +658,7 @@
       background:
         var(--rivet),
         linear-gradient(145deg, #55555f, #232329 70%);
-      background-size: 19px 19px, 100% 100%;
+      background-size: 22px 22px, 100% 100%;
       background-repeat: no-repeat;
       border: 1.5px solid #74747f;
       box-shadow: 0 2px 6px rgba(0,0,0,.75);
@@ -885,7 +906,7 @@
       clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px),
                          calc(100% - 16px) 100%, 0 100%, 0 16px);
     }
-    /* Šrouby jen ve čtyřech rozích, žádný uprostřed hrany. */
+    /* Nýty jen ve čtyřech rozích, žádný uprostřed hrany. */
     .modal-box::before {
       content: "";
       position: absolute;
@@ -893,7 +914,7 @@
       pointer-events: none;
       z-index: 3;
       background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet);
-      background-size: 20px 20px;
+      background-size: 24px 24px;
       background-repeat: no-repeat;
       background-position:
         6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px),
@@ -901,7 +922,7 @@
       filter: drop-shadow(0 1px 1px rgba(0,0,0,.8));
       opacity: .95;
     }
-    body.light .modal-box::before { background-size: 23px 23px; }
+    body.light .modal-box::before { background-size: 27px 27px; }
     .modal-text {
       font-size: 1.05rem; line-height: 1.55; font-weight: 700;
       margin: 0 0 16px; overflow-wrap: anywhere;
@@ -1115,7 +1136,7 @@
       inset: 0;
       pointer-events: none;
       background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet);
-      background-size: 18px 18px;
+      background-size: 21px 21px;
       background-repeat: no-repeat;
       background-position: 8px 6px, calc(100% - 8px) 6px,
         8px calc(100% - 6px), calc(100% - 8px) calc(100% - 6px);
@@ -1226,7 +1247,7 @@
       background:
         var(--rivet),
         url("panel.jpg") center / cover no-repeat;
-      background-size: 19px 19px, cover;
+      background-size: 22px 22px, cover;
     }
     .top-tab.active, .chip.selected, .nav-btn.active,
     .btn-ticket, .btn-search, .btn-clear-search,
@@ -1391,10 +1412,10 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,.9),
         0 6px 18px rgba(60,68,76,.35);
     }
-    /* Velké ocelové šrouby jako na náhledu, jen v rozích. */
+    /* Velké ocelové nýty jako na pozadí, jen v rozích. */
     body.light .header-card::before, body.light .panel::before,
     body.light .concert-card::before, body.light .list-bar::before {
-      background-size: 23px 23px;
+      background-size: 27px 27px;
       filter: drop-shadow(0 2px 2px rgba(40,46,52,.55));
       opacity: 1;
     }
@@ -1495,16 +1516,16 @@
        svislé je menší, aby karty a panely nebyly tak vysoké
        a seznam byl přehlednější (šrouby jsou jen v rozích,
        text začíná až za nimi). */
-    .header-row-1 { padding: 24px 32px 10px; }
-    .header-controls { padding: 0 32px 20px; }
+    .header-row-1 { padding: 26px 36px 10px; }
+    .header-controls { padding: 0 36px 20px; }
     .check-status-text { padding-right: 34px; }
-    .panel { padding: 18px 32px; }
+    .panel { padding: 18px 36px; }
     .search-panel { padding: 18px 34px 18px 40px; }
-    .list-bar { padding: 16px 32px; }
-    .concert-card { padding: 18px 32px; gap: 12px; }
+    .list-bar { padding: 16px 36px; }
+    .concert-card { padding: 18px 36px; gap: 12px; }
     .concert-card:has(.tier-badge.mega) { margin-top: 24px; }
     .tier-badge.mega { left: 16px; }
-    .modal-box { padding: 22px 34px; }
+    .modal-box { padding: 24px 38px; }
     .top-tab { padding-left: 22px; padding-right: 22px; }
     .bottom-nav {
       padding-left: 32px; padding-right: 32px;
@@ -1513,12 +1534,12 @@
     }
     .footer-note { padding-left: 32px; padding-right: 32px; }
     @media (max-width: 430px) {
-      .header-row-1 { padding: 22px 30px 8px; gap: 8px; }
-      .header-controls { padding: 0 30px 18px; }
-      .panel { padding: 16px 30px; }
+      .header-row-1 { padding: 24px 34px 8px; gap: 8px; }
+      .header-controls { padding: 0 34px 18px; }
+      .panel { padding: 16px 34px; }
       .search-panel { padding: 16px 32px 16px 38px; }
-      .list-bar { padding: 14px 30px; }
-      .concert-card { padding: 16px 30px; gap: 10px; }
+      .list-bar { padding: 14px 34px; }
+      .concert-card { padding: 16px 34px; gap: 10px; }
       .band-name { font-size: 1.12rem; }
       .band-name.big-star { font-size: 1.2rem; }
       .concert-date { font-size: .98rem; }
@@ -1548,7 +1569,7 @@
       justify-content: space-around;
     }
     .bottom-nav::before {
-      background-size: 14px 14px;
+      background-size: 17px 17px;
       background-position: 3px 4px, calc(100% - 3px) 4px,
         3px calc(100% - 4px), calc(100% - 3px) calc(100% - 4px);
     }
@@ -1639,7 +1660,7 @@
       <div class="chips" id="genreChips"></div>
 
       <div class="panel-title" id="labelCountryCity">Země a město</div>
-      <div class="controls-row" style="margin-bottom: 8px;">
+      <div class="controls-row country-city-row" style="margin-bottom: 8px;">
         <select id="countrySelect" onchange="onCountryChange()">
           <option value="CS">CZ</option>
           <option value="SK">SK</option>
@@ -1953,7 +1974,7 @@
         guideThemeHtml: `<p><strong>Světlé / tmavé pozadí:</strong> tlačítkem ☀️ / 🌙 vpravo nahoře vedle jazyka přepneš pozadí mezi tmavým a světlým. Volba se pamatuje v prohlížeči.</p><p><strong>Zrušené a přesunuté koncerty:</strong> koncert, který pořadatel zrušil nebo přesunul, ze seznamu nemizí – karta je přeškrtnutá a označená razítkem ZRUŠENO, případně PŘESUNUTO i s novým termínem, když je známý.</p>`,
         guideExtraHtml: `
           <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledních kontrol (červená tečka u kapely), <em>Koncerty</em> = všechny budoucí koncerty od nejbližšího, <em>Kapely</em> = tvoje oblíbené a zamítnuté kapely, <em>Návod</em> = tahle stránka. Jazyk se mění vpravo nahoře (čeština, slovenština, angličtina, němčina, polština).</p>
-          <p><strong>Filtry:</strong> otevřeš je tlačítkem <em>Filtry / Řazení</em> nad seznamem koncertů. Země je vždy právě jedna z pěti (CZ, SK, DE, PL, AT) – volba „všechny země“ schválně není. K tomu jedno z osmi největších měst země (seřazených podle velikosti), nebo celé území země. Koncerty z menších měst se ukazují při volbě celé země. Změna města seznam hned přefiltruje, koncerty z jiných měst zmizí. Dále žánry rock / metal / pop / rap / hip hop. Žánr se nehádá: koncert bez jasného žánru v žánrovém filtru není, takže se mezi rockem a metalem neobjeví třeba popový zpěvák. Country, dechovka, lidovky a vážná hudba se nezobrazují.</p>
+          <p><strong>Filtry:</strong> otevřeš je tlačítkem <em>Filtry / Řazení</em> nad seznamem koncertů. Země je vždy právě jedna z pěti (CZ, SK, DE, PL, AT) – volba „všechny země“ schválně není. Vedle volby země je hned volič města: jedno z osmi největších měst země (seřazených podle velikosti), nebo celé území země. Koncerty z menších měst se ukazují při volbě celé země. Změna města seznam hned přefiltruje, koncerty z jiných měst zmizí. Dále žánry rock / metal / pop / rap / hip hop. Žánr se nehádá: koncert bez jasného žánru v žánrovém filtru není, takže se mezi rockem a metalem neobjeví třeba popový zpěvák. Country, dechovka, lidovky a vážná hudba se nezobrazují.</p>
           <p><strong>⚠️ Filtry jsou velice důležité:</strong> když něco zaklikneš a potom to neodklikneš, koncerty, které se předtím zobrazovaly, se přestanou zobrazovat. Může to působit jako vada aplikace, ale většina problémů se skrývá ve špatném nastavení filtrů. Když ti nějaký koncert chybí, nejdřív zkontroluj filtry. Na červeném tlačítku Filtry je zelená kontrolka: svítí, když je zvolená jiná země, než odpovídá jazyku aplikace (například jazyk čeština, ale země Německo), nebo když je zvolené jen jedno město místo celé země – tedy že je použitý filtr lokality. Když jazyk a země souhlasí a je zvolená celá země, kontrolka nesvítí.</p>
           <p><strong>Označení koncertů:</strong> 🔥 <em>mega koncert</em> = jen úplně největší hvězdy, zhruba první patnáctka v každém žánru (třeba Metallica, AC/DC, Taylor Swift, Eminem). V Koncertech je od každé mega kapely jen jeden termín: přednostně ve zvolené zemi, jinak nejbližší z okolní země. Pokud je tlačítko zapnuté, zobrazují se mega koncerty v okolních zemích, pokud stejný koncert není ve tvé zemi. Když tlačítko vypneš, cizí mega termíny se v Koncertech neukazují. V Novinkách se čerstvé mega koncerty ukazují ze všech zemí, aby ti neutekl předprodej. 🌍 <em>světová hvězda / velká hala</em> = koncert ve velké hale nad 5 000 lidí (třeba O2 arena, O2 universum, T ARENA v Brně, stadiony) nebo světová kapela ze seznamu, i když hraje v menším sále (třeba Mastodon v Sono Centru). Forum Karlín a Sono Centrum se mezi velké haly nepočítají. 🏠 <em>domácí hvězda</em> = české a slovenské top kapely a interpreti (např. Kabát, Ewa Farna, Monkey Business). ★ <em>oblíbená kapela</em> = kapela z tvého seznamu oblíbených. 🎪 <em>festival</em> = akce odehrávající se na festivalu; na kartě koncertu je označená odznakem 🎪 Festival.</p>
           <p><strong>Které koncerty hlídáme:</strong> známé kapely a větší sály. Mega, domácí a světové hvězdy, oblíbené kapely a koncerty ve velkých halách nad 5 000 lidí se ukazují vždy. Ve středních sálech (třeba Sono Centrum, Forum Karlín, Roxy, SaSaZu) se ukazují jen známé kapely. Malé klubové koncerty kapel, které skoro nikdo nezná, se schválně nezobrazují, aby seznam zůstal přehledný.</p>
@@ -2034,7 +2055,7 @@
         guideThemeHtml: `<p><strong>Svetlé / tmavé pozadie:</strong> tlačidlom ☀️ / 🌙 vpravo hore vedľa jazyka prepneš pozadie medzi tmavým a svetlým. Voľba sa pamätá v prehliadači.</p><p><strong>Zrušené a presunuté koncerty:</strong> koncert, ktorý usporiadateľ zrušil alebo presunul, zo zoznamu nezmizne – karta je prečiarknutá a označená pečiatkou ZRUŠENÉ, prípadne PRESUNUTÉ aj s novým termínom, keď je známy.</p>`,
         guideExtraHtml: `
           <p><strong>Záložky:</strong> <em>Novinky</em> = nové koncerty z posledných kontrol (červená bodka pri kapele), <em>Koncerty</em> = všetky budúce koncerty od najbližšieho, <em>Kapely</em> = tvoje obľúbené a zamietnuté kapely, <em>Návod</em> = táto stránka. Jazyk sa mení vpravo hore (čeština, slovenčina, angličtina, nemčina, poľština).</p>
-          <p><strong>Filtre:</strong> otvoríš ich tlačidlom <em>Filtre / Triedenie</em> nad zoznamom koncertov. Krajina je vždy práve jedna z piatich (CZ, SK, DE, PL, AT) – voľba „všetky krajiny“ schválne nie je. K tomu jedno z ôsmich najväčších miest krajiny (zoradených podľa veľkosti), alebo celé územie krajiny. Koncerty z menších miest sa ukazujú pri voľbe celej krajiny. Zmena mesta zoznam hneď prefiltrovaním upraví, koncerty z iných miest zmiznú. Ďalej žánre rock / metal / pop / rap / hip hop. Žánre sa nehádajú: koncert bez jasného žánru v žánrovom filtri nie je, takže sa medzi rockom a metalom neobjaví napríklad popový spevák. Country, dychovka, ľudovky a vážna hudba sa nezobrazujú.</p>
+          <p><strong>Filtre:</strong> otvoríš ich tlačidlom <em>Filtre / Triedenie</em> nad zoznamom koncertov. Krajina je vždy práve jedna z piatich (CZ, SK, DE, PL, AT) – voľba „všetky krajiny“ schválne nie je. Vedľa voľby krajiny je hneď volič mesta: jedno z ôsmich najväčších miest krajiny (zoradených podľa veľkosti), alebo celé územie krajiny. Koncerty z menších miest sa ukazujú pri voľbe celej krajiny. Zmena mesta zoznam hneď prefiltrovaním upraví, koncerty z iných miest zmiznú. Ďalej žánre rock / metal / pop / rap / hip hop. Žánre sa nehádajú: koncert bez jasného žánru v žánrovom filtri nie je, takže sa medzi rockom a metalom neobjaví napríklad popový spevák. Country, dychovka, ľudovky a vážna hudba sa nezobrazujú.</p>
           <p><strong>⚠️ Filtre sú veľmi dôležité:</strong> keď niečo zaklikneš a potom to neodklikneš, koncerty, ktoré sa predtým zobrazovali, sa prestanú zobrazovať. Môže to pôsobiť ako chyba aplikácie, ale väčšina problémov sa skrýva v zlom nastavení filtrov. Keď ti nejaký koncert chýba, najprv skontroluj filtre. Na červenom tlačidle Filtre je zelená kontrolka: svieti, keď je zvolená iná krajina, než zodpovedá jazyku aplikácie (napríklad jazyk slovenčina, ale krajina Nemecko), alebo keď je zvolené len jedno mesto namiesto celej krajiny – teda že je použitý filter lokality. Keď jazyk a krajina súhlasia a je zvolená celá krajina, kontrolka nesvieti.</p>
           <p><strong>Označenie koncertov:</strong> 🔥 <em>mega koncert</em> = len úplne najväčšie hviezdy, zhruba prvá pätnástka v každom žánri (napríklad Metallica, AC/DC, Taylor Swift, Eminem). V Koncertoch je od každej mega kapely len jeden termín: prednostne vo zvolenej krajine, inak najbližší z okolitej krajiny. Ak je tlačidlo zapnuté, zobrazujú sa mega koncerty v okolitých krajinách, ak rovnaký koncert nie je v tvojej krajine. Keď tlačidlo vypneš, cudzie mega termíny sa v Koncertoch neukazujú. V Novinkách sa čerstvé mega koncerty ukazujú zo všetkých krajín, aby ti neušiel predpredaj. 🌍 <em>svetová hviezda / veľká hala</em> = koncert vo veľkej hale nad 5 000 ľudí (napríklad O2 arena, O2 universum, T ARENA v Brne, štadióny) alebo svetová kapela zo zoznamu, aj keď hrá v menšej sále (napríklad Mastodon v Sono Centre). Forum Karlín a Sono Centrum sa medzi veľké haly nepočítajú. 🏠 <em>domáca hviezda</em> = české a slovenské top kapely a interpreti (napr. Kabát, Ewa Farna, Monkey Business). ★ <em>obľúbená kapela</em> = kapela z tvojho zoznamu obľúbených. 🎪 <em>festival</em> = akcia odohrávajúca sa na festivale; na karte koncertu je označená odznakom 🎪 Festival.</p>
           <p><strong>Ktoré koncerty sledujeme:</strong> známe kapely a väčšie sály. Mega, domáce a svetové hviezdy, obľúbené kapely a koncerty vo veľkých halách nad 5 000 ľudí sa ukazujú vždy. V stredných sálach (napríklad Sono Centrum, Forum Karlín, Roxy, SaSaZu) sa ukazujú len známe kapely. Malé klubové koncerty kapiel, ktoré skoro nikto nepozná, sa schválne nezobrazujú, aby zoznam zostal prehľadný.</p>
@@ -2115,7 +2136,7 @@
         guideThemeHtml: `<p><strong>Light / dark background:</strong> use the ☀️ / 🌙 button at the top right, next to the language, to switch between the dark and light background. Your choice is remembered in the browser.</p><p><strong>Cancelled and postponed concerts:</strong> a concert the organiser cancelled or postponed does not disappear from the list – its card is crossed out and stamped CANCELLED, or POSTPONED with the new date when known.</p>`,
         guideExtraHtml: `
           <p><strong>Tabs:</strong> <em>News</em> = new concerts from recent checks (red dot by the band), <em>Concerts</em> = all upcoming concerts, nearest first, <em>Bands</em> = your favourite and rejected bands, <em>Guide</em> = this page. Change the language at the top right (Czech, Slovak, English, German, Polish).</p>
-          <p><strong>Filters:</strong> open them with the <em>Filters / Sorting</em> button above the concert list. Exactly one of five countries (CZ, SK, DE, PL, AT) – there is deliberately no “all countries” option. Plus one of the country's eight largest cities (listed by size), or the whole country. Concerts in smaller cities show when the whole country is selected. Changing the city re-filters the list immediately and concerts in other cities disappear. Then genres rock / metal / pop / rap / hip hop. Genres are never guessed: a concert without a clear genre is not in the genre filter, so a pop singer will not show up under rock and metal. Country, brass, folk and classical music are not shown.</p>
+          <p><strong>Filters:</strong> open them with the <em>Filters / Sorting</em> button above the concert list. Exactly one of five countries (CZ, SK, DE, PL, AT) – there is deliberately no “all countries” option. The city selector sits right next to the country selector: one of the country's eight largest cities (listed by size), or the whole country. Concerts in smaller cities show when the whole country is selected. Changing the city re-filters the list immediately and concerts in other cities disappear. Then genres rock / metal / pop / rap / hip hop. Genres are never guessed: a concert without a clear genre is not in the genre filter, so a pop singer will not show up under rock and metal. Country, brass, folk and classical music are not shown.</p>
           <p><strong>⚠️ Filters are very important:</strong> if you tick something and do not untick it afterwards, concerts that showed before will stop showing. It may look like a fault in the app, but most problems hide in wrong filter settings. If a concert is missing, check the filters first. There is a green indicator light on the red Filters button: it lights up when the selected country does not match the app language, or when a single city is selected instead of the whole country – meaning the location filter is in use. When language and country match and the whole country is selected, the light stays off.</p>
           <p><strong>Concert badges:</strong> 🔥 <em>mega concert</em> = only the very biggest stars, roughly the top fifteen in each genre (such as Metallica, AC/DC, Taylor Swift, Eminem). On the Concerts tab there is only one date per mega band: preferably in the selected country, otherwise the nearest date from a neighbouring country. If the button is switched on, mega concerts in neighbouring countries are shown if the same concert is not in your country. If you switch the button off, foreign mega dates are not shown on the Concerts tab. In News, fresh mega concerts are shown from all countries so you do not miss a presale. 🌍 <em>world star / big hall</em> = a concert in a big hall over 5,000 people (such as O2 arena, O2 universum, T ARENA in Brno, stadiums) or a world band from the list, even in a smaller venue (such as Mastodon at Sono Centrum). Forum Karlín and Sono Centrum do not count as big halls. 🏠 <em>domestic star</em> = top Czech and Slovak bands and artists (e.g. Kabát, Ewa Farna, Monkey Business). ★ <em>favourite band</em> = a band from your favourites list. 🎪 <em>festival</em> = an event taking place at a festival; it is marked with a 🎪 Festival badge on the concert card.</p>
           <p><strong>Which concerts we watch:</strong> known bands and bigger venues. Mega, domestic and world stars, favourite bands and concerts in big halls over 5,000 people are always shown. In medium venues (such as Sono Centrum, Forum Karlín, Roxy, SaSaZu) only known bands are shown. Small club concerts by bands hardly anyone knows are deliberately not shown, so the list stays manageable.</p>
@@ -2196,7 +2217,7 @@
         guideThemeHtml: `<p><strong>Heller / dunkler Hintergrund:</strong> mit der Schaltfläche ☀️ / 🌙 oben rechts neben der Sprache schaltest du zwischen dunklem und hellem Hintergrund um. Die Wahl wird im Browser gespeichert.</p><p><strong>Abgesagte und verschobene Konzerte:</strong> ein Konzert, das der Veranstalter abgesagt oder verschoben hat, verschwindet nicht aus der Liste – seine Karte ist durchgestrichen und mit ABGESAGT gestempelt, oder mit VERSCHOBEN samt neuem Termin, wenn er bekannt ist.</p>`,
         guideExtraHtml: `
           <p><strong>Tabs:</strong> <em>Neuigkeiten</em> = neue Konzerte aus den letzten Prüfungen (roter Punkt bei der Band), <em>Konzerte</em> = alle kommenden Konzerte, die nächsten zuerst, <em>Bands</em> = deine Lieblingsbands und abgelehnten Bands, <em>Anleitung</em> = diese Seite. Die Sprache änderst du oben rechts (Tschechisch, Slowakisch, Englisch, Deutsch, Polnisch).</p>
-          <p><strong>Filter:</strong> öffne sie mit der Schaltfläche <em>Filter / Sortierung</em> über der Konzertliste. Genau eines von fünf Ländern (CZ, SK, DE, PL, AT) – eine Option „alle Länder“ gibt es absichtlich nicht. Dazu eine der acht größten Städte des Landes (nach Größe sortiert) oder das ganze Land. Konzerte in kleineren Städten erscheinen bei Auswahl des ganzen Landes. Wenn du die Stadt änderst, wird die Liste sofort neu gefiltert und Konzerte in anderen Städten verschwinden. Dazu Genres Rock / Metal / Pop / Rap / Hip Hop. Genres werden nicht geraten: Ein Konzert ohne klares Genre ist im Genre-Filter nicht enthalten, ein Popsänger taucht also nicht unter Rock und Metal auf. Country, Blasmusik, Volksmusik und klassische Musik werden nicht angezeigt.</p>
+          <p><strong>Filter:</strong> öffne sie mit der Schaltfläche <em>Filter / Sortierung</em> über der Konzertliste. Genau eines von fünf Ländern (CZ, SK, DE, PL, AT) – eine Option „alle Länder“ gibt es absichtlich nicht. Die Stadtauswahl steht gleich neben der Länderauswahl: eine der acht größten Städte des Landes (nach Größe sortiert) oder das ganze Land. Konzerte in kleineren Städten erscheinen bei Auswahl des ganzen Landes. Wenn du die Stadt änderst, wird die Liste sofort neu gefiltert und Konzerte in anderen Städten verschwinden. Dazu Genres Rock / Metal / Pop / Rap / Hip Hop. Genres werden nicht geraten: Ein Konzert ohne klares Genre ist im Genre-Filter nicht enthalten, ein Popsänger taucht also nicht unter Rock und Metal auf. Country, Blasmusik, Volksmusik und klassische Musik werden nicht angezeigt.</p>
           <p><strong>⚠️ Die Filter sind sehr wichtig:</strong> Wenn du etwas anhakst und es danach nicht wieder abhakst, werden Konzerte, die vorher angezeigt wurden, nicht mehr angezeigt. Das kann wie ein Fehler der App wirken, aber die meisten Probleme stecken in falschen Filtereinstellungen. Wenn dir ein Konzert fehlt, prüfe zuerst die Filter. Auf der roten Schaltfläche Filter ist eine grüne Kontrollleuchte: Sie leuchtet, wenn das gewählte Land nicht zur Sprache der App passt (zum Beispiel Sprache Deutsch, aber Land Tschechien), oder wenn nur eine Stadt statt des ganzen Landes gewählt ist – der Standortfilter ist also aktiv. Wenn Sprache und Land übereinstimmen und das ganze Land gewählt ist, leuchtet sie nicht.</p>
           <p><strong>Markierungen:</strong> 🔥 <em>Mega-Konzert</em> = nur die allergrößten Stars, ungefähr die ersten fünfzehn in jedem Genre (zum Beispiel Metallica, AC/DC, Taylor Swift, Eminem). Im Tab Konzerte gibt es von jeder Mega-Band nur einen Termin: vorzugsweise im gewählten Land, sonst den nächsten Termin aus einem Nachbarland. Wenn die Schaltfläche eingeschaltet ist, werden Mega-Konzerte in den Nachbarländern gezeigt, wenn dasselbe Konzert nicht in deinem Land stattfindet. Wenn du die Schaltfläche ausschaltest, werden ausländische Mega-Termine im Tab Konzerte nicht gezeigt. In den Neuigkeiten werden frische Mega-Konzerte aus allen Ländern gezeigt, damit du keinen Vorverkauf verpasst. 🌍 <em>Weltstar / große Halle</em> = Konzert in einer großen Halle über 5.000 Menschen (zum Beispiel O2 arena, O2 universum, T ARENA in Brünn, Stadien) oder eine Weltband von der Liste, auch in einem kleineren Saal (zum Beispiel Mastodon im Sono Centrum). Forum Karlín und Sono Centrum zählen nicht als große Hallen. 🏠 <em>heimischer Star</em> = tschechische und slowakische Top-Bands und Künstler (z. B. Kabát, Ewa Farna, Monkey Business). ★ <em>Lieblingsband</em> = Band aus deiner Favoritenliste. 🎪 <em>Festival</em> = Veranstaltung auf einem Festival; sie ist auf der Konzertkarte mit dem Abzeichen 🎪 Festival markiert.</p>
           <p><strong>Welche Konzerte wir beobachten:</strong> bekannte Bands und größere Säle. Mega-, heimische und Weltstars, Lieblingsbands und Konzerte in großen Hallen über 5.000 Menschen werden immer gezeigt. In mittleren Sälen (zum Beispiel Sono Centrum, Forum Karlín, Roxy, SaSaZu) werden nur bekannte Bands gezeigt. Kleine Clubkonzerte von Bands, die fast niemand kennt, werden absichtlich nicht gezeigt, damit die Liste übersichtlich bleibt.</p>
@@ -2277,7 +2298,7 @@
         guideThemeHtml: `<p><strong>Jasne / ciemne tło:</strong> przyciskiem ☀️ / 🌙 w prawym górnym rogu, obok języka, przełączysz tło między ciemnym a jasnym. Wybór zapisuje się w przeglądarce.</p><p><strong>Odwołane i przełożone koncerty:</strong> koncert odwołany lub przełożony przez organizatora nie znika z listy – jego karta jest przekreślona i oznaczona stemplem ODWOŁANY, albo PRZEŁOŻONY wraz z nowym terminem, gdy jest znany.</p>`,
         guideExtraHtml: `
           <p><strong>Zakładki:</strong> <em>Nowości</em> = nowe koncerty z ostatnich sprawdzeń (czerwona kropka przy zespole), <em>Koncerty</em> = wszystkie nadchodzące koncerty, najbliższe najpierw, <em>Zespoły</em> = twoje ulubione i odrzucone zespoły, <em>Instrukcja</em> = ta strona. Język zmienisz w prawym górnym rogu (czeski, słowacki, angielski, niemiecki, polski).</p>
-          <p><strong>Filtry:</strong> otworzysz je przyciskiem <em>Filtry / Sortowanie</em> nad listą koncertów. Dokładnie jeden z pięciu krajów (CZ, SK, DE, PL, AT) – opcji „wszystkie kraje“ celowo nie ma. Do tego jedno z ośmiu największych miast kraju (posortowanych według wielkości) albo cały kraj. Koncerty w mniejszych miastach pokazują się przy wyborze całego kraju. Zmiana miasta od razu filtruje listę od nowa i koncerty z innych miast znikają. Dalej gatunki rock / metal / pop / rap / hip hop. Gatunków się nie zgaduje: koncert bez jasnego gatunku nie ma go w filtrze gatunków, więc piosenkarz pop nie pojawi się pod rockiem i metalem. Country, muzyka dęta, ludowa i klasyczna nie są pokazywane.</p>
+          <p><strong>Filtry:</strong> otworzysz je przyciskiem <em>Filtry / Sortowanie</em> nad listą koncertów. Dokładnie jeden z pięciu krajów (CZ, SK, DE, PL, AT) – opcji „wszystkie kraje“ celowo nie ma. Wybór miasta jest zaraz obok wyboru kraju: jedno z ośmiu największych miast kraju (posortowanych według wielkości) albo cały kraj. Koncerty w mniejszych miastach pokazują się przy wyborze całego kraju. Zmiana miasta od razu filtruje listę od nowa i koncerty z innych miast znikają. Dalej gatunki rock / metal / pop / rap / hip hop. Gatunków się nie zgaduje: koncert bez jasnego gatunku nie ma go w filtrze gatunków, więc piosenkarz pop nie pojawi się pod rockiem i metalem. Country, muzyka dęta, ludowa i klasyczna nie są pokazywane.</p>
           <p><strong>⚠️ Filtry są bardzo ważne:</strong> jeśli coś zaznaczysz i potem tego nie odznaczysz, koncerty, które wcześniej się pokazywały, przestaną się pokazywać. Może to wyglądać jak błąd aplikacji, ale większość problemów kryje się w złych ustawieniach filtrów. Jeśli brakuje ci jakiegoś koncertu, najpierw sprawdź filtry. Na czerwonym przycisku Filtry jest zielona kontrolka: świeci, gdy wybrany jest inny kraj, niż odpowiada językowi aplikacji (na przykład język polski, ale kraj Niemcy), albo gdy wybrane jest tylko jedno miasto zamiast całego kraju – czyli filtr lokalizacji jest używany. Gdy język i kraj się zgadzają i wybrany jest cały kraj, kontrolka nie świeci.</p>
           <p><strong>Oznaczenia koncertów:</strong> 🔥 <em>mega koncert</em> = tylko największe gwiazdy, mniej więcej pierwsza piętnastka w każdym gatunku (na przykład Metallica, AC/DC, Taylor Swift, Eminem). W zakładce Koncerty jest tylko jeden termin każdego mega zespołu: najlepiej w wybranym kraju, w przeciwnym razie najbliższy termin z sąsiedniego kraju. Jeśli przycisk jest włączony, mega koncerty w sąsiednich krajach pokazują się, jeśli tego samego koncertu nie ma w twoim kraju. Gdy wyłączysz przycisk, zagraniczne terminy mega nie pokazują się w zakładce Koncerty. W Nowościach świeże mega koncerty pokazują się ze wszystkich krajów, żeby nie uciekła ci przedsprzedaż. 🌍 <em>gwiazda światowa / duża hala</em> = koncert w dużej hali ponad 5 000 osób (na przykład O2 arena, O2 universum, T ARENA w Brnie, stadiony) albo światowy zespół z listy, nawet w mniejszej sali (na przykład Mastodon w Sono Centrum). Forum Karlín i Sono Centrum nie liczą się jako duże hale. 🏠 <em>gwiazda krajowa</em> = czeskie i słowackie top zespoły i artyści (np. Kabát, Ewa Farna, Monkey Business). ★ <em>ulubiony zespół</em> = zespół z twojej listy ulubionych. 🎪 <em>festiwal</em> = wydarzenie odbywające się na festiwalu; na karcie koncertu jest oznaczone odznaką 🎪 Festiwal.</p>
           <p><strong>Jakie koncerty obserwujemy:</strong> znane zespoły i większe sale. Mega, krajowe i światowe gwiazdy, ulubione zespoły i koncerty w dużych halach ponad 5 000 osób pokazują się zawsze. W średnich salach (na przykład Sono Centrum, Forum Karlín, Roxy, SaSaZu) pokazują się tylko znane zespoły. Małe klubowe koncerty zespołów, których prawie nikt nie zna, celowo nie są pokazywane, aby lista pozostała przejrzysta.</p>
