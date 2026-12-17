@@ -134,21 +134,37 @@
       clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px),
         calc(100% - 16px) 100%, 0 100%, 0 16px);
     }
-    /* Nýty jen ve čtyřech rozích, žádný uprostřed
-       hrany, ještě větší (Jean 16. 12. večer: tři na
-       jedné straně nechce, prostřední vždy pryč). */
-    .header-card::before, .panel::before, .concert-card::before, .list-bar::before {
+    /* Malé nýty (Jean 17. 12.): na velkých panelech
+       a kartách čtyři v rozích, na malých obdélníčcích
+       jen jeden uprostřed levé a jeden uprostřed pravé
+       strany. Platí tmavý i světlý režim, barvu řeší
+       --rivet. */
+    .header-card::before, .panel::before, .concert-card::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 3;
       background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet);
-      background-size: 24px 24px;
+      background-size: 14px 14px;
       background-repeat: no-repeat;
       background-position:
-        6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px),
-        calc(100% - 6px) calc(100% - 6px);
+        5px 5px, calc(100% - 5px) 5px, 5px calc(100% - 5px),
+        calc(100% - 5px) calc(100% - 5px);
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,.8));
+      opacity: .95;
+    }
+    .list-bar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background-image: var(--rivet), var(--rivet);
+      background-size: 12px 12px;
+      background-repeat: no-repeat;
+      background-position:
+        3px center, calc(100% - 3px) center;
       filter: drop-shadow(0 1px 1px rgba(0,0,0,.8));
       opacity: .95;
     }
@@ -312,8 +328,8 @@
     }
     .top-tab {
       position: relative;
-      min-height: 52px;
-      padding: 6px 2px 7px;
+      min-height: 60px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -345,9 +361,10 @@
       inset: 0;
       pointer-events: none;
       background-image: var(--rivet), var(--rivet);
-      background-size: 19px 19px;
+      background-size: 10px 10px;
       background-repeat: no-repeat;
-      background-position: 4px 4px, calc(100% - 4px) calc(100% - 4px);
+      background-position:
+        2px center, calc(100% - 2px) center;
       filter: drop-shadow(0 1px 1px rgba(0,0,0,.8));
     }
     .top-tab.active {
@@ -659,19 +676,19 @@
       background:
         var(--rivet),
         linear-gradient(145deg, #55555f, #232329 70%);
-      background-size: 22px 22px, 100% 100%;
+      background-size: 12px 12px, 100% 100%;
       background-repeat: no-repeat;
       border: 1.5px solid #74747f;
       box-shadow: 0 2px 6px rgba(0,0,0,.75);
     }
     .poster-frame::before {
       top: -2px; left: -2px;
-      background-position: 6px 6px, 0 0;
+      background-position: 4px 4px, 0 0;
       clip-path: polygon(0 0, 100% 0, 0 100%);
     }
     .poster-frame::after {
       bottom: -2px; right: -2px;
-      background-position: calc(100% - 6px) calc(100% - 6px), 0 0;
+      background-position: calc(100% - 4px) calc(100% - 4px), 0 0;
       clip-path: polygon(100% 0, 100% 100%, 0 100%);
     }
     .poster-thumb {
@@ -907,7 +924,7 @@
       clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px),
                          calc(100% - 16px) 100%, 0 100%, 0 16px);
     }
-    /* Nýty jen ve čtyřech rozích, žádný uprostřed hrany. */
+    /* Malé nýty ve čtyřech rozích velkého okna. */
     .modal-box::before {
       content: "";
       position: absolute;
@@ -915,15 +932,15 @@
       pointer-events: none;
       z-index: 3;
       background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet);
-      background-size: 24px 24px;
+      background-size: 14px 14px;
       background-repeat: no-repeat;
       background-position:
-        6px 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px),
-        calc(100% - 6px) calc(100% - 6px);
+        5px 5px, calc(100% - 5px) 5px, 5px calc(100% - 5px),
+        calc(100% - 5px) calc(100% - 5px);
       filter: drop-shadow(0 1px 1px rgba(0,0,0,.8));
       opacity: .95;
     }
-    body.light .modal-box::before { background-size: 27px 27px; }
+    body.light .modal-box::before { background-size: 14px 14px; }
     .modal-text {
       font-size: 1.05rem; line-height: 1.55; font-weight: 700;
       margin: 0 0 16px; overflow-wrap: anywhere;
@@ -1152,11 +1169,11 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background-image: var(--rivet), var(--rivet), var(--rivet), var(--rivet);
-      background-size: 21px 21px;
+      background-image: var(--rivet), var(--rivet);
+      background-size: 12px 12px;
       background-repeat: no-repeat;
-      background-position: 8px 6px, calc(100% - 8px) 6px,
-        8px calc(100% - 6px), calc(100% - 8px) calc(100% - 6px);
+      background-position:
+        3px center, calc(100% - 3px) center;
     }
 
     .nav-btn {
@@ -1264,7 +1281,7 @@
       background:
         var(--rivet),
         url("panel.jpg") center / cover no-repeat;
-      background-size: 22px 22px, cover;
+      background-size: 12px 12px, cover;
     }
     .top-tab.active, .chip.selected, .nav-btn.active,
     .btn-ticket, .btn-search, .btn-clear-search,
@@ -1447,10 +1464,10 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,.9),
         0 6px 18px rgba(60,68,76,.35);
     }
-    /* Velké ocelové nýty jako na pozadí, jen v rozích. */
+    /* Malé světlé nýty ve světlém režimu, stejné umístění. */
     body.light .header-card::before, body.light .panel::before,
-    body.light .concert-card::before, body.light .list-bar::before {
-      background-size: 27px 27px;
+    body.light .concert-card::before {
+      background-size: 14px 14px;
       filter: drop-shadow(0 2px 2px rgba(40,46,52,.55));
       opacity: 1;
     }
@@ -1604,9 +1621,9 @@
       justify-content: space-around;
     }
     .bottom-nav::before {
-      background-size: 17px 17px;
-      background-position: 3px 4px, calc(100% - 3px) 4px,
-        3px calc(100% - 4px), calc(100% - 3px) calc(100% - 4px);
+      background-size: 12px 12px;
+      background-position:
+        3px center, calc(100% - 3px) center;
     }
     .nav-btn {
       flex: 1;
