@@ -1418,66 +1418,64 @@
     .month-item .cancelled-word { color: #ff6b5e; font-weight: 900;
       text-decoration: none; }
 
-    /* ===== Světlé pozadí podle varianty 4 (Jean 16. 12.):
-       světle šedý slzičkový (diamantový) plech, velké
-       ocelové nýty/šrouby, tmavý text, oranžová a
-       červené Filtry zůstávají. ===== */
+    /* ===== Světlé pozadí jako staré noviny (Jean 17. 12.):
+       zašlý žlutohnědý novinový papír s fleky od sluníčka
+       a vody místo zářivého bílého plechu, tmavý text,
+       oranžová a červené Filtry zůstávají. ===== */
     body.light {
-      --text: #17191c;
-      --muted: #454b52;
-      --edge: #8f979f;
-      --card-bg: #f4f6f7;
+      --text: #241a10;
+      --muted: #5c4a33;
+      --edge: #a68a5f;
+      --card-bg: #f3e5c3;
       /* Světlá varianta nýtu pro světlý režim: světle šedá
-         ocel ladící se světlým plechem, stejný tvar, velikost
+         ocel ladící se světlým papírem, stejný tvar, velikost
          i umístění jen v rozích jako tmavý nýt. V tmavém
          režimu zůstávají tmavě černé/tmavě šedé nýty. */
       --rivet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='34%25' cy='28%25' r='82%25'%3E%3Cstop offset='0%25' stop-color='%23f7f9fa'/%3E%3Cstop offset='22%25' stop-color='%23e2e7eb'/%3E%3Cstop offset='52%25' stop-color='%23c3ccd3'/%3E%3Cstop offset='80%25' stop-color='%239aa5ae'/%3E%3Cstop offset='100%25' stop-color='%237d8891'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='16.8' cy='17.6' rx='13.4' ry='13' fill='rgba(60,68,76,.35)'/%3E%3Ccircle cx='16' cy='16' r='13.2' fill='url(%23g)' stroke='%236d757d' stroke-width='1.6'/%3E%3Cpath d='M5.2 11.5 A12 12 0 0 1 20.5 4.6' fill='none' stroke='rgba(255,255,255,.85)' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M7 24.8 A12.4 12.4 0 0 0 25.6 22.6' fill='none' stroke='rgba(70,78,86,.55)' stroke-width='1.6' stroke-linecap='round'/%3E%3Cellipse cx='11' cy='9.6' rx='4.6' ry='3' fill='rgba(255,255,255,.55)' transform='rotate(-28 11 9.6)'/%3E%3C/svg%3E");
-      /* Slzičky diamantového plechu: střídavé šikmé
-         výstupky se světlem nahoře a stínem dole. */
-      --diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%239aa2a9' stroke-width='5.5' opacity='.45'%3E%3Cpath d='M9 23 L23 9'/%3E%3Cpath d='M37 51 L51 37'/%3E%3Cpath d='M37 9 L51 23'/%3E%3Cpath d='M9 51 L23 37'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='5.5' opacity='.75'%3E%3Cpath d='M7 21 L21 7'/%3E%3Cpath d='M35 49 L49 35'/%3E%3Cpath d='M35 7 L49 21'/%3E%3Cpath d='M7 49 L21 35'/%3E%3C/g%3E%3Cg stroke='%23ccd1d6' stroke-width='3.4'%3E%3Cpath d='M8 22 L22 8'/%3E%3Cpath d='M36 50 L50 36'/%3E%3Cpath d='M36 8 L50 22'/%3E%3Cpath d='M8 50 L22 36'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      /* Textura starých novin: zašlý papír, fleky od
+         sluníčka a vody, vyšisované skvrny, jemná
+         struktura papíru (noviny.jpg). */
+      --paper: url("noviny.jpg");
     }
     html:has(body.light), body.light {
       background:
-        var(--diamond),
-        radial-gradient(ellipse 80% 42% at 50% -6%, rgba(255,125,0,.14), transparent 62%),
-        linear-gradient(180deg, #e9ecee 0%, #d7dbde 55%, #c9ced3 100%);
-      background-size: 56px 56px, auto, auto;
+        radial-gradient(ellipse 80% 42% at 50% -6%, rgba(255,140,0,.10), transparent 62%),
+        var(--paper) center top / cover no-repeat,
+        linear-gradient(180deg, #efe0ba 0%, #e7d3a4 55%, #dcc28d 100%);
       background-attachment: fixed;
-      color: #17191c;
+      color: #241a10;
     }
     body.light::before { opacity: .12; }
     body.light::after {
       background: radial-gradient(ellipse 105% 90% at 50% 42%,
-        transparent 62%, rgba(70,78,86,.30) 100%);
+        transparent 62%, rgba(92,64,28,.28) 100%);
     }
     body.light .header-card, body.light .panel, body.light .list-bar {
       background:
-        linear-gradient(rgba(255,255,255,.38), rgba(255,255,255,.10)),
-        var(--diamond),
-        linear-gradient(158deg, #f2f4f5 0%, #dde1e4 45%, #cdd2d7 100%);
-      background-size: auto, 56px 56px, auto;
-      border-color: #8f979f;
-      outline-color: #6d757d;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.9),
-        inset 0 -12px 22px rgba(90,100,110,.22),
-        0 6px 18px rgba(60,68,76,.35);
+        linear-gradient(rgba(250,240,214,.52), rgba(243,229,195,.34)),
+        var(--paper) center / cover no-repeat,
+        linear-gradient(158deg, #f3e5c3 0%, #e9d5a8 45%, #dec48f 100%);
+      border-color: #a68a5f;
+      outline-color: #7d6238;
+      box-shadow: inset 0 1px 0 rgba(255,248,224,.85),
+        inset 0 -12px 22px rgba(122,84,38,.20),
+        0 6px 18px rgba(92,64,28,.35);
     }
     body.light .concert-card {
       background:
-        linear-gradient(rgba(255,255,255,.62), rgba(255,255,255,.30)),
-        var(--diamond),
-        linear-gradient(158deg, #f7f8f9 0%, #e6e9eb 50%, #d8dde0 100%);
-      background-size: auto, 56px 56px, auto;
-      border-color: #8f979f;
-      outline-color: #6d757d;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.9),
-        0 6px 18px rgba(60,68,76,.35);
+        linear-gradient(rgba(252,244,220,.66), rgba(246,234,201,.48)),
+        var(--paper) center / cover no-repeat,
+        linear-gradient(158deg, #f6ead0 0%, #ecd9ae 50%, #e0c793 100%);
+      border-color: #a68a5f;
+      outline-color: #7d6238;
+      box-shadow: inset 0 1px 0 rgba(255,248,224,.85),
+        0 6px 18px rgba(92,64,28,.35);
     }
     /* Světlé nýty v původní velikosti ve světlém režimu. */
     body.light .header-card::before, body.light .panel::before,
     body.light .concert-card::before, body.light .list-bar::before {
       background-size: 27px 27px;
-      filter: drop-shadow(0 2px 2px rgba(40,46,52,.55));
+      filter: drop-shadow(0 2px 2px rgba(62,42,18,.55));
       opacity: 1;
     }
     body.light .top-tab, body.light .chip, body.light .btn-star,
@@ -1485,12 +1483,11 @@
     body.light .lang-select, body.light .btn-theme,
     body.light .btn-new {
       background:
-        linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.12)),
-        var(--diamond),
-        linear-gradient(180deg, #f0f2f3, #d9dde0);
-      background-size: auto, 56px 56px, auto;
-      color: #17191c;
-      border-color: #8f979f;
+        linear-gradient(rgba(250,240,214,.55), rgba(243,229,195,.36)),
+        var(--paper) center / cover no-repeat,
+        linear-gradient(180deg, #f3e5c3, #e2cb97);
+      color: #241a10;
+      border-color: #a68a5f;
     }
     body.light .top-tab.active, body.light .chip.selected,
     body.light .nav-btn.active, body.light .btn-star.fav,
@@ -1504,53 +1501,51 @@
     }
     body.light .bottom-nav {
       background:
-        linear-gradient(rgba(255,255,255,.42), rgba(255,255,255,.14)),
-        var(--diamond),
-        linear-gradient(180deg, #eef0f1, #d5d9dc);
-      background-size: auto, 56px 56px, auto;
-      box-shadow: 0 -5px 20px rgba(60,68,76,.35);
+        linear-gradient(rgba(250,240,214,.50), rgba(243,229,195,.34)),
+        var(--paper) center / cover no-repeat,
+        linear-gradient(180deg, #f1e2bd, #dfc48f);
+      box-shadow: 0 -5px 20px rgba(92,64,28,.35);
     }
     body.light .poster-frame {
       background:
-        linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.10)),
-        var(--diamond),
-        linear-gradient(180deg, #e8ebec, #cfd4d8);
-      background-size: auto, 56px 56px, auto;
+        linear-gradient(rgba(250,240,214,.42), rgba(243,229,195,.26)),
+        var(--paper) center / cover no-repeat,
+        linear-gradient(180deg, #ecd9ae, #d9bd83);
     }
     body.light .app-title {
-      background: linear-gradient(180deg, #2b2f34 0%, #101214 55%, #3a4046 100%);
+      background: linear-gradient(180deg, #3a2a18 0%, #1d1308 55%, #4a351c 100%);
       -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 1px 0 rgba(255,255,255,.8));
+      filter: drop-shadow(0 1px 0 rgba(255,246,220,.8));
     }
     body.light .band-name, body.light .meta, body.light .month-item,
     body.light .help-box, body.light .band-row .band-link,
     body.light .rejected-band-name, body.light .modal-box {
-      color: #17191c;
+      color: #241a10;
       text-shadow: none;
     }
     body.light .meta.sub, body.light .section-note,
     body.light .check-status-text, body.light .footer-note {
-      color: #454b52;
+      color: #5c4a33;
     }
     body.light select, body.light input[type="text"] {
-      background: linear-gradient(180deg, #ffffff, #e7eaec);
-      color: #17191c;
-      border-color: #8f979f;
+      background: linear-gradient(180deg, #fbf3da, #efe0ba);
+      color: #241a10;
+      border-color: #a68a5f;
     }
-    body.light input[type="text"]::placeholder { color: #6b727a; }
+    body.light input[type="text"]::placeholder { color: #7a6547; }
     body.light .tier-badge {
-      color: #17191c;
-      background: linear-gradient(180deg, rgba(255,255,255,.95),
-        rgba(225,229,232,.95));
-      border-color: #8f979f;
+      color: #241a10;
+      background: linear-gradient(180deg, rgba(252,244,220,.95),
+        rgba(238,222,184,.95));
+      border-color: #a68a5f;
     }
     body.light .tier-badge.star { color: #9a4a00; }
     body.light .tier-badge.fav { color: #8a4d00; }
     body.light .tier-badge.domestic { color: #166534; }
-    body.light .copy-box { background: #ffffff; color: #17191c; }
-    body.light .month-group { border-bottom-color: rgba(90,100,110,.35); }
-    body.light .band-row { border-bottom-color: rgba(90,100,110,.35); }
+    body.light .copy-box { background: #fbf3da; color: #241a10; }
+    body.light .month-group { border-bottom-color: rgba(122,84,38,.35); }
+    body.light .band-row { border-bottom-color: rgba(122,84,38,.35); }
     body.light .status-note { color: #b91c1c; background: rgba(255,230,225,.92); }
     body.light .status-note.postponed { color: #92400e;
       background: rgba(255,240,214,.94); }
@@ -1558,14 +1553,13 @@
       background: linear-gradient(180deg, #fde8e4, #f6cfc8); }
     body.light .btn-dismiss-news { color: #14532d;
       background: linear-gradient(180deg, #dcfce7, #bbf7d0); }
-    body.light .btn-reject-cancel { color: #17191c;
-      background: linear-gradient(180deg, #ffffff, #e2e6e9); }
+    body.light .btn-reject-cancel { color: #241a10;
+      background: linear-gradient(180deg, #fbf3da, #ead9b0); }
     body.light .modal-box {
       background:
-        linear-gradient(rgba(255,255,255,.55), rgba(255,255,255,.25)),
-        var(--diamond),
-        linear-gradient(180deg, #f2f4f5, #dde1e4);
-      background-size: auto, 56px 56px, auto;
+        linear-gradient(rgba(252,244,220,.62), rgba(246,234,201,.42)),
+        var(--paper) center / cover no-repeat,
+        linear-gradient(180deg, #f3e5c3, #e9d5a8);
     }
 
     /* ===== Texty mimo rohové šrouby (Jean 16. 12. večer) =====
@@ -2697,7 +2691,7 @@
       document.body.classList.toggle("light", state.theme === "light");
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute("content",
-        state.theme === "light" ? "#dfe3e6" : "#000000");
+        state.theme === "light" ? "#ead9b0" : "#000000");
     }
     function updateThemeButton(t) {
       const btn = document.getElementById("btnTheme");
