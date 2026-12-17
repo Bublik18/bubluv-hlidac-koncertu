@@ -1,6 +1,6 @@
 {
-  "updatedAt": "17.12.2026 12:40",
-  "newCount": 50,
+  "updatedAt": "17.12.2026 14:43",
+  "newCount": 0,
   "concerts": [
     {
       "id": "goout-dalibor-janda-2026-12-17",
@@ -397,39 +397,6 @@
       "postponed": false,
       "status": "",
       "newDate": ""
-    },
-    {
-      "id": "ticketportal-rytmus-50-oslava-50-narodenin-rytmusa-2026-12-19",
-      "band": "Rytmus 50 - oslava 50.narodenín Rytmusa",
-      "title": "Rytmus 50 - oslava 50.narodenín Rytmusa",
-      "venue": "TIPOS Aréna - Zimný štadión Ondreja Nepelu",
-      "city": "Bratislava",
-      "country": "SK",
-      "date": "2026-12-19",
-      "genre": "Rap",
-      "sourceName": "Ticketportal SK",
-      "articleUrl": "https://www.ticketportal.sk/event/Rytmus-50-oslava-50narodenin-Rytmusa-600079",
-      "seller": "Ticketportal.sk",
-      "ticketUrl": "https://www.ticketportal.sk/event/Rytmus-50-oslava-50narodenin-Rytmusa-600079",
-      "url": "https://www.ticketportal.sk/event/Rytmus-50-oslava-50narodenin-Rytmusa-600079",
-      "poster": "https://www.ticketportal.sk/images/podujatie/60717/orig_20261214133916_Rytmus_50___oslava_50_narodenA_n_Rytmusa.jpg?tag=",
-      "lat": 48.1486,
-      "lon": 17.1077,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "",
-      "isFestival": false,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": true,
-      "isMega": false,
-      "isNew": true,
-      "addedAt": "2026-12-17"
     },
     {
       "id": "songkick-sido-2026-12-19",
@@ -2392,7 +2359,7 @@
       "seller": "Ticketportal.cz",
       "ticketUrl": "https://www.ticketportal.cz/event/FIVE-FINGER-DEATH-PUNCH--2147477601",
       "url": "https://www.ticketportal.cz/event/FIVE-FINGER-DEATH-PUNCH--2147477601",
-      "poster": "https://static.ticketportal.cz/images/podujatie/-2147475374/orig_FIVE_FINGER_DEATH_PUNCH_2027_202643012439.jpg?tag=2995CD55686E627EAE8C9F7837BE6E5A",
+      "poster": "https://static.ticketportal.cz/images/podujatie/-2147475374/orig_FIVE_FINGER_DEATH_PUNCH_2027_202643012439.jpg?tag=",
       "lat": 50.0755,
       "lon": 14.4378,
       "announcedAt": "2026-05-05",
@@ -5791,7 +5758,7 @@
       "seller": "Ticketportal.cz",
       "ticketUrl": "https://www.ticketportal.cz/event/Teddy-Swims",
       "url": "https://www.ticketportal.cz/event/Teddy-Swims",
-      "poster": "https://static.ticketportal.cz/images/podujatie/-2147474984/orig_202672492354_Teddy_Swims.jpg?tag=E84CC374B49B3718838314FA407359DD",
+      "poster": "https://static.ticketportal.cz/images/podujatie/-2147474984/orig_202672492354_Teddy_Swims.jpg?tag=",
       "lat": 50.0755,
       "lon": 14.4378,
       "announcedAt": "2026-07-24",
@@ -6273,39 +6240,6 @@
       "newDate": ""
     },
     {
-      "id": "ticketportal-skwor-tour-2027-na-hrane-2027-04-02",
-      "band": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "title": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "venue": "RATES ARENA",
-      "city": "Zvolen",
-      "country": "SK",
-      "date": "2027-04-02",
-      "genre": "Rock",
-      "sourceName": "Ticketportal SK",
-      "articleUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "seller": "Ticketportal.sk",
-      "ticketUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "url": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066352/orig_202681114557_L_KWOR__TOUR_2027_NA_HRANAs.jpg?tag=",
-      "lat": null,
-      "lon": null,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "",
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": true,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "2026-12-16"
-    },
-    {
       "id": "goout-katatonia-2027-04-03",
       "band": "Katatonia",
       "title": "Katatonia + Fallujah + Bonnie Trash",
@@ -6370,39 +6304,6 @@
       "postponed": false,
       "status": "",
       "newDate": ""
-    },
-    {
-      "id": "ticketportal-skwor-tour-2027-na-hrane-2027-04-03",
-      "band": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "title": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "venue": "Event House",
-      "city": "Žilina",
-      "country": "SK",
-      "date": "2027-04-03",
-      "genre": "Rock",
-      "sourceName": "Ticketportal SK",
-      "articleUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "seller": "Ticketportal.sk",
-      "ticketUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "url": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066352/orig_202681114557_L_KWOR__TOUR_2027_NA_HRANAs.jpg?tag=",
-      "lat": 49.2231,
-      "lon": 18.7394,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "",
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": true,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "2026-12-16"
     },
     {
       "id": "goout-mnaga-a-zdorp-2027-04-04",
@@ -6834,39 +6735,6 @@
       "stale": true
     },
     {
-      "id": "ticketportal-skwor-tour-2027-na-hrane-2027-04-10",
-      "band": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "title": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "venue": "Hádzanárska hala (Multihala)",
-      "city": "Košice",
-      "country": "SK",
-      "date": "2027-04-10",
-      "genre": "Rock",
-      "sourceName": "Ticketportal SK",
-      "articleUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "seller": "Ticketportal.sk",
-      "ticketUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "url": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066352/orig_202681114557_L_KWOR__TOUR_2027_NA_HRANAs.jpg?tag=",
-      "lat": 48.7164,
-      "lon": 21.2611,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "",
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": true,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "2026-12-16"
-    },
-    {
       "id": "songkick-smokie-2027-04-11",
       "band": "Smokie",
       "title": "Smokie @ ICE Congress Centre",
@@ -6962,7 +6830,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -7226,7 +7094,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -7428,39 +7296,6 @@
       "newDate": ""
     },
     {
-      "id": "ticketportal-skwor-tour-2027-na-hrane-2027-04-16",
-      "band": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "title": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "venue": "Majestic Music Club",
-      "city": "Bratislava",
-      "country": "SK",
-      "date": "2027-04-16",
-      "genre": "Rock",
-      "sourceName": "Ticketportal SK",
-      "articleUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "seller": "Ticketportal.sk",
-      "ticketUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "url": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066352/orig_202681114557_L_KWOR__TOUR_2027_NA_HRANAs.jpg?tag=",
-      "lat": 48.1486,
-      "lon": 17.1077,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "",
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": true,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "2026-12-16"
-    },
-    {
       "id": "forum-karlin-2hollis-2027-04-17",
       "band": "2hollis",
       "title": "2hollis",
@@ -7556,7 +7391,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -7688,7 +7523,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -7721,7 +7556,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -7820,7 +7655,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -7919,7 +7754,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -8068,7 +7903,7 @@
       "seller": "Ticketportal.cz",
       "ticketUrl": "https://www.ticketportal.cz/event/Anna-K-40649",
       "url": "https://www.ticketportal.cz/event/Anna-K-40649",
-      "poster": "https://static.ticketportal.cz/images/podujatie/-2147475885/orig_Anna_K__23_4_2027_20269374625.jpg?tag=67E087DDE2B1841C321C30B1509E69D0",
+      "poster": "https://static.ticketportal.cz/images/podujatie/-2147475885/orig_Anna_K__23_4_2027_20269374625.jpg?tag=",
       "lat": 50.0755,
       "lon": 14.4378,
       "announcedAt": "2026-09-03",
@@ -8398,7 +8233,7 @@
       "seller": "Ticketportal.cz",
       "ticketUrl": "https://www.ticketportal.cz/event/SABATON--2147477484",
       "url": "https://www.ticketportal.cz/event/SABATON--2147477484",
-      "poster": "https://static.ticketportal.cz/images/podujatie/-2147475215/orig_SABATON_2027_202661125731.jpg?tag=0D5DF4D5B62CD9F47EB3013432B851A6",
+      "poster": "https://static.ticketportal.cz/images/podujatie/-2147475215/orig_SABATON_2027_202661125731.jpg?tag=",
       "lat": 50.0755,
       "lon": 14.4378,
       "announcedAt": "2026-06-05",
@@ -8662,7 +8497,7 @@
       "seller": "Ticketportal.cz",
       "ticketUrl": "https://www.ticketportal.cz/event/SKWOR-NA-HRANE-Tour-2027",
       "url": "https://www.ticketportal.cz/event/SKWOR-NA-HRANE-Tour-2027",
-      "poster": "https://static.ticketportal.cz/images/podujatie/1212595/orig_202681792411_L_KWOR___NA_HRANAs_Tour_2027.jpg?tag=37EDC8FB44949C9A4B63771FAA62519F",
+      "poster": "https://static.ticketportal.cz/images/podujatie/1212595/orig_202681792411_L_KWOR___NA_HRANAs_Tour_2027.jpg?tag=",
       "lat": 50.0755,
       "lon": 14.4378,
       "announcedAt": "2026-08-13",
@@ -9272,7 +9107,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -9371,7 +9206,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -9454,7 +9289,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "url": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=C853FB2A982F2483383C271F1D9D20AA",
       "lat": 48.3069,
       "lon": 18.0764,
       "announcedAt": "",
@@ -9784,7 +9619,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/RICCHI-E-POVERI-60-YEARS-OF-SUCCESS",
       "url": "https://www.ticketportal.sk/event/RICCHI-E-POVERI-60-YEARS-OF-SUCCESS",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066515/orig_2026827121456_RICCHI_E_POVERI_a___60_YEARS_OF_SUCCESS.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066515/orig_2026827121456_RICCHI_E_POVERI_a___60_YEARS_OF_SUCCESS.jpg?tag=FE4DB7FA64442218DB90E810727FE37C",
       "lat": 48.3069,
       "lon": 18.0764,
       "announcedAt": "",
@@ -9916,7 +9751,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/RICCHI-E-POVERI-60-YEARS-OF-SUCCESS",
       "url": "https://www.ticketportal.sk/event/RICCHI-E-POVERI-60-YEARS-OF-SUCCESS",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066515/orig_2026827121456_RICCHI_E_POVERI_a___60_YEARS_OF_SUCCESS.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066515/orig_2026827121456_RICCHI_E_POVERI_a___60_YEARS_OF_SUCCESS.jpg?tag=FE4DB7FA64442218DB90E810727FE37C",
       "lat": null,
       "lon": null,
       "announcedAt": "",
@@ -9998,7 +9833,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -10064,7 +9899,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -10262,7 +10097,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -10328,7 +10163,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -10345,7 +10180,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "url": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=C853FB2A982F2483383C271F1D9D20AA",
       "lat": null,
       "lon": null,
       "announcedAt": "",
@@ -10394,7 +10229,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -10427,7 +10262,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -10526,7 +10361,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -10559,7 +10394,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -10691,7 +10526,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -10840,7 +10675,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "url": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=C853FB2A982F2483383C271F1D9D20AA",
       "lat": null,
       "lon": null,
       "announcedAt": "",
@@ -10955,7 +10790,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -10988,7 +10823,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11021,7 +10856,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11087,7 +10922,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11120,7 +10955,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11153,7 +10988,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11219,7 +11054,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11285,7 +11120,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11318,7 +11153,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11351,7 +11186,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11384,7 +11219,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11450,7 +11285,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11516,7 +11351,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11549,7 +11384,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -11665,7 +11500,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "url": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=C853FB2A982F2483383C271F1D9D20AA",
       "lat": null,
       "lon": null,
       "announcedAt": "",
@@ -11813,7 +11648,7 @@
       "isBigStar": false,
       "isDomesticStar": true,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -12011,7 +11846,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -12110,7 +11945,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -12193,7 +12028,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "url": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=C853FB2A982F2483383C271F1D9D20AA",
       "lat": null,
       "lon": null,
       "announcedAt": "",
@@ -12275,7 +12110,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -12308,7 +12143,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -12341,7 +12176,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -12407,7 +12242,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -12473,7 +12308,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -12506,7 +12341,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -12539,7 +12374,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -12721,7 +12556,7 @@
       "seller": "Ticketportal.cz",
       "ticketUrl": "https://www.ticketportal.cz/event/BEN-CRISTOVAO-2027",
       "url": "https://www.ticketportal.cz/event/BEN-CRISTOVAO-2027",
-      "poster": "https://static.ticketportal.cz/images/podujatie/-2147475357/orig_BEN_CRISTOVAO_1_10_2027_2026106115129.jpg?tag=68F2CA98AF09BA7EF53915FD24E1523C",
+      "poster": "https://static.ticketportal.cz/images/podujatie/-2147475357/orig_BEN_CRISTOVAO_1_10_2027_2026106115129.jpg?tag=",
       "lat": 50.0755,
       "lon": 14.4378,
       "announcedAt": "2026-10-02",
@@ -13232,7 +13067,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -13397,7 +13232,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -13595,7 +13430,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -13661,7 +13496,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -14057,7 +13892,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -14156,7 +13991,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -14222,7 +14057,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-17"
     },
     {
@@ -14338,7 +14173,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "url": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=C853FB2A982F2483383C271F1D9D20AA",
       "lat": 48.1486,
       "lon": 17.1077,
       "announcedAt": "",
