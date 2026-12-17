@@ -145,6 +145,16 @@ VELKE_HALY = [
     "budvar arena", "home credit arena", "malšovická aréna",
     "doosan arena", "andruv stadion", "mestsky stadion ostrava",
     "vitkovice arena", "za luzankami",
+    # Pragokoncert festivaly (velké open-air areály)
+    "rock castle", "zamecky park moravsky krumlov",
+    "amfiteatr lochotin", "areal likerky", "masters of rock festival",
+    "metalfest festival",
+    # Další velké české festivaly (programy čteme přímo, 16. 12. 2026)
+    "pevnost josefov", "brutal assault", "basinfirefest",
+    "spalene porici", "rock for people", "mighty sounds",
+    "letiste tabor", "capuv dvur", "colours of ostrava",
+    "dolni vitkovice", "autokemp brodsky", "czech death fest",
+    "ostrava v plamenech",
     # SK
     "ondrej nepela", "zimný štadión", "tipos aréna",
     "steel arena", "gopass arena", "tehelné pole",
@@ -315,6 +325,7 @@ STREDNI_SALY = [
     # SK
     "majestic music club", "refinery gallery", "peugeot arena",
     "koncertne studio", "incheba", "expo arena", "amfiteater",
+    "rates arena", "event house", "hadzanarska hala", "multihala",
     "novea trznica", "nova trznica", "randal club", "pink whale",
     # DE
     "muffathalle", "columbiahalle", "zenith", "tonhalle",
@@ -324,7 +335,8 @@ STREDNI_SALY = [
     "progresja", "stodola", "palladium", "ice congress",
     "cos torwar", "torwar", "hala orbita", "orbita",
     # AT
-    "arena wien", "gasometer", "halle d",
+    "arena wien", "gasometer", "halle d", "halle f",
+    "raiffeisen halle", "szene wien", "posthof", "wuk",
 ]
 # Známé kapely a interpreti navíc ke světovým/domácím/mega
 # seznamům, zhruba 30-50 na zemi a světová jména podle žánru.
@@ -341,6 +353,8 @@ ZNAME_KAPELY = {
         "billy barman", "para", "medial banana", "druzina",
         "cermaque", "kittchen", "zoufalci", "jitka zelenkova",
         "petr spaleny", "ricchi e poveri",
+        "kurtizany z 25. avenue", "the agony", "houba",
+        "helenine oci", "heľenine oči",
     ],
     "SK": [
         "billy barman", "korben dallas", "medial banana", "gleb",
@@ -349,6 +363,8 @@ ZNAME_KAPELY = {
         "celeste buckingham", "adam durica", "zuzana smatanova",
         "maria cavojova", "katarzia", "fallgrapp", "blanch",
         "tolstoys", "walter schnitzelsson", "malalata",
+        "fragile", "robo opatovsky", "kandracovci",
+        "thomas anders", "enrique iglesias", "modern talking",
     ],
     "DE": [
         "sido", "apache 207", "bonez mc", "raf camora",
@@ -409,6 +425,27 @@ ZNAME_KAPELY = {
         "breaking benjamin", "electric callboy", "babymetal",
         "jinjer", "spiritbox", "sleep token", "bad omens",
         "falling in reverse", "architects", "parkway drive",
+        "gloryhammer", "primal fear", "orden ogan", "bloodbound",
+        "ad infinitum", "eleine", "crypta", "skynd",
+        # Potvrzené kapely z programů českých festivalů (16. 12. 2026)
+        "mercyful fate", "emperor", "heaven shall burn", "hypocrisy",
+        "biohazard", "agnostic front", "belphegor", "benediction",
+        "devildriver", "dismember", "nile", "rotting christ",
+        "batushka", "cryptopsy", "metal church", "sanctuary",
+        "massacre", "textures", "wind rose", "hamatom", "hämatom",
+        "krisiun", "asphyx", "blood red throne", "jungle rot",
+        "fleshcrawl", "demonical", "lorna shore",
+        "motionless in white", "beartooth", "i prevail",
+        "fit for a king", "nekrogoblikon", "skindred", "converge",
+        "faith no more", "iggy pop", "billy talent",
+        "enter shikari", "simple plan", "bastille",
+        "dropkick murphys", "the interrupters", "dubioza kolektiv",
+        "the adicts", "madball", "h2o", "feine sahne fischfilet",
+        "the exploited", "terror", "any given day",
+        "smash into pieces", "massive attack", "ellie goulding",
+        "5 seconds of summer", "david kushner", "myles smith",
+        "melanie c", "thirty seconds to mars", "roxette",
+        "chase atlantic", "loreena mckennitt",
         # pop (~20)
         "mika", "santana", "abba", "whitney houston", "sade",
         "kylie minogue", "shakira", "jennifer lopez",
@@ -437,6 +474,9 @@ SOURADNICE_MEST = {
     "Olomouc": (49.5938, 17.2509), "Hradec Králové": (50.2092, 15.8328),
     "Pardubice": (50.0343, 15.7812), "Jihlava": (49.3984, 15.5912),
     "Zlín": (49.2265, 17.6706), "Vizovice": (49.2217, 17.8528),
+    "Moravský Krumlov": (49.0488, 16.3066),
+    "Jaroměř": (50.3503, 15.9218), "Spálené Poříčí": (49.6057, 13.6097),
+    "Tábor": (49.4144, 14.6578), "Červený Kostelec": (50.4775, 16.0939),
     "Liberec": (50.7663, 15.0543),
     "Bratislava": (48.1486, 17.1077), "Košice": (48.7164, 21.2611),
     "Žilina": (49.2231, 18.7394), "Banská Bystrica": (48.7363, 19.1462),
@@ -506,6 +546,7 @@ MESTA_EN_CZ = {
 ZNAMA_MESTA = set(SOURADNICE_MEST) | {
     "Prostějov", "Velké Meziříčí", "Sudoměřice", "Slavkov u Brna",
     "České Budějovice", "Ústí nad Labem", "Karlovy Vary",
+    "Moravský Krumlov",
     "Gliwice", "Baden",
 }
 _MESTA_PODLE_MALEHO = {m.lower(): m for m in ZNAMA_MESTA}
@@ -555,6 +596,34 @@ KNOWN_VENUES = [
     ("letňany", "Letiště Letňany", "Praha", "CZ", "https://www.livenation.cz/event/allevents"),
     ("fortuna arena", "Fortuna Arena", "Praha", "CZ", "https://www.ticketportal.cz/"),
     ("ostravar", "Ostravar Aréna", "Ostrava", "CZ", "https://www.ostravar-arena.cz/akce/"),
+    ("rock castle", "Zámecký park Moravský Krumlov (Rock Castle festival)",
+     "Moravský Krumlov", "CZ", "https://www.rockcastle.cz/cs/e-shop"),
+    ("moravský krumlov", "Zámecký park Moravský Krumlov (Rock Castle festival)",
+     "Moravský Krumlov", "CZ", "https://www.rockcastle.cz/cs/e-shop"),
+    ("metalfest", "Amfiteátr Lochotín Plzeň (Metalfest festival)",
+     "Plzeň", "CZ", "https://www.metalfest.cz/cs/e-shop"),
+    ("amfiteátr lochotín", "Amfiteátr Lochotín Plzeň (Metalfest festival)",
+     "Plzeň", "CZ", "https://www.metalfest.cz/cs/e-shop"),
+    ("ostrava v plamenech", "Dolní Vítkovice Ostrava (Ostrava v plamenech festival)",
+     "Ostrava", "CZ", "https://www.mastersofrock.cz/cs/e-shop"),
+    ("brutal assault", "Pevnost Josefov Jaroměř (Brutal Assault festival)",
+     "Jaroměř", "CZ", "https://brutalassault.cz/cs/vstupenky"),
+    ("pevnost josefov", "Pevnost Josefov Jaroměř (Brutal Assault festival)",
+     "Jaroměř", "CZ", "https://brutalassault.cz/cs/vstupenky"),
+    ("basinfire", "Spálené Poříčí (Basinfirefest festival)",
+     "Spálené Poříčí", "CZ", "https://basin.cz/cs/tickets"),
+    ("rock for people", "Park 360 Hradec Králové (Rock for People festival)",
+     "Hradec Králové", "CZ", "https://rockforpeople.cz/tickets/"),
+    ("mighty sounds", "Letiště Tábor – Čápův Dvůr (Mighty Sounds festival)",
+     "Tábor", "CZ", "https://tickets.mightysounds.cz"),
+    ("colours of ostrava", "Dolní Vítkovice Ostrava (Colours of Ostrava festival)",
+     "Ostrava", "CZ", "https://www.colours.cz/vstupenky/"),
+    ("dolní vítkovice", "Dolní Vítkovice Ostrava (Colours of Ostrava festival)",
+     "Ostrava", "CZ", "https://www.colours.cz/vstupenky/"),
+    ("czech death fest", "Autokemp Brodský Červený Kostelec (Czech Death Fest festival)",
+     "Červený Kostelec", "CZ", "https://mgcdf.cz/en/tickets"),
+    ("brodský", "Autokemp Brodský Červený Kostelec (Czech Death Fest festival)",
+     "Červený Kostelec", "CZ", "https://mgcdf.cz/en/tickets"),
     ("masters of rock", "Masters of Rock Café", "Zlín", "CZ",
      "https://www.mastersofrockcafe.cz/program/"),
     ("wiener stadthalle", "Wiener Stadthalle", "Vídeň", "AT", "https://www.stadthalle.com/"),
@@ -778,6 +847,19 @@ ZNAMI_INTERPRETI = {
         "children of bodom", "dark tranquility", "dark tranquillity",
         "eluveitie", "ensiferum", "finntroll", "korpiklaani", "alestorm",
         "sabaton", "powerwolf", "battle beast", "beast in black",
+        "gloryhammer", "primal fear", "orden ogan", "bloodbound",
+        "ad infinitum", "eleine", "crypta",
+        "mercyful fate", "emperor", "heaven shall burn", "hypocrisy",
+        "biohazard", "agnostic front", "belphegor", "benediction",
+        "devildriver", "dismember", "nile", "rotting christ",
+        "batushka", "cryptopsy", "metal church", "sanctuary",
+        "massacre", "textures", "wind rose", "hämatom", "krisiun",
+        "asphyx", "blood red throne", "jungle rot", "fleshcrawl",
+        "demonical", "lorna shore", "motionless in white",
+        "beartooth", "i prevail", "fit for a king", "nekrogoblikon",
+        "terror", "any given day", "madball", "h2o",
+        "evanescence", "parkway drive", "architects",
+        "sleeping with sirens", "static-x",
         "deloraine", "eihwar", "törr", "debustrol", "arakain",
         "dymytry", "traktor", "alkehol", "tsa", "imminence",
         "black veil brides", "hollywood undead", "whitechapel",
@@ -811,6 +893,12 @@ ZNAMI_INTERPRETI = {
         "alt-j", "colour haze", "eagle-eye cherry", "joker out",
         "tornado lue", "tornádo lue", "prazsky vyber",
         "pražský výběr",
+        "faith no more", "iggy pop", "billy talent", "enter shikari",
+        "simple plan", "bastille", "dropkick murphys",
+        "the interrupters", "dubioza kolektiv", "the adicts",
+        "feine sahne fischfilet", "the exploited", "smash into pieces",
+        "skindred", "converge", "kurtizány z 25. avenue", "the agony",
+        "houba", "blink-182",
     ],
     "Pop": [
         "monkey business", "ewa farna", "kryštof", "tata bojs", "mirai",
@@ -836,6 +924,10 @@ ZNAMI_INTERPRETI = {
         "petr spaleny", "jiri korn", "jiří korn", "kandracovci",
         "kandráčovci", "bonobo", "hex girlfriend",
         "o5 a radecek", "o5 a radeček",
+        "massive attack", "ellie goulding", "5 seconds of summer",
+        "david kushner", "myles smith", "melanie c", "mig 21",
+        "robbie williams", "fragile", "robo opatovský",
+        "robo opatovsky", "kandráčovci", "kandracovci",
     ],
     "Rap": [
         "viktor sheen", "majk spirit", "rytmus", "separ",
@@ -848,6 +940,21 @@ ZNAMI_INTERPRETI = {
         "kendrick lamar", "jay-z", "chase and status",
     ],
 }
+
+
+_ZANR_REGEX = {}
+
+
+def _zanr_regex(zanr):
+    if zanr not in _ZANR_REGEX:
+        norm = sorted({_normalizuj_text(j)
+                       for j in ZNAMI_INTERPRETI[zanr] if j},
+                      key=len, reverse=True)
+        _ZANR_REGEX[zanr] = re.compile(
+            r"(?<![a-z0-9])(?:"
+            + "|".join(re.escape(j) for j in norm)
+            + r")(?![a-z0-9])")
+    return _ZANR_REGEX[zanr]
 
 
 def odhadni_zanr(text: str, vychozi: str = "", popis: str = "") -> str:
@@ -863,8 +970,7 @@ def odhadni_zanr(text: str, vychozi: str = "", popis: str = "") -> str:
     if "jiri korn" in norm:
         return "Pop"  # Jiří Korn není metaloví Korn
     for zanr in ("Metal", "Rock", "Pop", "Rap", "Hip hop"):
-        if any(_normalizuj_text(jmeno) in norm
-               for jmeno in ZNAMI_INTERPRETI[zanr]):
+        if _zanr_regex(zanr).search(norm):
             return zanr
     lower = f"{lower} {(popis or '').lower()}"
     if any(k in lower for k in [
@@ -908,7 +1014,9 @@ def urci_uroven(band: str, venue: str) -> str:
     # jméno slavné kapely v názvu.
     if any(m in b for m in ("tribute", "revival", "duo jatekok")):
         return "other"
-    if any(h in b for h in SVETOVE_HVEZDY):
+    pismeno = r"[a-záčďéěíňóřšťúůýž0-9]"
+    if any(re.search(rf"(?<!{pismeno}){re.escape(h)}(?!{pismeno})", b)
+           for h in SVETOVE_HVEZDY):
         return "star"
     if any(b == o.lower() or o.lower() in b for o in OBLIBENE_KAPELY):
         return "favorite"
@@ -1079,7 +1187,7 @@ def uprav_poster(band, poster):
 
 def dopln_pole(akce: dict) -> dict:
     """Festival, úroveň kapely a souřadnice pro každou akci."""
-    akce["isFestival"] = je_festival(
+    akce["isFestival"] = bool(akce.get("festival")) or je_festival(
         akce.get("band", ""), akce.get("title", ""), akce.get("venue", ""))
     akce["tier"] = urci_uroven(akce.get("band", ""), akce.get("venue", ""))
     akce["isBigStar"] = akce["tier"] == "star"
@@ -1203,7 +1311,7 @@ def zaznam(band, title, venue, city, country, datum, genre,
            source, article_url, ticket_url, seller, poster,
            lat=None, lon=None, announced_at="", presale_start="",
            sale_start="", cancelled=False, postponed=False,
-           new_date=""):
+           new_date="", festival=""):
     return {
         "id": f"{slug(source, 12)}-{slug(band)}-{datum or 'bez-data'}",
         "band": band,
@@ -1233,6 +1341,10 @@ def zaznam(band, title, venue, city, country, datum, genre,
         "status": ("cancelled" if cancelled else
                    "postponed" if postponed else ""),
         "newDate": new_date or "",
+        # Název festivalu, když kapela hraje na festivalu –
+        # karta pak vždy ukáže odznak 🎪 Festival (Jean 16. 12. 2026).
+        "festival": festival or "",
+        "isFestival": bool(festival),
     }
 
 
@@ -1860,7 +1972,7 @@ def zkontroluj_ticketportal_sk():
             if _sk_znama_akce(slug_akce.replace("-", " ")):
                 odkazy.append(href)
     vysledky = []
-    for odkaz in odkazy[:30]:
+    for odkaz in odkazy[:45]:
         try:
             resp = stahni(odkaz, timeout=15, pokusu=1)
         except Exception as e:
@@ -1912,7 +2024,7 @@ def zkontroluj_ticketportal_sk():
                 odkaz, odkaz, "Ticketportal.sk", poster))
         time.sleep(0.1)
     print(f"[Ticketportal SK]: {len(vysledky)} koncertů "
-          f"z {len(odkazy[:30])} detailů.")
+          f"z {len(odkazy[:45])} detailů.")
     return vysledky
 
 
@@ -1948,7 +2060,7 @@ def zkontroluj_livenation_whatsnew():
                                  jmeno)[0].strip()
                 if jmeno and len(jmeno) > 1:
                     umelci.append((href, jmeno))
-        for odkaz_umelce, kapela in umelci[:20]:
+        for odkaz_umelce, kapela in umelci[:30]:
             if je_vyrazeny(kapela):
                 continue
             try:
@@ -2167,9 +2279,9 @@ TICKETMASTER_WEB = [
     ("CZ", "ticketmaster.cz", "hudba-vstupenky"),
     ("PL", "ticketmaster.pl", "muzyka-bilety"),
     ("AT", "ticketmaster.at", "konzerte-tickets"),
-    # DE je čitelné stejně, ale objem je obrovský (stránka 20 sahá
-    # jen do února 2027) – Berlín/Mnichov kryje Songkick/Live Nation.
-    # SK doména z této sítě timeoutuje; Bratislavu kryje GoOut.
+    ("DE", "ticketmaster.de", "konzerte-tickets"),
+    # SK doména z této sítě timeoutuje; Slovensko kryje
+    # Ticketportal.sk + GoOut Bratislava.
 ]
 
 
@@ -2184,7 +2296,8 @@ def zkontroluj_ticketmaster_web():
     vysledky = []
     for stat, domena, slug_kat in TICKETMASTER_WEB:
         pocet_pred = len(vysledky)
-        for stranka in range(3 if REZIM == "fast" else 40):
+        for stranka in range(3 if REZIM == "fast" else
+                             (25 if stat == "DE" else 40)):
             url = (f"https://www.{domena}/category/{slug_kat}/10001"
                    f"?page={stranka}")
             try:
@@ -2228,7 +2341,13 @@ def zkontroluj_ticketmaster_web():
                 # Ticketmasteru vlastní záznamy se stejným datem.
                 if any(w in titulek.lower() for w in
                        ("fast track", "parkovací", "parking",
-                        "vip balíček", "vip package", "upgrade")):
+                        "vip balíček", "vip package", "upgrade",
+                        "premium package", "soundcheck package",
+                        "kein ticket", "logen-seat", "tribute",
+                        "celebrated by")):
+                    continue
+                if sal.strip().lower() in ("vip", "premium package",
+                                           "loge"):
                     continue
                 if je_vyrazeny(f"{titulek} {sal}") or any(
                         w in titulek.lower() for w in O2_VYRADIT):
@@ -2276,6 +2395,7 @@ GOOUT_LOKALITY = [
     ("CZ_PRAGUE", "CZ", 15), ("CZ_BRNO", "CZ", 8),
     ("CZ_OSTRAVA", "CZ", 5), ("CZ_PILSEN", "CZ", 5),
     ("SK_BRATISLAVA", "SK", 8), ("PL_WARSAW", "PL", 8),
+    ("PL_KRAKOW", "PL", 5),
     # CZ_OTHER/SK_OTHER feeder jako enum lokality nezná (400).
 ]
 GOOUT_ZANRY = [
@@ -2554,6 +2674,508 @@ def oznac_zrusene(akce_list, zmeny):
     return oznaceno
 
 
+# --- Pragokoncert festivaly: Rock Castle / Masters of Rock / Metalfest ---
+# Jean 16. 12. 2026: hledal HammerFall, GigRadar nic nenašel, i když
+# HammerFall hraje v létě na Rock Castle v Moravském Krumlově
+# (12.–14. 8. 2027). Příčina: festivaly Pragokoncertu prodávají
+# vstupenky jen na vlastních webech (rockcastle.cz, mastersofrock.cz,
+# metalfest.cz), takže je žádný dosavadní zdroj (Ticketmaster,
+# Ticketportal, GoOut, Songkick, Live Nation) neměl. Filtr by
+# HammerFall pustil (světová kapela), chyběl zdroj.
+# Čteme aktuality všech tří festivalů (články se mezi weby sdílejí,
+# proto deduplikace podle ID článku). Z článku bereme hlavičku
+# festivalu (název, město, termín) a známé kapely z nadpisu článku
+# nebo ze soupisky potvrzených kapel v textu – ne každou zmínku,
+# aby se do dat nedostaly kapely jen zmíněné pro srovnání.
+PRAGOKONCERT_FESTIVALY = [
+    {
+        "nazev": "Rock Castle",
+        "web": "https://www.rockcastle.cz",
+        "venue": "Zámecký park Moravský Krumlov (Rock Castle festival)",
+        "city": "Moravský Krumlov",
+        "ticket": "https://www.rockcastle.cz/cs/e-shop",
+        "vzor": re.compile(
+            r"ROCK CASTLE\s+(202\d)\b[^.]{0,90}?"
+            r"(\d{1,2})\.\s*[–-]\s*\d{1,2}\.\s*(\d{1,2})\.\s*(202\d)",
+            re.IGNORECASE),
+    },
+    {
+        "nazev": "Masters of Rock",
+        "web": "https://www.mastersofrock.cz",
+        "venue": "Areál likérky R. Jelínek Vizovice (Masters of Rock festival)",
+        "city": "Vizovice",
+        "ticket": "https://www.mastersofrock.cz/cs/e-shop",
+        "vzor": re.compile(
+            r"(?<!ZIMNÍ )MASTERS OF ROCK\s+(202\d)\b[^.]{0,110}?"
+            r"(\d{1,2})\.\s*[–-]\s*\d{1,2}\.\s*(\d{1,2})\.\s*(202\d)",
+            re.IGNORECASE),
+    },
+    {
+        "nazev": "Ostrava v plamenech",
+        "web": "https://www.mastersofrock.cz",
+        "venue": "Dolní Vítkovice Ostrava (Ostrava v plamenech festival)",
+        "city": "Ostrava",
+        "ticket": "https://www.mastersofrock.cz/cs/e-shop",
+        "vzor": re.compile(
+            r"OSTRAVA V PLAMENECH\s+(202\d)\b[^.]{0,110}?"
+            r"(\d{1,2})\.\s*(\d{1,2})\.\s*(202\d)",
+            re.IGNORECASE),
+    },
+    {
+        "nazev": "Metalfest",
+        "web": "https://www.metalfest.cz",
+        "venue": "Amfiteátr Lochotín Plzeň (Metalfest festival)",
+        "city": "Plzeň",
+        "ticket": "https://www.metalfest.cz/cs/e-shop",
+        "vzor": re.compile(
+            r"METALFEST(?: OPEN AIR)?\s+(202\d)\b[^.]{0,110}?"
+            r"(\d{1,2})\.\s*[–-]\s*\d{1,2}\.\s*(\d{1,2})\.\s*(202\d)",
+            re.IGNORECASE),
+    },
+]
+# Zobrazení jmen, kde prosté .title() nestačí.
+FESTIVAL_JMENA = {
+    "hammerfall": "HammerFall", "u.d.o.": "U.D.O.",
+    "ac/dc": "AC/DC", "skynd": "SKYND", "blink-182": "blink-182",
+    "h2o": "H2O", "mig 21": "MIG 21", "hamatom": "Hämatom",
+    "5 seconds of summer": "5 Seconds of Summer",
+    "faith no more": "Faith No More", "iggy pop": "Iggy Pop",
+    "kurtizany z 25. avenue": "Kurtizány z 25. Avenue",
+    "cradle of filth": "Cradle of Filth",
+    "children of bodom": "Children of Bodom",
+    "prazsky vyber": "Pražský výběr", "pražský výběr": "Pražský výběr",
+    "mňága": "Mňága a Žďorp", "mnaga": "Mňága a Žďorp",
+    "dan barta": "Dan Bárta", "dan bárta": "Dan Bárta",
+}
+_FESTIVAL_KAPELY = None
+
+
+def _festival_kapely():
+    """Známé kapely pro hledání v článcích festivalů:
+    normalizované jméno -> zobrazované jméno."""
+    global _FESTIVAL_KAPELY
+    if _FESTIVAL_KAPELY is None:
+        jmena = (list(SVETOVE_HVEZDY) + list(DOMACI_HVEZDY)
+                 + list(MEGA_HVEZDY)
+                 + [j for seznam in ZNAME_KAPELY.values()
+                    for j in seznam]
+                 + [j for seznam in ZNAMI_INTERPRETI.values()
+                    for j in seznam]
+                 + list(OBLIBENE_KAPELY))
+        _FESTIVAL_KAPELY = {}
+        for jmeno in jmena:
+            klic = _normalizuj_text(jmeno)
+            if len(klic) < 3 or klic in _FESTIVAL_KAPELY:
+                continue
+            _FESTIVAL_KAPELY[klic] = FESTIVAL_JMENA.get(
+                klic, jmeno.title())
+    return _FESTIVAL_KAPELY
+
+
+def _kapely_z_textu(text):
+    """Známé kapely vyskytující se v textu jako celé jméno."""
+    norm = _normalizuj_text(text)
+    pismeno = r"[a-z0-9]"
+    nalezene = []
+    for klic, zobrazene in sorted(_festival_kapely().items(),
+                                  key=lambda x: -len(x[0])):
+        if re.search(rf"(?<!{pismeno}){re.escape(klic)}(?!{pismeno})",
+                     norm):
+            # Delší jméno má přednost, kratší obsažené v něm
+            # (např. „korn“ v „hammerking“ neprojde hranicí slova,
+            # ale „rhapsody“ v delším názvu ano) nepřidávej dvakrát.
+            if any(klic in _normalizuj_text(j) for j in nalezene):
+                continue
+            nalezene.append(zobrazene)
+    return nalezene
+
+
+def zkontroluj_pragokoncert_festivaly():
+    vysledky = {}
+    # 1) Posbírej odkazy na články z aktualit všech tří festivalů.
+    #    Stránky 1–3, ať soupiska prvních kapel nevypadne z dat,
+    #    když přibudou novější články. Stejný článek se sdílí mezi
+    #    weby, proto deduplikace podle číselného ID článku.
+    clanky = {}
+    for festival in PRAGOKONCERT_FESTIVALY:
+        for stranka in (1, 2, 3):
+            url = f"{festival['web']}/cs/aktuality"
+            if stranka > 1:
+                url += f"?page={stranka}"
+            try:
+                resp = stahni(url, timeout=15, pokusu=2)
+            except Exception as e:
+                print(f"  [Pragokoncert {festival['nazev']} "
+                      f"strana {stranka} selhala]: {e}")
+                continue
+            soup = BeautifulSoup(resp.text, "html.parser")
+            for a in soup.find_all("a", href=True):
+                shoda = re.search(r"/cs/aktuality/(\d+)", a["href"])
+                if shoda and shoda.group(1) not in clanky:
+                    clanky[shoda.group(1)] = urljoin(url, a["href"])
+    # 2) Z každého článku vytáhni festival, termín a známé kapely
+    #    z nadpisu nebo ze soupisky potvrzených kapel.
+    for clanek_url in list(clanky.values())[:120]:
+        try:
+            resp = stahni(clanek_url, timeout=15, pokusu=2)
+        except Exception:
+            continue
+        soup = BeautifulSoup(resp.text, "html.parser")
+        nadpis = ""
+        if soup.title:
+            nadpis = soup.title.get_text(" ", strip=True)
+        h1 = soup.find("h1")
+        if h1:
+            nadpis = h1.get_text(" ", strip=True) or nadpis
+        text = soup.get_text(" ", strip=True)
+        # Festival a termín z hlavičky článku (první výskyt).
+        festival = datum = rok = None
+        nejlepsi = None
+        for kandidat in PRAGOKONCERT_FESTIVALY:
+            shoda = kandidat["vzor"].search(text)
+            if shoda and (nejlepsi is None
+                          or shoda.start() < nejlepsi[0]):
+                nejlepsi = (shoda.start(), kandidat, shoda)
+        if not nejlepsi:
+            continue
+        _, festival, shoda = nejlepsi
+        rok, den, mesic, rok_data = shoda.groups()
+        try:
+            datum = date(int(rok_data), int(mesic), int(den))
+        except ValueError:
+            continue
+        if datum < TODAY:
+            continue
+        # Kapely: nadpis článku + soupisky potvrzených kapel.
+        zony = [nadpis]
+        for segment in re.findall(
+                r"(?:potvrzen\w*|hvězdami|kapelami|soupisk\w*|"
+                r"jako jsou)[^:]{0,90}:\s*([^.!]{3,400})",
+                text, flags=re.IGNORECASE):
+            zony.append(segment)
+        kapely = []
+        for zona in zony:
+            for kapela in _kapely_z_textu(zona):
+                if kapela not in kapely:
+                    kapely.append(kapela)
+        if not kapely:
+            continue
+        og = (soup.find("meta", property="og:image")
+              or soup.find("meta", attrs={"name": "twitter:image"}))
+        poster = urljoin(clanek_url, og["content"].strip()) \
+            if og and og.get("content") else ""
+        # Datum vydání článku (oznámení) – první datum v textu,
+        # které není v budoucnosti.
+        oznameno = ""
+        for d, m, r in re.findall(r"(\d{1,2})\.(\d{1,2})\.(202\d)",
+                                  text[:2000]):
+            try:
+                vydano = date(int(r), int(m), int(d))
+            except ValueError:
+                continue
+            if vydano <= TODAY:
+                oznameno = vydano.isoformat()
+                break
+        for kapela in kapely:
+            zaz = zaznam(
+                kapela,
+                f"{kapela} – {festival['nazev']} {rok}",
+                festival["venue"], festival["city"], "CZ",
+                datum.isoformat(),
+                odhadni_zanr(kapela) or "Metal",
+                "Pragokoncert festivaly", clanek_url,
+                festival["ticket"], "Pragokoncert", poster,
+                announced_at=oznameno,
+                festival=f"{festival['nazev']} festival")
+            klic = (slug(kapela), datum.isoformat(),
+                    slug(festival["city"]))
+            puvodni = vysledky.get(klic)
+            if puvodni is None or (not puvodni.get("poster")
+                                   and poster):
+                vysledky[klic] = zaz
+    vysledky = list(vysledky.values())
+    print(f"[Pragokoncert festivaly: {len(vysledky)} koncertů "
+          f"z {len(clanky)} článků]")
+    return vysledky
+
+
+# --- Programy velkých českých festivalů ------------------------------
+# Jean 16. 12. 2026: do zdrojů přidat programy všech známých
+# českých festivalů, je tam hodně kapel. Z programu bereme
+# potvrzené/přidané známé kapely (střední přísnost platí dál:
+# stovky neznámých jmen z lineupů by seznam zaplavily) a každá
+# taková kapela má na kartě odznak 🎪 Festival (pole festival
+# + isFestival, místo obsahuje „(… festival)“). Když festival
+# do programu přidá další známou kapelu, objeví se jako novinka.
+# Termín se čte ze stránky festivalu; záložní termín platí jen
+# pro uvedený ročník, jinak se festival přeskočí (než špatné datum).
+CESKE_FESTIVALY = [
+    {
+        "nazev": "Brutal Assault",
+        "program": ["https://brutalassault.cz/cs/"],
+        "datum_stranky": ["https://brutalassault.cz/en/festival-info",
+                          "https://brutalassault.cz/cs/"],
+        "odkazy": r"/cs/band/",
+        "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
+        "city": "Jaroměř",
+        "ticket": "https://brutalassault.cz/cs/vstupenky",
+        "seller": "Brutal Assault",
+        "zanr": "Metal",
+        "zaloha": "2027-08-04",
+    },
+    {
+        "nazev": "Rock for People",
+        "program": ["https://rockforpeople.cz/lineup/"],
+        "datum_stranky": ["https://rockforpeople.cz/"],
+        "odkazy": r"/lineup/[^/]+/$",
+        "venue": "Park 360 Hradec Králové (Rock for People festival)",
+        "city": "Hradec Králové",
+        "ticket": "https://rockforpeople.cz/tickets/",
+        "seller": "Rock for People",
+        "zanr": "",
+        "zaloha": "2027-06-02",
+        "den_kapely": True,
+    },
+    {
+        "nazev": "Basinfirefest",
+        "program": ["https://basin.cz/cs/line-up"],
+        "datum_stranky": ["https://basin.cz/cs/festivalove-info"],
+        "odkazy": None,  # soupiska je jen text bez odkazů na kapely
+        "venue": "Spálené Poříčí (Basinfirefest festival)",
+        "city": "Spálené Poříčí",
+        "ticket": "https://basin.cz/cs/tickets",
+        "seller": "Basinfirefest",
+        "zanr": "Metal",
+        "zaloha": "2027-06-23",
+    },
+    {
+        "nazev": "Mighty Sounds",
+        "program": ["https://www.mightysounds.cz/rocnik/{rok}",
+                    "https://www.mightysounds.cz/rocnik/{rok}?page=2",
+                    "https://www.mightysounds.cz/rocnik/{rok}?page=3"],
+        "datum_stranky": ["https://www.mightysounds.cz/"],
+        "odkazy": r"/kapela/",
+        "venue": "Letiště Tábor – Čápův Dvůr (Mighty Sounds festival)",
+        "city": "Tábor",
+        "ticket": "https://tickets.mightysounds.cz",
+        "seller": "Mighty Sounds",
+        "zanr": "Rock",
+        "zaloha": "2027-06-25",
+    },
+    {
+        "nazev": "Colours of Ostrava",
+        "program": ["https://www.colours.cz/ucinkujici/",
+                    "https://www.colours.cz/"],
+        "datum_stranky": ["https://www.colours.cz/"],
+        "odkazy": r"/ucinkujici/[^/]+/$",
+        "venue": "Dolní Vítkovice Ostrava (Colours of Ostrava festival)",
+        "city": "Ostrava",
+        "ticket": "https://www.colours.cz/vstupenky/",
+        "seller": "Colours of Ostrava",
+        "zanr": "",
+        "zaloha": "2027-07-21",
+        "den_kapely": True,
+    },
+    {
+        "nazev": "Czech Death Fest",
+        "program": ["https://mgcdf.cz/en/bands"],
+        "datum_stranky": ["https://mgcdf.cz/en/bands",
+                          "https://mgcdf.cz/en/"],
+        "odkazy": r"/en/bands/[^/]+$",
+        "venue": ("Autokemp Brodský Červený Kostelec "
+                  "(Czech Death Fest festival)"),
+        "city": "Červený Kostelec",
+        "ticket": "https://mgcdf.cz/en/tickets",
+        "seller": "Czech Death Fest",
+        "zanr": "Metal",
+        "zaloha": "2027-06-17",
+    },
+]
+
+_MESICE_EN_PLNE = {m: i + 1 for i, m in enumerate(
+    ["january", "february", "march", "april", "may", "june",
+     "july", "august", "september", "october", "november",
+     "december"])}
+
+
+def _festival_datum(texty, zaloha):
+    """Začátek festivalu z textů stránek, jinak záloha pro svůj rok."""
+    vzory = [
+        # 25. – 27. 6. 2027 / 23.-26.6. 2027
+        (r"(\d{1,2})\.\s*[–-]\s*\d{1,2}\.\s*(\d{1,2})\.\s*(202\d)",
+         (3, 2, 1)),
+        # 21–24/07/2027
+        (r"(\d{1,2})\s*[–-]\s*\d{1,2}/(\d{1,2})/(202\d)", (3, 2, 1)),
+        # 25. června – 27. června 2027
+        (r"(\d{1,2})\.\s*([a-záčďéěíňóřšťúůýž]+)\s*[–-]\s*"
+         r"\d{1,2}\.\s*[a-záčďéěíňóřšťúůýž]+\s+(202\d)", None),
+    ]
+    for text in texty:
+        for vzor, poradi in vzory:
+            m = re.search(vzor, text or "", flags=re.IGNORECASE)
+            if not m:
+                continue
+            try:
+                if poradi:
+                    datum = date(int(m.group(poradi[0])),
+                                 int(m.group(poradi[1])),
+                                 int(m.group(poradi[2])))
+                else:
+                    mesic = MESICE.get(m.group(2).lower())
+                    if not mesic:
+                        continue
+                    datum = date(int(m.group(3)), mesic,
+                                 int(m.group(1)))
+            except ValueError:
+                continue
+            if datum >= TODAY:
+                return datum
+        # August 4-7 2027
+        m = re.search(
+            r"(january|february|march|april|may|june|july|august|"
+            r"september|october|november|december)\s+(\d{1,2})\s*"
+            r"[–-]\s*\d{1,2}\s+(202\d)", text or "",
+            flags=re.IGNORECASE)
+        if m:
+            try:
+                datum = date(int(m.group(3)),
+                             _MESICE_EN_PLNE[m.group(1).lower()],
+                             int(m.group(2)))
+            except ValueError:
+                datum = None
+            if datum and datum >= TODAY:
+                return datum
+    # Záloha jen když stránky mluví o stejném ročníku.
+    if zaloha and any(zaloha[:4] in (t or "") for t in texty):
+        datum = date.fromisoformat(zaloha)
+        if datum >= TODAY:
+            return datum
+    return None
+
+
+def _kapela_z_odkazu(text):
+    """Známá kapela z textu odkazu v programu, jinak ''.
+
+    Jméno musí být na začátku nebo na konci textu odkazu
+    („blink-182 US Středa 2. 6.“, „PUNK Dropkick Murphys“),
+    aby se nechytaly náhodné zmínky uprostřed vět."""
+    norm = _normalizuj_text(text)
+    norm = re.sub(r"\s+", " ", norm).strip(" ☆★·|-–—")
+    pismeno = r"[a-z0-9]"
+    nejlepsi = ""
+    for klic, zobrazene in _festival_kapely().items():
+        if len(klic) <= len(_normalizuj_text(nejlepsi)):
+            continue
+        if re.match(rf"{re.escape(klic)}(?![a-z0-9])", norm) or \
+                re.search(rf"(?<![a-z0-9]){re.escape(klic)}$", norm):
+            nejlepsi = zobrazene
+    return nejlepsi
+
+
+def zkontroluj_ceske_festivaly():
+    vysledky = {}
+    for festival in CESKE_FESTIVALY:
+        # Ročník v URL (Mighty Sounds): zkus letošní i příští rok,
+        # platný je ten s budoucím termínem a kapelami v programu.
+        roky = [TODAY.year, TODAY.year + 1] \
+            if any("{rok}" in u for u in festival["program"]) \
+            else [TODAY.year]
+        zaznamy_festivalu = []
+        for rok in roky:
+            stranky = []  # (url, soup, text)
+            for url_vzor in festival["program"]:
+                url = url_vzor.format(rok=rok)
+                try:
+                    resp = stahni(url, timeout=20, pokusu=2)
+                except Exception as e:
+                    print(f"  [{festival['nazev']} program selhal]: {e}")
+                    continue
+                soup = BeautifulSoup(resp.text, "html.parser")
+                stranky.append((url, soup,
+                                soup.get_text(" ", strip=True)))
+            if not stranky:
+                continue
+            datum_texty = [t for _, _, t in stranky]
+            for url in festival["datum_stranky"]:
+                if any(url == u for u, _, _ in stranky):
+                    continue
+                try:
+                    resp = stahni(url, timeout=20, pokusu=2)
+                    datum_texty.append(BeautifulSoup(
+                        resp.text, "html.parser").get_text(
+                        " ", strip=True))
+                except Exception:
+                    pass
+            zacatek = _festival_datum(datum_texty, festival["zaloha"])
+            if not zacatek:
+                continue
+            if any("{rok}" in u for u in festival["program"]) \
+                    and zacatek.year != rok:
+                continue  # program jiného ročníku než termín
+            # Plakát festivalu z og:image programu.
+            poster = ""
+            for url, soup, _ in stranky:
+                og = soup.find("meta", property="og:image")
+                if og and og.get("content"):
+                    poster = urljoin(url, og["content"].strip())
+                    break
+            kapely = {}  # slug -> (jméno, datum, url programu)
+            for url, soup, text in stranky:
+                if festival["odkazy"]:
+                    kandidati = [
+                        a.get_text(" ", strip=True)
+                        for a in soup.find_all("a", href=True)
+                        if re.search(festival["odkazy"], a["href"])]
+                else:
+                    kandidati = None
+                if kandidati is None:
+                    for kapela in _kapely_z_textu(text):
+                        kapely.setdefault(
+                            slug(kapela), (kapela, zacatek, url))
+                    continue
+                for text_odkazu in kandidati:
+                    kapela = _kapela_z_odkazu(text_odkazu)
+                    if not kapela:
+                        continue
+                    datum = zacatek
+                    if festival.get("den_kapely"):
+                        # „Faith No More US Čtvrtek 3. 6.“ – den
+                        # vystoupení v rámci festivalu.
+                        m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*$",
+                                      text_odkazu)
+                        if m:
+                            try:
+                                den = date(zacatek.year,
+                                           int(m.group(2)),
+                                           int(m.group(1)))
+                            except ValueError:
+                                den = None
+                            if den and abs((den - zacatek).days) <= 7:
+                                datum = den
+                    kapely.setdefault(slug(kapela),
+                                      (kapela, datum, url))
+            for kapela, datum, url in kapely.values():
+                zaznamy_festivalu.append(zaznam(
+                    kapela,
+                    f"{kapela} – {festival['nazev']} {datum.year}",
+                    festival["venue"], festival["city"], "CZ",
+                    datum.isoformat(),
+                    odhadni_zanr(kapela) or festival["zanr"],
+                    "České festivaly", url, festival["ticket"],
+                    festival["seller"], poster,
+                    festival=f"{festival['nazev']} festival"))
+            if zaznamy_festivalu:
+                break
+        for zaz in zaznamy_festivalu:
+            vysledky[(slug(zaz["band"]), zaz["date"],
+                      slug(zaz["city"]))] = zaz
+        print(f"[{festival['nazev']}: {len(zaznamy_festivalu)} "
+              f"známých kapel z programu]")
+    vysledky = list(vysledky.values())
+    print(f"[České festivaly: {len(vysledky)} koncertů]")
+    return vysledky
+
+
 ZDROJE = [
     ("Hudební magazíny", zkontroluj_magaziny),
     ("Ticketportal", zkontroluj_ticketportal),
@@ -2569,6 +3191,8 @@ ZDROJE = [
     ("Ticketmaster", zkontroluj_ticketmaster_web),
     ("GoOut", zkontroluj_goout),
     ("Bandsintown", zkontroluj_bandsintown_api),
+    ("Pragokoncert festivaly", zkontroluj_pragokoncert_festivaly),
+    ("České festivaly", zkontroluj_ceske_festivaly),
 ]
 # Rychlý režim každé 2 hodiny: jen čerstvé a levné zdroje.
 # Songkick (hluboký výpis podle data koncertu) a programy sálů
@@ -2757,7 +3381,7 @@ def main():
             else:
                 vitez, porazeny = puvodni, akce
             for pole in ("poster", "genre", "announcedAt",
-                         "presaleStart", "saleStart"):
+                         "presaleStart", "saleStart", "festival"):
                 if not vitez.get(pole) and porazeny.get(pole):
                     vitez[pole] = porazeny[pole]
             # Zrušení/přesunutí z kteréhokoli zdroje platí,
