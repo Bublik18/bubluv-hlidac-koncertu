@@ -284,6 +284,19 @@
     }
     .header-controls .progress-track { order: 3; flex-basis: 100%; }
     .header-controls .check-status-text { order: 4; flex-basis: 100%; }
+    /* NOVÉ AKCE a ZKONTROLOVAT vždy vedle sebe v jednom řádku,
+       i když je počet nových akcí trojciferný – tlačítka se
+       o řádek podělí a písmo se podle šířky telefonu zmenší,
+       místo aby se druhé tlačítko zalomilo pod první. */
+    .header-controls .btn-new, .header-controls .btn-check {
+      flex: 1 1 0;
+      min-width: 0;
+      padding-left: 6px;
+      padding-right: 6px;
+      font-size: clamp(.72rem, 3.7vw, .92rem);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .btn-new, .btn-check {
       min-height: 44px;
