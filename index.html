@@ -1418,11 +1418,10 @@
     .month-item .cancelled-word { color: #ff6b5e; font-weight: 900;
       text-decoration: none; }
 
-    /* ===== Světlé pozadí jako starý westernový papír
-       (Jean 17. 12., podle fotky plakátu WANTED): zašlý
-       žlutohnědý papír, výrazné tmavě hnědé opálené okraje
-       a fleky různě po ploše jako politý od vody a kávy,
-       světlý střed pro čitelnost, tmavý text, oranžová
+    /* ===== Světlé pozadí jako staré noviny, vrácené
+       o tři barevné úpravy zpět před zesilování kontrastu
+       (Jean 17. 12.): světlý zašlý papír, jen jemné fleky,
+       žádné tmavé dočervena fleky, tmavý text, oranžová
        a červené Filtry zůstávají. ===== */
     body.light {
       --text: #241a10;
@@ -1437,18 +1436,17 @@
          jako nýty. V tmavém režimu zůstávají tmavě
          černé/tmavě šedé nýty. */
       --rivet: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%237a4e28'/><stop offset='45%' stop-color='%234c2c13'/><stop offset='100%' stop-color='%23241203'/></linearGradient></defs><ellipse cx='17' cy='18.2' rx='13.2' ry='12.2' fill='rgba(40,22,6,.55)'/><polygon points='15.5,2.2 22.5,3.8 27.8,8.2 29.6,15 27.4,22.8 21.6,28.4 13.8,29.8 6.8,26.4 2.8,19.8 3.4,10.8 8.2,4.6' fill='url(%23g)' stroke='%23170b02' stroke-width='2' stroke-linejoin='round'/><polygon points='15.5,2.2 22.5,3.8 18,13 9,10 8.2,4.6' fill='rgba(190,138,84,.55)'/><polygon points='22.5,3.8 27.8,8.2 29.6,15 20,17 18,13' fill='rgba(30,16,5,.55)'/><polygon points='3.4,10.8 9,10 13,18 6.8,26.4 2.8,19.8' fill='rgba(120,78,40,.5)'/><polygon points='13,18 20,17 27.4,22.8 21.6,28.4 13.8,29.8 6.8,26.4' fill='rgba(18,9,2,.6)'/><path d='M6 13 L12 11.5 L17 13.5 L24 11' fill='none' stroke='rgba(20,10,2,.7)' stroke-width='1.6'/><path d='M7 20 L13 18.5 L19 20.5 L25 19' fill='none' stroke='rgba(20,10,2,.65)' stroke-width='1.6'/><path d='M10 7 L14 12 L13 19 L16 26' fill='none' stroke='rgba(205,160,105,.4)' stroke-width='1.3'/><path d='M16 15 L11 8 M16 15 L23 20 M16 15 L15 24' fill='none' stroke='%23120802' stroke-width='1.7'/><polygon points='13.5,13 17.5,12.4 19.4,15.6 16.8,18.6 13.2,17.8 12.2,15' fill='%232b1707' stroke='rgba(190,138,84,.6)' stroke-width='1'/></svg>");
-      /* Textura starých novin (noviny.jpg): jemná verze
-         před silným kontrastem (Jean 17. 12.) – světlý
-         žlutohnědý zašlý papír, jemné fleky od sluníčka
-         a vody, žádné tmavé dočervena fleky. Textura se
-         roztahuje přes celý prvek (100 % × 100 %), střed
-         zůstává světlý pro čitelnost textu. Dřevěné
-         kolíky zůstávají. */
+      /* Textura starých novin (noviny.jpg) vrácená o tři
+         barevné úpravy zpět, před zesilování kontrastu
+         (Jean 17. 12.): světlý zašlý papír s krémovým
+         překrytím, jen jemné fleky, žádné tmavé dočervena
+         fleky. Dřevěné kolíky zůstávají. */
       --paper: url("noviny.jpg");
     }
     html:has(body.light), body.light {
       background:
         radial-gradient(ellipse 80% 42% at 50% -6%, rgba(255,140,0,.10), transparent 62%),
+        linear-gradient(rgba(246,234,208,.52), rgba(246,234,208,.52)),
         var(--paper) center top / cover no-repeat,
         linear-gradient(180deg, #efe0ba 0%, #e7d3a4 55%, #dcc28d 100%);
       background-attachment: fixed;
@@ -1457,10 +1455,11 @@
     body.light::before { opacity: .12; }
     body.light::after {
       background: radial-gradient(ellipse 105% 90% at 50% 42%,
-        transparent 55%, rgba(74,44,14,.45) 100%);
+        transparent 62%, rgba(122,90,50,.14) 100%);
     }
     body.light .header-card, body.light .panel, body.light .list-bar {
       background:
+        linear-gradient(rgba(246,234,208,.58), rgba(246,234,208,.58)),
         var(--paper) center / 100% 100% no-repeat,
         linear-gradient(158deg, #f3e5c3 0%, #e9d5a8 45%, #dec48f 100%);
       border-color: #a68a5f;
@@ -1471,6 +1470,7 @@
     }
     body.light .concert-card {
       background:
+        linear-gradient(rgba(246,234,208,.62), rgba(246,234,208,.62)),
         var(--paper) center / 100% 100% no-repeat,
         linear-gradient(158deg, #f6ead0 0%, #ecd9ae 50%, #e0c793 100%);
       border-color: #a68a5f;
@@ -1490,6 +1490,7 @@
     body.light .lang-select, body.light .btn-theme,
     body.light .btn-new {
       background:
+        linear-gradient(rgba(246,234,208,.55), rgba(246,234,208,.55)),
         var(--paper) center / 100% 100% no-repeat,
         linear-gradient(180deg, #f3e5c3, #e2cb97);
       color: #241a10;
@@ -1507,12 +1508,14 @@
     }
     body.light .bottom-nav {
       background:
+        linear-gradient(rgba(246,234,208,.58), rgba(246,234,208,.58)),
         var(--paper) center / 100% 100% no-repeat,
         linear-gradient(180deg, #f1e2bd, #dfc48f);
       box-shadow: 0 -5px 20px rgba(92,64,28,.35);
     }
     body.light .poster-frame {
       background:
+        linear-gradient(rgba(246,234,208,.55), rgba(246,234,208,.55)),
         var(--paper) center / 100% 100% no-repeat,
         linear-gradient(180deg, #ecd9ae, #d9bd83);
     }
@@ -1561,6 +1564,7 @@
       background: linear-gradient(180deg, #fbf3da, #ead9b0); }
     body.light .modal-box {
       background:
+        linear-gradient(rgba(246,234,208,.60), rgba(246,234,208,.60)),
         var(--paper) center / 100% 100% no-repeat,
         linear-gradient(180deg, #f3e5c3, #e9d5a8);
     }
