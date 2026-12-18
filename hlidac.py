@@ -295,6 +295,10 @@ SVETOVE_HVEZDY = [
     "beyonce", "adele", "bruno mars", "dua lipa",
     "billie eilish", "lady gaga", "robbie williams",
     "tom jones",
+    # Jennifer Lopez je světová hvězda (Jean 18. 12. 2026) –
+    # po zpřísnění seznamů zůstala jen v žánrovém seznamu
+    # Pop, takže mega označení ztratila. Patří sem natrvalo.
+    "jennifer lopez",
     # rap / hip hop (10)
     "eminem", "jay-z", "kendrick lamar", "drake",
     "kanye west", "snoop dogg", "50 cent", "travis scott",
@@ -337,6 +341,8 @@ MEGA_HVEZDY = [
     "harry styles", "lady gaga", "madonna", "pink",
     "imagine dragons", "maroon 5", "robbie williams",
     "tom jones",
+    # Jennifer Lopez je megahvězda (Jean 18. 12. 2026), vždy mega.
+    "jennifer lopez",
     # rap / hip hop (~15)
     "eminem", "jay-z", "kendrick lamar", "drake", "kanye west",
     "snoop dogg", "50 cent", "travis scott", "post malone",
@@ -1243,6 +1249,11 @@ BLOKOVANE_PLAKATY = (
 # (slug názvu -> náhradní obrázek, prázdný řetězec = žádný plakát).
 PLAKAT_OVERRIDE = {
     "manowar": "https://cdn-p.smehost.net/sites/7f9737f2506941499994d771a29ad47a/wp-content/uploads/2025/10/Manowar-2025-600x600.jpg",
+    # Ticketmaster u Bruna Marse dodává místo fotky plán
+    # sedadel stadionu (Jean 18. 12. 2026). Náhradou je
+    # plakát The Romantic Tour s Brunem Marsem; obrázek
+    # ověřen vizuálně i s cizím refererem (200, JPEG).
+    "bruno-mars": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/01/Bruno_Mars_%E2%80%93_The_Romantic_Tour.jpg/500px-Bruno_Mars_%E2%80%93_The_Romantic_Tour.jpg",
 }
 
 
