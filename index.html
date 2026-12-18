@@ -1230,6 +1230,7 @@
       padding: 14px 6px 8px;
       line-height: 1.55;
     }
+    .visit-count { font-size: .78rem; opacity: .85; }
 
     /* QR kód pro sdílení je jen v Návodu (tlačítko dole
        na stránce Jean nechtěl). */
@@ -2227,6 +2228,8 @@
           <p><strong>Nezajímá mě a zamítnuté kapely:</strong> na kartě každého koncertu je tlačítko <em>✕ Nezajímá mě</em>. Po kliknutí se aplikace zeptá na potvrzení: pokud tě kapela opravdu nezajímá, už se ti nebude nikdy načítat do koncertů. Po potvrzení se celá kapela zařadí mezi <em>zamítnuté kapely</em> a všechny její koncerty zmizí ze seznamů (Koncerty, Novinky i měsíční kalendář), i po novém načtení stránky. Volba se ukládá jen v tomto prohlížeči. Zamítnuté kapely najdeš na záložce <em>Kapely</em> v seznamu <em>Zamítnuté kapely</em>; tlačítkem <em>Odebrat</em> u kapely ji z tohoto seznamu vrátíš a její koncerty se zase budou zobrazovat. Jednotlivé koncerty skryté dřívější verzí aplikace můžeš pořád vrátit ve filtrech tlačítkem <em>Zobrazit skryté koncerty</em> a pak <em>Zobrazit znovu</em> u koncertu.</p>
           <p>Máš-li nápad nebo tip na vylepšení, napiš autorovi na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
+        visitsLabel: "Počet návštěv",
+        guideVisitsHtml: `<p><strong>Počet návštěv:</strong> dole na této stránce u autora je malé počítadlo návštěv. Z jednoho zařízení se započítá nejvýš jedna návštěva denně, takže číslo přibližně ukazuje, kolik lidí GigRadar používá. Počítání běží zdarma přes službu Abacus a bez registrace; aplikace tam neposílá jméno ani jiné osobní údaje, jen žádost o přičtení jedné návštěvy.</p>`,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       sk: {
@@ -2309,6 +2312,8 @@
           <p><strong>Nezaujíma ma a zamietnuté kapely:</strong> na karte každého koncertu je tlačidlo <em>✕ Nezaujíma ma</em>. Po kliknutí sa aplikácia opýta na potvrdenie: ak ťa kapela naozaj nezaujíma, už sa ti nikdy nebude načítavať do koncertov. Po potvrdení sa celá kapela zaradí medzi <em>zamietnuté kapely</em> a všetky jej koncerty zmiznú zo zoznamov (Koncerty, Novinky aj mesačný kalendár), aj po novom načítaní stránky. Voľba sa ukladá len v tomto prehliadači. Zamietnuté kapely nájdeš na záložke <em>Kapely</em> v zozname <em>Zamietnuté kapely</em>; tlačidlom <em>Odobrať</em> pri kapele ju z tohto zoznamu vrátiš a jej koncerty sa zase budú zobrazovať. Jednotlivé koncerty skryté skoršou verziou aplikácie môžeš stále vrátiť vo filtroch tlačidlom <em>Zobraziť skryté koncerty</em> a potom <em>Zobraziť znovu</em> pri koncerte.</p>
           <p>Ak máš nápad alebo tip na vylepšenie, napíš autorovi na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
+        visitsLabel: "Počet návštev",
+        guideVisitsHtml: `<p><strong>Počet návštev:</strong> dole na tejto stránke pri autorovi je malé počítadlo návštev. Z jedného zariadenia sa započíta najviac jedna návšteva denne, takže číslo približne ukazuje, koľko ľudí GigRadar používa. Počítanie beží zadarmo cez službu Abacus a bez registrácie; aplikácia tam neposiela meno ani iné osobné údaje, len žiadosť o pripočítanie jednej návštevy.</p>`,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       en: {
@@ -2391,6 +2396,8 @@
           <p><strong>Not interested and rejected bands:</strong> every concert card has a <em>✕ Not interested</em> button. Clicking it asks for confirmation: if you really are not interested in the band, it will never be loaded into your concerts again. Once confirmed, the whole band goes to your <em>rejected bands</em> and all its concerts disappear from the lists (Concerts, News and the monthly calendar), even after reloading the page. The choice is stored only in this browser. You will find rejected bands on the <em>Bands</em> tab in the <em>Rejected bands</em> list; use the <em>Remove</em> button by a band to take it off that list and its concerts will show again. Individual concerts hidden with an earlier version of the app can still be brought back in the filters with <em>Show hidden concerts</em> and then <em>Show again</em> on the concert.</p>
           <p>If you have an idea or a tip for improvement, write to the author at <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
+        visitsLabel: "Visits",
+        guideVisitsHtml: `<p><strong>Visits:</strong> at the bottom of this page, next to the author, there is a small visit counter. At most one visit per device per day is counted, so the number roughly shows how many people use GigRadar. Counting runs free of charge through the Abacus service with no registration; the app sends no name or other personal data there, only a request to add one visit.</p>`,
         footerHtml: "© 2026 GigRadar · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
       },
       de: {
@@ -2473,6 +2480,8 @@
           <p><strong>Kein Interesse und abgelehnte Bands:</strong> auf jeder Konzertkarte gibt es eine Schaltfläche <em>✕ Kein Interesse</em>. Nach dem Klick fragt die App um Bestätigung: Wenn dich die Band wirklich nicht interessiert, wird sie nie wieder in deine Konzerte geladen. Nach der Bestätigung kommt die ganze Band zu den <em>abgelehnten Bands</em> und alle ihre Konzerte verschwinden aus den Listen (Konzerte, Neuigkeiten und Monatskalender), auch nach dem Neuladen der Seite. Die Auswahl wird nur in diesem Browser gespeichert. Abgelehnte Bands findest du im Tab <em>Bands</em> in der Liste <em>Abgelehnte Bands</em>; mit der Schaltfläche <em>Entfernen</em> bei einer Band nimmst du sie von dieser Liste und ihre Konzerte werden wieder gezeigt. Einzelne Konzerte, die mit einer früheren Version der App versteckt wurden, kannst du weiterhin in den Filtern mit <em>Versteckte Konzerte zeigen</em> und dann <em>Wieder zeigen</em> beim Konzert zurückholen.</p>
           <p>Wenn du eine Idee oder einen Tipp zur Verbesserung hast, schreib dem Autor an <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
+        visitsLabel: "Besuche",
+        guideVisitsHtml: `<p><strong>Besuche:</strong> unten auf dieser Seite steht beim Autor ein kleiner Besucherzähler. Pro Gerät wird höchstens ein Besuch pro Tag gezählt, die Zahl zeigt also ungefähr, wie viele Menschen GigRadar nutzen. Das Zählen läuft kostenlos über den Dienst Abacus und ohne Registrierung; die App sendet dorthin keinen Namen und keine anderen persönlichen Daten, nur die Bitte, einen Besuch hinzuzuzählen.</p>`,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
       },
       pl: {
@@ -2555,6 +2564,8 @@
           <p><strong>Nie interesuje mnie i odrzucone zespoły:</strong> na karcie każdego koncertu jest przycisk <em>✕ Nie interesuje mnie</em>. Po kliknięciu aplikacja pyta o potwierdzenie: jeśli zespół naprawdę cię nie interesuje, nigdy więcej nie będzie wczytywany do twoich koncertów. Po potwierdzeniu cały zespół trafia do <em>odrzuconych zespołów</em> i wszystkie jego koncerty znikają z list (Koncerty, Nowości i kalendarz miesięczny), nawet po odświeżeniu strony. Wybór zapisuje się tylko w tej przeglądarce. Odrzucone zespoły znajdziesz w zakładce <em>Zespoły</em> na liście <em>Odrzucone zespoły</em>; przyciskiem <em>Usuń</em> przy zespole zdejmiesz go z tej listy i jego koncerty będą pokazywane ponownie. Pojedyncze koncerty ukryte wcześniejszą wersją aplikacji możesz nadal przywrócić w filtrach przyciskiem <em>Pokaż ukryte koncerty</em>, a potem <em>Pokaż ponownie</em> przy koncercie.</p>
           <p>Jeśli masz pomysł lub wskazówkę dotyczącą ulepszenia, napisz do autora na <a href="mailto:jeanbubla+gigradar@gmail.com" style="color: var(--neon-cyan);">jeanbubla+gigradar@gmail.com</a>.</p>
         `,
+        visitsLabel: "Liczba odwiedzin",
+        guideVisitsHtml: `<p><strong>Liczba odwiedzin:</strong> na dole tej strony przy autorze jest mały licznik odwiedzin. Z jednego urządzenia liczy się najwyżej jedna wizyta dziennie, więc liczba w przybliżeniu pokazuje, ile osób używa GigRadaru. Liczenie działa bezpłatnie przez usługę Abacus i bez rejestracji; aplikacja nie wysyła tam nazwiska ani innych danych osobowych, tylko prośbę o doliczenie jednej wizyty.</p>`,
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
       }
     };
@@ -2897,7 +2908,7 @@
       document.getElementById("btnAddBand").textContent = t.addBtn;
       document.getElementById("newBandInput").placeholder = t.bandPlaceholder;
       document.getElementById("labelHelp").textContent = t.helpTitle;
-      document.getElementById("helpContent").innerHTML = t.helpHtml + (t.guideInstallHtml || "") + (t.guideExtraHtml || "") + (t.guideSearchHtml || "") + (t.guideThemeHtml || "") + (t.guideQrHtml || "");
+      document.getElementById("helpContent").innerHTML = t.helpHtml + (t.guideInstallHtml || "") + (t.guideExtraHtml || "") + (t.guideSearchHtml || "") + (t.guideThemeHtml || "") + (t.guideQrHtml || "") + (t.guideVisitsHtml || "");
       if (typeof updateInstallUi === "function") updateInstallUi();
       document.getElementById("labelContact").textContent = t.contactTitle;
       document.getElementById("contactText").innerHTML = t.contactHtml;
@@ -2910,7 +2921,9 @@
       document.getElementById("nav-events").textContent = t.navEvents;
       document.getElementById("nav-bands").textContent = t.navBands;
       document.getElementById("nav-guide").textContent = t.navGuide;
-      document.getElementById("footerNote").innerHTML = t.footerHtml;
+      document.getElementById("footerNote").innerHTML = t.footerHtml +
+        `<br /><span class="visit-count" id="visitCount"></span>`;
+      renderVisitCount();
       updateBandSearchUi(t);
 
       updateThemeButton(t);
@@ -4411,10 +4424,50 @@
       });
     }
 
+
+    // Malé počítadlo návštěv dole v Návodu u autora.
+    // Bezplatná služba Abacus, bez registrace a bez
+    // osobních údajů: z jednoho zařízení se započítá
+    // nejvýš jedna návštěva denně (datum v localStorage),
+    // ostatní otevření téhož dne číslo jen přečtou.
+    // Když služba neodpoví, číselko se prostě neukáže.
+    let visitCountValue = null;
+    function renderVisitCount() {
+      const el = document.getElementById("visitCount");
+      if (!el) return;
+      const t = I18N[state.lang] || I18N.cs;
+      el.textContent = visitCountValue === null ? ""
+        : `${t.visitsLabel || "Počet návštěv"}: ${visitCountValue.toLocaleString(state.lang)}`;
+    }
+    function countVisit() {
+      const base = "https://abacus.jasoncameron.dev/";
+      const key = "bubluv-hlidac-koncertu/navstevy";
+      let action = "hit";
+      const today = new Date().toISOString().slice(0, 10);
+      try {
+        if (localStorage.getItem("gigradar_visit_day") === today)
+          action = "get";
+      } catch (e) {}
+      fetch(base + action + "/" + key, { cache: "no-store" })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          if (d && typeof d.value === "number") {
+            if (action === "hit") {
+              try { localStorage.setItem("gigradar_visit_day", today); }
+              catch (e) {}
+            }
+            visitCountValue = d.value;
+            renderVisitCount();
+          }
+        })
+        .catch(() => {});
+    }
+
     loadState();
     // Aplikace se vždy otevře na záložce Novinky.
     switchTab("news");
     sendTelemetry("Otevření aplikace", "", "");
+    countVisit();
     runCheck(false);
   </script>
   <script>
