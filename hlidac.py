@@ -192,7 +192,13 @@ VELKE_HALY = [
     # obecné označení velké sportovní haly
     "sportovní hala",
 ]
-SVETOVE_HVEZDY = [
+# Široké seznamy známých světových a domácích interpretů slouží
+# jen k poznání známé kapely (střední sály, texty festivalů), aby
+# koncerty z GigRadaru nezmizely. Samy o sobě už nedávají odznak
+# světové ani domácí hvězdy – ten mají jen úzké seznamy
+# SVETOVE_HVEZDY a DOMACI_HVEZDY níže (asi 10 nejlepších jmen
+# z každé kategorie/žánru, zpřísněno 18. 12. 2026).
+ZNAME_SVETOVE_KAPELY = [
     "metallica", "iron maiden", "judas priest", "sabaton", "slipknot",
     "korn", "rammstein", "ac/dc", "guns n' roses", "nickelback",
     "five finger death punch", "manowar", "deep purple", "scorpions",
@@ -233,12 +239,9 @@ SVETOVE_HVEZDY = [
     "leprous", "haken", "dream theater", "porcupine tree",
     "steven wilson", "devin townsend", "between the buried",
 ]
-# (a2) Domácí hvězdy: české a slovenské top kapely a interpreti
-#      (cca 50 jmen). Označují se odznakem „Domácí hvězda“ bez
-#      ohledu na sál, odlišeným od světové hvězdy. Seznam je
-#      rozšiřitelný: stačí připsat jméno malými písmeny, u jmen
-#      s diakritikou raději i variantu bez ní.
-DOMACI_HVEZDY = [
+# Známé české a slovenské kapely a interpreti (široký seznam jen
+# pro poznání známé kapely, ne pro odznak domácí hvězdy).
+ZNAME_DOMACI_KAPELY = [
     "kabát", "kabat", "kryštof", "krystof", "lucie", "chinaski",
     "mirai", "ewa farna", "divokej bill", "tři sestry", "tri sestry",
     "olympic", "wohnout", "horkýže slíže", "horkyze slize",
@@ -263,6 +266,44 @@ DOMACI_HVEZDY = [
     "vladimir 518", "prago union", "skyline", "rybičky 48",
     "rybicky 48", "vypsaná fixa", "vypsana fixa", "ine kafe",
     "gladiator", "hex", "team",
+]
+# (a2) Odznaky hvězd – jen opravdu největší jména, asi 10
+#      nejlepších z každé kategorie/žánru (18. 12. 2026).
+#      Světová hvězda: Robbie Williams sem patří, menší jména
+#      z širokého seznamu výše už odznak nedostanou.
+#      Domácí hvězda: jen 15 českých jmen celkem, šetřit
+#      s označením, většinu neoznačovat vůbec. Škwor ano,
+#      Jarek Nohavica ano, slovenští Desmod ne.
+#      U jmen s diakritikou je i varianta bez ní, protože se
+#      porovnává s názvem malými písmeny.
+SVETOVE_HVEZDY = [
+    # rock (10)
+    "ac/dc", "the rolling stones", "rolling stones",
+    "guns n' roses", "queen", "u2", "bruce springsteen",
+    "bon jovi", "aerosmith", "foo fighters",
+    "red hot chili peppers",
+    # metal (10)
+    "metallica", "iron maiden", "rammstein", "black sabbath",
+    "judas priest", "slipknot", "ozzy osbourne", "pantera",
+    "korn", "sabaton",
+    # pop (10)
+    "taylor swift", "ed sheeran", "coldplay", "beyoncé",
+    "beyonce", "adele", "bruno mars", "dua lipa",
+    "billie eilish", "lady gaga", "robbie williams",
+    # rap / hip hop (10)
+    "eminem", "jay-z", "kendrick lamar", "drake",
+    "kanye west", "snoop dogg", "50 cent", "travis scott",
+    "post malone", "nicki minaj",
+]
+DOMACI_HVEZDY = [
+    # Jen 15 českých hvězd celkem (18. 12. 2026): šetřit
+    # s označením, většinu interpretů neoznačovat vůbec.
+    "kabát", "kabat", "škwor", "skwor", "lucie", "kryštof",
+    "krystof", "chinaski", "olympic", "ewa farna", "mirai",
+    "jarek nohavica", "lucie bílá", "lucie bila",
+    "helena vondráčková", "helena vondrackova",
+    "marek ztracený", "marek ztraceny", "monkey business",
+    "viktor sheen", "calin",
 ]
 # (a3) Mega hvězdy: jen úplně největší jména, zhruba první
 #      patnáctka v každém žánru. Jejich koncerty se v aplikaci
@@ -308,7 +349,7 @@ OBLIBENE_KAPELY = ["Monkey Business", "Judas Priest", "Kabát"]
 #     kapela a koncert ve velké hale 5000+.
 #   * Střední sál (cca 1000-5000): jen známá kapela ze seznamů
 #     níže (cca 30-50 jmen na zemi, plus světová jména podle
-#     žánru; seznamy SVETOVE_HVEZDY / DOMACI_HVEZDY / MEGA_HVEZDY
+#     žánru; seznamy známých kapel a hvězd / MEGA_HVEZDY
 #     se počítají taky).
 #   * Malý klub (pod cca 1000) a neznámý sál: ven, ledaže jde
 #     o mega/domácí/světovou/oblíbenou kapelu. Známá kapela
@@ -1015,8 +1056,12 @@ def urci_uroven(band: str, venue: str) -> str:
     if any(m in b for m in ("tribute", "revival", "duo jatekok")):
         return "other"
     pismeno = r"[a-záčďéěíňóřšťúůýž0-9]"
+    # Jiří Korn není metalová kapela Korn – shoda příjmení
+    # z něj světovou hvězdu nedělá.
+    jiri_korn = "jiri korn" in _normalizuj_text(b)
     if any(re.search(rf"(?<!{pismeno}){re.escape(h)}(?!{pismeno})", b)
-           for h in SVETOVE_HVEZDY):
+           for h in SVETOVE_HVEZDY
+           if not (jiri_korn and h == "korn")):
         return "star"
     if any(b == o.lower() or o.lower() in b for o in OBLIBENE_KAPELY):
         return "favorite"
@@ -1024,8 +1069,7 @@ def urci_uroven(band: str, venue: str) -> str:
 
 
 def je_domaci_hvezda(band: str) -> bool:
-    """Česká/slovenská top kapela nebo interpret ze seznamu
-    DOMACI_HVEZDY. Tribute/revival označení nedostanou, stejně
+    """Jen 15 českých hvězd ze seznamu DOMACI_HVEZDY. Tribute/revival označení nedostanou, stejně
     jako u světových hvězd. Jméno se hledá jako celé slovo /
     fráze, aby krátká jména (Hex, Team, Doga) nechytala cizí
     názvy, ve kterých jsou jen jako část slova."""
@@ -1062,9 +1106,13 @@ def je_mega(band: str) -> bool:
     if b.strip() in ("pink", "p!nk"):
         return True
     pismeno = r"[a-záčďéěíňóřšťúůýž0-9]"
+    # Jiří Korn není metalová kapela Korn – shoda příjmení
+    # z něj mega koncert nedělá.
+    jiri_korn = "jiri korn" in _normalizuj_text(b)
     return any(
         re.search(rf"(?<!{pismeno}){re.escape(jmeno)}(?!{pismeno})", b)
-        for jmeno in MEGA_HVEZDY if jmeno != "pink")
+        for jmeno in MEGA_HVEZDY
+        if jmeno != "pink" and not (jiri_korn and jmeno == "korn"))
 
 
 def _normalizuj_text(text: str) -> str:
@@ -1100,7 +1148,9 @@ def _znama_regex():
         # nepočítá – je široký a střední sály by zase zaplnil
         # stovkami koncertů. Známá kapela pro střední sál je
         # jen kurátorský seznam ZNAME_KAPELY + světové/domácí/mega.
-        jmena = (list(SVETOVE_HVEZDY) + list(DOMACI_HVEZDY)
+        jmena = (list(ZNAME_SVETOVE_KAPELY)
+                 + list(ZNAME_DOMACI_KAPELY)
+                 + list(SVETOVE_HVEZDY) + list(DOMACI_HVEZDY)
                  + list(MEGA_HVEZDY)
                  + [j for seznam in ZNAME_KAPELY.values()
                     for j in seznam]
@@ -1128,6 +1178,11 @@ def je_velka_hala(venue: str) -> bool:
     # Halle D ve Wiener Stadthalle je střední sál (~2000),
     # ne velká hala, i když nese jméno Stadthalle.
     if "halle d" in _normalizuj_text(venue):
+        return False
+    # Klub 007 Strahov je malý klub na Strahově, ne velký
+    # strahovský stadion – odznak světové hvězdy / velké haly
+    # tam nepatří (Jean, 18. 12. 2026).
+    if "007" in _normalizuj_text(venue):
         return False
     return _sal_obsahuje(venue, VELKE_HALY)
 
@@ -1160,16 +1215,18 @@ def projde_filtrem(akce: dict) -> bool:
 # Obrázky, které se v GigRadaru nesmí ukázat. GoOut i Songkick
 # u Manowar nabízejí starou fotku s Karlem Loganem, který už
 # dávno není členem kapely a byl obviněn z pedofilie – taková
-# fotka koncert propagovat nemá. Manowar proto plakát nedostane
-# (karta ukáže 🎸), dokud zdroj nenabídne současnou sestavu.
+# fotka koncert propagovat nemá. Staré obrázky proto zůstávají
+# blokované a Manowar místo nich dostane současnou fotku kapely
+# (2025, Joey DeMaio, Eric Adams a Michael Angelo Batio –
+# Karl Logan na ní není, ověřeno vizuálně 17. 12. 2026).
 BLOKOVANE_PLAKATY = (
     "962905",  # GoOut: goout.net/i/096/962905-383.jpg (Karl Logan)
     "images.sk-static.com/images/media/profile_images/artists/539429",
 )
-# Kapely bez plakátu ze zdrojů (slug názvu -> náhradní obrázek,
-# prázdný řetězec = žádný plakát).
+# Kapely s náhradním plakátem místo obrázku ze zdroje
+# (slug názvu -> náhradní obrázek, prázdný řetězec = žádný plakát).
 PLAKAT_OVERRIDE = {
-    "manowar": "",
+    "manowar": "https://cdn-p.smehost.net/sites/7f9737f2506941499994d771a29ad47a/wp-content/uploads/2025/10/Manowar-2025-600x600.jpg",
 }
 
 
@@ -2755,7 +2812,9 @@ def _festival_kapely():
     normalizované jméno -> zobrazované jméno."""
     global _FESTIVAL_KAPELY
     if _FESTIVAL_KAPELY is None:
-        jmena = (list(SVETOVE_HVEZDY) + list(DOMACI_HVEZDY)
+        jmena = (list(ZNAME_SVETOVE_KAPELY)
+                 + list(ZNAME_DOMACI_KAPELY)
+                 + list(SVETOVE_HVEZDY) + list(DOMACI_HVEZDY)
                  + list(MEGA_HVEZDY)
                  + [j for seznam in ZNAME_KAPELY.values()
                     for j in seznam]
@@ -3403,8 +3462,8 @@ def main():
 
     # Chybějící plakát doplň z jiného termínu téže kapely
     # (turné má stejný plakát; např. VESNA Hodonín, Dream
-    # Theater Lodž, BEN CRISTOVAO Praha). Manowar má plakát
-    # blokovaný záměrně, ten se nedoplňuje.
+    # Theater Lodž, BEN CRISTOVAO Praha). U Manowar uprav_poster
+    # vždy dosadí současnou fotku bez Karla Logana.
     plakaty_kapel = {}
     for akce in unikatni.values():
         if akce.get("poster"):
@@ -3417,9 +3476,20 @@ def main():
             jadro = re.split(r"\s*\*\s*|\s+feat\.?\s+|\s+ft\.?\s+|"
                              r"\s*[:–-]\s+|\s+\+\s+", akce.get("band", ""),
                              flags=re.IGNORECASE)[0]
-            akce["poster"] = uprav_poster(
-                akce.get("band", ""),
-                plakaty_kapel.get(slug(jadro), ""))
+            klic = slug(jadro)
+            plakat = plakaty_kapel.get(klic, "")
+            if not plakat and len(klic) >= 5:
+                # Jiný termín téže kapely pod delším názvem
+                # (Dalibor Janda vs „DALIBOR JANDA s kapelou
+                # Prototyp na zámku“): plakát se převezme i při
+                # shodě začátku jména, jinak fotka chybí
+                # (Jean 18. 12. 2026).
+                for k2, p2 in plakaty_kapel.items():
+                    if k2.startswith(klic + "-") or \
+                            klic.startswith(k2 + "-"):
+                        plakat = p2
+                        break
+            akce["poster"] = uprav_poster(akce.get("band", ""), plakat)
 
     # Zrušené/přesunuté označit (nemazat) podle Ticketportal
     # stránky Změny a zrušení + ručního seznamu.
@@ -3471,6 +3541,12 @@ def main():
         # addedAt: kdy se koncert poprvé objevil (pro záložku Novinky).
         if stary is not None:
             akce["addedAt"] = stary.get("addedAt") or ""
+            # Fotka, kterou zdroj přestal dodávat, se nemaže –
+            # včerejší plakát zůstává (Dalibor Janda měl fotku
+            # jeden den a druhý den ne, Jean 18. 12. 2026).
+            if not akce.get("poster") and stary.get("poster"):
+                akce["poster"] = uprav_poster(akce.get("band", ""),
+                                               stary["poster"])
             # Oznámení/předprodej si nech z čerstvějšího zdroje,
             # jinak zachovej staré.
             for pole in ("announcedAt", "presaleStart", "saleStart"):
@@ -3494,8 +3570,14 @@ def main():
                 return bool(ozn) and (TODAY - date.fromisoformat(ozn)).days <= 30
             except ValueError:
                 return False
-        prioritni = [a for a in nove
-                     if a.get("isMega") or cerstve_oznamene(a)][:30]
+        prioritni = sorted(
+            [a for a in nove
+             if a.get("isMega") or a.get("isDomesticStar")
+             or a.get("isBigStar") or cerstve_oznamene(a)],
+            key=lambda a: (not a.get("isMega"),
+                           not a.get("isDomesticStar"),
+                           not a.get("isBigStar"),
+                           a.get("date") or "9999"))[:30]
         print(f"[Hromadný import: {len(nove)} koncertů najednou – "
               f"jako novinky nechávám jen {len(prioritni)} prioritních.]")
         for akce in nove:
