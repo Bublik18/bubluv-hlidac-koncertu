@@ -4,7 +4,7 @@
 // Ostatní soubory (obrázky, ikony) cache-first s aktualizací
 // na pozadí. Při změně vzhledu zvýšit verzi cache, stará se
 // při aktivaci smaže.
-const CACHE = "gigradar-v56";
+const CACHE = "gigradar-v58";
 const ASSETS = [
   "./",
   "index.html",
@@ -22,8 +22,7 @@ const ASSETS = [
   "favicon-32.png",
   "favicon.ico",
   "qr.png",
-  "noviny.jpg",
-  "ohen.webp"
+  "noviny.jpg"
 ];
 
 self.addEventListener("install", (event) => {
