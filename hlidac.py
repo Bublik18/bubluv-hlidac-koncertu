@@ -1008,7 +1008,7 @@ def odhadni_zanr(text: str, vychozi: str = "", popis: str = "") -> str:
     # Porovnávej bez diakritiky: „ADAM ĎURICA“ i „Pražský výběr“
     # se jinak v seznamu bez diakritiky nenajdou.
     norm = _normalizuj_text(text)
-    if "jiri korn" in norm:
+    if je_jiri_korn(text):
         return "Pop"  # Jiří Korn není metaloví Korn
     for zanr in ("Metal", "Rock", "Pop", "Rap", "Hip hop"):
         if _zanr_regex(zanr).search(norm):
@@ -1058,7 +1058,7 @@ def urci_uroven(band: str, venue: str) -> str:
     pismeno = r"[a-záčďéěíňóřšťúůýž0-9]"
     # Jiří Korn není metalová kapela Korn – shoda příjmení
     # z něj světovou hvězdu nedělá.
-    jiri_korn = "jiri korn" in _normalizuj_text(b)
+    jiri_korn = je_jiri_korn(b)
     if any(re.search(rf"(?<!{pismeno}){re.escape(h)}(?!{pismeno})", b)
            for h in SVETOVE_HVEZDY
            if not (jiri_korn and h == "korn")):
@@ -1108,7 +1108,7 @@ def je_mega(band: str) -> bool:
     pismeno = r"[a-záčďéěíňóřšťúůýž0-9]"
     # Jiří Korn není metalová kapela Korn – shoda příjmení
     # z něj mega koncert nedělá.
-    jiri_korn = "jiri korn" in _normalizuj_text(b)
+    jiri_korn = je_jiri_korn(b)
     return any(
         re.search(rf"(?<!{pismeno}){re.escape(jmeno)}(?!{pismeno})", b)
         for jmeno in MEGA_HVEZDY
@@ -1121,6 +1121,14 @@ def _normalizuj_text(text: str) -> str:
                              ("ß", "ss"), ("æ", "ae"), ("œ", "oe")):
         text = text.replace(puvodni, nahrada)
     return bez_diakritiky(text)
+
+
+def je_jiri_korn(text: str) -> bool:
+    """Jiří Korn (i zápisy Jíří/Jiri a obrácené pořadí)
+    není metalová kapela Korn. Rozhodují celá slova jména,
+    takže samotné „Korn“ ani „KORNCEPT“ nestačí."""
+    slova = set(re.findall(r"[a-z0-9]+", _normalizuj_text(text)))
+    return "jiri" in slova and "korn" in slova
 
 
 def je_znama_kapela(band: str) -> bool:
@@ -1250,6 +1258,13 @@ def dopln_pole(akce: dict) -> dict:
     akce["isBigStar"] = akce["tier"] == "star"
     akce["isDomesticStar"] = je_domaci_hvezda(akce.get("band", ""))
     akce["isMega"] = je_mega(akce.get("band", ""))
+    if je_jiri_korn(akce.get("band", "")):
+        # I starý zachovaný záznam musí přijít o mega/star
+        # označení po shodě příjmení s kapelou Korn.
+        akce["isMega"] = False
+        akce["isBigStar"] = False
+        akce["tier"] = "other"
+        akce["genre"] = "Pop"
     akce["city"] = normalizuj_mesto(akce.get("city", ""))
     if not akce.get("genre"):
         # Některé zdroje žánr nedodají (Songkick mimo mapování,
@@ -3585,6 +3600,16 @@ def main():
                 akce["isNew"] = False
                 akce["addedAt"] = ""
         nove = prioritni
+
+    # Poslední pojistka před zápisem dat: Jiří Korn se
+    # nikdy nesmí načíst jako megakapela Korn, ať záznam
+    # přišel z kteréhokoli zdroje nebo ze starých dat.
+    for akce in unikatni.values():
+        if je_jiri_korn(akce.get("band", "")):
+            akce["isMega"] = False
+            akce["isBigStar"] = False
+            akce["tier"] = "other"
+            akce["genre"] = "Pop"
 
     # Vzestupně podle data, koncerty bez data na konec.
     serazene = sorted(unikatni.values(),
