@@ -286,6 +286,10 @@ SVETOVE_HVEZDY = [
     "metallica", "iron maiden", "rammstein", "black sabbath",
     "judas priest", "slipknot", "ozzy osbourne", "pantera",
     "korn", "sabaton",
+    # Udo je megahvězda (Jean 18. 12. 2026) – po zpřísnění
+    # seznamů zůstal jen v širokém seznamu známých kapel,
+    # takže odznak ztratil. Patří sem natrvalo.
+    "u.d.o.", "udo dirkschneider", "udo",
     # pop (10)
     "taylor swift", "ed sheeran", "coldplay", "beyoncé",
     "beyonce", "adele", "bruno mars", "dua lipa",
@@ -325,6 +329,8 @@ MEGA_HVEZDY = [
     "black sabbath", "ozzy osbourne", "judas priest", "megadeth",
     "pantera", "korn", "system of a down", "ghost", "sabaton",
     "nightwish", "avenged sevenfold", "five finger death punch",
+    # Udo je megahvězda (Jean 18. 12. 2026), vždy mega.
+    "u.d.o.", "udo dirkschneider", "udo",
     # pop (~15)
     "taylor swift", "ed sheeran", "coldplay", "beyoncé", "beyonce",
     "adele", "bruno mars", "dua lipa", "billie eilish",
