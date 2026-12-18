@@ -290,6 +290,7 @@ SVETOVE_HVEZDY = [
     "taylor swift", "ed sheeran", "coldplay", "beyoncé",
     "beyonce", "adele", "bruno mars", "dua lipa",
     "billie eilish", "lady gaga", "robbie williams",
+    "tom jones",
     # rap / hip hop (10)
     "eminem", "jay-z", "kendrick lamar", "drake",
     "kanye west", "snoop dogg", "50 cent", "travis scott",
@@ -329,6 +330,7 @@ MEGA_HVEZDY = [
     "adele", "bruno mars", "dua lipa", "billie eilish",
     "harry styles", "lady gaga", "madonna", "pink",
     "imagine dragons", "maroon 5", "robbie williams",
+    "tom jones",
     # rap / hip hop (~15)
     "eminem", "jay-z", "kendrick lamar", "drake", "kanye west",
     "snoop dogg", "50 cent", "travis scott", "post malone",
@@ -2368,8 +2370,18 @@ def zkontroluj_ticketmaster_web():
     vysledky = []
     for stat, domena, slug_kat in TICKETMASTER_WEB:
         pocet_pred = len(vysledky)
-        for stranka in range(3 if REZIM == "fast" else
-                             (25 if stat == "DE" else 40)):
+        # Výpis je řazený podle data koncertu, takže čerstvě
+        # oznámený koncert půl roku dopředu (Tom Jones
+        # 14. 6. 2027 Pardubice) leží hluboko – 18. 12. 2026
+        # až na 16. stránce CZ výpisu. Rychlý režim proto
+        # u Česka čte 20 stránek (zhruba rok dopředu), jinak
+        # by takový koncert objevil až ranní full běh a do té
+        # doby by v datech visel jen jako starý záznam.
+        if REZIM == "fast":
+            max_stranek = 20 if stat == "CZ" else 3
+        else:
+            max_stranek = 25 if stat == "DE" else 40
+        for stranka in range(max_stranek):
             url = (f"https://www.{domena}/category/{slug_kat}/10001"
                    f"?page={stranka}")
             try:
