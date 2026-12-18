@@ -1031,78 +1031,109 @@
     .tier-badge.fav { border-color: var(--orange-bright); color: #ffe2bd; }
     .tier-badge.own { border-color: #f472b6; color: #fbcfe8; }
     .tier-badge.festival { border-color: #facc15; color: #fef08a; }
-    /* MEGA KONCERT: oranžová vlajka přes roh karty. */
+    /* MEGA KONCERT: vlajka přes roh karty, celý rámeček
+       hoří jako na videu od Jeana (18. 12. 2026). Ikona
+       plamínku pryč, plameny přes celý rámeček, nápis nad
+       nimi. Předchozí verze měla plameny za neprůhledným
+       pozadím (z-index: -1) a clip-path vlajky je ořezal,
+       takže na telefonu vypadala staticky; ve světlém
+       režimu navíc pozadí přebíjela krémová barva odznaků.
+       Teď jsou dvě vrstvy plamenů uvnitř rámečku nad
+       tmavým pozadím a pod nápisem (.mega-label), jazyky
+       ohně rychle stoupají vzhůru (posun pozadí o výšku
+       dlaždice, plynulá smyčka) a ještě se rychle
+       mihotají (skew/scale v protifázi). */
     .tier-badge.mega {
       position: absolute;
       top: -15px;
       left: -5px;
       z-index: 6;
+      isolation: isolate;
       margin: 0;
       border: none;
-      color: #161003;
+      color: #ffffff;
       font-size: .95rem;
       font-weight: 900;
       font-style: italic;
       letter-spacing: .8px;
       text-transform: uppercase;
       padding: 8px 26px 8px 14px;
-      /* Skutečná animace ohně za nápisem (Jean 18. 12. 2026):
-         plamínky jako ikona pryč, hoří pozadí rámečku.
-         Předchozí verze jen pomalu posouvala pozadí a na
-         telefonu vypadala staticky, proto teď dvě vrstvy
-         plamenů (::before a ::after) rychle šlehají nahoru
-         a celý rámeček pulzuje září. */
-      background: linear-gradient(180deg, #7a1503 0%, #c22e04 45%, #ff7d00 100%);
+      background: linear-gradient(180deg, #200400 0%, #571200 52%, #933000 100%);
       clip-path: polygon(0 0, 100% 0, calc(100% - 15px) 50%, 100% 100%, 0 100%);
-      text-shadow: 0 0 6px rgba(255,236,170,.95), 0 1px 0 rgba(255,214,64,.8);
+      text-shadow:
+        0 1px 0 #3d0d00, 0 -1px 0 rgba(61,13,0,.85),
+        1px 0 0 rgba(61,13,0,.85), -1px 0 0 rgba(61,13,0,.85),
+        0 0 7px rgba(0,0,0,.95), 0 2px 5px rgba(0,0,0,.9);
       filter: drop-shadow(0 4px 8px rgba(0,0,0,.8))
               drop-shadow(0 0 14px rgba(255,125,0,.8));
-      animation: megaGlow .55s ease-in-out infinite alternate;
+      animation: megaGlow .4s ease-in-out infinite alternate;
     }
-    /* Zadní vrstva plamenů: velké oranžovo-červené jazyky
-       stoupající ode dna rámečku. */
+    /* Světlý režim nesmí hořící rámeček přebarvit na krémový. */
+    body.light .tier-badge.mega {
+      color: #ffffff;
+      background: linear-gradient(180deg, #200400 0%, #571200 52%, #933000 100%);
+      border: none;
+    }
+    .tier-badge.mega .mega-label {
+      position: relative;
+      z-index: 3;
+    }
+    /* Zadní vrstva: velké oranžovo-červené jazyky ohně
+       stoupající přes celý rámeček. */
     .tier-badge.mega::before {
       content: "";
       position: absolute;
-      inset: -6px -10px 0 -10px;
-      z-index: -1;
+      inset: -14px -12px -4px;
+      z-index: 1;
       pointer-events: none;
       background-image:
-        radial-gradient(ellipse 15px 34px at 50% 100%, rgba(255,170,0,.98) 0 42%, rgba(255,90,0,.85) 62%, rgba(230,46,27,0) 78%),
-        radial-gradient(ellipse 12px 26px at 50% 100%, rgba(255,120,0,.95) 0 45%, rgba(200,30,0,0) 75%);
-      background-size: 30px 100%, 22px 100%;
-      background-position: 0 100%, 11px 100%;
-      background-repeat: repeat-x;
+        radial-gradient(ellipse 17px 36px at 50% 100%, rgba(255,122,0,.96) 0 38%, rgba(226,48,0,.82) 63%, rgba(160,18,0,0) 78%),
+        radial-gradient(ellipse 12px 28px at 50% 100%, rgba(255,166,0,.95) 0 40%, rgba(240,80,0,.7) 65%, rgba(200,40,0,0) 80%);
+      background-size: 36px 56px, 25px 44px;
+      background-position: 0 0, 9px 14px;
+      background-repeat: repeat;
       transform-origin: 50% 100%;
-      animation: megaFlamesBack .62s ease-in-out infinite alternate;
+      animation:
+        megaRiseBack .65s linear infinite,
+        megaFlickerBack .16s ease-in-out infinite alternate;
     }
-    /* Přední vrstva: jasně žluté špičky plamenů a jiskry,
-       šlehají rychleji a v protifázi než zadní vrstva. */
+    /* Přední vrstva: jasně žlutobílé špičky plamenů a jiskry,
+       stoupají rychleji a mihotají se v protifázi. */
     .tier-badge.mega::after {
       content: "";
       position: absolute;
-      inset: -10px -10px 0 -10px;
-      z-index: -1;
+      inset: -14px -12px -4px;
+      z-index: 2;
       pointer-events: none;
       background-image:
-        radial-gradient(ellipse 9px 24px at 50% 100%, rgba(255,246,190,1) 0 38%, rgba(255,214,64,.95) 58%, rgba(255,150,0,0) 78%),
-        radial-gradient(circle 2.5px at 50% 30%, rgba(255,240,180,1) 0 60%, rgba(255,180,0,0) 100%),
-        radial-gradient(circle 2px at 50% 12%, rgba(255,220,120,.95) 0 60%, rgba(255,150,0,0) 100%);
-      background-size: 19px 100%, 34px 100%, 47px 100%;
-      background-position: 4px 100%, 7px 100%, 21px 100%;
-      background-repeat: repeat-x;
+        radial-gradient(ellipse 10px 24px at 50% 100%, rgba(255,252,214,1) 0 30%, rgba(255,214,64,.96) 55%, rgba(255,140,0,0) 78%),
+        radial-gradient(ellipse 7px 18px at 50% 100%, rgba(255,236,150,.98) 0 35%, rgba(255,170,0,.85) 60%, rgba(255,110,0,0) 80%),
+        radial-gradient(circle 2px at 50% 50%, rgba(255,244,190,1) 0 60%, rgba(255,180,0,0) 100%);
+      background-size: 21px 38px, 15px 30px, 31px 46px;
+      background-position: 3px 6px, 8px 18px, 5px 0;
+      background-repeat: repeat;
       transform-origin: 50% 100%;
-      animation: megaFlamesFront .43s ease-in-out infinite alternate-reverse;
+      animation:
+        megaRiseFront .42s linear infinite,
+        megaFlickerFront .13s ease-in-out infinite alternate-reverse;
     }
-    @keyframes megaFlamesBack {
-      from { transform: scaleY(.72) translateX(-3px); opacity: .85; }
-      55%  { transform: scaleY(1.08) translateX(2px); opacity: 1; }
-      to   { transform: scaleY(.88) translateX(4px); opacity: .92; }
+    /* Stoupání: posun přesně o výšku dlaždice každé vrstvy,
+       takže smyčka navazuje bez skoku. */
+    @keyframes megaRiseBack {
+      from { background-position: 0 0, 9px 14px; }
+      to   { background-position: 0 -56px, 9px -30px; }
     }
-    @keyframes megaFlamesFront {
-      from { transform: scaleY(.65) translateX(3px); opacity: .8; }
-      50%  { transform: scaleY(1.15) translateX(-2px); opacity: 1; }
-      to   { transform: scaleY(.8) translateX(-4px); opacity: .9; }
+    @keyframes megaRiseFront {
+      from { background-position: 3px 6px, 8px 18px, 5px 0; }
+      to   { background-position: 3px -32px, 8px -12px, 5px -46px; }
+    }
+    @keyframes megaFlickerBack {
+      from { transform: scaleY(1) skewX(-2.5deg); opacity: .92; }
+      to   { transform: scaleY(1.09) skewX(2.5deg); opacity: 1; }
+    }
+    @keyframes megaFlickerFront {
+      from { transform: scaleY(1.1) skewX(3deg); opacity: 1; }
+      to   { transform: scaleY(.97) skewX(-3deg); opacity: .88; }
     }
     @keyframes megaGlow {
       from {
@@ -1111,7 +1142,7 @@
       }
       to {
         filter: drop-shadow(0 4px 8px rgba(0,0,0,.8))
-                drop-shadow(0 0 24px rgba(255,150,0,1));
+                drop-shadow(0 0 26px rgba(255,150,0,1));
       }
     }
 
@@ -3942,7 +3973,7 @@
       // a festival.
       const badges = [];
       if (c.isMega)
-        badges.push(`<span class="tier-badge mega">${t.tierMega}</span>`);
+        badges.push(`<span class="tier-badge mega"><span class="mega-label">${t.tierMega}</span></span>`);
       const venue = c.festival || c.venue || "";
       if (venue)
         badges.push(`<span class="tier-badge venue" title="${escapeHtml(venue)}">📍 ${escapeHtml(venue)}</span>`);
