@@ -453,6 +453,20 @@
                   inset 0 -9px 14px rgba(140,60,0,.4);
       filter: drop-shadow(0 0 9px rgba(255,125,0,.55));
     }
+    /* Našeptávání kapel pod vyhledávacím polem. */
+    .band-suggestions { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .band-suggestions.hidden { display: none; }
+    .band-suggestion {
+      min-height: 40px; padding: 8px 12px; text-align: left;
+      background: linear-gradient(180deg, #2b2f36, #17191d);
+      border: 1px solid #ff8c1a; color: #ffd9a8;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+    }
+    body.light .band-suggestion {
+      background: linear-gradient(180deg, #fff6df, #f3dfae);
+      color: #4a2c00;
+    }
     .btn-search-clear {
       flex: 0 0 auto;
       width: 38px;
@@ -1940,6 +1954,7 @@
                   onclick="clearBandSearch()" aria-label="Vymazat hledání"
                   title="Vymazat hledání">✕</button>
         </div>
+        <div id="bandSuggestions" class="band-suggestions hidden"></div>
       </div>
       <div id="newsList"></div>
     </section>
@@ -2242,8 +2257,8 @@
         themeToLight: "Světlé pozadí", themeToDark: "Tmavé pozadí",
         searchPlaceholder: "Hledat kapelu…", searchBtn: "Vyhledat", searchClear: "Vymazat hledání",
         searchClearBtn: "Zrušit hledání",
-        searchNoResultsFmt: q => `Pro ${q} nebyl nalezen žádný ohlášený koncert.`,
-        guideSearchHtml: `<p><strong>Hledání kapely:</strong> aplikace se po spuštění otevírá na stránce <strong>Novinky</strong> a nahoře na ní je okýnko na hledání kapely s tlačítkem <em>Vyhledat</em>. Když do okýnka začneš psát název kapely (nebo ho napíšeš a klepneš na <em>Vyhledat</em> či Enter), ukážou se její koncerty <strong>kdekoliv a kdykoliv</strong> – bez ohledu na zvolenou zemi, město a žánr (nezáleží na velikosti písmen ani na diakritice). Křížkem ✕ vedle políčka hledání vymažeš a zase uvidíš novinky. Po novém načtení stránky je hledání vždy prázdné.</p>`,
+        searchNoResultsFmt: q => `Skupina ${q} nemá žádný ohlášený koncert.`,
+        guideSearchHtml: `<p><strong>Hledání kapely:</strong> aplikace se po spuštění otevírá na stránce <strong>Novinky</strong> a nahoře na ní je okýnko na hledání kapely s tlačítkem <em>Vyhledat</em>. Když do okýnka začneš psát název kapely (nebo ho napíšeš a klepneš na <em>Vyhledat</em> či Enter), ukážou se její koncerty <strong>kdekoliv a kdykoliv</strong> – bez ohledu na zvolenou zemi, město a žánr (nezáleží na velikosti písmen ani na diakritice). Hledá se jen v názvu kapely, ne v názvu festivalu, místa ani města, takže se ukáže opravdu jen ta kapela, kterou napíšeš. Už po dvou písmenech se pod okýnkem začnou nabízet jména kapel a klepnutím si vybereš tu svou. Křížkem ✕ vedle políčka hledání vymažeš a zase uvidíš novinky. Po novém načtení stránky je hledání vždy prázdné.</p>`,
         shareLinkBtn: "Sdílet odkaz", copyLinkBtn: "Zkopírovat odkaz",
         linkCopiedMsg: "Odkaz zkopírován",
         shareLinkText: "Bublův hlídač koncertů GigRadar – čerstvě ohlášené koncerty:",
@@ -2324,8 +2339,8 @@
         themeToLight: "Svetlé pozadie", themeToDark: "Tmavé pozadie",
         searchPlaceholder: "Hľadať kapelu…", searchBtn: "Vyhľadať", searchClear: "Vymazať hľadanie",
         searchClearBtn: "Zrušiť hľadanie",
-        searchNoResultsFmt: q => `Pre ${q} nebol nájdený žiadny ohlásený koncert.`,
-        guideSearchHtml: `<p><strong>Hľadanie kapely:</strong> aplikácia sa po spustení otvára na stránke <strong>Novinky</strong> a hore na nej je okienko na hľadanie kapely s tlačidlom <em>Vyhľadať</em>. Keď do okienka začneš písať názov kapely (alebo ho napíšeš a klepneš na <em>Vyhľadať</em> či Enter), ukážu sa jej koncerty <strong>kdekoľvek a kedykoľvek</strong> – bez ohľadu na zvolenú krajinu, mesto a žáner (nezáleží na veľkosti písmen ani na diakritike). Krížikom ✕ vedľa políčka hľadanie vymažeš a zase uvidíš novinky. Po novom načítaní stránky je hľadanie vždy prázdne.</p>`,
+        searchNoResultsFmt: q => `Skupina ${q} nemá žiadny ohlásený koncert.`,
+        guideSearchHtml: `<p><strong>Hľadanie kapely:</strong> aplikácia sa po spustení otvára na stránke <strong>Novinky</strong> a hore na nej je okienko na hľadanie kapely s tlačidlom <em>Vyhľadať</em>. Keď do okienka začneš písať názov kapely (alebo ho napíšeš a klepneš na <em>Vyhľadať</em> či Enter), ukážu sa jej koncerty <strong>kdekoľvek a kedykoľvek</strong> – bez ohľadu na zvolenú krajinu, mesto a žáner (nezáleží na veľkosti písmen ani na diakritike). Hľadá sa len v názve kapely, nie v názve festivalu, miesta ani mesta, takže sa ukáže naozaj len tá kapela, ktorú napíšeš. Už po dvoch písmenách sa pod okienkom začnú ponúkať mená kapiel a klepnutím si vyberieš tú svoju. Krížikom ✕ vedľa políčka hľadanie vymažeš a zase uvidíš novinky. Po novom načítaní stránky je hľadanie vždy prázdne.</p>`,
         shareLinkBtn: "Zdieľať odkaz", copyLinkBtn: "Kopírovať odkaz",
         linkCopiedMsg: "Odkaz skopírovaný",
         shareLinkText: "Bublov hlídač koncertov GigRadar – čerstvo ohlásené koncerty:",
@@ -2406,8 +2421,8 @@
         themeToLight: "Light background", themeToDark: "Dark background",
         searchPlaceholder: "Search for a band…", searchBtn: "Search", searchClear: "Clear search",
         searchClearBtn: "Clear the search",
-        searchNoResultsFmt: q => `No announced concert was found for ${q}.`,
-        guideSearchHtml: `<p><strong>Searching for a band:</strong> the app opens on the <strong>News</strong> page and at the top of it there is a band search field with a <em>Search</em> button. Start typing a band name (or type it and tap <em>Search</em> or Enter) and its concerts are shown <strong>anywhere and anytime</strong> – regardless of the selected country, city and genre (letter case and accents do not matter). Tap the ✕ next to the field to clear the search and see the news again. The search is always empty when the page is reloaded.</p>`,
+        searchNoResultsFmt: q => `The band ${q} has no announced concert.`,
+        guideSearchHtml: `<p><strong>Searching for a band:</strong> the app opens on the <strong>News</strong> page and at the top of it there is a band search field with a <em>Search</em> button. Start typing a band name (or type it and tap <em>Search</em> or Enter) and its concerts are shown <strong>anywhere and anytime</strong> – regardless of the selected country, city and genre (letter case and accents do not matter). Only the band name is searched, not the festival, venue or city name, so you really only see the band you type. After just two letters, band names start appearing below the field and you can tap to pick yours. Tap the ✕ next to the field to clear the search and see the news again. The search is always empty when the page is reloaded.</p>`,
         shareLinkBtn: "Share link", copyLinkBtn: "Copy link",
         linkCopiedMsg: "Link copied",
         shareLinkText: "GigRadar concert watcher – freshly announced concerts:",
@@ -2488,8 +2503,8 @@
         themeToLight: "Heller Hintergrund", themeToDark: "Dunkler Hintergrund",
         searchPlaceholder: "Band suchen…", searchBtn: "Suchen", searchClear: "Suche löschen",
         searchClearBtn: "Suche aufheben",
-        searchNoResultsFmt: q => `Für ${q} wurde kein angekündigtes Konzert gefunden.`,
-        guideSearchHtml: `<p><strong>Band suchen:</strong> die App öffnet sich auf der Seite <strong>Neuigkeiten</strong> und oben auf ihr ist ein Suchfeld für Bands mit der Schaltfläche <em>Suchen</em>. Sobald du einen Bandnamen eintippst (oder ihn eintippst und auf <em>Suchen</em> oder Enter tippst), werden ihre Konzerte <strong>überall und jederzeit</strong> gezeigt – unabhängig vom gewählten Land, der Stadt und dem Genre (Groß- und Kleinschreibung sowie Akzente spielen keine Rolle). Mit dem ✕ neben dem Feld löschst du die Suche und siehst wieder die Neuigkeiten. Nach dem Neuladen der Seite ist die Suche immer leer.</p>`,
+        searchNoResultsFmt: q => `Die Band ${q} hat kein angekündigtes Konzert.`,
+        guideSearchHtml: `<p><strong>Band suchen:</strong> die App öffnet sich auf der Seite <strong>Neuigkeiten</strong> und oben auf ihr ist ein Suchfeld für Bands mit der Schaltfläche <em>Suchen</em>. Sobald du einen Bandnamen eintippst (oder ihn eintippst und auf <em>Suchen</em> oder Enter tippst), werden ihre Konzerte <strong>überall und jederzeit</strong> gezeigt – unabhängig vom gewählten Land, der Stadt und dem Genre (Groß- und Kleinschreibung sowie Akzente spielen keine Rolle). Gesucht wird nur im Bandnamen, nicht im Festival-, Veranstaltungsort- oder Stadtnamen, sodass wirklich nur die Band erscheint, die du eintippst. Schon nach zwei Buchstaben erscheinen unter dem Feld Bandnamen und du kannst deine Band antippen. Mit dem ✕ neben dem Feld löschst du die Suche und siehst wieder die Neuigkeiten. Nach dem Neuladen der Seite ist die Suche immer leer.</p>`,
         shareLinkBtn: "Link teilen", copyLinkBtn: "Link kopieren",
         linkCopiedMsg: "Link kopiert",
         shareLinkText: "GigRadar Konzert-Wächter – frisch angekündigte Konzerte:",
@@ -2570,8 +2585,8 @@
         themeToLight: "Jasne tło", themeToDark: "Ciemne tło",
         searchPlaceholder: "Szukaj zespołu…", searchBtn: "Szukaj", searchClear: "Wyczyść wyszukiwanie",
         searchClearBtn: "Anuluj wyszukiwanie",
-        searchNoResultsFmt: q => `Dla ${q} nie znaleziono żadnego zapowiedzianego koncertu.`,
-        guideSearchHtml: `<p><strong>Wyszukiwanie zespołu:</strong> aplikacja otwiera się na stronie <strong>Nowości</strong>, a u góry tej strony jest okienko wyszukiwania zespołu z przyciskiem <em>Szukaj</em>. Gdy zaczniesz wpisywać nazwę zespołu (albo wpiszesz ją i klepniesz <em>Szukaj</em> lub Enter), pokażą się jego koncerty <strong>gdziekolwiek i kiedykolwiek</strong> – bez względu na wybrany kraj, miasto i gatunek (wielkość liter i znaki diakrytyczne nie mają znaczenia). Krzyżykiem ✕ obok pola wyczyścisz wyszukiwanie i znowu zobaczysz nowości. Po odświeżeniu strony wyszukiwanie jest zawsze puste.</p>`,
+        searchNoResultsFmt: q => `Zespół ${q} nie ma żadnego zapowiedzianego koncertu.`,
+        guideSearchHtml: `<p><strong>Wyszukiwanie zespołu:</strong> aplikacja otwiera się na stronie <strong>Nowości</strong>, a u góry tej strony jest okienko wyszukiwania zespołu z przyciskiem <em>Szukaj</em>. Gdy zaczniesz wpisywać nazwę zespołu (albo wpiszesz ją i klepniesz <em>Szukaj</em> lub Enter), pokażą się jego koncerty <strong>gdziekolwiek i kiedykolwiek</strong> – bez względu na wybrany kraj, miasto i gatunek (wielkość liter i znaki diakrytyczne nie mają znaczenia). Wyszukiwanie odbywa się tylko w nazwie zespołu, nie w nazwie festiwalu, miejsca ani miasta, więc pokaże się naprawdę tylko ten zespół, który wpiszesz. Już po dwóch literach pod okienkiem zaczną pojawiać się nazwy zespołów i możesz klepnąć swój. Krzyżykiem ✕ obok pola wyczyścisz wyszukiwanie i znowu zobaczysz nowości. Po odświeżeniu strony wyszukiwanie jest zawsze puste.</p>`,
         shareLinkBtn: "Udostępnij link", copyLinkBtn: "Kopiuj link",
         linkCopiedMsg: "Link skopiowany",
         shareLinkText: "GigRadar – świeżo ogłoszone koncerty:",
@@ -3703,22 +3718,23 @@
     // Prázdné hledání = všechny koncerty podle ostatních
     // filtrů.
     // Pro hledání se interpunkce mění na mezery, aby
-    // „AC/DC“ našlo i dotaz „ac dc“ a naopak. Hledá se
-    // souvislý text v názvu kapely nebo akce, takže
-    // „JAR“ najde Jarka Nohavicu a Jean-Michela Jarreho,
-    // ale ne Dalibora Jandu. Dřív se dotaz dělil na
-    // slova a každé stačilo najít kdekoliv jako kousek
-    // jiného slova – „JA R“ tak našlo Jandu (JA v Janda,
-    // R v Dalibor), což vypadalo, že hledání nefunguje.
-    // Víceslovný dotaz dál funguje i v jiném pořadí
-    // slov, ale každé slovo musí být začátkem některého
-    // slova v názvu, ne libovolným kouskem uvnitř něj.
+    // „AC/DC“ našlo i dotaz „ac dc“ a naopak. Každé
+    // slovo dotazu musí být začátkem některého slova
+    // v názvu kapely, takže „JAR“ najde
+    // Jarka Nohavicu a Jean-Michela Jarreho, ale ne
+    // Dalibora Jandu, a „kaba“ najde Kabát. Nikdy se
+    // nehledá přes hranici dvou slov: dřív spojený
+    // text bez mezer našel „kaba“ i v „Batushka
+    // Basinfirefest“ (konec Batushky + začátek
+    // Basinfirefestu), což vypadalo, že hledání
+    // nefunguje. Víceslovný dotaz dál funguje i
+    // v jiném pořadí slov.
     // Tečky v zkratce se rozlišují (Jean 16. 12. večer):
     // kapela J.A.R. se píše s tečkami, takže dotaz
     // „J.A.R.“ hledá přesně tuhle zkratku v názvu a
     // nesmí najít Jarka Nohavicu. Bez teček „JAR“ dál
-    // hledá souvislý text a Jarka i Jean-Michela Jarreho
-    // najde. Jednotlivá písmena se nesmí hledat zvlášť,
+    // hledá začátek slova a Jarka i Jean-Michela
+    // Jarreho najde. Jednotlivá písmena se nesmí hledat zvlášť,
     // jinak by „J.A.R.“ našlo Dalibora Jandu (j, a i r
     // se v jeho jménu někde vyskytují).
     function normalizeSearchText(value) {
@@ -3751,10 +3767,9 @@
     // Proto se za zkratku bere každá posloupnost
     // krátkých kousků (1–2 písmena) oddělených
     // tečkami nebo mezerami, ve které je aspoň jedna
-    // tečka. Bez tečky („jar“, „ja r“) se hledá jako
-    // dřív souvislý text. Vrací písmena zkratek
-    // a zbytek dotazu bez nich, aby šlo hledat i
-    // „J.A.R. Praha“.
+    // tečka. Bez tečky („jar“, „ja r“) se hledá začátek
+    // slova. Vrací písmena zkratek
+    // a zbytek dotazu bez nich.
     function dottedAbbreviations(value) {
       const abbreviations = [];
       const rest = normalizeNewsPart(value).replace(
@@ -3769,8 +3784,7 @@
     }
 
     function hasDottedAbbreviation(c, letters) {
-      const haystack = normalizeNewsPart(
-        `${c.band || ""} ${c.title || ""}`)
+      const haystack = normalizeNewsPart(c.band || "")
         .replace(/\s*\.\s*/g, ".");
       const pattern = new RegExp(
         "(^|[^a-z0-9])" +
@@ -3780,17 +3794,20 @@
     }
 
     function matchesNormalizedQuery(q, haystack) {
-      // Souvislý text dotazu v názvu (i když uživatel
-      // omylem rozdělí slovo mezerou, např. „JA R“).
-      if (haystack.includes(q)) return true;
-      const compactQ = q.replace(/ /g, "");
-      if (compactQ.length >= 3 &&
-          haystack.replace(/ /g, "").includes(compactQ))
+      const hayWords = haystack.split(" ").filter(Boolean);
+      const qWords = q.split(" ").filter(Boolean);
+      // Omylem rozdělené slovo mezerou („JA R“): spojený
+      // dotaz musí být začátkem JEDNOHO slova názvu,
+      // nikdy nesmí vzniknout přes hranici dvou slov
+      // („kaba“ nesmí najít „Batushka Basinfirefest“).
+      const compactQ = qWords.join("");
+      if (qWords.length > 1 && compactQ.length >= 3 &&
+          hayWords.some(hayWord => hayWord.startsWith(compactQ)))
         return true;
-      // Více slov v libovolném pořadí: každé slovo dotazu
-      // musí být začátkem některého slova názvu.
-      const hayWords = haystack.split(" ");
-      return q.split(" ").every(word =>
+      // Jedno i více slov v libovolném pořadí: každé
+      // slovo dotazu musí být začátkem některého slova
+      // názvu.
+      return qWords.every(word =>
         hayWords.some(hayWord => word.length === 1
           ? hayWord === word
           : hayWord.startsWith(word)));
@@ -3807,8 +3824,11 @@
         return false;
       const q = normalizeSearchText(rest);
       if (!q) return true;
-      const haystack = normalizeSearchText(
-        `${c.band || ""} ${c.title || ""}`);
+      // Hledá se pouze a jenom v názvu kapely, ne
+      // v názvu akce, festivalu, místě ani městě:
+      // „basin“ tak nenajde kapely z Basinfirefestu
+      // a „kaba“ najde jen Kabát.
+      const haystack = normalizeSearchText(c.band || "");
       return matchesNormalizedQuery(q, haystack);
     }
 
@@ -3866,10 +3886,70 @@
       searchRenderPending = true;
     }
 
+
+    // Našeptávání kapel: od dvou písmen se pod polem
+    // nabízejí jména ze známých kapel v aplikaci, oblíbených
+    // a kapel z dat koncertů. Klepnutí vyplní a vyhledá.
+    function bandSuggestionNames(query) {
+      const q = normalizeSearchText(query);
+      if (q.replace(/ /g, "").length < 2) return [];
+      const byKey = new Map();
+      const add = name => {
+        const clean = String(name || "").split(":")[0].trim();
+        if (!clean) return;
+        const key = normalizeSearchText(clean);
+        if (key && !byKey.has(key)) byKey.set(key, clean);
+      };
+      concerts.forEach(c => add(c.band));
+      favouriteBands().forEach(add);
+      FIXED_BANDS.forEach(add);
+      Object.keys(BAND_WEBSITES).forEach(key => add(
+        key.replace(/\b\w/g, ch => ch.toUpperCase())));
+      return [...byKey.entries()]
+        .filter(([key]) => key === q || key.startsWith(q) ||
+          key.split(" ").some(w => w.startsWith(q)))
+        .sort((a, b) => (a[0].startsWith(q) ? 0 : 1) -
+          (b[0].startsWith(q) ? 0 : 1) ||
+          a[1].localeCompare(b[1], "cs", { sensitivity: "base" }))
+        .slice(0, 8).map(([, name]) => name);
+    }
+    function hideBandSuggestions() {
+      const box = document.getElementById("bandSuggestions");
+      if (box) { box.classList.add("hidden"); box.innerHTML = ""; }
+    }
+    function updateBandSuggestions() {
+      const box = document.getElementById("bandSuggestions");
+      if (!box) return;
+      const names = bandSuggestionNames(bandSearchQuery)
+        .filter(n => normalizeSearchText(n) !==
+          normalizeSearchText(bandSearchQuery));
+      if (!names.length) { hideBandSuggestions(); return; }
+      box.innerHTML = "";
+      names.forEach(name => {
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "band-suggestion";
+        btn.textContent = name;
+        btn.onclick = () => pickBandSuggestion(name);
+        box.appendChild(btn);
+      });
+      box.classList.remove("hidden");
+    }
+    function pickBandSuggestion(name) {
+      const input = document.getElementById("bandSearchInput");
+      if (input) input.value = name;
+      bandSearchQuery = name;
+      hideBandSuggestions();
+      updateBandSearchUi();
+      clearTimeout(bandSearchTimer);
+      renderSearchResults();
+      if (input) input.blur();
+    }
+
     function onBandSearchInput() {
       bandSearchQuery =
         document.getElementById("bandSearchInput").value;
       updateBandSearchUi();
+      updateBandSuggestions();
       // Krátké zdržení, ať se při rychlém psaní nepřekresluje
       // po každém písmenu zvlášť.
       clearTimeout(bandSearchTimer);
@@ -3884,6 +3964,7 @@
     function runBandSearch() {
       const input = document.getElementById("bandSearchInput");
       bandSearchQuery = input ? input.value : "";
+      hideBandSuggestions();
       updateBandSearchUi();
       clearTimeout(bandSearchTimer);
       renderSearchResults();
@@ -4020,6 +4101,7 @@
       bandSearchQuery = "";
       const input = document.getElementById("bandSearchInput");
       if (input) input.value = "";
+      hideBandSuggestions();
       updateBandSearchUi();
       clearTimeout(bandSearchTimer);
       renderAll();
