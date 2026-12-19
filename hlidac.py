@@ -427,6 +427,8 @@ SVETOVE_HVEZDY = [
     # po zpřísnění seznamů zůstala jen v žánrovém seznamu
     # Pop, takže mega označení ztratila. Patří sem natrvalo.
     "jennifer lopez",
+    # Rod Stewart je megahvězda (Jean 19. 12. 2026).
+    "rod stewart",
     # rap / hip hop (10)
     "eminem", "jay-z", "kendrick lamar", "drake",
     "kanye west", "snoop dogg", "50 cent", "travis scott",
@@ -471,6 +473,8 @@ MEGA_HVEZDY = [
     "tom jones",
     # Jennifer Lopez je megahvězda (Jean 18. 12. 2026), vždy mega.
     "jennifer lopez",
+    # Rod Stewart je megahvězda (Jean 19. 12. 2026), vždy mega.
+    "rod stewart",
     # rap / hip hop (~15)
     "eminem", "jay-z", "kendrick lamar", "drake", "kanye west",
     "snoop dogg", "50 cent", "travis scott", "post malone",
