@@ -1574,14 +1574,15 @@ PLAKAT_OVERRIDE = {
 }
 # Masters of Rock / Metalfest u Stratovarius dodává místo
 # plakátu jen své fallback logo (og_mor_fallback.png), které
-# v kartě vypadá vyhozeně (Jean 19. 12. 2026). Jen tenhle
-# fallback obrázek se nahradí pěknou fotkou kapely se zlatým
-# logem Stratovarius; obrázek ověřen vizuálně i s cizím
-# refererem (200, JPEG 1080x630). Jiné plakáty Stratovarius
-# ze zdrojů zůstávají beze změny.
-STRATOVARIUS_PLAKAT = (
-    "https://rockhard.gr/wp-content/uploads/2026/08/"
-    "STRATOVARIUS-Rock_Hard_Festival-GR_2026-4_5-SOCIAL-1080x630.jpg"
+# v kartě vypadá vyhozeně (Jean 19. 12. 2026). Jean chce
+# místo něj hezké logo Masters of Rock, ten červený štít,
+# klidně místo fotky kapely. Obrázek štítu ověřen vizuálně
+# i s cizím refererem (200, JPEG 1173x1173). Nahrazuje se
+# fallback i dřív přidaná fotka Stratovarius; jiné plakáty
+# Stratovarius ze zdrojů zůstávají beze změny.
+MASTERS_OF_ROCK_STIT = (
+    "https://viberate-upload.ams3.cdn.digitaloceanspaces.com/"
+    "prod/entity/festival/masters-of-rock-FABTs"
 )
 
 
@@ -1590,9 +1591,10 @@ def uprav_poster(band, poster):
     jadro = re.split(r"\s*\*\s*|\s+feat\.?\s+|\s+ft\.?\s+|\s*[:–-]\s+",
                      band or "", flags=re.IGNORECASE)[0]
     klic = slug(jadro)
-    if klic == "stratovarius" and poster and \
-            "og_mor_fallback" in poster:
-        return STRATOVARIUS_PLAKAT
+    if klic == "stratovarius" and poster and (
+            "og_mor_fallback" in poster or
+            "STRATOVARIUS-Rock_Hard_Festival" in poster):
+        return MASTERS_OF_ROCK_STIT
     if klic in PLAKAT_OVERRIDE:
         return PLAKAT_OVERRIDE[klic]
     if poster and any(b in poster for b in BLOKOVANE_PLAKATY):
