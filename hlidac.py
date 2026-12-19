@@ -1366,6 +1366,47 @@ FESTIVAL_PROGRAMY = [
 ]
 
 
+# Oficiální loga festivalů (Jean 19. 12. 2026: u festivalů
+# jen celé oficiální logo, případně rok, ne plakát ani
+# oříznutý nápis). Hlídač dosazuje jen název loga
+# (festival-*.png/svg), samotná loga jsou vložená jako
+# data URI přímo v index.html, aby nepotřebovala
+# samostatné binární soubory na GitHubu.
+FESTIVAL_LOGA = [
+    ("brutal assault", "festival-brutal-assault.png"),
+    ("rock for people", "festival-rock-for-people.svg"),
+    ("basinfirefest", "festival-basinfirefest.png"),
+    ("mighty sounds", "festival-mighty-sounds.png"),
+    ("colours of ostrava", "festival-colours-of-ostrava.png"),
+    ("czech death fest", "festival-czech-death-fest.png"),
+    ("rock castle", "festival-rock-castle.svg"),
+    ("masters of rock", "festival-masters-of-rock.png"),
+    ("ostrava v plamenech", "festival-ostrava-v-plamenech.png"),
+    ("metalfest", "festival-metalfest.png"),
+    ("nova rock", "festival-nova-rock.png"),
+    ("rock am ring", "festival-rock-am-ring.png"),
+    ("rock im park", "festival-rock-im-park.png"),
+    ("wacken", "festival-wacken.png"),
+    ("mystic festival", "festival-mystic-festival.png"),
+    ("pol'and'rock", "festival-polandrock.png"),
+]
+
+
+def festival_logo(akce: dict) -> str:
+    """Soubor oficiálního loga festivalu, jinak prázdný řetězec.
+    Nejdřív rozhoduje pole festival, teprve potom místo/název,
+    aby se např. Colours a Ostrava v plamenech (obě Dolní
+    Vítkovice) nepopletly."""
+    for pole in ("festival", "venue", "title"):
+        text = _normalizuj_text(akce.get(pole, ""))
+        if "winter masters" in text:
+            return ""
+        for klic, soubor in FESTIVAL_LOGA:
+            if _normalizuj_text(klic) in text:
+                return soubor
+    return ""
+
+
 def festival_program_url(akce: dict) -> str:
     """Odkaz na program festivalu, jinak prázdný řetězec."""
     text = _normalizuj_text(
@@ -1588,29 +1629,11 @@ PLAKAT_OVERRIDE = {
     # ověřen vizuálně i s cizím refererem (200, JPEG).
     "bruno-mars": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/01/Bruno_Mars_%E2%80%93_The_Romantic_Tour.jpg/500px-Bruno_Mars_%E2%80%93_The_Romantic_Tour.jpg",
 }
-# Masters of Rock / Metalfest u Stratovarius dodává místo
-# plakátu jen své fallback logo (og_mor_fallback.png), které
-# v kartě vypadá vyhozeně (Jean 19. 12. 2026). Jean chce
-# místo něj hezké logo Masters of Rock, ten červený štít,
-# klidně místo fotky kapely. Obrázek štítu ověřen vizuálně
-# i s cizím refererem (200, JPEG 1173x1173). Nahrazuje se
-# fallback i dřív přidaná fotka Stratovarius; jiné plakáty
-# Stratovarius ze zdrojů zůstávají beze změny.
-MASTERS_OF_ROCK_STIT = (
-    "https://viberate-upload.ams3.cdn.digitaloceanspaces.com/"
-    "prod/entity/festival/masters-of-rock-FABTs"
-)
-
-
 def uprav_poster(band, poster):
     """Zablokuj nevhodný plakát / použij náhradu pro kapelu."""
     jadro = re.split(r"\s*\*\s*|\s+feat\.?\s+|\s+ft\.?\s+|\s*[:–-]\s+",
                      band or "", flags=re.IGNORECASE)[0]
     klic = slug(jadro)
-    if klic == "stratovarius" and poster and (
-            "og_mor_fallback" in poster or
-            "STRATOVARIUS-Rock_Hard_Festival" in poster):
-        return MASTERS_OF_ROCK_STIT
     if klic in PLAKAT_OVERRIDE:
         return PLAKAT_OVERRIDE[klic]
     if poster and any(b in poster for b in BLOKOVANE_PLAKATY):
@@ -1644,6 +1667,11 @@ def dopln_pole(akce: dict) -> dict:
             f"{akce.get('band', '')} {akce.get('title', '')}")
     akce["poster"] = uprav_poster(akce.get("band", ""),
                                    akce.get("poster", ""))
+    # U festivalu vždy celé oficiální logo místo plakátu
+    # ze zdroje (Jean 19. 12. 2026).
+    logo = festival_logo(akce)
+    if logo:
+        akce["poster"] = logo
     akce["cancelled"] = bool(akce.get("cancelled") or
                              akce.get("status") == "cancelled")
     akce["postponed"] = bool(not akce["cancelled"] and
@@ -4290,6 +4318,11 @@ def main():
         # festivaly se v rychlém režimu znovu nenačítají.
         if akce.get("isFestival") or akce.get("festival"):
             akce["festivalProgramUrl"] = festival_program_url(akce)
+        # Oficiální logo festivalu i pro staré záznamy držené
+        # pojistkou, jinak by na kartách zůstaly staré plakáty.
+        logo = festival_logo(akce)
+        if logo:
+            akce["poster"] = logo
 
     # Festivaly: jen headlineři, nejvýš 3 kapely na festival
     # a den (Jean 19. 12. 2026). Platí i pro staré záznamy
