@@ -1333,6 +1333,35 @@ def je_festival(band: str, title: str, venue: str) -> bool:
     return bool(FESTIVAL_VZOR.search(f"{band} {title} {venue}"))
 
 
+# Oficiální program festivalu pro tlačítko „Program festivalu"
+# na kartě (Jean 19. 12. 2026: jen u festivalů). Adresy ověřeny
+# 19. 12. 2026; Mighty Sounds má program podle ročníku.
+FESTIVAL_PROGRAMY = [
+    ("brutal assault", "https://brutalassault.cz/cs/line-up"),
+    ("rock for people", "https://rockforpeople.cz/lineup/"),
+    ("basinfirefest", "https://basin.cz/cs/line-up"),
+    ("mighty sounds", "https://www.mightysounds.cz/rocnik/{rok}"),
+    ("colours of ostrava", "https://www.colours.cz/ucinkujici/"),
+    ("czech death fest", "https://mgcdf.cz/en/bands"),
+    ("rock castle", "https://www.rockcastle.cz/cs/program"),
+    ("masters of rock", "https://www.mastersofrock.cz/cs/program"),
+    ("ostrava v plamenech", "https://ostravavplamenech.cz/"),
+    ("metalfest", "https://www.metalfest.cz/cs/program"),
+]
+
+
+def festival_program_url(akce: dict) -> str:
+    """Odkaz na program festivalu, jinak prázdný řetězec."""
+    text = _normalizuj_text(
+        f"{akce.get('festival', '')} {akce.get('venue', '')} "
+        f"{akce.get('title', '')}")
+    for klic, url in FESTIVAL_PROGRAMY:
+        if _normalizuj_text(klic) in text:
+            rok = (akce.get("date") or "")[:4] or str(TODAY.year)
+            return url.format(rok=rok)
+    return ""
+
+
 def urci_uroven(band: str, venue: str) -> str:
     """'star' = světová hvězda / velká hala, 'favorite' = pevný seznam
     oblíbených, 'other' = ostatní. Vlastní kapely přidává aplikace."""
@@ -1561,6 +1590,8 @@ def dopln_pole(akce: dict) -> dict:
     """Festival, úroveň kapely a souřadnice pro každou akci."""
     akce["isFestival"] = bool(akce.get("festival")) or je_festival(
         akce.get("band", ""), akce.get("title", ""), akce.get("venue", ""))
+    akce["festivalProgramUrl"] = (
+        festival_program_url(akce) if akce["isFestival"] else "")
     akce["tier"] = urci_uroven(akce.get("band", ""), akce.get("venue", ""))
     akce["isBigStar"] = akce["tier"] == "star"
     akce["isDomesticStar"] = je_domaci_hvezda(akce.get("band", ""))
@@ -1690,7 +1721,7 @@ def zaznam(band, title, venue, city, country, datum, genre,
            source, article_url, ticket_url, seller, poster,
            lat=None, lon=None, announced_at="", presale_start="",
            sale_start="", cancelled=False, postponed=False,
-           new_date="", festival=""):
+           new_date="", festival="", festival_program=""):
     return {
         "id": f"{slug(source, 12)}-{slug(band)}-{datum or 'bez-data'}",
         "band": band,
@@ -1724,6 +1755,8 @@ def zaznam(band, title, venue, city, country, datum, genre,
         # karta pak vždy ukáže odznak 🎪 Festival (Jean 16. 12. 2026).
         "festival": festival or "",
         "isFestival": bool(festival),
+        # Program celého festivalu pro tlačítko na kartě.
+        "festivalProgramUrl": festival_program or "",
     }
 
 
@@ -3079,6 +3112,7 @@ def oznac_zrusene(akce_list, zmeny):
 PRAGOKONCERT_FESTIVALY = [
     {
         "nazev": "Rock Castle",
+        "program": "https://www.rockcastle.cz/cs/program",
         "web": "https://www.rockcastle.cz",
         "venue": "Zámecký park Moravský Krumlov (Rock Castle festival)",
         "city": "Moravský Krumlov",
@@ -3090,6 +3124,7 @@ PRAGOKONCERT_FESTIVALY = [
     },
     {
         "nazev": "Masters of Rock",
+        "program": "https://www.mastersofrock.cz/cs/program",
         "web": "https://www.mastersofrock.cz",
         "venue": "Areál likérky R. Jelínek Vizovice (Masters of Rock festival)",
         "city": "Vizovice",
@@ -3101,6 +3136,7 @@ PRAGOKONCERT_FESTIVALY = [
     },
     {
         "nazev": "Ostrava v plamenech",
+        "program": "https://ostravavplamenech.cz/",
         "web": "https://www.mastersofrock.cz",
         "venue": "Dolní Vítkovice Ostrava (Ostrava v plamenech festival)",
         "city": "Ostrava",
@@ -3112,6 +3148,7 @@ PRAGOKONCERT_FESTIVALY = [
     },
     {
         "nazev": "Metalfest",
+        "program": "https://www.metalfest.cz/cs/program",
         "web": "https://www.metalfest.cz",
         "venue": "Amfiteátr Lochotín Plzeň (Metalfest festival)",
         "city": "Plzeň",
@@ -3310,7 +3347,8 @@ def zkontroluj_pragokoncert_festivaly():
                 "Pragokoncert festivaly", clanek_url,
                 festival["ticket"], "Pragokoncert", poster,
                 announced_at=oznameno,
-                festival=f"{festival['nazev']} festival")
+                festival=f"{festival['nazev']} festival",
+                festival_program=festival["program"])
             klic = (slug(kapela), datum.isoformat(),
                     slug(festival["city"]))
             puvodni = vysledky.get(klic)
@@ -3336,6 +3374,7 @@ def zkontroluj_pragokoncert_festivaly():
 CESKE_FESTIVALY = [
     {
         "nazev": "Brutal Assault",
+        "program_url": "https://brutalassault.cz/cs/line-up",
         "program": ["https://brutalassault.cz/cs/"],
         "datum_stranky": ["https://brutalassault.cz/en/festival-info",
                           "https://brutalassault.cz/cs/"],
@@ -3349,6 +3388,7 @@ CESKE_FESTIVALY = [
     },
     {
         "nazev": "Rock for People",
+        "program_url": "https://rockforpeople.cz/lineup/",
         "program": ["https://rockforpeople.cz/lineup/"],
         "datum_stranky": ["https://rockforpeople.cz/"],
         "odkazy": r"/lineup/[^/]+/$",
@@ -3362,6 +3402,7 @@ CESKE_FESTIVALY = [
     },
     {
         "nazev": "Basinfirefest",
+        "program_url": "https://basin.cz/cs/line-up",
         "program": ["https://basin.cz/cs/line-up"],
         "datum_stranky": ["https://basin.cz/cs/festivalove-info"],
         "odkazy": None,  # soupiska je jen text bez odkazů na kapely
@@ -3374,6 +3415,7 @@ CESKE_FESTIVALY = [
     },
     {
         "nazev": "Mighty Sounds",
+        "program_url": "https://www.mightysounds.cz/rocnik/{rok}",
         "program": ["https://www.mightysounds.cz/rocnik/{rok}",
                     "https://www.mightysounds.cz/rocnik/{rok}?page=2",
                     "https://www.mightysounds.cz/rocnik/{rok}?page=3"],
@@ -3388,6 +3430,7 @@ CESKE_FESTIVALY = [
     },
     {
         "nazev": "Colours of Ostrava",
+        "program_url": "https://www.colours.cz/ucinkujici/",
         "program": ["https://www.colours.cz/ucinkujici/",
                     "https://www.colours.cz/"],
         "datum_stranky": ["https://www.colours.cz/"],
@@ -3402,6 +3445,7 @@ CESKE_FESTIVALY = [
     },
     {
         "nazev": "Czech Death Fest",
+        "program_url": "https://mgcdf.cz/en/bands",
         "program": ["https://mgcdf.cz/en/bands"],
         "datum_stranky": ["https://mgcdf.cz/en/bands",
                           "https://mgcdf.cz/en/"],
@@ -3587,7 +3631,9 @@ def zkontroluj_ceske_festivaly():
                     odhadni_zanr(kapela) or festival["zanr"],
                     "České festivaly", url, festival["ticket"],
                     festival["seller"], poster,
-                    festival=f"{festival['nazev']} festival"))
+                    festival=f"{festival['nazev']} festival",
+                    festival_program=festival["program_url"].format(
+                        rok=datum.year)))
             if zaznamy_festivalu:
                 break
         for zaz in zaznamy_festivalu:
@@ -3966,6 +4012,10 @@ def main():
         for pole, hodnota in akce.items():
             if hodnota == "https://brutalassault.cz/cs/vstupenky":
                 akce[pole] = "https://brutalassault.cz/cs/tickets"
+        # Program festivalu i pro staré záznamy držené pojistkou,
+        # festivaly se v rychlém režimu znovu nenačítají.
+        if akce.get("isFestival") or akce.get("festival"):
+            akce["festivalProgramUrl"] = festival_program_url(akce)
 
     # Festivaly: jen headlineři, nejvýš 3 kapely na festival
     # a den (Jean 19. 12. 2026). Platí i pro staré záznamy
