@@ -1979,6 +1979,13 @@
         color: #161003;
         background: #ffc46b;
       }
+      /* Kontrolka u volby země / města musí být nad
+         voličem: volič má na desktopu z-index 4, takže
+         bez vyšší vrstvy tečku zakrýval a ve webové
+         verzi u Brna ani u země vidět nebyla (Jean
+         19. 12.). V mobilu volič vrstvu nemá, tam tečka
+         vidět byla. */
+      .select-led { z-index: 5; }
 
       /* Zrušený koncert na webu: větší červené razítko
          i štítek, silněji přeškrtnutý nápis a velký
