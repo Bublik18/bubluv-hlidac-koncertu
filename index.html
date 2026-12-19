@@ -420,12 +420,15 @@
     /* Jean 19. 12.: hledání kapely v řádku vedle Filtry /
        Řazení, mezi nimi a počtem koncertů, aby bylo vidět
        na Novinkách i Koncertech a šlo zrušit křížkem i na
-       Koncertech. Na úzkém mobilu se zalomí na druhý řádek
-       téhož proužku v plné šířce. */
+       Koncertech. Na mobilu je hledání nad tlačítkem
+       Filtry a počtem koncertů, aby se filtry po
+       zmáčknutí otevřely hned pod tlačítkem Filtry.
+       Webová verze se nemění. */
     .search-wrap { flex: 1 1 260px; min-width: 0; }
     @media (max-width: 640px) {
-      .search-wrap { flex: 1 1 100%; order: 3; }
-      .list-count { order: 2; }
+      .search-wrap { flex: 1 1 100%; order: 1; }
+      .filters-wrap { order: 2; }
+      .list-count { order: 3; }
     }
     .search-box {
       display: flex;
