@@ -1,5 +1,5 @@
 {
-  "updatedAt": "19.12.2026 12:35",
+  "updatedAt": "19.12.2026 14:27",
   "newCount": 0,
   "concerts": [
     {
@@ -28,6 +28,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -61,6 +62,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -94,6 +96,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "favorite",
       "isBigStar": false,
       "isDomesticStar": true,
@@ -127,6 +130,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -166,7 +170,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketportal-rytmus-50-oslava-50-narodenin-rytmusa-2026-12-19",
@@ -194,6 +199,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -233,7 +239,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketportal-vianocne-koncerty-fragile-robo-opatovsky-2026-12-19",
@@ -261,6 +268,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -294,6 +302,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -333,7 +342,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-accept-2026-12-20",
@@ -367,7 +377,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-sido-2026-12-20",
@@ -401,7 +412,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketportal-vianocne-koncerty-fragile-robo-opatovsky-2026-12-20",
@@ -429,6 +441,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -468,7 +481,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-raf-camora-2026-12-21",
@@ -502,7 +516,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-sido-2026-12-21",
@@ -536,7 +551,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-vanocni-koncert-michala-prokopa-framus-f-2026-12-21",
@@ -564,6 +580,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -603,7 +620,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-sido-2026-12-22",
@@ -637,7 +655,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-drupi-2026-12-27",
@@ -665,6 +684,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -698,6 +718,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -737,7 +758,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-mega-silvestrovske-pecky-2026-12-31",
@@ -765,6 +787,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -803,7 +826,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "t-arena-grand-opening-t-arena-poprve-2027-01-08",
@@ -837,7 +861,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-13",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "forum-karlin-adela-2027-01-11",
@@ -871,7 +896,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-manfred-mann-s-earth-band-2027-01-14",
@@ -904,7 +930,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-adonxs-2027-01-15",
@@ -932,6 +959,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -965,6 +993,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": true,
@@ -1004,7 +1033,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-manowar-2027-01-15",
@@ -1032,6 +1062,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -1070,7 +1101,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-manowar-2027-01-16",
@@ -1098,6 +1130,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -1136,7 +1169,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-die-fantastischen-vier-2027-01-17",
@@ -1169,7 +1203,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-michal-prokop-framus-five-live-80-2027-01-17",
@@ -1197,6 +1232,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -1235,7 +1271,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-michal-prokop-framus-five-2027-01-20",
@@ -1263,6 +1300,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -1301,7 +1339,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-manowar-2027-01-21",
@@ -1329,6 +1368,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -1362,6 +1402,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -1401,7 +1442,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-13",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-nothing-but-thieves-2027-01-22",
@@ -1429,6 +1471,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -1467,7 +1510,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-concert-of-loboda-2027-01-23",
@@ -1495,6 +1539,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -1528,6 +1573,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -1567,7 +1613,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-nothing-but-thieves-2027-01-25",
@@ -1600,7 +1647,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-aespa-2027-01-26",
@@ -1633,7 +1681,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-imminence-live-with-string-quartet-2027-01-26",
@@ -1667,7 +1716,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-black-veil-brides-2027-01-27",
@@ -1700,7 +1750,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-manowar-2027-01-27",
@@ -1734,7 +1785,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-amorphis-2027-01-28",
@@ -1767,7 +1819,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-black-veil-brides-2027-01-28",
@@ -1801,7 +1854,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-hollywood-undead-2027-01-29",
@@ -1834,7 +1888,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-nothing-but-thieves-2027-01-29",
@@ -1867,7 +1922,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-alphaville-2027-01-30",
@@ -1901,7 +1957,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-black-veil-brides-2027-01-30",
@@ -1935,7 +1992,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "t-arena-calin-viktor-sheen-arena-tour-2027-01-30",
@@ -1969,7 +2027,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-13",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-tublatanka-alphaville-argema-2027-01-30",
@@ -1997,6 +2056,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -2036,7 +2096,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-13",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketportal-five-finger-death-punch-20th-anniversary-2027-01-31",
@@ -2064,6 +2125,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -2102,7 +2164,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-isaiah-rashad-2027-01-31",
@@ -2136,7 +2199,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-five-finger-death-punch-2027-02-02",
@@ -2169,7 +2233,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-lamb-of-god-2027-02-02",
@@ -2202,7 +2267,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-imt-smile-2027-02-04",
@@ -2236,7 +2302,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-napalm-death-2027-02-04",
@@ -2269,7 +2336,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-hollywood-undead-2027-02-05",
@@ -2297,6 +2365,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -2336,7 +2405,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-bullet-for-my-valentine-2027-02-06",
@@ -2369,7 +2439,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-die-fantastischen-vier-2027-02-06",
@@ -2402,7 +2473,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-editors-2027-02-06",
@@ -2436,7 +2508,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketmaster-motocultor-across-europe-tour-2027-02-06",
@@ -2469,7 +2542,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-rhapsody-of-fire-2027-02-06",
@@ -2503,7 +2577,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-unheilig-2027-02-06",
@@ -2536,7 +2611,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-bury-tomorrow-2027-02-07",
@@ -2569,7 +2645,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-die-fantastischen-vier-2027-02-07",
@@ -2602,7 +2679,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-editors-2027-02-07",
@@ -2635,7 +2713,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-deep-purple-2027-02-08",
@@ -2668,7 +2747,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-editors-2027-02-08",
@@ -2701,7 +2781,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-hollywood-undead-eu-uk-2027-2027-02-08",
@@ -2729,6 +2810,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -2767,7 +2849,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-u-d-o-triple-anniversary-tour-europe-202-2027-02-09",
@@ -2801,7 +2884,8 @@
       "isMega": true,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-bury-tomorrow-2027-02-10",
@@ -2834,7 +2918,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-ecco2k-2027-02-10",
@@ -2868,7 +2953,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-editors-2027-02-10",
@@ -2902,7 +2988,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-bury-tomorrow-2027-02-11",
@@ -2935,7 +3022,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-grave-digger-2027-02-11",
@@ -2963,6 +3051,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -2996,6 +3085,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -3029,6 +3119,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -3067,7 +3158,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-cutting-crew-2027-02-13",
@@ -3100,7 +3192,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-u-d-o-2027-02-13",
@@ -3134,7 +3227,8 @@
       "isMega": true,
       "isNew": false,
       "addedAt": "2026-12-19",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-five-finger-death-punch-2027-02-14",
@@ -3167,7 +3261,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-lamb-of-god-2027-02-14",
@@ -3200,7 +3295,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-u-d-o-2027-02-14",
@@ -3233,7 +3329,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-michael-schulte-2027-02-15",
@@ -3266,7 +3363,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-bullet-for-my-valentine-very-special-gue-2027-02-16",
@@ -3294,6 +3392,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -3332,7 +3431,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-whitechapel-2027-02-16",
@@ -3366,7 +3466,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-the-rasmus-2027-02-17",
@@ -3400,7 +3501,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-whitechapel-2027-02-17",
@@ -3433,7 +3535,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-chase-and-status-live-2027-02-18",
@@ -3461,6 +3564,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -3499,7 +3603,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-westside-gunn-2027-02-18",
@@ -3532,7 +3637,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "t-arena-michael-lives-forever-2027-02-20",
@@ -3566,7 +3672,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-13",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-smack-one-2027-02-20",
@@ -3594,6 +3701,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -3632,7 +3740,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "forum-karlin-dalibor-janda-2027-02-22",
@@ -3666,7 +3775,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-17",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-sleeping-with-sirens-2027-02-22",
@@ -3699,7 +3809,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-one-vision-of-queen-2027-02-23",
@@ -3727,6 +3838,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -3765,7 +3877,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-electric-callboy-2027-02-24",
@@ -3793,6 +3906,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -3831,7 +3945,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-james-blunt-2027-02-26",
@@ -3864,7 +3979,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketportal-queen-relived-philharmonic-navrat-do-o2--2027-02-26",
@@ -3892,6 +4008,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -3930,7 +4047,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-michael-lives-forever-2027-02-27",
@@ -3958,6 +4076,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -3997,7 +4116,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-bi-2-2027-02-28",
@@ -4030,7 +4150,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-madeline-juno-2027-03-01",
@@ -4063,7 +4184,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-bi-2-2027-03-02",
@@ -4096,7 +4218,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-royal-blood-2027-03-03",
@@ -4129,7 +4252,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-james-blunt-2027-03-05",
@@ -4157,6 +4281,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -4196,7 +4321,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-carcass-2027-03-09",
@@ -4230,7 +4356,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-palaye-royale-2027-03-09",
@@ -4263,7 +4390,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-bonobo-2027-03-10",
@@ -4296,7 +4424,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-decapitated-2027-03-10",
@@ -4329,7 +4458,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-jarek-nohavica-2027-03-11",
@@ -4363,7 +4493,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "forum-karlin-palaye-royale-2027-2027-03-11",
@@ -4397,7 +4528,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketmaster-the-halo-effect-lacuna-coil-omnium-gathe-2027-03-11",
@@ -4430,7 +4562,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-jarek-nohavica-2027-03-12",
@@ -4464,7 +4597,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-lizzy-mcalpine-2027-03-12",
@@ -4497,7 +4631,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-kali-2027-03-13",
@@ -4525,6 +4660,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -4564,7 +4700,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-19",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-lizzy-mcalpine-2027-03-15",
@@ -4597,7 +4734,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-the-warning-2027-03-15",
@@ -4630,7 +4768,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "forum-karlin-bonobo-2027-03-17",
@@ -4664,7 +4803,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-palaye-royale-2027-03-17",
@@ -4697,7 +4837,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-bonobo-2027-03-18",
@@ -4730,7 +4871,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-mucha-2027-03-18",
@@ -4758,6 +4900,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -4791,6 +4934,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -4824,6 +4968,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -4862,7 +5007,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-olympic-az-to-stouni-zabali-2027-03-19",
@@ -4890,6 +5036,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
@@ -4929,7 +5076,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-kamelot-2027-03-20",
@@ -4963,7 +5111,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketmaster-loreena-mckennitt-the-mask-and-mirror-2027-03-20",
@@ -4996,7 +5145,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketportal-teddy-swims-the-ugly-tour-2027-03-20",
@@ -5024,6 +5174,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -5057,6 +5208,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -5090,6 +5242,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -5123,6 +5276,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -5156,6 +5310,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -5194,7 +5349,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-stein27-2027-03-26",
@@ -5222,6 +5378,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -5255,6 +5412,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -5293,7 +5451,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-igorrr-2027-03-28",
@@ -5321,6 +5480,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -5359,7 +5519,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-jelen-2027-03-31",
@@ -5393,7 +5554,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-vesna-morava-tour-2027-04-01",
@@ -5427,7 +5589,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-megadeth-2027-04-02",
@@ -5460,40 +5623,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
-    },
-    {
-      "id": "ticketportal-skwor-tour-2027-na-hrane-2027-04-02",
-      "band": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "title": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "venue": "RATES ARENA",
-      "city": "Zvolen",
-      "country": "SK",
-      "date": "2027-04-02",
-      "genre": "Rock",
-      "sourceName": "Ticketportal SK",
-      "articleUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "seller": "Ticketportal.sk",
-      "ticketUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "url": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066352/orig_202681114557_L_KWOR__TOUR_2027_NA_HRANAs.jpg?tag=AA098020088659F6711C519E1FAB364A",
-      "lat": null,
-      "lon": null,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
       "newDate": "",
-      "festival": "",
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": true,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "2026-12-17"
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-katatonia-2027-04-03",
@@ -5521,6 +5652,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -5559,40 +5691,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
-    },
-    {
-      "id": "ticketportal-skwor-tour-2027-na-hrane-2027-04-03",
-      "band": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "title": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "venue": "Event House",
-      "city": "Žilina",
-      "country": "SK",
-      "date": "2027-04-03",
-      "genre": "Rock",
-      "sourceName": "Ticketportal SK",
-      "articleUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "seller": "Ticketportal.sk",
-      "ticketUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "url": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066352/orig_202681114557_L_KWOR__TOUR_2027_NA_HRANAs.jpg?tag=AA098020088659F6711C519E1FAB364A",
-      "lat": 49.2231,
-      "lon": 18.7394,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
       "newDate": "",
-      "festival": "",
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": true,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "2026-12-17"
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-underoath-2027-04-06",
@@ -5625,7 +5725,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "forum-karlin-anthrax-kerry-king-sacred-reich-2027-04-07",
@@ -5659,7 +5760,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-david-koller-nebudem-se-bat-tour-2027-2027-04-07",
@@ -5693,7 +5795,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-moonspell-2027-04-07",
@@ -5726,7 +5829,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-nehy-2026-barbora-polakova-2027-04-08",
@@ -5754,6 +5858,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -5787,6 +5892,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -5820,6 +5926,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -5858,7 +5965,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-jitka-zelenkova-petr-spaleny-2-legendy-n-2027-04-10",
@@ -5892,40 +6000,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-17",
-      "stale": true
-    },
-    {
-      "id": "ticketportal-skwor-tour-2027-na-hrane-2027-04-10",
-      "band": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "title": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "venue": "Hádzanárska hala (Multihala)",
-      "city": "Košice",
-      "country": "SK",
-      "date": "2027-04-10",
-      "genre": "Rock",
-      "sourceName": "Ticketportal SK",
-      "articleUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "seller": "Ticketportal.sk",
-      "ticketUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "url": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066352/orig_202681114557_L_KWOR__TOUR_2027_NA_HRANAs.jpg?tag=AA098020088659F6711C519E1FAB364A",
-      "lat": 48.7164,
-      "lon": 21.2611,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "",
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": true,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "2026-12-17"
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-smokie-2027-04-11",
@@ -5958,7 +6034,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-mastodon-2027-04-12",
@@ -5992,7 +6069,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-thirty-seconds-to-mars-2027-04-12",
@@ -6020,6 +6098,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6058,7 +6137,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-rozalie-salto-amortale-tour-2027-2027-04-13",
@@ -6092,7 +6172,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-mastodon-2027-04-14",
@@ -6125,7 +6206,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-mnaga-a-zdorp-oslavy-40-let-2027-04-14",
@@ -6159,7 +6241,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-thirty-seconds-to-mars-2027-04-14",
@@ -6187,6 +6270,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6220,6 +6304,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6253,6 +6338,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -6291,7 +6377,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-chase-atlantic-2027-04-16",
@@ -6319,6 +6406,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6357,7 +6445,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-passenger-2027-04-16",
@@ -6391,40 +6480,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-19",
-      "stale": true
-    },
-    {
-      "id": "ticketportal-skwor-tour-2027-na-hrane-2027-04-16",
-      "band": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "title": "ŠKWOR TOUR 2027 NA HRANĚ",
-      "venue": "Majestic Music Club",
-      "city": "Bratislava",
-      "country": "SK",
-      "date": "2027-04-16",
-      "genre": "Rock",
-      "sourceName": "Ticketportal SK",
-      "articleUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "seller": "Ticketportal.sk",
-      "ticketUrl": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "url": "https://www.ticketportal.sk/event/SKWOR-TOUR-2027-NA-HRANE",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066352/orig_202681114557_L_KWOR__TOUR_2027_NA_HRANAs.jpg?tag=AA098020088659F6711C519E1FAB364A",
-      "lat": 48.1486,
-      "lon": 17.1077,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "",
-      "isFestival": false,
-      "tier": "other",
-      "isBigStar": false,
-      "isDomesticStar": true,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "2026-12-17"
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "forum-karlin-2hollis-2027-04-17",
@@ -6458,7 +6515,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "sono-centrum-michal-prokop-framus-five-2027-04-17",
@@ -6492,7 +6550,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-mucha-2027-04-17",
@@ -6520,6 +6579,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -6553,6 +6613,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6586,6 +6647,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6624,7 +6686,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-imany-2027-04-18",
@@ -6657,7 +6720,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-thirty-seconds-to-mars-2027-04-18",
@@ -6685,6 +6749,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6718,6 +6783,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6751,6 +6817,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6784,6 +6851,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6817,6 +6885,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6856,7 +6925,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-19",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "forum-karlin-ministry-die-krupps-2027-04-21",
@@ -6890,7 +6960,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-thirty-seconds-to-mars-2027-04-21",
@@ -6918,6 +6989,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6951,6 +7023,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -6989,7 +7062,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketportal-anna-k-2027-04-23",
@@ -7017,6 +7091,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7050,6 +7125,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7088,7 +7164,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketmaster-dragonforce-support-visions-of-atlantis--2027-04-25",
@@ -7121,7 +7198,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketmaster-tarja-turunen-2027-04-25",
@@ -7154,7 +7232,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-chase-atlantic-2027-04-26",
@@ -7182,6 +7261,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7221,7 +7301,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-tarja-2027-04-29",
@@ -7255,7 +7336,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-19",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-as-i-lay-dying-2027-05-01",
@@ -7283,6 +7365,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -7316,6 +7399,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7355,7 +7439,8 @@
       "isMega": true,
       "isNew": false,
       "addedAt": "2026-12-19",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-noga-erez-2027-05-05",
@@ -7383,6 +7468,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -7416,6 +7502,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7449,6 +7536,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7488,7 +7576,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-13",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "forum-karlin-vesna-2027-05-11",
@@ -7522,7 +7611,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-david-garrett-2027-05-12",
@@ -7550,6 +7640,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -7583,6 +7674,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7616,6 +7708,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -7655,7 +7748,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketportal-skwor-2027-05-13",
@@ -7683,6 +7777,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
@@ -7716,6 +7811,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7749,6 +7845,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7782,6 +7879,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7815,6 +7913,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -7853,7 +7952,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-morad-2027-05-18",
@@ -7881,6 +7981,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7914,6 +8015,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7947,6 +8049,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -7980,6 +8083,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -8013,6 +8117,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -8046,6 +8151,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -8079,6 +8185,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -8112,6 +8219,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -8145,6 +8253,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -8178,6 +8287,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -8216,7 +8326,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketportal-roger-waters-presents-legacy-2027-05-31",
@@ -8232,7 +8343,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/Roger-Waters-Presents-Legacy",
       "url": "https://www.ticketportal.sk/event/Roger-Waters-Presents-Legacy",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066624/orig_Roger_Waters_Presents_Legacy___vivien27_2026101210459.jpg?tag=6E20C3F1E289C844847C59CFFB158ED9",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066624/orig_Roger_Waters_Presents_Legacy___vivien27_2026101210459.jpg?tag=",
       "lat": 48.1486,
       "lon": 17.1077,
       "announcedAt": "",
@@ -8244,6 +8355,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -8277,6 +8389,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -8316,7 +8429,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://rockforpeople.cz/lineup/"
     },
     {
       "id": "ceske-festiv-blink-182-2027-06-02",
@@ -8350,7 +8464,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://rockforpeople.cz/lineup/"
     },
     {
       "id": "ceske-festiv-converge-2027-06-02",
@@ -8384,75 +8499,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-killswitch-engage-2027-06-02",
-      "band": "Killswitch Engage",
-      "title": "Killswitch Engage – Rock for People 2027",
-      "venue": "Park 360 Hradec Králové (Rock for People festival)",
-      "city": "Hradec Králové",
-      "country": "CZ",
-      "date": "2027-06-02",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://rockforpeople.cz/lineup/",
-      "seller": "Rock for People",
-      "ticketUrl": "https://rockforpeople.cz/tickets/",
-      "url": "https://rockforpeople.cz/tickets/",
-      "poster": "",
-      "lat": 50.2092,
-      "lon": 15.8328,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock for People festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-motionless-in-white-2027-06-02",
-      "band": "Motionless In White",
-      "title": "Motionless In White – Rock for People 2027",
-      "venue": "Park 360 Hradec Králové (Rock for People festival)",
-      "city": "Hradec Králové",
-      "country": "CZ",
-      "date": "2027-06-02",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://rockforpeople.cz/lineup/",
-      "seller": "Rock for People",
-      "ticketUrl": "https://rockforpeople.cz/tickets/",
-      "url": "https://rockforpeople.cz/tickets/",
-      "poster": "",
-      "lat": 50.2092,
-      "lon": 15.8328,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock for People festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://rockforpeople.cz/lineup/"
     },
     {
       "id": "songkick-sleeping-with-sirens-2027-06-02",
@@ -8485,7 +8533,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "ceske-festiv-evanescence-2027-06-03",
@@ -8519,7 +8568,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://rockforpeople.cz/lineup/"
     },
     {
       "id": "ceske-festiv-faith-no-more-2027-06-03",
@@ -8553,7 +8603,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://rockforpeople.cz/lineup/"
     },
     {
       "id": "ceske-festiv-i-prevail-2027-06-03",
@@ -8587,7 +8638,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://rockforpeople.cz/lineup/"
     },
     {
       "id": "live-nation-rod-stewart-2027-06-03",
@@ -8615,6 +8667,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -8653,41 +8706,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
-    },
-    {
-      "id": "ceske-festiv-simple-plan-2027-06-03",
-      "band": "Simple Plan",
-      "title": "Simple Plan – Rock for People 2027",
-      "venue": "Park 360 Hradec Králové (Rock for People festival)",
-      "city": "Hradec Králové",
-      "country": "CZ",
-      "date": "2027-06-03",
-      "genre": "Rock",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://rockforpeople.cz/lineup/",
-      "seller": "Rock for People",
-      "ticketUrl": "https://rockforpeople.cz/tickets/",
-      "url": "https://rockforpeople.cz/tickets/",
-      "poster": "",
-      "lat": 50.2092,
-      "lon": 15.8328,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
       "newDate": "",
-      "festival": "Rock for People festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
+      "festivalProgramUrl": ""
     },
     {
       "id": "ceske-festiv-enter-shikari-2027-06-04",
@@ -8721,7 +8741,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://rockforpeople.cz/lineup/"
     },
     {
       "id": "ceske-festiv-fit-for-a-king-2027-06-04",
@@ -8755,7 +8776,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://rockforpeople.cz/lineup/"
     },
     {
       "id": "ceske-festiv-kreator-2027-06-04",
@@ -8789,7 +8811,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://rockforpeople.cz/lineup/"
     },
     {
       "id": "live-nation-leon-bridges-2027-06-04",
@@ -8817,46 +8840,13 @@
       "newDate": "",
       "festival": "",
       "isFestival": true,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-19"
-    },
-    {
-      "id": "ceske-festiv-lorna-shore-2027-06-04",
-      "band": "Lorna Shore",
-      "title": "Lorna Shore – Rock for People 2027",
-      "venue": "Park 360 Hradec Králové (Rock for People festival)",
-      "city": "Hradec Králové",
-      "country": "CZ",
-      "date": "2027-06-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://rockforpeople.cz/lineup/",
-      "seller": "Rock for People",
-      "ticketUrl": "https://rockforpeople.cz/tickets/",
-      "url": "https://rockforpeople.cz/tickets/",
-      "poster": "",
-      "lat": 50.2092,
-      "lon": 15.8328,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock for People festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
     },
     {
       "id": "goout-monkey-business-2027-06-04",
@@ -8884,80 +8874,13 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "favorite",
       "isBigStar": false,
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-18"
-    },
-    {
-      "id": "ceske-festiv-napalm-death-2027-06-04",
-      "band": "Napalm Death",
-      "title": "Napalm Death – Rock for People 2027",
-      "venue": "Park 360 Hradec Králové (Rock for People festival)",
-      "city": "Hradec Králové",
-      "country": "CZ",
-      "date": "2027-06-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://rockforpeople.cz/lineup/",
-      "seller": "Rock for People",
-      "ticketUrl": "https://rockforpeople.cz/tickets/",
-      "url": "https://rockforpeople.cz/tickets/",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/191492/huge_avatar",
-      "lat": 50.2092,
-      "lon": 15.8328,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock for People festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-parkway-drive-2027-06-04",
-      "band": "Parkway Drive",
-      "title": "Parkway Drive – Rock for People 2027",
-      "venue": "Park 360 Hradec Králové (Rock for People festival)",
-      "city": "Hradec Králové",
-      "country": "CZ",
-      "date": "2027-06-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://rockforpeople.cz/lineup/",
-      "seller": "Rock for People",
-      "ticketUrl": "https://rockforpeople.cz/tickets/",
-      "url": "https://rockforpeople.cz/tickets/",
-      "poster": "",
-      "lat": 50.2092,
-      "lon": 15.8328,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock for People festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
     },
     {
       "id": "ceske-festiv-architects-2027-06-05",
@@ -8991,7 +8914,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://rockforpeople.cz/lineup/"
     },
     {
       "id": "ticketportal-habera-team-prve-posledne-tour-2027-2027-06-05",
@@ -9007,7 +8931,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "url": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=C853FB2A982F2483383C271F1D9D20AA",
       "lat": 48.3069,
       "lon": 18.0764,
       "announcedAt": "",
@@ -9019,6 +8943,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9058,7 +8983,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://rockforpeople.cz/lineup/"
     },
     {
       "id": "ceske-festiv-melanie-c-2027-06-05",
@@ -9092,75 +9018,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-sleeping-with-sirens-2027-06-05",
-      "band": "Sleeping With Sirens",
-      "title": "Sleeping With Sirens – Rock for People 2027",
-      "venue": "Park 360 Hradec Králové (Rock for People festival)",
-      "city": "Hradec Králové",
-      "country": "CZ",
-      "date": "2027-06-05",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://rockforpeople.cz/lineup/",
-      "seller": "Rock for People",
-      "ticketUrl": "https://rockforpeople.cz/tickets/",
-      "url": "https://rockforpeople.cz/tickets/",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/3181021/huge_avatar",
-      "lat": 50.2092,
-      "lon": 15.8328,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock for People festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-static-x-2027-06-05",
-      "band": "Static-X",
-      "title": "Static-X – Rock for People 2027",
-      "venue": "Park 360 Hradec Králové (Rock for People festival)",
-      "city": "Hradec Králové",
-      "country": "CZ",
-      "date": "2027-06-05",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://rockforpeople.cz/lineup/",
-      "seller": "Rock for People",
-      "ticketUrl": "https://rockforpeople.cz/tickets/",
-      "url": "https://rockforpeople.cz/tickets/",
-      "poster": "",
-      "lat": 50.2092,
-      "lon": 15.8328,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock for People festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://rockforpeople.cz/lineup/"
     },
     {
       "id": "ticketmaster-sting-3-0-tour-2027-06-06",
@@ -9193,7 +9052,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-bad-religion-2027-06-07",
@@ -9226,7 +9086,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-noga-erez-2027-06-07",
@@ -9254,6 +9115,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": true,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -9292,7 +9154,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-bon-jovi-2027-06-08",
@@ -9320,6 +9183,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9353,6 +9217,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9386,6 +9251,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9419,6 +9285,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9452,6 +9319,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9490,7 +9358,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-marilyn-manson-2027-06-10",
@@ -9518,6 +9387,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9539,7 +9409,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/RICCHI-E-POVERI-60-YEARS-OF-SUCCESS",
       "url": "https://www.ticketportal.sk/event/RICCHI-E-POVERI-60-YEARS-OF-SUCCESS",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066515/orig_2026827121456_RICCHI_E_POVERI_a___60_YEARS_OF_SUCCESS.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066515/orig_2026827121456_RICCHI_E_POVERI_a___60_YEARS_OF_SUCCESS.jpg?tag=FE4DB7FA64442218DB90E810727FE37C",
       "lat": 48.3069,
       "lon": 18.0764,
       "announcedAt": "",
@@ -9551,6 +9421,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9589,7 +9460,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-bon-jovi-2027-06-11",
@@ -9617,6 +9489,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9650,6 +9523,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9689,7 +9563,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-19",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.metalfest.cz/cs/program"
     },
     {
       "id": "goout-tublatanka-2027-06-11",
@@ -9717,6 +9592,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -9750,6 +9626,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9771,7 +9648,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/RICCHI-E-POVERI-60-YEARS-OF-SUCCESS",
       "url": "https://www.ticketportal.sk/event/RICCHI-E-POVERI-60-YEARS-OF-SUCCESS",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066515/orig_2026827121456_RICCHI_E_POVERI_a___60_YEARS_OF_SUCCESS.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066515/orig_2026827121456_RICCHI_E_POVERI_a___60_YEARS_OF_SUCCESS.jpg?tag=FE4DB7FA64442218DB90E810727FE37C",
       "lat": null,
       "lon": null,
       "announcedAt": "",
@@ -9783,6 +9660,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -9816,6 +9694,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9849,6 +9728,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9882,6 +9762,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9915,6 +9796,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -9953,7 +9835,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketmaster-tom-jones-2027-06-14",
@@ -9986,7 +9869,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-kansas-2027-06-15",
@@ -10019,7 +9903,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-bon-jovi-2027-06-16",
@@ -10047,6 +9932,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -10086,7 +9972,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://mgcdf.cz/en/bands"
     },
     {
       "id": "ceske-festiv-blood-red-throne-2027-06-17",
@@ -10120,7 +10007,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://mgcdf.cz/en/bands"
     },
     {
       "id": "ceske-festiv-jungle-rot-2027-06-17",
@@ -10154,7 +10042,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://mgcdf.cz/en/bands"
     },
     {
       "id": "songkick-mgk-2027-06-17",
@@ -10187,7 +10076,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-bon-jovi-2027-06-18",
@@ -10215,6 +10105,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -10248,6 +10139,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -10281,6 +10173,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -10314,6 +10207,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -10347,6 +10241,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -10380,6 +10275,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -10419,7 +10315,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://basin.cz/cs/line-up"
     },
     {
       "id": "ceske-festiv-batushka-2027-06-23",
@@ -10453,7 +10350,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://basin.cz/cs/line-up"
     },
     {
       "id": "ceske-festiv-cradle-of-filth-2027-06-23",
@@ -10487,177 +10385,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-cryptopsy-2027-06-23",
-      "band": "Cryptopsy",
-      "title": "Cryptopsy – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-dan-barta-2027-06-23",
-      "band": "Dan Bárta",
-      "title": "Dan Bárta – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Pop",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "https://www.sono.cz/wp-content/uploads/2026/08/IG_1080x1080_02b-700x700.jpg",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-debustrol-2027-06-23",
-      "band": "Debustrol",
-      "title": "Debustrol – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-decapitated-2027-06-23",
-      "band": "Decapitated",
-      "title": "Decapitated – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "https://images.sk-static.com/images/media/profile_images/artists/93595/huge_avatar",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-hamatom-2027-06-23",
-      "band": "Hämatom",
-      "title": "Hämatom – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://basin.cz/cs/line-up"
     },
     {
       "id": "o2-arena-kansas-2027-06-23",
@@ -10685,522 +10414,13 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
       "addedAt": ""
-    },
-    {
-      "id": "ceske-festiv-kurtizany-z-25-avenue-2027-06-23",
-      "band": "Kurtizány z 25. Avenue",
-      "title": "Kurtizány z 25. Avenue – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Rock",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-leprous-2027-06-23",
-      "band": "Leprous",
-      "title": "Leprous – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-massacre-2027-06-23",
-      "band": "Massacre",
-      "title": "Massacre – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-metal-church-2027-06-23",
-      "band": "Metal Church",
-      "title": "Metal Church – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-nile-2027-06-23",
-      "band": "Nile",
-      "title": "Nile – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-overkill-2027-06-23",
-      "band": "Overkill",
-      "title": "Overkill – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-prazsky-vyber-2027-06-23",
-      "band": "Pražský výběr",
-      "title": "Pražský výběr – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Rock",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "https://goout.net/i/100/1000957-383.jpg",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-rotting-christ-2027-06-23",
-      "band": "Rotting Christ",
-      "title": "Rotting Christ – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-sanctuary-2027-06-23",
-      "band": "Sanctuary",
-      "title": "Sanctuary – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-smash-into-pieces-2027-06-23",
-      "band": "Smash Into Pieces",
-      "title": "Smash Into Pieces – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Rock",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-terror-2027-06-23",
-      "band": "Terror",
-      "title": "Terror – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-textures-2027-06-23",
-      "band": "Textures",
-      "title": "Textures – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-the-agony-2027-06-23",
-      "band": "The Agony",
-      "title": "The Agony – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Rock",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-the-exploited-2027-06-23",
-      "band": "The Exploited",
-      "title": "The Exploited – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Rock",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-wind-rose-2027-06-23",
-      "band": "Wind Rose",
-      "title": "Wind Rose – Basinfirefest 2027",
-      "venue": "Spálené Poříčí (Basinfirefest festival)",
-      "city": "Spálené Poříčí",
-      "country": "CZ",
-      "date": "2027-06-23",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://basin.cz/cs/line-up",
-      "seller": "Basinfirefest",
-      "ticketUrl": "https://basin.cz/cs/tickets",
-      "url": "https://basin.cz/cs/tickets",
-      "poster": "",
-      "lat": 49.6057,
-      "lon": 13.6097,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Basinfirefest festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
     },
     {
       "id": "goout-xiii-stoleti-2027-06-23",
@@ -11228,6 +10448,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": true,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -11261,6 +10482,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -11294,6 +10516,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -11327,6 +10550,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -11366,7 +10590,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.mightysounds.cz/rocnik/2027"
     },
     {
       "id": "ceske-festiv-dubioza-kolektiv-2027-06-25",
@@ -11400,7 +10625,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.mightysounds.cz/rocnik/2027"
     },
     {
       "id": "ceske-festiv-feine-sahne-fischfilet-2027-06-25",
@@ -11434,177 +10660,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-grade-2-2027-06-25",
-      "band": "Grade 2",
-      "title": "Grade 2 – Mighty Sounds 2027",
-      "venue": "Letiště Tábor – Čápův Dvůr (Mighty Sounds festival)",
-      "city": "Tábor",
-      "country": "CZ",
-      "date": "2027-06-25",
-      "genre": "Rock",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://www.mightysounds.cz/rocnik/2027?page=2",
-      "seller": "Mighty Sounds",
-      "ticketUrl": "https://tickets.mightysounds.cz",
-      "url": "https://tickets.mightysounds.cz",
-      "poster": "https://www.mightysounds.cz/theme/img/og-default.jpg",
-      "lat": 49.4144,
-      "lon": 14.6578,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Mighty Sounds festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-h2o-2027-06-25",
-      "band": "H2O",
-      "title": "H2O – Mighty Sounds 2027",
-      "venue": "Letiště Tábor – Čápův Dvůr (Mighty Sounds festival)",
-      "city": "Tábor",
-      "country": "CZ",
-      "date": "2027-06-25",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://www.mightysounds.cz/rocnik/2027",
-      "seller": "Mighty Sounds",
-      "ticketUrl": "https://tickets.mightysounds.cz",
-      "url": "https://tickets.mightysounds.cz",
-      "poster": "https://www.mightysounds.cz/theme/img/og-default.jpg",
-      "lat": 49.4144,
-      "lon": 14.6578,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Mighty Sounds festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-helenine-oci-2027-06-25",
-      "band": "Helenine Oci",
-      "title": "Helenine Oci – Mighty Sounds 2027",
-      "venue": "Letiště Tábor – Čápův Dvůr (Mighty Sounds festival)",
-      "city": "Tábor",
-      "country": "CZ",
-      "date": "2027-06-25",
-      "genre": "",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://www.mightysounds.cz/rocnik/2027",
-      "seller": "Mighty Sounds",
-      "ticketUrl": "https://tickets.mightysounds.cz",
-      "url": "https://tickets.mightysounds.cz",
-      "poster": "https://www.mightysounds.cz/theme/img/og-default.jpg",
-      "lat": 49.4144,
-      "lon": 14.6578,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Mighty Sounds festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-houba-2027-06-25",
-      "band": "Houba",
-      "title": "Houba – Mighty Sounds 2027",
-      "venue": "Letiště Tábor – Čápův Dvůr (Mighty Sounds festival)",
-      "city": "Tábor",
-      "country": "CZ",
-      "date": "2027-06-25",
-      "genre": "Rock",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://www.mightysounds.cz/rocnik/2027?page=3",
-      "seller": "Mighty Sounds",
-      "ticketUrl": "https://tickets.mightysounds.cz",
-      "url": "https://tickets.mightysounds.cz",
-      "poster": "https://www.mightysounds.cz/theme/img/og-default.jpg",
-      "lat": 49.4144,
-      "lon": 14.6578,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Mighty Sounds festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-madball-2027-06-25",
-      "band": "Madball",
-      "title": "Madball – Mighty Sounds 2027",
-      "venue": "Letiště Tábor – Čápův Dvůr (Mighty Sounds festival)",
-      "city": "Tábor",
-      "country": "CZ",
-      "date": "2027-06-25",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://www.mightysounds.cz/rocnik/2027",
-      "seller": "Mighty Sounds",
-      "ticketUrl": "https://tickets.mightysounds.cz",
-      "url": "https://tickets.mightysounds.cz",
-      "poster": "https://www.mightysounds.cz/theme/img/og-default.jpg",
-      "lat": 49.4144,
-      "lon": 14.6578,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Mighty Sounds festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.mightysounds.cz/rocnik/2027"
     },
     {
       "id": "live-nation-nickelback-2027-06-25",
@@ -11632,114 +10689,13 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-18"
-    },
-    {
-      "id": "ceske-festiv-the-adicts-2027-06-25",
-      "band": "The Adicts",
-      "title": "The Adicts – Mighty Sounds 2027",
-      "venue": "Letiště Tábor – Čápův Dvůr (Mighty Sounds festival)",
-      "city": "Tábor",
-      "country": "CZ",
-      "date": "2027-06-25",
-      "genre": "Rock",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://www.mightysounds.cz/rocnik/2027",
-      "seller": "Mighty Sounds",
-      "ticketUrl": "https://tickets.mightysounds.cz",
-      "url": "https://tickets.mightysounds.cz",
-      "poster": "https://www.mightysounds.cz/theme/img/og-default.jpg",
-      "lat": 49.4144,
-      "lon": 14.6578,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Mighty Sounds festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-the-interrupters-2027-06-25",
-      "band": "The Interrupters",
-      "title": "The Interrupters – Mighty Sounds 2027",
-      "venue": "Letiště Tábor – Čápův Dvůr (Mighty Sounds festival)",
-      "city": "Tábor",
-      "country": "CZ",
-      "date": "2027-06-25",
-      "genre": "Rock",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://www.mightysounds.cz/rocnik/2027",
-      "seller": "Mighty Sounds",
-      "ticketUrl": "https://tickets.mightysounds.cz",
-      "url": "https://tickets.mightysounds.cz",
-      "poster": "https://www.mightysounds.cz/theme/img/og-default.jpg",
-      "lat": 49.4144,
-      "lon": 14.6578,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Mighty Sounds festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-wohnout-2027-06-25",
-      "band": "Wohnout",
-      "title": "Wohnout – Mighty Sounds 2027",
-      "venue": "Letiště Tábor – Čápův Dvůr (Mighty Sounds festival)",
-      "city": "Tábor",
-      "country": "CZ",
-      "date": "2027-06-25",
-      "genre": "Rock",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://www.mightysounds.cz/rocnik/2027",
-      "seller": "Mighty Sounds",
-      "ticketUrl": "https://tickets.mightysounds.cz",
-      "url": "https://tickets.mightysounds.cz",
-      "poster": "https://www.mightysounds.cz/theme/img/og-default.jpg",
-      "lat": 49.4144,
-      "lon": 14.6578,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Mighty Sounds festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
     },
     {
       "id": "live-nation-backstreet-boys-2027-06-26",
@@ -11767,6 +10723,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -11788,7 +10745,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "url": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=C853FB2A982F2483383C271F1D9D20AA",
       "lat": null,
       "lon": null,
       "announcedAt": "",
@@ -11800,6 +10757,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -11833,6 +10791,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -11866,6 +10825,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -11899,6 +10859,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -11932,6 +10893,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -11970,7 +10932,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-u2-2027-07-01",
@@ -11998,6 +10961,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12031,6 +10995,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12064,6 +11029,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12097,6 +11063,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12130,6 +11097,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12168,7 +11136,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-backstreet-boys-2027-07-09",
@@ -12196,6 +11165,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12229,6 +11199,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12262,6 +11233,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12295,6 +11267,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12328,6 +11301,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12349,7 +11323,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "url": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=C853FB2A982F2483383C271F1D9D20AA",
       "lat": null,
       "lon": null,
       "announcedAt": "",
@@ -12361,6 +11335,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -12399,7 +11374,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-bruno-mars-2027-07-21",
@@ -12427,6 +11403,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12466,7 +11443,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.colours.cz/ucinkujici/"
     },
     {
       "id": "songkick-janelle-monae-2027-07-21",
@@ -12499,7 +11477,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "ceske-festiv-mig-21-2027-07-21",
@@ -12533,75 +11512,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-myles-smith-2027-07-21",
-      "band": "Myles Smith",
-      "title": "Myles Smith – Colours of Ostrava 2027",
-      "venue": "Dolní Vítkovice Ostrava (Colours of Ostrava festival)",
-      "city": "Ostrava",
-      "country": "CZ",
-      "date": "2027-07-21",
-      "genre": "Pop",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://www.colours.cz/",
-      "seller": "Colours of Ostrava",
-      "ticketUrl": "https://www.colours.cz/vstupenky/",
-      "url": "https://www.colours.cz/vstupenky/",
-      "poster": "https://www.colours.cz/wp-content/uploads/2026/10/coo27_ticket_wallet_apple-1.png",
-      "lat": 49.8209,
-      "lon": 18.2625,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Colours of Ostrava festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-mnaga-a-zdorp-2027-07-21",
-      "band": "Mňága a Žďorp",
-      "title": "Mňága a Žďorp – Colours of Ostrava 2027",
-      "venue": "Dolní Vítkovice Ostrava (Colours of Ostrava festival)",
-      "city": "Ostrava",
-      "country": "CZ",
-      "date": "2027-07-21",
-      "genre": "Rock",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://www.colours.cz/",
-      "seller": "Colours of Ostrava",
-      "ticketUrl": "https://www.colours.cz/vstupenky/",
-      "url": "https://www.colours.cz/vstupenky/",
-      "poster": "https://www.colours.cz/wp-content/uploads/2026/10/coo27_ticket_wallet_apple-1.png",
-      "lat": 49.8209,
-      "lon": 18.2625,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Colours of Ostrava festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.colours.cz/ucinkujici/"
     },
     {
       "id": "ceske-festiv-robbie-williams-2027-07-21",
@@ -12635,7 +11547,8 @@
       "isMega": true,
       "isNew": false,
       "addedAt": "2026-12-18",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.colours.cz/ucinkujici/"
     },
     {
       "id": "ceske-festiv-massive-attack-2027-07-22",
@@ -12669,7 +11582,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.colours.cz/ucinkujici/"
     },
     {
       "id": "live-nation-backstreet-boys-2027-07-23",
@@ -12697,6 +11611,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12735,7 +11650,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "ceske-festiv-ellie-goulding-2027-07-23",
@@ -12769,7 +11685,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.colours.cz/ucinkujici/"
     },
     {
       "id": "songkick-janelle-monae-2027-07-23",
@@ -12802,7 +11719,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "ceske-festiv-5-seconds-of-summer-2027-07-24",
@@ -12836,7 +11754,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.colours.cz/ucinkujici/"
     },
     {
       "id": "live-nation-backstreet-boys-2027-07-24",
@@ -12864,6 +11783,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12902,7 +11822,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-rod-stewart-2027-07-24",
@@ -12930,6 +11851,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -12968,7 +11890,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-backstreet-boys-2027-07-25",
@@ -12996,6 +11919,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -13029,6 +11953,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -13062,6 +11987,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -13095,6 +12021,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -13116,7 +12043,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "url": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=C853FB2A982F2483383C271F1D9D20AA",
       "lat": null,
       "lon": null,
       "announcedAt": "",
@@ -13128,6 +12055,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -13161,6 +12089,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -13180,8 +12109,8 @@
       "sourceName": "České festivaly",
       "articleUrl": "https://brutalassault.cz/cs/",
       "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
+      "ticketUrl": "https://brutalassault.cz/cs/tickets",
+      "url": "https://brutalassault.cz/cs/tickets",
       "poster": "",
       "lat": 50.3503,
       "lon": 15.9218,
@@ -13200,7 +12129,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://brutalassault.cz/cs/line-up"
     },
     {
       "id": "ceske-festiv-belphegor-2027-08-04",
@@ -13214,8 +12144,8 @@
       "sourceName": "České festivaly",
       "articleUrl": "https://brutalassault.cz/cs/",
       "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
+      "ticketUrl": "https://brutalassault.cz/cs/tickets",
+      "url": "https://brutalassault.cz/cs/tickets",
       "poster": "",
       "lat": 50.3503,
       "lon": 15.9218,
@@ -13234,7 +12164,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://brutalassault.cz/cs/line-up"
     },
     {
       "id": "ceske-festiv-benediction-2027-08-04",
@@ -13248,8 +12179,8 @@
       "sourceName": "České festivaly",
       "articleUrl": "https://brutalassault.cz/cs/",
       "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
+      "ticketUrl": "https://brutalassault.cz/cs/tickets",
+      "url": "https://brutalassault.cz/cs/tickets",
       "poster": "",
       "lat": 50.3503,
       "lon": 15.9218,
@@ -13268,483 +12199,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-biohazard-2027-08-04",
-      "band": "Biohazard",
-      "title": "Biohazard – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-carcass-2027-08-04",
-      "band": "Carcass",
-      "title": "Carcass – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "https://goout.net/i/141/1413497-383.jpg",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-children-of-bodom-2027-08-04",
-      "band": "Children of Bodom",
-      "title": "Children of Bodom – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-destruction-2027-08-04",
-      "band": "Destruction",
-      "title": "Destruction – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-devildriver-2027-08-04",
-      "band": "Devildriver",
-      "title": "Devildriver – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-dismember-2027-08-04",
-      "band": "Dismember",
-      "title": "Dismember – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-emperor-2027-08-04",
-      "band": "Emperor",
-      "title": "Emperor – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-heaven-shall-burn-2027-08-04",
-      "band": "Heaven Shall Burn",
-      "title": "Heaven Shall Burn – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-hypocrisy-2027-08-04",
-      "band": "Hypocrisy",
-      "title": "Hypocrisy – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-igorrr-2027-08-04",
-      "band": "Igorrr",
-      "title": "Igorrr – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "https://www.sono.cz/wp-content/uploads/2026/10/orig_extimg_1352791-800.jpg",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-jinjer-2027-08-04",
-      "band": "Jinjer",
-      "title": "Jinjer – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-mercyful-fate-2027-08-04",
-      "band": "Mercyful Fate",
-      "title": "Mercyful Fate – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-paradise-lost-2027-08-04",
-      "band": "Paradise Lost",
-      "title": "Paradise Lost – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "https://www.sono.cz/wp-content/uploads/2026/11/poster-2026-11-24T113929.966-700x988.jpg",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "ceske-festiv-sylosis-2027-08-04",
-      "band": "Sylosis",
-      "title": "Sylosis – Brutal Assault 2027",
-      "venue": "Pevnost Josefov Jaroměř (Brutal Assault festival)",
-      "city": "Jaroměř",
-      "country": "CZ",
-      "date": "2027-08-04",
-      "genre": "Metal",
-      "sourceName": "České festivaly",
-      "articleUrl": "https://brutalassault.cz/cs/",
-      "seller": "Brutal Assault",
-      "ticketUrl": "https://brutalassault.cz/cs/vstupenky",
-      "url": "https://brutalassault.cz/cs/vstupenky",
-      "poster": "",
-      "lat": 50.3503,
-      "lon": 15.9218,
-      "announcedAt": "",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Brutal Assault festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://brutalassault.cz/cs/line-up"
     },
     {
       "id": "songkick-the-cult-2027-08-11",
@@ -13777,7 +12233,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "pragokoncert-ad-infinitum-2027-08-12",
@@ -13811,7 +12268,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-18",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.rockcastle.cz/cs/program"
     },
     {
       "id": "pragokoncert-alkehol-2027-08-12",
@@ -13845,7 +12303,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.rockcastle.cz/cs/program"
     },
     {
       "id": "pragokoncert-battle-beast-2027-08-12",
@@ -13879,313 +12338,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "pragokoncert-bloodbound-2027-08-12",
-      "band": "Bloodbound",
-      "title": "Bloodbound – Rock Castle 2027",
-      "venue": "Zámecký park Moravský Krumlov (Rock Castle festival)",
-      "city": "Moravský Krumlov",
-      "country": "CZ",
-      "date": "2027-08-12",
-      "genre": "Metal",
-      "sourceName": "Pragokoncert festivaly",
-      "articleUrl": "https://www.rockcastle.cz/cs/aktuality/1005326",
-      "seller": "Pragokoncert",
-      "ticketUrl": "https://www.rockcastle.cz/cs/e-shop",
-      "url": "https://www.rockcastle.cz/cs/e-shop",
-      "poster": "https://www.rockcastle.cz/image/web/og_roa_fallback.png",
-      "lat": 49.0488,
-      "lon": 16.3066,
-      "announcedAt": "2026-08-16",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock Castle festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "pragokoncert-crypta-2027-08-12",
-      "band": "Crypta",
-      "title": "Crypta – Rock Castle 2027",
-      "venue": "Zámecký park Moravský Krumlov (Rock Castle festival)",
-      "city": "Moravský Krumlov",
-      "country": "CZ",
-      "date": "2027-08-12",
-      "genre": "Metal",
-      "sourceName": "Pragokoncert festivaly",
-      "articleUrl": "https://www.rockcastle.cz/cs/aktuality/1005417",
-      "seller": "Pragokoncert",
-      "ticketUrl": "https://www.rockcastle.cz/cs/e-shop",
-      "url": "https://www.rockcastle.cz/cs/e-shop",
-      "poster": "https://www.rockcastle.cz/image/web/og_roa_fallback.png",
-      "lat": 49.0488,
-      "lon": 16.3066,
-      "announcedAt": "2026-10-13",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock Castle festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "pragokoncert-eleine-2027-08-12",
-      "band": "Eleine",
-      "title": "Eleine – Rock Castle 2027",
-      "venue": "Zámecký park Moravský Krumlov (Rock Castle festival)",
-      "city": "Moravský Krumlov",
-      "country": "CZ",
-      "date": "2027-08-12",
-      "genre": "Metal",
-      "sourceName": "Pragokoncert festivaly",
-      "articleUrl": "https://www.rockcastle.cz/cs/aktuality/1005478",
-      "seller": "Pragokoncert",
-      "ticketUrl": "https://www.rockcastle.cz/cs/e-shop",
-      "url": "https://www.rockcastle.cz/cs/e-shop",
-      "poster": "https://www.rockcastle.cz/image/web/og_roa_fallback.png",
-      "lat": 49.0488,
-      "lon": 16.3066,
-      "announcedAt": "2026-11-16",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock Castle festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "pragokoncert-gloryhammer-2027-08-12",
-      "band": "Gloryhammer",
-      "title": "Gloryhammer – Rock Castle 2027",
-      "venue": "Zámecký park Moravský Krumlov (Rock Castle festival)",
-      "city": "Moravský Krumlov",
-      "country": "CZ",
-      "date": "2027-08-12",
-      "genre": "Metal",
-      "sourceName": "Pragokoncert festivaly",
-      "articleUrl": "https://www.rockcastle.cz/cs/aktuality/1005474",
-      "seller": "Pragokoncert",
-      "ticketUrl": "https://www.rockcastle.cz/cs/e-shop",
-      "url": "https://www.rockcastle.cz/cs/e-shop",
-      "poster": "https://www.rockcastle.cz/image/web/og_roa_fallback.png",
-      "lat": 49.0488,
-      "lon": 16.3066,
-      "announcedAt": "2026-11-13",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock Castle festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "pragokoncert-hammerfall-2027-08-12",
-      "band": "HammerFall",
-      "title": "HammerFall – Rock Castle 2027",
-      "venue": "Zámecký park Moravský Krumlov (Rock Castle festival)",
-      "city": "Moravský Krumlov",
-      "country": "CZ",
-      "date": "2027-08-12",
-      "genre": "Metal",
-      "sourceName": "Pragokoncert festivaly",
-      "articleUrl": "https://www.rockcastle.cz/cs/aktuality/1005326",
-      "seller": "Pragokoncert",
-      "ticketUrl": "https://www.rockcastle.cz/cs/e-shop",
-      "url": "https://www.rockcastle.cz/cs/e-shop",
-      "poster": "https://www.rockcastle.cz/image/web/og_roa_fallback.png",
-      "lat": 49.0488,
-      "lon": 16.3066,
-      "announcedAt": "2026-08-16",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock Castle festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "pragokoncert-korpiklaani-2027-08-12",
-      "band": "Korpiklaani",
-      "title": "Korpiklaani – Rock Castle 2027",
-      "venue": "Zámecký park Moravský Krumlov (Rock Castle festival)",
-      "city": "Moravský Krumlov",
-      "country": "CZ",
-      "date": "2027-08-12",
-      "genre": "Metal",
-      "sourceName": "Pragokoncert festivaly",
-      "articleUrl": "https://www.rockcastle.cz/cs/aktuality/1005551",
-      "seller": "Pragokoncert",
-      "ticketUrl": "https://www.rockcastle.cz/cs/e-shop",
-      "url": "https://www.rockcastle.cz/cs/e-shop",
-      "poster": "https://www.rockcastle.cz/image/web/og_roa_fallback.png",
-      "lat": 49.0488,
-      "lon": 16.3066,
-      "announcedAt": "2026-12-18",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock Castle festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "pragokoncert-orden-ogan-2027-08-12",
-      "band": "Orden Ogan",
-      "title": "Orden Ogan – Rock Castle 2027",
-      "venue": "Zámecký park Moravský Krumlov (Rock Castle festival)",
-      "city": "Moravský Krumlov",
-      "country": "CZ",
-      "date": "2027-08-12",
-      "genre": "Metal",
-      "sourceName": "Pragokoncert festivaly",
-      "articleUrl": "https://www.rockcastle.cz/cs/aktuality/1005326",
-      "seller": "Pragokoncert",
-      "ticketUrl": "https://www.rockcastle.cz/cs/e-shop",
-      "url": "https://www.rockcastle.cz/cs/e-shop",
-      "poster": "https://www.rockcastle.cz/image/web/og_roa_fallback.png",
-      "lat": 49.0488,
-      "lon": 16.3066,
-      "announcedAt": "2026-08-16",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock Castle festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "pragokoncert-primal-fear-2027-08-12",
-      "band": "Primal Fear",
-      "title": "Primal Fear – Rock Castle 2027",
-      "venue": "Zámecký park Moravský Krumlov (Rock Castle festival)",
-      "city": "Moravský Krumlov",
-      "country": "CZ",
-      "date": "2027-08-12",
-      "genre": "Metal",
-      "sourceName": "Pragokoncert festivaly",
-      "articleUrl": "https://www.rockcastle.cz/cs/aktuality/1005369",
-      "seller": "Pragokoncert",
-      "ticketUrl": "https://www.rockcastle.cz/cs/e-shop",
-      "url": "https://www.rockcastle.cz/cs/e-shop",
-      "poster": "https://www.rockcastle.cz/image/web/og_roa_fallback.png",
-      "lat": 49.0488,
-      "lon": 16.3066,
-      "announcedAt": "2026-09-11",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock Castle festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
-    },
-    {
-      "id": "pragokoncert-skynd-2027-08-12",
-      "band": "SKYND",
-      "title": "SKYND – Rock Castle 2027",
-      "venue": "Zámecký park Moravský Krumlov (Rock Castle festival)",
-      "city": "Moravský Krumlov",
-      "country": "CZ",
-      "date": "2027-08-12",
-      "genre": "",
-      "sourceName": "Pragokoncert festivaly",
-      "articleUrl": "https://www.rockcastle.cz/cs/aktuality/1005432",
-      "seller": "Pragokoncert",
-      "ticketUrl": "https://www.rockcastle.cz/cs/e-shop",
-      "url": "https://www.rockcastle.cz/cs/e-shop",
-      "poster": "https://www.rockcastle.cz/image/web/og_roa_fallback.png",
-      "lat": 49.0488,
-      "lon": 16.3066,
-      "announcedAt": "2026-10-20",
-      "presaleStart": "",
-      "saleStart": "",
-      "cancelled": false,
-      "postponed": false,
-      "status": "",
-      "newDate": "",
-      "festival": "Rock Castle festival",
-      "isFestival": true,
-      "tier": "star",
-      "isBigStar": true,
-      "isDomesticStar": false,
-      "isMega": false,
-      "isNew": false,
-      "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": "https://www.rockcastle.cz/cs/program"
     },
     {
       "id": "ticketmaster-prazsky-vyber-support-precedens-krang-2027-08-13",
@@ -14218,7 +12372,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-tokio-hotel-2027-08-19",
@@ -14251,7 +12406,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-ronan-keating-2027-09-18",
@@ -14279,6 +12435,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -14317,7 +12474,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-visaci-zamek-2027-09-24",
@@ -14345,6 +12503,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -14384,7 +12543,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-19",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-slayyyter-2027-09-27",
@@ -14412,6 +12572,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -14445,6 +12606,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -14478,6 +12640,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -14517,7 +12680,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-ben-cristovao-2027-10-02",
@@ -14545,6 +12709,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -14578,6 +12743,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -14611,6 +12777,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -14644,6 +12811,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -14682,7 +12850,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-archive-2027-10-07",
@@ -14715,7 +12884,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-archive-2027-10-09",
@@ -14748,7 +12918,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-kult-2027-10-09",
@@ -14781,7 +12952,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "t-arena-pokacova-detska-arena-2027-10-09",
@@ -14815,7 +12987,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketmaster-meshuggah-the-forty-year-anomaly-w-perip-2027-10-10",
@@ -14848,7 +13021,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-slayyyter-wor-t-man-in-the-world-tour-2027-10-10",
@@ -14882,7 +13056,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-13",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "forum-karlin-meshuggah-2027-10-12",
@@ -14916,7 +13091,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-smokie-2027-10-14",
@@ -14950,7 +13126,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketportal-jiri-korn-korncept-2027-10-15",
@@ -14978,6 +13155,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -15011,6 +13189,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -15044,6 +13223,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -15077,6 +13257,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -15116,7 +13297,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-il-volo-2027-10-18",
@@ -15150,7 +13332,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-19",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-within-temptation-2027-10-21",
@@ -15178,6 +13361,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -15211,6 +13395,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -15244,6 +13429,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -15283,7 +13469,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-dream-theater-2027-10-27",
@@ -15311,6 +13498,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -15344,6 +13532,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -15382,7 +13571,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-andreas-gabalier-2027-10-29",
@@ -15410,6 +13600,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -15443,6 +13634,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -15482,7 +13674,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-17",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-andreas-gabalier-2027-11-05",
@@ -15510,6 +13703,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -15543,6 +13737,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -15581,7 +13776,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-powerwolf-2027-11-09",
@@ -15614,7 +13810,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "songkick-bruce-dickinson-2027-11-10",
@@ -15647,7 +13844,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-martina-partlova-2027-11-12",
@@ -15675,6 +13873,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -15708,6 +13907,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -15746,7 +13946,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "t-arena-olympic-65-let-posledni-halove-turne-2027-11-13",
@@ -15780,7 +13981,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-13",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "forum-karlin-purple-disco-machine-2027-11-13",
@@ -15814,7 +14016,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketmaster-placebo-2027-11-15",
@@ -15847,7 +14050,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "t-arena-mika-live-in-cartoon-motion-2027-11-17",
@@ -15881,7 +14085,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-17",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-martina-partlova-2027-11-19",
@@ -15909,6 +14114,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -15948,7 +14154,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-19",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "live-nation-andreas-gabalier-2027-11-20",
@@ -15976,6 +14183,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16014,7 +14222,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-paradise-lost-2027-11-25",
@@ -16042,6 +14251,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -16075,6 +14285,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16108,6 +14319,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16141,6 +14353,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16180,7 +14393,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-13",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-ptk-2027-12-01",
@@ -16208,6 +14422,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16241,6 +14456,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -16274,6 +14490,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16295,7 +14512,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "url": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=C853FB2A982F2483383C271F1D9D20AA",
       "lat": 48.1486,
       "lon": 17.1077,
       "announcedAt": "",
@@ -16307,6 +14524,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16340,6 +14558,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16373,6 +14592,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16406,6 +14626,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": false,
@@ -16439,6 +14660,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": true,
@@ -16478,7 +14700,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-19",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "goout-public-image-ltd-actual-intelligence-tou-2027-12-05",
@@ -16512,7 +14735,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-habera-team-2027-12-11",
@@ -16540,6 +14764,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16573,6 +14798,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
@@ -16606,6 +14832,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16639,6 +14866,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16678,7 +14906,8 @@
       "isMega": false,
       "isNew": false,
       "addedAt": "2026-12-19",
-      "stale": true
+      "stale": true,
+      "festivalProgramUrl": ""
     },
     {
       "id": "ticketmaster-sobel-2027-12-19",
@@ -16711,7 +14940,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-turnaj-mistru-2027-12-27",
@@ -16739,6 +14969,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16777,7 +15008,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-tereza-maskova-2028-01-22",
@@ -16805,6 +15037,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16838,6 +15071,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16871,6 +15105,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16909,7 +15144,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-thomas-anders-from-modern-talking-2028-02-26",
@@ -16937,6 +15173,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -16975,7 +15212,8 @@
       "cancelled": false,
       "postponed": false,
       "status": "",
-      "newDate": ""
+      "newDate": "",
+      "festivalProgramUrl": ""
     },
     {
       "id": "o2-arena-krystof-35-spolecne-2028-06-02",
@@ -17003,6 +15241,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": true,
@@ -17036,6 +15275,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "star",
       "isBigStar": true,
       "isDomesticStar": false,
@@ -17069,6 +15309,7 @@
       "newDate": "",
       "festival": "",
       "isFestival": false,
+      "festivalProgramUrl": "",
       "tier": "other",
       "isBigStar": false,
       "isDomesticStar": true,
