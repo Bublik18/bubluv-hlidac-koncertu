@@ -3181,6 +3181,39 @@ def _kapely_z_textu(text):
     return nalezene
 
 
+def _festival_poradi(kapela):
+    """Pořadí headlinerů festivalu: mega, hvězdy, oblíbené,
+    známé kapely, ostatní. Jean 19. 12. 2026: na festivalech
+    jen headlineři, z každého dne tři nejlepší kapely."""
+    if je_mega(kapela):
+        return 0
+    if urci_uroven(kapela, "") == "star" or je_domaci_hvezda(kapela):
+        return 1
+    if any(kapela.lower() == o.lower() for o in OBLIBENE_KAPELY):
+        return 2
+    if je_znama_kapela(kapela):
+        return 3
+    return 4
+
+
+def _jen_headlineri(zaznamy):
+    """Z festivalových záznamů nech nejvýš 3 kapely na festival
+    a den, přednost mega/známým kapelám; při shodě rozhoduje
+    pořadí v programu (headlineři bývají uvedení první)."""
+    skupiny = {}
+    for zaz in zaznamy:
+        klic = (_normalizuj_text(zaz.get("festival")
+                                 or zaz.get("venue", "")),
+                zaz.get("date", ""))
+        skupiny.setdefault(klic, []).append(zaz)
+    vysledek = []
+    for skupina in skupiny.values():
+        vysledek.extend(sorted(
+            skupina,
+            key=lambda z: _festival_poradi(z.get("band", "")))[:3])
+    return vysledek
+
+
 def zkontroluj_pragokoncert_festivaly():
     vysledky = {}
     # 1) Posbírej odkazy na články z aktualit všech tří festivalů.
@@ -3284,7 +3317,7 @@ def zkontroluj_pragokoncert_festivaly():
             if puvodni is None or (not puvodni.get("poster")
                                    and poster):
                 vysledky[klic] = zaz
-    vysledky = list(vysledky.values())
+    vysledky = _jen_headlineri(list(vysledky.values()))
     print(f"[Pragokoncert festivaly: {len(vysledky)} koncertů "
           f"z {len(clanky)} článků]")
     return vysledky
@@ -3562,7 +3595,7 @@ def zkontroluj_ceske_festivaly():
                       slug(zaz["city"]))] = zaz
         print(f"[{festival['nazev']}: {len(zaznamy_festivalu)} "
               f"známých kapel z programu]")
-    vysledky = list(vysledky.values())
+    vysledky = _jen_headlineri(list(vysledky.values()))
     print(f"[České festivaly: {len(vysledky)} koncertů]")
     return vysledky
 
@@ -3927,6 +3960,26 @@ def main():
             akce["isBigStar"] = False
             akce["tier"] = "other"
             akce["genre"] = "Pop"
+        # Starý odkaz na vstupenky Brutal Assaultu hází chybu 500;
+        # festivaly se v rychlém režimu znovu nenačítají a pojistka
+        # drží staré záznamy, takže odkaz přepiš při zápisu dat.
+        for pole, hodnota in akce.items():
+            if hodnota == "https://brutalassault.cz/cs/vstupenky":
+                akce[pole] = "https://brutalassault.cz/cs/tickets"
+
+    # Festivaly: jen headlineři, nejvýš 3 kapely na festival
+    # a den (Jean 19. 12. 2026). Platí i pro staré záznamy
+    # držené pojistkou, jinak by všechny kapely zůstaly v datech
+    # do ranního běhu.
+    festivalove = [a for a in unikatni.values()
+                   if a.get("isFestival") or a.get("festival")]
+    if festivalove:
+        nechane = {id(a) for a in _jen_headlineri(festivalove)}
+        unikatni = {k: a for k, a in unikatni.items()
+                    if not (a.get("isFestival") or a.get("festival"))
+                    or id(a) in nechane}
+        nove = [a for a in nove if id(a) in
+                {id(x) for x in unikatni.values()}]
 
     # Vzestupně podle data, koncerty bez data na konec.
     serazene = sorted(unikatni.values(),
