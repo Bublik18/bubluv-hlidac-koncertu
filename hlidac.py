@@ -155,6 +155,11 @@ VELKE_HALY = [
     "letiste tabor", "capuv dvur", "colours of ostrava",
     "dolni vitkovice", "autokemp brodsky", "czech death fest",
     "ostrava v plamenech",
+    # Zahraniční festivaly (programy čteme přímo, 19. 12. 2026)
+    "pannonia fields", "nova rock", "nurburgring", "nürburgring",
+    "rock am ring", "zeppelinfeld", "rock im park",
+    "wacken open air", "mystic festival", "letnica gdansk",
+    "pol'and'rock", "czaplinek-broczyno", "czaplinek broczyno",
     # SK
     "ondrej nepela", "zimný štadión", "tipos aréna",
     "steel arena", "gopass arena", "tehelné pole",
@@ -1176,6 +1181,7 @@ ZNAMI_INTERPRETI = {
         "the rasmus", "palaye royale", "mother's cake",
         "grade 2", "voyage 35", "kaleo", "thirty seconds to mars",
         "greta van fleet", "roger waters", "rod stewart",
+        "kula shaker", "reef", "reytons", "the reytons",
         "placebo", "public image ltd", "smokie", "suzi quatro",
         "alt-j", "colour haze", "eagle-eye cherry", "joker out",
         "tornado lue", "tornádo lue", "prazsky vyber",
@@ -1351,6 +1357,12 @@ FESTIVAL_PROGRAMY = [
     ("masters of rock", "https://www.mastersofrock.cz/cs/program"),
     ("ostrava v plamenech", "https://ostravavplamenech.cz/"),
     ("metalfest", "https://www.metalfest.cz/cs/program"),
+    ("nova rock", "https://www.novarock.at/en/lineup/"),
+    ("rock am ring", "https://www.rock-am-ring.com/en/line-up"),
+    ("rock im park", "https://www.rock-im-park.com/en/line-up"),
+    ("wacken", "https://www.wacken.com/en/line-ups/bands/"),
+    ("mystic festival", "https://www.mysticfestival.pl/en/artists"),
+    ("pol'and'rock", "https://en.polandrockfestival.pl/"),
 ]
 
 
@@ -3478,12 +3490,178 @@ CESKE_FESTIVALY = [
         "zanr": "Metal",
         "zaloha": "2027-06-17",
     },
+    # --- Zahraniční festivaly (Jean 19. 12. 2026) ---
+    # Polsko dva největší rockové/metalové: Mystic
+    # Festival (metal, Gdaňsk) a Pol'and'Rock (rock,
+    # Czaplinek, vstup zdarma). Německo Rock am Ring,
+    # Rock im Park a Wacken Open Air, Rakousko Nova Rock.
+    # Jen známé kapely, strop 3 headlineři na den platí
+    # v _jen_headlineri; den kapely se čte z nadpisů dnů
+    # v programu (dny_z_textu), kde den není, platí
+    # začátek festivalu.
+    {
+        "nazev": "Nova Rock",
+        "program_url": "https://www.novarock.at/en/lineup/",
+        "program": ["https://www.novarock.at/en/lineup/"],
+        "datum_stranky": ["https://www.novarock.at/en/"],
+        "odkazy": None,
+        "dny_z_textu": True,
+        "venue": "Pannonia Fields Nickelsdorf (Nova Rock festival)",
+        "city": "Nickelsdorf",
+        "country": "AT",
+        "ticket": "https://www.novarock.at/en/tickets/",
+        "seller": "Nova Rock",
+        "zanr": "Rock",
+        "zaloha": "2027-06-09",
+    },
+    {
+        "nazev": "Rock am Ring",
+        "program_url": "https://www.rock-am-ring.com/en/line-up",
+        "program": ["https://www.rock-am-ring.com/en/line-up",
+                    "https://www.rock-am-ring.com/en"],
+        "datum_stranky": ["https://www.rock-am-ring.com/en"],
+        "odkazy": r"/en/line-up/[^/]+$",
+        "dny_z_textu": True,
+        "venue": "Nürburgring (Rock am Ring festival)",
+        "city": "Nürburg",
+        "country": "DE",
+        "ticket": "https://www.rock-am-ring.com/en/tickets",
+        "seller": "Rock am Ring",
+        "zanr": "Rock",
+        "zaloha": "2027-06-04",
+    },
+    {
+        "nazev": "Rock im Park",
+        "program_url": "https://www.rock-im-park.com/en/line-up",
+        "program": ["https://www.rock-im-park.com/en/line-up",
+                    "https://www.rock-im-park.com/en"],
+        "datum_stranky": ["https://www.rock-im-park.com/en"],
+        "odkazy": r"/en/line-up/[^/]+$",
+        "dny_z_textu": True,
+        "venue": "Zeppelinfeld Norimberk (Rock im Park festival)",
+        "city": "Norimberk",
+        "country": "DE",
+        "ticket": "https://www.rock-im-park.com/en/tickets",
+        "seller": "Rock im Park",
+        "zanr": "Rock",
+        "zaloha": "2027-06-04",
+    },
+    {
+        "nazev": "Wacken Open Air",
+        "program_url": "https://www.wacken.com/en/line-ups/bands/",
+        "program": ["https://www.wacken.com/en/line-ups/bands/",
+                    "https://www.wacken.com/en"],
+        "datum_stranky": ["https://www.wacken.com/en"],
+        "odkazy": None,
+        "dny_z_textu": True,
+        "venue": "Wacken (Wacken Open Air festival)",
+        "city": "Wacken",
+        "country": "DE",
+        "ticket": ("https://www.wacken.com/en/tickets-shop/"
+                   "ticket-overview-2027/"),
+        "seller": "Wacken Open Air",
+        "zanr": "Metal",
+        "zaloha": "2027-07-28",
+    },
+    {
+        "nazev": "Mystic Festival",
+        "program_url": "https://www.mysticfestival.pl/en/artists",
+        # Jen Artists: homepage opakuje soupisku bez dnů
+        # a dny kapel by se pomíchaly.
+        "program": ["https://www.mysticfestival.pl/en/artists"],
+        "datum_stranky": ["https://www.mysticfestival.pl/en/"],
+        "odkazy": None,
+        "dny_z_textu": True,
+        "venue": "Letnica Gdaňsk (Mystic Festival festival)",
+        "city": "Gdaňsk",
+        "country": "PL",
+        "ticket": "https://tickets.mysticfestival.pl/en/",
+        "seller": "Mystic Festival",
+        "zanr": "Metal",
+        "zaloha": "2027-06-10",
+    },
+    {
+        "nazev": "Pol'and'Rock",
+        "program_url": "https://en.polandrockfestival.pl/",
+        "program": ["https://en.polandrockfestival.pl/"],
+        "datum_stranky": ["https://en.polandrockfestival.pl/"],
+        "odkazy": None,
+        "dny_z_textu": True,
+        # Na homepage je nejdřív kapela a pod ní den.
+        "den_po_kapele": True,
+        "venue": ("Letiště Czaplinek-Broczyno "
+                  "(Pol'and'Rock festival)"),
+        "city": "Czaplinek",
+        "country": "PL",
+        # Vstup je zdarma, vstupenky se neprodávají –
+        # odkaz vede na stránky festivalu.
+        "ticket": "https://en.polandrockfestival.pl/",
+        "seller": "Pol'and'Rock",
+        "zanr": "Rock",
+        "zaloha": "2027-07-29",
+    },
 ]
 
 _MESICE_EN_PLNE = {m: i + 1 for i, m in enumerate(
     ["january", "february", "march", "april", "may", "june",
      "july", "august", "september", "october", "november",
      "december"])}
+_MESICE_FESTIVAL = dict(_MESICE_EN_PLNE)
+_MESICE_FESTIVAL.update({
+    "januar": 1, "februar": 2, "marz": 3, "märz": 3, "mai": 5,
+    "juni": 6, "juli": 7, "oktober": 10, "dezember": 12,
+    "stycznia": 1, "lutego": 2, "marca": 3, "kwietnia": 4,
+    "maja": 5, "czerwca": 6, "lipca": 7, "sierpnia": 8,
+    "wrzesnia": 9, "września": 9, "pazdziernika": 10,
+    "października": 10, "listopada": 11, "grudnia": 12,
+    "ledna": 1, "unora": 2, "února": 2, "brezna": 3, "března": 3,
+    "dubna": 4, "kvetna": 5, "května": 5, "cervna": 6,
+    "června": 6, "cervence": 7, "července": 7, "srpna": 8,
+    "zari": 9, "září": 9, "rijna": 10, "října": 10,
+    "prosince": 12,
+})
+_DNY_TYDNE = ("monday|tuesday|wednesday|thursday|friday|"
+              "saturday|sunday|montag|dienstag|mittwoch|"
+              "donnerstag|freitag|samstag|sonntag|poniedzialek|"
+              "poniedziałek|wtorek|sroda|środa|czwartek|piatek|"
+              "piątek|sobota|niedziela|pondeli|pondělí|utery|"
+              "úterý|streda|středa|ctvrtek|čtvrtek|patek|pátek|"
+              "nedele|neděle")
+
+
+def _den_z_nadpisu(radek, zacatek):
+    """Datum z nadpisu dne v programu festivalu, jinak None.
+    Platí jen den v rámci festivalu (začátek až +6 dní),
+    aby se nechytala data novinek a jiných ročníků."""
+    if len(radek) > 60:
+        return None
+    norm = _normalizuj_text(radek)
+    mesice = "|".join(sorted(_MESICE_FESTIVAL, key=len,
+                             reverse=True))
+    den = mesic = None
+    m = re.search(rf"(?:{_DNY_TYDNE})?\W*(\d{{1,2}})\.?\s+"
+                  rf"({mesice})\b", norm)
+    if m:
+        den, mesic = int(m.group(1)), _MESICE_FESTIVAL[m.group(2)]
+    else:
+        m = re.search(rf"\b({mesice})\s+(\d{{1,2}})\b", norm)
+        if m:
+            mesic, den = _MESICE_FESTIVAL[m.group(1)], int(m.group(2))
+        else:
+            m = re.search(rf"(?:{_DNY_TYDNE})\W*(\d{{1,2}})"
+                          rf"\.(\d{{1,2}})\.?", norm) or \
+                re.fullmatch(r"(\d{1,2})\.(\d{1,2})\.?", norm)
+            if m:
+                den, mesic = int(m.group(1)), int(m.group(2))
+    if not den or not mesic:
+        return None
+    try:
+        datum = date(zacatek.year, mesic, den)
+    except ValueError:
+        return None
+    if zacatek <= datum <= zacatek + timedelta(days=6):
+        return datum
+    return None
 
 
 def _festival_datum(texty, zaloha):
@@ -3580,12 +3758,13 @@ def zkontroluj_ceske_festivaly():
                     continue
                 soup = BeautifulSoup(resp.text, "html.parser")
                 stranky.append((url, soup,
-                                soup.get_text(" ", strip=True)))
+                                soup.get_text(" ", strip=True),
+                                soup.get_text("\n", strip=True)))
             if not stranky:
                 continue
-            datum_texty = [t for _, _, t in stranky]
+            datum_texty = [t for _, _, t, _ in stranky]
             for url in festival["datum_stranky"]:
-                if any(url == u for u, _, _ in stranky):
+                if any(url == u for u, _, _, _ in stranky):
                     continue
                 try:
                     resp = stahni(url, timeout=20, pokusu=2)
@@ -3602,13 +3781,84 @@ def zkontroluj_ceske_festivaly():
                 continue  # program jiného ročníku než termín
             # Plakát festivalu z og:image programu.
             poster = ""
-            for url, soup, _ in stranky:
+            for url, soup, _, _ in stranky:
                 og = soup.find("meta", property="og:image")
                 if og and og.get("content"):
                     poster = urljoin(url, og["content"].strip())
                     break
             kapely = {}  # slug -> (jméno, datum, url programu)
-            for url, soup, text in stranky:
+            if festival.get("dny_z_textu"):
+                # Program po dnech: nadpis dne (Friday, June 4)
+                # a pod ním jména kapel, každé na svém řádku.
+                # Bereme jen známé kapely (přesná shoda řádku),
+                # den platí do dalšího nadpisu.
+                zname = _festival_kapely()
+                if festival.get("odkazy"):
+                    # Headlineři bývají obrázkové odkazy bez
+                    # textu (Rock am Ring/im Park) – jméno je
+                    # v adrese odkazu a pořadí odkazů je
+                    # pořadí programu, headlineři první.
+                    bez_znaku = {}
+                    for klic, zobrazene in zname.items():
+                        bez_znaku.setdefault(
+                            re.sub(r"[^a-z0-9]", "", klic), zobrazene)
+                    for url, soup, text, text_radky in stranky:
+                        aktualni = zacatek
+                        for el in soup.find_all(
+                                ["h1", "h2", "h3", "h4", "a"]):
+                            text_el = el.get_text(" ", strip=True)
+                            den = _den_z_nadpisu(text_el, zacatek)
+                            if den:
+                                aktualni = den
+                                continue
+                            if el.name != "a":
+                                continue
+                            href = el.get("href") or ""
+                            if not re.search(festival["odkazy"], href):
+                                continue
+                            slug_odkazu = href.rstrip("/").rsplit(
+                                "/", 1)[-1]
+                            jmeno = zname.get(
+                                _normalizuj_text(text_el)) or \
+                                bez_znaku.get(re.sub(
+                                    r"[^a-z0-9]", "",
+                                    _normalizuj_text(slug_odkazu)))
+                            if jmeno:
+                                kapely.setdefault(
+                                    slug(jmeno),
+                                    (jmeno, aktualni, url))
+                for url, soup, text, text_radky in stranky:
+                    aktualni = zacatek
+                    posledni_kapela = None
+                    for radek in text_radky.splitlines():
+                        radek = radek.strip(" \t·|-–—")
+                        if not radek:
+                            continue
+                        den = _den_z_nadpisu(radek, zacatek)
+                        if den:
+                            aktualni = den
+                            if festival.get("den_po_kapele") \
+                                    and posledni_kapela:
+                                jmeno = posledni_kapela
+                                kapely[slug(jmeno)] = (jmeno, den, url)
+                            posledni_kapela = None
+                            continue
+                        klic = _normalizuj_text(radek)
+                        if klic in zname:
+                            kapely.setdefault(
+                                slug(zname[klic]),
+                                (zname[klic], aktualni, url))
+                            posledni_kapela = zname[klic]
+                        else:
+                            posledni_kapela = None
+                if len(kapely) < 3:
+                    # Program bez dnů/jmen na řádcích (Wacken,
+                    # Mystic): známé kapely z celého textu,
+                    # datum = začátek festivalu.
+                    kapely = {}
+            for url, soup, text, text_radky in stranky:
+                if kapely:
+                    break
                 if festival["odkazy"]:
                     kandidati = [
                         a.get_text(" ", strip=True)
@@ -3646,10 +3896,11 @@ def zkontroluj_ceske_festivaly():
                 zaznamy_festivalu.append(zaznam(
                     kapela,
                     f"{kapela} – {festival['nazev']} {datum.year}",
-                    festival["venue"], festival["city"], "CZ",
+                    festival["venue"], festival["city"],
+                    festival.get("country", "CZ"),
                     datum.isoformat(),
                     odhadni_zanr(kapela) or festival["zanr"],
-                    "České festivaly", url, festival["ticket"],
+                    "Festivaly", url, festival["ticket"],
                     festival["seller"], poster,
                     festival=f"{festival['nazev']} festival",
                     festival_program=festival["program_url"].format(
@@ -3662,7 +3913,7 @@ def zkontroluj_ceske_festivaly():
         print(f"[{festival['nazev']}: {len(zaznamy_festivalu)} "
               f"známých kapel z programu]")
     vysledky = _jen_headlineri(list(vysledky.values()))
-    print(f"[České festivaly: {len(vysledky)} koncertů]")
+    print(f"[Festivaly: {len(vysledky)} koncertů]")
     return vysledky
 
 
@@ -3682,7 +3933,7 @@ ZDROJE = [
     ("GoOut", zkontroluj_goout),
     ("Bandsintown", zkontroluj_bandsintown_api),
     ("Pragokoncert festivaly", zkontroluj_pragokoncert_festivaly),
-    ("České festivaly", zkontroluj_ceske_festivaly),
+    ("Festivaly", zkontroluj_ceske_festivaly),
 ]
 # Rychlý režim každé 2 hodiny: jen čerstvé a levné zdroje.
 # Songkick (hluboký výpis podle data koncertu) a programy sálů
@@ -3766,6 +4017,9 @@ def main():
         for nazev, _ in ZDROJE:
             if jmeno == nazev or (nazev == "Hudební magazíny" and jmeno in
                                   {w["name"] for w in CZ_HUDOBNI_WEBY}):
+                return nazev
+            if nazev == "Festivaly" and jmeno in (
+                    "České festivaly", "Zahraniční festivaly"):
                 return nazev
         return jmeno
 
