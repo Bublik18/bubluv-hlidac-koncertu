@@ -1,6 +1,6 @@
 {
-  "updatedAt": "20.12.2026 08:38",
-  "newCount": 1,
+  "updatedAt": "20.12.2026 10:28",
+  "newCount": 0,
   "concerts": [
     {
       "id": "songkick-accept-2026-12-20",
@@ -15228,7 +15228,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/Jennifer-Lopez-Space-Angel-Summer-Tour-2027",
       "url": "https://www.ticketportal.sk/event/Jennifer-Lopez-Space-Angel-Summer-Tour-2027",
-      "poster": "https://www.ticketportal.sk/images/podujatie/123106/orig_2026121893020_Jennifer_Lopez_Space_Angel_Summer_Tour_2027.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/123106/orig_2026121893020_Jennifer_Lopez_Space_Angel_Summer_Tour_2027.jpg?tag=3EE432E5857BF0917884F916D320A8BC",
       "lat": 48.1486,
       "lon": 17.1077,
       "announcedAt": "",
@@ -21287,7 +21287,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-20"
     },
     {
