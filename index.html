@@ -343,12 +343,10 @@
       clip-path: polygon(11px 0, 100% 0, calc(100% - 11px) 100%, 0 100%);
       white-space: nowrap;
     }
-    .btn-new {
-      background: linear-gradient(180deg, #34343b, #17171a);
-      border: 2px solid var(--orange);
-      color: #ffffff;
-    }
-    .btn-new.active, .btn-check {
+    /* Nové akce mají oranžové pozadí pořád, ne jen
+       s třídou active – ta se při přepnutí záložky
+       neaktualizovala a tlačítko zůstávalo šedé. */
+    .btn-new, .btn-new.active, .btn-check {
       background: linear-gradient(180deg, var(--orange-pale), var(--orange-bright) 45%, var(--orange));
       border: 2px solid #ffb347;
       color: #161003;
@@ -1601,7 +1599,7 @@
     .top-tab.active, .chip.selected, .nav-btn.active,
     .btn-ticket, .btn-search, .btn-clear-search,
     .btn-share-link, .btn-copy-link, .btn-install,
-    .btn-check, .btn-new.active,
+    .btn-check, .btn-new,
     .list-count, .ntfy-btn, .btn-star.fav {
       background:
         linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
@@ -1867,8 +1865,7 @@
     body.light .top-tab, body.light .chip, body.light .btn-star,
     body.light .btn-festival-program,
     body.light .btn-not-interested, body.light .nav-btn,
-    body.light .lang-select, body.light .btn-theme,
-    body.light .btn-new {
+    body.light .lang-select, body.light .btn-theme {
       background:
         var(--paper) center / 100% 100% no-repeat,
         linear-gradient(180deg, #f3e5c3, #e2cb97);
@@ -1879,7 +1876,8 @@
     body.light .nav-btn.active, body.light .btn-star.fav,
     body.light .btn-ticket, body.light .btn-search,
     body.light .btn-clear-search, body.light .btn-share-link,
-    body.light .btn-copy-link, body.light .btn-install {
+    body.light .btn-copy-link, body.light .btn-install,
+    body.light .btn-new {
       background:
         linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
         url("oranzova.jpg") center / cover no-repeat;
@@ -3808,6 +3806,8 @@
         "hidden", tab !== "guide");
       document.getElementById("btnGuide").classList.toggle(
         "active", tab === "guide");
+      document.getElementById("btnOnlyNew").classList.toggle(
+        "active", tab === "news");
       document.getElementById("listBar").classList.toggle(
         "hidden", tab !== "news" && tab !== "events");
       // Filtry patří k Novinkám a Koncertům, ne ke Kapelám/Návodu.
