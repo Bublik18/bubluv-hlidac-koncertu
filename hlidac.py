@@ -365,7 +365,7 @@ ZNAME_DOMACI_KAPELY = [
     "tomáš klus", "tomas klus", "xindl x", "pokáč", "pokac",
     "marek ztracený", "marek ztraceny", "viktor sheen", "calin", "rytmus",
     "majk spirit", "peter nagy", "pavol habera", "elán", "elan",
-    "desmod", "polemic", "miro žbirka", "miro zbirka",
+    "desmod", "inekafe", "polemic", "miro žbirka", "miro zbirka",
     "jana kirschner", "meky žbirka", "meky zbirka",
     "katarína knechtová", "katarina knechtova",
     "lucie bílá", "lucie bila", "helena vondráčková",
@@ -1173,7 +1173,7 @@ ZNAMI_INTERPRETI = {
         "muse", "coldplay", "imagine dragons", "depeche mode",
         "linkin park", "bring me the horizon", "fall out boy",
         "jelen", "vypsaná fixa", "mandrage", "rybičky 48", "harlej",
-        "zakázaný ovoce", "iná", "ine kafe", "polemic", "desmod",
+        "zakázaný ovoce", "iná", "ine kafe", "inekafe", "polemic", "desmod",
         "gladiátor", "tublatanka", "elán", "vidiek",
         "purpendicular", "ian paice", "strange kind of women",
         "dire strats", "the machine performs pink floyd",
@@ -1363,6 +1363,7 @@ FESTIVAL_PROGRAMY = [
     ("wacken", "https://www.wacken.com/en/line-ups/bands/"),
     ("mystic festival", "https://www.mysticfestival.pl/en/artists"),
     ("pol'and'rock", "https://en.polandrockfestival.pl/"),
+    ("pohoda", "https://www.pohodafestival.sk/en/artists/music"),
 ]
 
 
@@ -1389,6 +1390,7 @@ FESTIVAL_LOGA = [
     ("wacken", "festival-wacken.png"),
     ("mystic festival", "festival-mystic-festival.png"),
     ("pol'and'rock", "festival-polandrock.png"),
+    ("pohoda", "festival-pohoda.svg"),
 ]
 
 
@@ -2499,6 +2501,75 @@ def zkontroluj_ticketportal_sk():
           f"z {len(odkazy[:45])} detailů.")
     return vysledky
 
+
+
+
+# --- Predpredaj.sk (Slovensko, Jean 21. 12. 2026) ------------------
+# Slovenský prodejce vstupenek; odkazy na akce mají tvar
+# /sk/listky/<slug>-RRRR-MM-DD/. Detail čteme jen pro známá
+# jména (předfiltr podle slugu jako u Ticketportal SK).
+def zkontroluj_predpredaj():
+    odkazy = {}
+    for url in ("https://predpredaj.zoznam.sk/",
+                "https://predpredaj.zoznam.sk/sk/"):
+        try:
+            resp = stahni(url, timeout=20, pokusu=2)
+        except Exception as e:
+            print(f"[Predpredaj.sk {url} selhalo]: {e}")
+            continue
+        soup = BeautifulSoup(resp.text, "html.parser")
+        for a in soup.find_all("a", href=True):
+            href = urljoin(url, a["href"]).split("?")[0]
+            m = re.search(r"/(?:sk/listky|en/tickets)/(.+?)-"
+                          r"(202\d-\d\d-\d\d)/?$", href)
+            if not m or href in odkazy:
+                continue
+            datum = m.group(2)
+            if datum < TODAY.isoformat():
+                continue
+            slug_akce = m.group(1).replace("-", " ")
+            text_odkazu = a.get_text(" ", strip=True)
+            if _sk_znama_akce(slug_akce) or _sk_znama_akce(text_odkazu):
+                odkazy[href] = datum
+    vysledky = []
+    for odkaz, datum in list(odkazy.items())[:45]:
+        titulek, poster, text = "", "", ""
+        try:
+            resp = stahni(odkaz, timeout=15, pokusu=1)
+            soup = BeautifulSoup(resp.text, "html.parser")
+            og_t = soup.find("meta", property="og:title")
+            titulek = re.sub(r"\s+", " ",
+                             (og_t.get("content") if og_t else "")
+                             ).strip()
+            og_i = soup.find("meta", property="og:image")
+            poster = urljoin(odkaz, og_i["content"].strip()) \
+                if og_i and og_i.get("content") else ""
+            text = soup.get_text(" ", strip=True)
+        except Exception as e:
+            print(f"[Predpredaj.sk detail selhal]: {odkaz} {e}")
+        if not titulek:
+            # Bez detailu aspoň jméno ze slugu odkazu.
+            slug_akce = re.search(r"/(?:sk/listky|en/tickets)/(.+?)-202",
+                                  odkaz).group(1)
+            titulek = slug_akce.replace("-", " ").title()
+        if not _sk_znama_akce(titulek):
+            continue
+        kapela = cisti_kapelu(titulek)
+        zanr = odhadni_zanr(f"{kapela} {titulek}")
+        mesto, sal = "Bratislava", "Predpredaj.sk"
+        hledany = _normalizuj_text(f"{titulek} {text[:3000]}")
+        for kandidat in sorted(SK_MESTA, key=len, reverse=True):
+            if _normalizuj_text(kandidat) in hledany:
+                mesto = kandidat
+                break
+        vysledky.append(zaznam(
+            kapela[:80], titulek[:160], sal, mesto, "SK", datum,
+            zanr, "Predpredaj.sk", odkaz, odkaz, "Predpredaj.sk",
+            poster))
+        time.sleep(0.1)
+    print(f"[Predpredaj.sk]: {len(vysledky)} koncertů "
+          f"z {len(list(odkazy)[:45])} detailů.")
+    return vysledky
 
 
 # --- Live Nation DE/AT: What's new (oznámení + spuštěné prodeje) -----
@@ -3628,6 +3699,25 @@ CESKE_FESTIVALY = [
         "zanr": "Rock",
         "zaloha": "2027-07-29",
     },
+    # Slovensko (Jean 21. 12. 2026): Pohoda, aby slovenské
+    # festivaly nebyly prázdné. Program z oficiálního webu,
+    # jen známé kapely, strop 3 headlineři na den.
+    {
+        "nazev": "Pohoda",
+        "program_url": "https://www.pohodafestival.sk/en/artists/music",
+        "program": ["https://www.pohodafestival.sk/en/artists/music"],
+        "datum_stranky": ["https://www.pohodafestival.sk/en/artists/music"],
+        # Jen odkazy umělců, ne celý text stránky (v něm
+        # jsou i zmínky o minulých ročnících).
+        "odkazy": r"/en/artist/(?!.*-2026$)[^/]+$",
+        "venue": "Letisko Trenčín (Pohoda festival)",
+        "city": "Trenčín",
+        "country": "SK",
+        "ticket": "https://www.pohodafestival.sk/en/shop/tickets-2027",
+        "seller": "Pohoda",
+        "zanr": "",
+        "zaloha": "2027-07-08",
+    },
 ]
 
 _MESICE_EN_PLNE = {m: i + 1 for i, m in enumerate(
@@ -3949,6 +4039,7 @@ ZDROJE = [
     ("Hudební magazíny", zkontroluj_magaziny),
     ("Ticketportal", zkontroluj_ticketportal),
     ("Ticketportal SK", zkontroluj_ticketportal_sk),
+    ("Predpredaj.sk", zkontroluj_predpredaj),
     ("Sono Centrum", zkontroluj_sono),
     ("Forum Karlín", zkontroluj_forum_karlin),
     ("T ARENA", zkontroluj_t_arena),
@@ -3967,7 +4058,7 @@ ZDROJE = [
 # Songkick (hluboký výpis podle data koncertu) a programy sálů
 # jedou jen ve full režimu (ráno v 7:00); jejich data mezitím drží pojistka.
 RYCHLE_ZDROJE = {"Hudební magazíny", "Ticketportal",
-                 "Ticketportal SK", "O2 arena",
+                 "Ticketportal SK", "Predpredaj.sk", "O2 arena",
                  "Live Nation", "Ticketmaster", "GoOut", "Bandsintown"}
 
 
