@@ -345,8 +345,15 @@
     }
     /* Nové akce mají oranžové pozadí pořád, ne jen
        s třídou active – ta se při přepnutí záložky
-       neaktualizovala a tlačítko zůstávalo šedé. */
-    .btn-new, .btn-new.active, .btn-check {
+       neaktualizovala a tlačítko zůstávalo šedé.
+       Třída active tu schválně není: .btn-new.active
+       by mělo vyšší váhu než pravidlo s oranžovou
+       texturou níže a aktivní tlačítko by místo
+       textury oranzova.jpg (jako Zkontrolovat a
+       ostatní oranžová tlačítka) mělo jen hladký
+       přechod – Jean 22. 12. 2026 hlásil jiné
+       pozadí. */
+    .btn-new, .btn-check {
       background: linear-gradient(180deg, var(--orange-pale), var(--orange-bright) 45%, var(--orange));
       border: 2px solid #ffb347;
       color: #161003;
@@ -1599,7 +1606,7 @@
     .top-tab.active, .chip.selected, .nav-btn.active,
     .btn-ticket, .btn-search, .btn-clear-search,
     .btn-share-link, .btn-copy-link, .btn-install,
-    .btn-check, .btn-new,
+    .btn-check, .btn-new, .btn-new.active,
     .list-count, .ntfy-btn, .btn-star.fav {
       background:
         linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
@@ -1877,7 +1884,8 @@
     body.light .btn-ticket, body.light .btn-search,
     body.light .btn-clear-search, body.light .btn-share-link,
     body.light .btn-copy-link, body.light .btn-install,
-    body.light .btn-new {
+    body.light .btn-new, body.light .btn-new.active,
+    body.light .btn-check {
       background:
         linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
         url("oranzova.jpg") center / cover no-repeat;
