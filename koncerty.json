@@ -1,5 +1,5 @@
 {
-  "updatedAt": "22.12.2026 10:42",
+  "updatedAt": "22.12.2026 12:47",
   "newCount": 0,
   "concerts": [
     {
@@ -1074,7 +1074,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-19"
+      "addedAt": "2026-12-19",
+      "stale": true
     },
     {
       "id": "t-arena-k-pop-fever-2027-01-22",
@@ -7765,7 +7766,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-16"
+      "addedAt": "2026-12-16",
+      "stale": true
     },
     {
       "id": "songkick-teddy-swims-2027-03-21",
@@ -8494,7 +8496,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-19"
+      "addedAt": "2026-12-19",
+      "stale": true
     },
     {
       "id": "goout-katatonia-2027-04-03",
@@ -8632,7 +8635,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-19"
+      "addedAt": "2026-12-19",
+      "stale": true
     },
     {
       "id": "goout-mnaga-a-zdorp-2027-04-04",
@@ -9258,7 +9262,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-19"
+      "addedAt": "2026-12-19",
+      "stale": true
     },
     {
       "id": "songkick-smokie-2027-04-11",
@@ -9917,7 +9922,8 @@
       "isDomesticStar": true,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-19"
+      "addedAt": "2026-12-19",
+      "stale": true
     },
     {
       "id": "forum-karlin-2hollis-2027-04-17",
@@ -11714,7 +11720,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-19"
+      "addedAt": "2026-12-19",
+      "stale": true
     },
     {
       "id": "goout-suicide-silence-2027-05-14",
@@ -11783,7 +11790,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-19"
+      "addedAt": "2026-12-19",
+      "stale": true
     },
     {
       "id": "o2-arena-fall-out-boy-2027-05-17",
@@ -12158,7 +12166,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-19"
+      "addedAt": "2026-12-19",
+      "stale": true
     },
     {
       "id": "forum-karlin-die-antwoord-2027-05-29",
@@ -12400,7 +12409,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-16"
+      "addedAt": "2026-12-16",
+      "stale": true
     },
     {
       "id": "live-nation-rod-stewart-2027-06-01",
@@ -13340,7 +13350,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-18"
+      "addedAt": "2026-12-18",
+      "stale": true
     },
     {
       "id": "festivaly-iggy-pop-2027-06-05",
@@ -14172,7 +14183,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-18"
+      "addedAt": "2026-12-18",
+      "stale": true
     },
     {
       "id": "ticketmaster-sting-3-0-tour-2027-06-10",
@@ -14657,7 +14669,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-18"
+      "addedAt": "2026-12-18",
+      "stale": true
     },
     {
       "id": "goout-rock-in-ostrava-2027-2027-06-12",
@@ -14897,7 +14910,8 @@
       "isDomesticStar": false,
       "isMega": true,
       "isNew": false,
-      "addedAt": "2026-12-19"
+      "addedAt": "2026-12-19",
+      "stale": true
     },
     {
       "id": "ticketmaster-kansas-2027-06-15",
@@ -15827,7 +15841,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-18"
+      "addedAt": "2026-12-18",
+      "stale": true
     },
     {
       "id": "ticketmaster-ing-silesia-beats-2027-06-26",
@@ -16617,7 +16632,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-18"
+      "addedAt": "2026-12-18",
+      "stale": true
     },
     {
       "id": "ticketmaster-rod-stewart-the-final-encore-2027-07-20",
@@ -17518,7 +17534,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-18"
+      "addedAt": "2026-12-18",
+      "stale": true
     },
     {
       "id": "live-nation-backstreet-boys-2027-08-01",
@@ -18907,7 +18924,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-17"
+      "addedAt": "2026-12-17",
+      "stale": true
     },
     {
       "id": "goout-smokie-2027-10-15",
@@ -20563,7 +20581,8 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "2026-12-18"
+      "addedAt": "2026-12-18",
+      "stale": true
     },
     {
       "id": "o2-arena-ptk-2027-12-03",
