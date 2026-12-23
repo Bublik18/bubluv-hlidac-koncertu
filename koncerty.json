@@ -1,6 +1,6 @@
 {
-  "updatedAt": "23.12.2026 14:46",
-  "newCount": 3,
+  "updatedAt": "23.12.2026 16:42",
+  "newCount": 0,
   "concerts": [
     {
       "id": "ticketmaster-das-gro-e-nurnberger-rote-engel-adventss-2026-12-23",
@@ -12329,7 +12329,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-23"
     },
     {
@@ -14084,7 +14084,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/RICCHI-E-POVERI-60-YEARS-OF-SUCCESS",
       "url": "https://www.ticketportal.sk/event/RICCHI-E-POVERI-60-YEARS-OF-SUCCESS",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066515/orig_2026827121456_RICCHI_E_POVERI_a___60_YEARS_OF_SUCCESS.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066515/orig_2026827121456_RICCHI_E_POVERI_a___60_YEARS_OF_SUCCESS.jpg?tag=FE4DB7FA64442218DB90E810727FE37C",
       "lat": 48.3069,
       "lon": 18.0764,
       "announcedAt": "",
@@ -14101,7 +14101,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-23"
     },
     {
@@ -14674,7 +14674,7 @@
       "seller": "Ticketportal.sk",
       "ticketUrl": "https://www.ticketportal.sk/event/RICCHI-E-POVERI-60-YEARS-OF-SUCCESS",
       "url": "https://www.ticketportal.sk/event/RICCHI-E-POVERI-60-YEARS-OF-SUCCESS",
-      "poster": "https://www.ticketportal.sk/images/podujatie/1066515/orig_2026827121456_RICCHI_E_POVERI_a___60_YEARS_OF_SUCCESS.jpg?tag=",
+      "poster": "https://www.ticketportal.sk/images/podujatie/1066515/orig_2026827121456_RICCHI_E_POVERI_a___60_YEARS_OF_SUCCESS.jpg?tag=FE4DB7FA64442218DB90E810727FE37C",
       "lat": null,
       "lon": null,
       "announcedAt": "",
@@ -14691,7 +14691,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-23"
     },
     {
