@@ -238,7 +238,7 @@ ZNAME_SVETOVE_KAPELY = [
     "hammerfall", "helloween", "blind guardian", "amon amarth",
     "arch enemy", "in flames", "kreator", "sodom", "accept",
     "europe", "whitesnake", "def leppard", "mötley crüe", "poison",
-    "bryan adams", "sting", "elton john", "paul mccartney",
+    "bryan adams", "sting", "elton john", "paul mccartney", "beth hart",
     "roger waters", "david gilmour", "eric clapton", "mark knopfler",
     "eminem", "snoop dogg", "50 cent", "ecco2k", "2hollis",
         "cashanova bulhar", "ca$hanova bulhar", "renne dang",
@@ -434,6 +434,9 @@ SVETOVE_HVEZDY = [
     "jennifer lopez",
     # Rod Stewart je megahvězda (Jean 19. 12. 2026).
     "rod stewart",
+    # Beth Hart je světová hvězda (Jean 27. 12. 2026),
+    # koncert 2. 3. 2027 v Kongresovém centru Praha.
+    "beth hart",
     # rap / hip hop (10)
     "eminem", "jay-z", "kendrick lamar", "drake",
     "kanye west", "snoop dogg", "50 cent", "travis scott",
@@ -531,7 +534,8 @@ STREDNI_SALY = [
     "arena wien", "gasometer", "halle f",
     "raiffeisen halle", "szene wien", "posthof", "wuk",
     # Doplněno 19. 12. 2026: větší kluby a sály ve všech městech ve volbách CZ/SK/AT/PL/DE, i když nejsou největší halou města.
-    "archa", "archa+", "kongresove centrum praha", "futurum",
+    "archa", "archa+", "kongresove centrum praha",
+    "prague congress centre", "congress centre prague", "futurum",
     "cargo gallery", "storm club", "lucerna", "lucerna music bar",
     "kasarna karlin", "hala kralovka", "kralovka", "krizikovy pavilony",
     "a-park", "ledarny", "hybernia", "malostranska beseda",
@@ -1200,7 +1204,7 @@ ZNAMI_INTERPRETI = {
         "stevie nicks", "steve miller band",         "seether",         "radiohead", "rabbit junk", "puddle of mudd",
         "paul gilbert", "one desire", "neal morse",
         "long distance calling",         "lenny kravitz", "kings of leon", "joan jett",         "h.e.a.t", "gotthard", "eagles", "doobie brothers", "journey",
-        "billy idol", "joe satriani", "joe bonamassa",
+        "billy idol", "joe satriani", "joe bonamassa", "beth hart",
         "zrní", "wanastowi vjecy",
         "daniel landa", "framus five", "fleret",
         "buty", "krausberry", "walda gang", "ready kirken", "katapult",
