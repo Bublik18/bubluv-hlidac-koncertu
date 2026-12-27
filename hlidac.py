@@ -3025,8 +3025,12 @@ def zkontroluj_goout():
                         break
                 mesto = MESTA_EN_CZ.get(mesto.lower(), mesto)
                 tagy = [str(t).lower() for t in (ev.get("tags") or [])]
+                # Známá kapela projde i s vyřazeným tagem:
+                # Beth Hart má na GoOutu jazz/blues, ale je
+                # světová hvězda (Jean 27. 12. 2026).
                 if any(t in GOOUT_VYRADIT_TAGY for t in tagy) and \
-                        "metal" not in tagy:
+                        "metal" not in tagy and \
+                        not je_znama_kapela(titulek):
                     continue
                 zanr = ""
                 for klic, nazev in GOOUT_ZANRY:
