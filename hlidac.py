@@ -1602,11 +1602,17 @@ def _auto_jadro(band: str) -> str:
 def _auto_cache():
     global _AUTO_CACHE
     if _AUTO_CACHE is None:
-        try:
-            with open(_AUTO_SOUBOR, encoding="utf-8") as f:
-                _AUTO_CACHE = json.load(f).get("jmena", {})
-        except Exception:
-            _AUTO_CACHE = {}
+        _AUTO_CACHE = {}
+        # Cache se nese i v koncerty.json (klíč znamiAuto), protože
+        # ten workflow ukládá do repa; znami_auto.json je viditelná
+        # kopie, kterou lze ručně upravit/škrtat.
+        for cesta, klic in ((OUTPUT_FILE, "znamiAuto"),
+                            (_AUTO_SOUBOR, "jmena")):
+            try:
+                with open(cesta, encoding="utf-8") as f:
+                    _AUTO_CACHE.update(json.load(f).get(klic, {}))
+            except Exception:
+                pass
     return _AUTO_CACHE
 
 
@@ -4931,6 +4937,7 @@ def main():
         "updatedAt": datetime.now().strftime("%d.%m.%Y %H:%M"),
         "newCount": len(nove),
         "concerts": serazene,
+        "znamiAuto": _auto_cache(),
     }
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(vystup, f, ensure_ascii=False, indent=2)
