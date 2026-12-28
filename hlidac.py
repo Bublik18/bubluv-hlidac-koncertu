@@ -399,6 +399,16 @@ ZNAME_DOMACI_KAPELY = [
     "barbora poláková", "tereza kerndlová", "petr kolář", "lunetic",
     "emma smetana", "jordan haj", "kontrafakt", "kapitán demo", "sara rikas",
     "redzed", "ektor",
+    # Kytaroví mágové a světové hvězdy mimo žánr (Jean
+    # 28. 12. 2026): chyběli, sólový koncert by prošel jen
+    # ve velkém sále. Beth Hart už v seznamu je (27. 12.).
+    "guthrie govan", "nuno bettencourt", "extreme",
+    "zakk wylde", "marty friedman", "andy timmons",
+    "eric johnson", "steve morse", "dixie dregs",
+    # Electric Light Orchestra a Genesis (Jean 28. 12. 2026)
+    # v seznamu nebyly, automaticky by neprošly.
+    "electric light orchestra", "jeff lynne's elo",
+    "jeff lynne", "genesis",
 ]
 # (a2) Odznaky hvězd – jen opravdu největší jména, asi 10
 #      nejlepších z každé kategorie/žánru (18. 12. 2026).
@@ -1206,6 +1216,11 @@ ZNAMI_INTERPRETI = {
         "paul gilbert", "one desire", "neal morse",
         "long distance calling",         "lenny kravitz", "kings of leon", "joan jett",         "h.e.a.t", "gotthard", "eagles", "doobie brothers", "journey",
         "billy idol", "joe satriani", "joe bonamassa", "beth hart",
+        "guthrie govan", "nuno bettencourt", "extreme",
+        "zakk wylde", "marty friedman", "andy timmons",
+        "eric johnson", "steve morse", "dixie dregs",
+        "electric light orchestra", "jeff lynne's elo",
+        "jeff lynne", "genesis",
         "zrní", "wanastowi vjecy",
         "daniel landa", "framus five", "fleret",
         "buty", "krausberry", "walda gang", "ready kirken", "katapult",
