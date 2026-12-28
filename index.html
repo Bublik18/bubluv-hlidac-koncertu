@@ -1239,14 +1239,13 @@
       filter: drop-shadow(0 4px 8px rgba(0,0,0,.75))
               drop-shadow(0 0 9px rgba(255,125,0,.55));
     }
-    /* Světlý režim: oranžové tlačítkové pozadí i tmavý
-       nápis zůstávají, jako u ostatních knoflíků. */
+    /* Světlý režim: mega vlajka hnědá jako ostatní
+       tlačítka, se světlým nápisem (Jean 28. 12. 2026);
+       přesné pozadí drží společné pravidlo tlačítek
+       ve světlém režimu níže. */
     body.light .tier-badge.mega {
-      color: #161003;
+      color: #f7ecd2;
       border: none;
-      background:
-        linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
-        url("oranzova.jpg") center / cover no-repeat;
     }
     .tier-badge.mega .mega-label {
       position: relative;
@@ -1384,6 +1383,19 @@
       line-height: 1.55;
     }
     .visit-count { font-size: .78rem; opacity: .85; }
+    /* Počítadlo návštěv je zároveň tlačítko: po kliknutí
+       se rozbalí statistika zařízení (Jean 28. 12. 2026).
+       Vypadá dál jako malý text u autora, ne jako knoflík. */
+    button.visit-count {
+      background: none; border: none; color: inherit;
+      font: inherit; font-size: .78rem; cursor: pointer;
+      padding: 2px 6px;
+    }
+    .device-stats {
+      display: block; font-size: .78rem; line-height: 1.6;
+      opacity: .9;
+    }
+    .device-stats[hidden] { display: none; }
 
     /* QR kód pro sdílení je jen v Návodu (tlačítko dole
        na stránce Jean nechtěl). */
@@ -1402,7 +1414,7 @@
       color: var(--orange); text-decoration: underline;
       text-underline-offset: 3px; word-break: break-all;
     }
-    body.light .qr-url { color: #b34a00; }
+    body.light .qr-url { color: #4c2c13; }
     /* Sdílení odkazu kamarádovi přímo z Návodu: Sdílet
        otevře nabídku aplikací (WhatsApp apod.), Zkopírovat
        uloží adresu do schránky. */
@@ -1813,6 +1825,17 @@
     body.light {
       --text: #241a10;
       --muted: #5c4a33;
+      /* Oranžová je na novinovém pozadí špatně čitelná
+         (Jean 28. 12. 2026): ve světlém režimu ji všude
+         nahrazuje tmavě hnědá jako dřevěné hřebíky
+         (gradient hřebíku #7a4e28 / #4c2c13 / #241203).
+         Tmavý režim zůstává oranžovo-černý. */
+      --orange: #6b3f1d;
+      --orange-bright: #4c2c13;
+      --orange-pale: #7a4e28;
+      --orange-dark: #3a2110;
+      --neon-cyan: #6b3f1d;
+      --neon-blue: #4c2c13;
       --edge: #a68a5f;
       --card-bg: #f3e5c3;
       /* Hrubý dřevěný hřebík místo bílého nýtku ve světlém
@@ -1879,18 +1902,84 @@
       color: #241a10;
       border-color: #a68a5f;
     }
+    /* Tlačítka ve světlém režimu: pozadí hnědé jako
+       dřevěné hřebíky (ne oranžová textura z tmavého
+       režimu) a písmo světlé jako novinové pozadí,
+       aby bylo dobře čitelné (Jean 28. 12. 2026). */
     body.light .top-tab.active, body.light .chip.selected,
     body.light .nav-btn.active, body.light .btn-star.fav,
     body.light .btn-ticket, body.light .btn-search,
     body.light .btn-clear-search, body.light .btn-share-link,
     body.light .btn-copy-link, body.light .btn-install,
     body.light .btn-new, body.light .btn-new.active,
-    body.light .btn-check {
+    body.light .btn-check, body.light .btn-guide.active,
+    body.light .list-count, body.light .ntfy-btn,
+    body.light .btn-reject-confirm,
+    body.light .tier-badge.mega {
       background:
-        linear-gradient(rgba(255,150,0,.12), rgba(160,60,0,.22)),
-        url("oranzova.jpg") center / cover no-repeat;
-      color: #161003;
+        repeating-linear-gradient(103deg, rgba(255,246,220,.10) 0 1px, transparent 1px 9px),
+        linear-gradient(180deg, #7a4e28 0%, #5a3418 45%, #4c2c13 100%);
+      border-color: #3a2110;
+      color: #f7ecd2;
+      text-shadow: 0 1px 0 rgba(0,0,0,.55);
+      box-shadow: inset 0 1px 0 rgba(255,246,220,.35),
+        inset 0 -9px 14px rgba(36,18,3,.45),
+        0 4px 10px rgba(92,64,28,.35);
+      filter: none;
     }
+    /* Datum koncertu: hnědý štítek se světlým písmem
+       místo tmavého štítku s oranžovým písmem. */
+    body.light .concert-date {
+      background: linear-gradient(180deg, #7a4e28, #4c2c13);
+      border-color: #3a2110;
+      color: #f7ecd2;
+      text-shadow: 0 1px 0 rgba(0,0,0,.55);
+      box-shadow: inset 0 1px 0 rgba(255,246,220,.35),
+        0 3px 8px rgba(92,64,28,.35);
+    }
+    /* Oranžové nadpisy a texty ve světlém režimu hnědě
+       a bez oranžové záře, ať jsou čitelné. */
+    body.light .panel-title, body.light .month-label,
+    body.light .help-box strong, body.light .detail-date {
+      color: #4c2c13;
+      text-shadow: 0 1px 0 rgba(255,246,220,.8);
+    }
+    body.light .app-title::after {
+      color: #4c2c13;
+      -webkit-text-fill-color: #4c2c13;
+      filter: drop-shadow(0 1px 0 rgba(255,246,220,.8));
+    }
+    body.light .band-suggestion { border-color: #6b3f1d; }
+    body.light .btn-festival-program { border-color: #6b3f1d; }
+    body.light .progress-track {
+      background: #d9c49a; border-color: #a68a5f;
+    }
+    body.light .progress-fill {
+      background: linear-gradient(90deg, #7a4e28, #4c2c13);
+      box-shadow: none;
+    }
+    body.light .dot-badge {
+      background: #4c2c13;
+      box-shadow: 0 0 6px rgba(76,44,19,.7);
+    }
+    /* Paroháč na aktivní (hnědé) záložce světlý, černý
+       by na hnědé nebyl vidět. */
+    body.light #top-events.active::before,
+    body.light #nav-events.active::before {
+      filter: brightness(0) invert(1) opacity(.92);
+    }
+    body.light .header-spacer {
+      box-shadow: 0 0 14px rgba(92,64,28,.45),
+        0 4px 10px rgba(92,64,28,.4);
+    }
+    body.light .bottom-nav {
+      box-shadow: 0 -5px 20px rgba(92,64,28,.35);
+    }
+    body.light button:focus-visible,
+    body.light a:focus-visible {
+      outline-color: #4c2c13;
+    }
+    body.light select option:checked { background: #e2cb97; }
     body.light .bottom-nav {
       background:
         var(--paper) center / 100% 100% no-repeat,
@@ -1930,8 +2019,8 @@
         rgba(238,222,184,.95));
       border-color: #a68a5f;
     }
-    body.light .tier-badge.venue { color: #9a4a00; }
-    body.light .tier-badge.fav { color: #8a4d00; }
+    body.light .tier-badge.venue { color: #4c2c13; border-color: #6b3f1d; }
+    body.light .tier-badge.fav { color: #4c2c13; border-color: #6b3f1d; }
     body.light .copy-box { background: #fbf3da; color: #241a10; }
     body.light .month-group { border-bottom-color: rgba(122,84,38,.35); }
     body.light .band-row { border-bottom-color: rgba(122,84,38,.35); }
@@ -2587,7 +2676,7 @@
           <p>Potvrzené kapely z programů festivalů mají na kartě odznak 🎪 Festival. Novinky jsou řazené od nejčerstvěji přidaných a zůstávají v záložce Novinky, dokud je tlačítkem Beru na vědomí neodklikneš. Po kliknutí už se znovu neukazují, ale koncert dál zůstává v záložce Koncerty. Pokud sám nezmáčkneš tlačítko Beru na vědomí, po pěti výskytech (zapnutích aplikace) novinka mizí z Novinek a zůstává jen v Koncertech. Přepínání stránek ani obnovení stránky přetažením prstem shora dolů se do toho nepočítá, počítá se jen skutečné zapnutí aplikace. Tlačítko Vstupenky vede na prodejce (Ticketmaster, Ticketportal, GoOut, Eventim, Songkick nebo program sálu). Obrázky se načítají vždy. Datum je na kartě vždy vidět, dlouhý název se zkrátí; po kliknutí na kartu se otevře detail s celým názvem a datem. U článku bez data koncertu je na kartě datum novinky a v detailu je napsáno, že datum koncertu není uvedené.</p>
           <p><strong>Nezajímá mě a zamítnuté kapely:</strong> na kartě každého koncertu je tlačítko <em>✕ Nezajímá mě</em>. Po kliknutí se aplikace zeptá na potvrzení: pokud tě kapela opravdu nezajímá, už se ti nebude nikdy načítat do koncertů. Po potvrzení se celá kapela zařadí mezi <em>zamítnuté kapely</em> a všechny její koncerty zmizí ze seznamů (Koncerty, Novinky i měsíční kalendář), i po novém načtení stránky. Volba se ukládá jen v tomto prohlížeči. Zamítnuté kapely najdeš na záložce <em>Kapely</em> v seznamu <em>Zamítnuté kapely</em>; tlačítkem <em>Odebrat</em> u kapely ji z tohoto seznamu vrátíš a její koncerty se zase budou zobrazovat. Jednotlivé koncerty skryté dřívější verzí aplikace můžeš pořád vrátit ve filtrech tlačítkem <em>Zobrazit skryté koncerty</em> a pak <em>Zobrazit znovu</em> u koncertu.</p>
         `,
-        visitsLabel: "Počet návštěv",
+        visitsLabel: "Počet návštěv", devicesTotalLabel: "Zařízení celkem",
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       sk: {
@@ -2673,7 +2762,7 @@
           <p>Potvrdené kapely z programov festivalov majú na karte odznak 🎪 Festival. Novinky sú zoradené od najčerstvejšie pridaných a zostávajú v záložke Novinky, kým ich tlačidlom Beriem na vedomie neodklikneš. Po kliknutí sa už znovu neukazujú, ale koncert ďalej zostáva v záložke Koncerty. Ak sám nestlačíš tlačidlo Beriem na vedomie, po piatich výskytoch (zapnutiach aplikácie) novinka zmizne z Noviniek a zostane len v Koncertoch. Prepínanie stránok ani obnovenie stránky potiahnutím prstom zhora nadol sa do toho nepočíta, počíta sa len skutočné zapnutie aplikácie. Tlačidlo Vstupenky vedie na predajcu. Obrázky sa načítajú vždy. Dátum je na karte vždy vidieť, dlhý názov sa skráti; po kliknutí na kartu sa otvorí detail s celým názvom a dátumom. Pri článku bez dátumu koncertu je na karte dátum novinky a v detaile je napísané, že dátum koncertu nie je uvedený.</p>
           <p><strong>Nezaujíma ma a zamietnuté kapely:</strong> na karte každého koncertu je tlačidlo <em>✕ Nezaujíma ma</em>. Po kliknutí sa aplikácia opýta na potvrdenie: ak ťa kapela naozaj nezaujíma, už sa ti nikdy nebude načítavať do koncertov. Po potvrdení sa celá kapela zaradí medzi <em>zamietnuté kapely</em> a všetky jej koncerty zmiznú zo zoznamov (Koncerty, Novinky aj mesačný kalendár), aj po novom načítaní stránky. Voľba sa ukladá len v tomto prehliadači. Zamietnuté kapely nájdeš na záložke <em>Kapely</em> v zozname <em>Zamietnuté kapely</em>; tlačidlom <em>Odobrať</em> pri kapele ju z tohto zoznamu vrátiš a jej koncerty sa zase budú zobrazovať. Jednotlivé koncerty skryté skoršou verziou aplikácie môžeš stále vrátiť vo filtroch tlačidlom <em>Zobraziť skryté koncerty</em> a potom <em>Zobraziť znovu</em> pri koncerte.</p>
         `,
-        visitsLabel: "Počet návštev",
+        visitsLabel: "Počet návštev", devicesTotalLabel: "Zariadení celkom",
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nekomerční rozcestník pro fanoušky 🤘"
       },
       en: {
@@ -2759,7 +2848,7 @@
           <p>Confirmed bands from festival programmes carry a 🎪 Festival badge on their card. News is sorted by most recently added and stays on the News tab until you acknowledge it with the Got it button. Once acknowledged it will not show again, but the concert remains on the Concerts tab. If you don't tap the Got it button yourself, after five occurrences (app starts) the news item disappears from News and remains only in Concerts. Switching between pages and refreshing the page by pulling down do not count; only actually starting the app counts. The Tickets button leads to the seller. Images always load. The date is always visible on the card and long names are shortened; tapping a card opens details with the full name and date. For an article without a concert date, the card shows the news date and the details say the concert date is not stated.</p>
           <p><strong>Not interested and rejected bands:</strong> every concert card has a <em>✕ Not interested</em> button. Clicking it asks for confirmation: if you really are not interested in the band, it will never be loaded into your concerts again. Once confirmed, the whole band goes to your <em>rejected bands</em> and all its concerts disappear from the lists (Concerts, News and the monthly calendar), even after reloading the page. The choice is stored only in this browser. You will find rejected bands on the <em>Bands</em> tab in the <em>Rejected bands</em> list; use the <em>Remove</em> button by a band to take it off that list and its concerts will show again. Individual concerts hidden with an earlier version of the app can still be brought back in the filters with <em>Show hidden concerts</em> and then <em>Show again</em> on the concert.</p>
         `,
-        visitsLabel: "Visits",
+        visitsLabel: "Visits", devicesTotalLabel: "Devices total",
         footerHtml: "© 2026 GigRadar · Author: Bubla<br />Non-commercial concert hub for fans 🤘"
       },
       de: {
@@ -2845,7 +2934,7 @@
           <p>Bestätigte Bands aus Festivalprogrammen tragen auf ihrer Karte das Abzeichen 🎪 Festival. Neuigkeiten sind nach zuletzt hinzugefügt sortiert und bleiben im Tab Neuigkeiten, bis du sie mit der Schaltfläche Verstanden bestätigst. Danach werden sie nicht wieder gezeigt, das Konzert bleibt aber im Tab Konzerte. Wenn du die Schaltfläche Verstanden nicht selbst antippst, verschwindet die Neuigkeit nach fünf Vorkommen (App-Starts) aus den Neuigkeiten und bleibt nur in den Konzerten. Das Wechseln zwischen den Seiten und das Aktualisieren der Seite durch Herunterziehen zählen nicht mit; gezählt wird nur das wirkliche Starten der App. Die Schaltfläche Tickets führt zum Verkäufer. Bilder werden immer geladen. Das Datum ist auf der Karte immer sichtbar, lange Namen werden gekürzt; ein Tipp auf die Karte öffnet Details mit vollem Namen und Datum. Bei einem Artikel ohne Konzertdatum zeigt die Karte das Nachrichtendatum und in den Details steht, dass kein Konzertdatum angegeben ist.</p>
           <p><strong>Kein Interesse und abgelehnte Bands:</strong> auf jeder Konzertkarte gibt es eine Schaltfläche <em>✕ Kein Interesse</em>. Nach dem Klick fragt die App um Bestätigung: Wenn dich die Band wirklich nicht interessiert, wird sie nie wieder in deine Konzerte geladen. Nach der Bestätigung kommt die ganze Band zu den <em>abgelehnten Bands</em> und alle ihre Konzerte verschwinden aus den Listen (Konzerte, Neuigkeiten und Monatskalender), auch nach dem Neuladen der Seite. Die Auswahl wird nur in diesem Browser gespeichert. Abgelehnte Bands findest du im Tab <em>Bands</em> in der Liste <em>Abgelehnte Bands</em>; mit der Schaltfläche <em>Entfernen</em> bei einer Band nimmst du sie von dieser Liste und ihre Konzerte werden wieder gezeigt. Einzelne Konzerte, die mit einer früheren Version der App versteckt wurden, kannst du weiterhin in den Filtern mit <em>Versteckte Konzerte zeigen</em> und dann <em>Wieder zeigen</em> beim Konzert zurückholen.</p>
         `,
-        visitsLabel: "Besuche",
+        visitsLabel: "Besuche", devicesTotalLabel: "Geräte gesamt",
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Nicht-kommerzieller Konzert-Wegweiser für Fans 🤘"
       },
       pl: {
@@ -2931,7 +3020,7 @@
           <p>Potwierdzone zespoły z programów festiwali mają na karcie odznakę 🎪 Festiwal. Nowości są sortowane od ostatnio dodanych i zostają w zakładce Nowości, dopóki nie potwierdzisz ich przyciskiem Rozumiem. Po potwierdzeniu nie pokażą się ponownie, ale koncert nadal zostaje w zakładce Koncerty. Jeśli sam nie naciśniesz przycisku Rozumiem, po pięciu wystąpieniach (uruchomieniach aplikacji) nowość znika z Nowości i zostaje tylko w Koncertach. Przełączanie stron ani odświeżanie strony przez pociągnięcie w dół się do tego nie liczy; liczy się tylko rzeczywiste uruchomienie aplikacji. Przycisk Bilety prowadzi do sprzedawcy. Obrazy ładują się zawsze. Data jest zawsze widoczna na karcie, a długie nazwy są skracane; kliknięcie karty otwiera szczegóły z pełną nazwą i datą. Przy artykule bez daty koncertu karta pokazuje datę wiadomości, a w szczegółach jest napisane, że data koncertu nie jest podana.</p>
           <p><strong>Nie interesuje mnie i odrzucone zespoły:</strong> na karcie każdego koncertu jest przycisk <em>✕ Nie interesuje mnie</em>. Po kliknięciu aplikacja pyta o potwierdzenie: jeśli zespół naprawdę cię nie interesuje, nigdy więcej nie będzie wczytywany do twoich koncertów. Po potwierdzeniu cały zespół trafia do <em>odrzuconych zespołów</em> i wszystkie jego koncerty znikają z list (Koncerty, Nowości i kalendarz miesięczny), nawet po odświeżeniu strony. Wybór zapisuje się tylko w tej przeglądarce. Odrzucone zespoły znajdziesz w zakładce <em>Zespoły</em> na liście <em>Odrzucone zespoły</em>; przyciskiem <em>Usuń</em> przy zespole zdejmiesz go z tej listy i jego koncerty będą pokazywane ponownie. Pojedyncze koncerty ukryte wcześniejszą wersją aplikacji możesz nadal przywrócić w filtrach przyciskiem <em>Pokaż ukryte koncerty</em>, a potem <em>Pokaż ponownie</em> przy koncercie.</p>
         `,
-        visitsLabel: "Liczba odwiedzin",
+        visitsLabel: "Liczba odwiedzin", devicesTotalLabel: "Urządzeń łącznie",
         footerHtml: "© 2026 GigRadar · Autor: Bubla<br />Niekomercyjny przewodnik koncertowy dla fanów 🤘"
       }
     };
@@ -3305,7 +3394,8 @@
         t.navFestivals || "Festivaly";
       document.getElementById("nav-bands").textContent = t.navBands;
       document.getElementById("footerNote").innerHTML = t.footerHtml +
-        `<br /><span class="visit-count" id="visitCount"></span>`;
+        `<br /><button type="button" class="visit-count" id="visitCount" aria-expanded="false" onclick="toggleDeviceStats()"></button>` +
+        `<span class="device-stats" id="deviceStats" hidden></span>`;
       renderVisitCount();
       updateBandSearchUi(t);
 
@@ -3366,6 +3456,23 @@
         // vybraný Ben Cristovao a seznam byl prázdný)
         // se při načtení maže a nikdy nepoužije.
         delete saved.bandFilter;
+        // Automatický jazyk při prvním otevření (Jean
+        // 28. 12. 2026): když ještě žádný jazyk není
+        // uložený, vezme se jazyk telefonu/prohlížeče,
+        // pokud je to cs/sk/en/de/pl, jinak výchozí
+        // čeština. Uložený jazyk (stávající uživatelé
+        // i vlastní volba) se nikdy nepřepisuje.
+        if (!(typeof saved.lang === "string" && I18N[saved.lang])) {
+          const navLangs = (navigator.languages &&
+              navigator.languages.length)
+            ? navigator.languages
+            : [navigator.language || ""];
+          for (const navLang of navLangs) {
+            const code = String(navLang || "")
+              .toLowerCase().split("-")[0];
+            if (I18N[code]) { saved.lang = code; break; }
+          }
+        }
         state = { ...state, ...saved };
       } catch (e) {}
       // Validace uložených filtrů: starý/poškozený stav
@@ -9137,30 +9244,150 @@
     }
 
 
-    // Malé počítadlo návštěv dole v Návodu u autora.
-    // Bezplatná služba Abacus, bez registrace a bez
-    // osobních údajů. První čítač (navstevy) funguje
-    // jako dosud: z jednoho zařízení se započítá
-    // nejvýš jedna návštěva denně (datum v localStorage),
-    // ostatní otevření téhož dne číslo jen přečtou.
-    // Když služba neodpoví, číselko se prostě neukáže.
+    // Malé počítadlo návštěv dole u autora. Bezplatná
+    // služba Abacus, bez registrace a bez osobních
+    // údajů. Zobrazuje se jen počet návštěv (čítač
+    // navstevy, nejvýš jedna návštěva z zařízení
+    // denně, datum v localStorage; ostatní otevření
+    // téhož dne číslo jen přečtou).
+    //
+    // Po kliknutí na počítadlo se rozbalí statistika
+    // jen pro Jeana (28. 12. 2026): celkový počet
+    // zařízení (instalací) a počet zařízení
+    // v jednotlivých jazycích. Každé zařízení se do
+    // počtu zařízení zapíše jen jednou, při prvním
+    // otevření této verze, pak už nikdy (značka
+    // v localStorage; bez funkčního localStorage se
+    // zařízení raději nezapočítá, než aby se počítalo
+    // opakovaně). Jazyk zařízení je jazyk aplikace
+    // při tomto prvním zápisu. Samostatné čítače:
+    // zarizeni-celkem a zarizeni-cs/sk/en/de/pl.
+    // Když služba neodpoví, ukážou se pomlčky a nic
+    // nespadne.
+    const DEVICE_LANGS = ["cs", "sk", "en", "de", "pl"];
+    const DEVICE_LANG_NAMES = {
+      cs: "Čeština", sk: "Slovenčina", en: "English",
+      de: "Deutsch", pl: "Polski"
+    };
     let visitCountValue = null;
+    let deviceStatsOpen = false;
+    let deviceStatsValues = null;
     function renderVisitCount() {
       const el = document.getElementById("visitCount");
       if (!el) return;
       const t = I18N[state.lang] || I18N.cs;
+      el.setAttribute("aria-expanded",
+        deviceStatsOpen ? "true" : "false");
       if (visitCountValue === null) {
         el.textContent = "";
-        return;
+      } else {
+        el.textContent = `${t.visitsLabel || "Počet návštěv"}: `
+          + visitCountValue.toLocaleString(state.lang);
       }
-      el.textContent = `${t.visitsLabel || "Počet návštěv"}: `
-        + visitCountValue.toLocaleString(state.lang);
+      renderDeviceStats();
     }
-    function fetchCounter(base, action, key) {
+    function renderDeviceStats() {
+      const el = document.getElementById("deviceStats");
+      if (!el) return;
+      el.hidden = !deviceStatsOpen;
+      if (!deviceStatsOpen) { el.textContent = ""; return; }
+      const t = I18N[state.lang] || I18N.cs;
+      const fmt = v => (typeof v === "number")
+        ? v.toLocaleString(state.lang) : "–";
+      const values = deviceStatsValues || {};
+      const lines = [
+        `${t.devicesTotalLabel || "Zařízení celkem"}: ${fmt(values.total)}`
+      ];
+      DEVICE_LANGS.forEach(code => {
+        lines.push(`${DEVICE_LANG_NAMES[code]}: ${fmt(values[code])}`);
+      });
+      el.innerHTML = lines.map(escapeHtml).join("<br />");
+    }
+    function fetchCounter(base, action, key, zeroOn404) {
       return fetch(base + action + "/" + key, { cache: "no-store" })
-        .then(r => r.ok ? r.json() : null)
+        .then(r => {
+          if (r.ok) return r.json();
+          // Čítač, do kterého ještě žádné zařízení
+          // nezapsalo, služba nezná – to je nula,
+          // ne chyba.
+          if (zeroOn404 && r.status === 404) return { value: 0 };
+          return null;
+        })
         .then(d => (d && typeof d.value === "number") ? d.value : null)
         .catch(() => null);
+    }
+    function loadDeviceStats() {
+      const base = "https://abacus.jasoncameron.dev/";
+      const keys = { total: "zarizeni-celkem" };
+      DEVICE_LANGS.forEach(code => {
+        keys[code] = "zarizeni-" + code;
+      });
+      const names = Object.keys(keys);
+      Promise.all(names.map(name =>
+        fetchCounter(base, "get",
+          "bubluv-hlidac-koncertu/" + keys[name], true)
+      )).then(results => {
+        const values = {};
+        names.forEach((name, i) => { values[name] = results[i]; });
+        deviceStatsValues = values;
+        renderDeviceStats();
+      }).catch(() => {});
+    }
+    function toggleDeviceStats() {
+      deviceStatsOpen = !deviceStatsOpen;
+      renderVisitCount();
+      if (deviceStatsOpen) loadDeviceStats();
+    }
+    // Jednorázový zápis zařízení do statistiky.
+    // Značka drží i jazyk a to, zda už proběhl zápis
+    // do celkového čítače, aby se při výpadku služby
+    // při dalším otevření dopsalo jen to chybějící
+    // a nic se nezapočítalo dvakrát.
+    function countDeviceOnce() {
+      const markerKey = "gigradar_device_counted_v104";
+      let marker = null;
+      try { marker = localStorage.getItem(markerKey); }
+      catch (e) { return; }
+      if (marker && marker.indexOf("done:") === 0) return;
+      let lang = DEVICE_LANGS.includes(state.lang)
+        ? state.lang : "cs";
+      let totalDone = false;
+      if (marker && marker.indexOf("pending:") === 0) {
+        const parts = marker.split(":");
+        if (DEVICE_LANGS.includes(parts[1])) lang = parts[1];
+        totalDone = parts[2] === "total";
+      } else {
+        // Značku zapsat a ověřit ještě před zápisem
+        // do čítačů; když localStorage nefunguje,
+        // zařízení se nezapočítá.
+        try {
+          localStorage.setItem(markerKey, "pending:" + lang);
+          if (localStorage.getItem(markerKey) !==
+              "pending:" + lang)
+            return;
+        } catch (e) { return; }
+      }
+      const base = "https://abacus.jasoncameron.dev/";
+      const ns = "bubluv-hlidac-koncertu/";
+      const hitLang = () =>
+        fetchCounter(base, "hit", ns + "zarizeni-" + lang)
+          .then(value => {
+            if (value === null) return;
+            try {
+              localStorage.setItem(markerKey, "done:" + lang);
+            } catch (e) {}
+            if (deviceStatsOpen) loadDeviceStats();
+          });
+      if (totalDone) { hitLang(); return; }
+      fetchCounter(base, "hit", ns + "zarizeni-celkem")
+        .then(value => {
+          if (value === null) return;
+          try {
+            localStorage.setItem(markerKey,
+              "pending:" + lang + ":total");
+          } catch (e) { return; }
+          hitLang();
+        });
     }
     function countVisit() {
       const base = "https://abacus.jasoncameron.dev/";
@@ -9187,6 +9414,7 @@
     switchTab("news");
     sendTelemetry("Otevření aplikace", "", "");
     countVisit();
+    countDeviceOnce();
     runCheck(false);
   </script>
   <script>
