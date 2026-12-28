@@ -3471,6 +3471,11 @@
         // pokud je to cs/sk/en/de/pl, jinak výchozí
         // čeština. Uložený jazyk (stávající uživatelé
         // i vlastní volba) se nikdy nepřepisuje.
+        // Spolu s jazykem se při prvním otevření nastaví
+        // i filtr země (Jean 28. 12. 2026): čeština ->
+        // Česko, slovenština -> Slovensko, němčina ->
+        // Německo, polština -> Polsko, angličtina nechá
+        // Česko. Uložená země se nikdy nepřepisuje.
         if (!(typeof saved.lang === "string" && I18N[saved.lang])) {
           const navLangs = (navigator.languages &&
               navigator.languages.length)
@@ -3480,6 +3485,21 @@
             const code = String(navLang || "")
               .toLowerCase().split("-")[0];
             if (I18N[code]) { saved.lang = code; break; }
+          }
+          const savedCountry = String(saved.country || "")
+            .toUpperCase();
+          const countrySaved = !!COUNTRIES[savedCountry] ||
+            Object.keys(COUNTRIES).some(
+              key => COUNTRIES[key].dbCode === savedCountry);
+          if (!countrySaved) {
+            const countryByLang = {
+              cs: "CS", sk: "SK", de: "DE", pl: "PL", en: "CS"
+            };
+            saved.country =
+              countryByLang[saved.lang] || "CS";
+            // Město z cizí země by filtr rozhodilo –
+            // při automatické zemi celá země.
+            delete saved.city;
           }
         }
         state = { ...state, ...saved };

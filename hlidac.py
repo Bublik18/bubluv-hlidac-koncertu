@@ -277,7 +277,7 @@ ZNAME_SVETOVE_KAPELY = [
     "pretty maids", "bleed from within", "steve stevens",
     "shakra", "powerman 5000", "the jacksons",
     "twenty one pilots", "ray wilson", "lene lovich", "yes",
-    "thundermother", "alter bridge",
+    "thundermother", "alter bridge", "wishbone ash",
     "the tea party", "john petrucci",
     "peter gabriel",
     # Z Jeanových playlistů YouTube Music (Google Takeout
@@ -581,7 +581,7 @@ STREDNI_SALY = [
     "kwadrat", "centrum koncertowe a2", "zaklete rewiry", "firlej",
     "klub wytwornia", "wytwornia", "scenografia", "sala ziemi",
     "klub b17", "b17", "tama", "klub tama",
-    "b90", "stary manez", "teatr letni", "kino kosmos",
+    "b90", "stary manez", "parlament", "teatr letni", "kino kosmos",
     "kosmos szczecin", "dk slowianin", "slowianin", "nospr",
     "klub p23", "p23", "krolestwo", "ice krakow",
     "centrum kongresowe ice", "so36", "lido", "saalchen",
@@ -1187,6 +1187,7 @@ ZNAMI_INTERPRETI = {
         "greta van fleet", "roger waters", "rod stewart",
         "kula shaker", "reef", "reytons", "the reytons",
         "placebo", "public image ltd", "smokie", "suzi quatro",
+        "wishbone ash", "thundermother",
         "alt-j", "colour haze", "eagle-eye cherry", "joker out",
         "tornado lue", "tornádo lue", "prazsky vyber",
         "pražský výběr",
@@ -2573,6 +2574,289 @@ def zkontroluj_predpredaj():
         time.sleep(0.1)
     print(f"[Predpredaj.sk]: {len(vysledky)} koncertů "
           f"z {len(list(odkazy)[:45])} detailů.")
+    return vysledky
+
+
+# --- GOPASS Arena Bratislava (Slovensko, Jean 28. 12. 2026) --------
+# Kontrola 28. 12. 2026: Skillet 15. 7. 2027 a Desmod 30 rokov
+# 10. 12. 2027 v GigRadaru chyběly, i když kapely i hala
+# v seznamech jsou. Ticketportal SK čteme jen z homepage
+# a článků a tam tyhle akce nejsou; prodej běží přes vlastní
+# e-shop arény. Její výpis /events je čitelný bez JS: karty
+# div.event-item s třídou music, slovenským datem a plakátem.
+def _kapela_z_titulku(titulek):
+    """Jméno kapely z titulku akce; „SKILLET — After the Storm
+    Tour“ -> „Skillet“, celá velká písmena srovná na běžný tvar."""
+    t = re.sub(r"\s+", " ", (titulek or "")).strip()
+    casti = re.split(r"\s+[—–-]\s+", t, maxsplit=1)
+    if len(casti) == 2 and (je_znama_kapela(casti[0])
+                            or je_mega(casti[0])):
+        t = casti[0]
+    t = cisti_kapelu(t)
+    if t.isupper():
+        t = t.title()
+    return t
+
+
+def zkontroluj_gopass_arena():
+    resp = stahni("https://www.gopassarena.sk/events", timeout=20)
+    soup = BeautifulSoup(resp.text, "html.parser")
+    vysledky = []
+    for karta in soup.select("div.event-item"):
+        if "music" not in (karta.get("class") or []):
+            continue
+        nadpis_el = karta.select_one(".event-card-title")
+        odkaz_el = karta.find("a", href=True)
+        if not nadpis_el or not odkaz_el:
+            continue
+        titulek = nadpis_el.get_text(" ", strip=True)
+        if je_vyrazeny(titulek):
+            continue
+        datum = parsuj_datum(karta.get_text(" ", strip=True))
+        if not datum:
+            continue
+        kapela = _kapela_z_titulku(titulek)
+        if not kapela:
+            continue
+        poster = ""
+        img_div = karta.select_one(".event-card-img")
+        if img_div:
+            m = re.search(r"url\(['\"]?([^'\")]+)",
+                          img_div.get("style") or "")
+            if m:
+                poster = m.group(1)
+        odkaz = urljoin("https://www.gopassarena.sk/",
+                        odkaz_el["href"])
+        vysledky.append(zaznam(
+            kapela[:80], titulek[:160], "GOPASS Arena",
+            "Bratislava", "SK", datum,
+            odhadni_zanr(f"{kapela} {titulek}"),
+            "GOPASS Arena", odkaz, odkaz, "GOPASS Arena", poster))
+    print(f"[GOPASS Arena]: {len(vysledky)} koncertů.")
+    return vysledky
+
+
+# --- Wiener Stadthalle (Rakousko, Jean 28. 12. 2026) ----------------
+# Kontrola 28. 12. 2026: vídeňské termíny Scorpions + Europe
+# 15. 6. 2027, Trivium + In Flames 21. 4. 2027 a Powerwolf
+# 13. 11. 2027 chyběly (Praha/Krakov v datech byly). Prodej
+# je přes oeticket = Eventim, který číst nejde, ale samotná
+# hala má čitelný výpis všech akcí na jedné stránce:
+# li.event-item s názvem, datem, sálem a plakátem. Vstupenky
+# v HTML odkaz nemají (widget), odkazuje se na detail haly.
+def zkontroluj_wiener_stadthalle():
+    resp = stahni("https://www.stadthalle.com/en/events/all-events",
+                  timeout=20)
+    soup = BeautifulSoup(resp.text, "html.parser")
+    vysledky = []
+    for polozka in soup.select("li.event-item"):
+        nadpis_el = polozka.select_one("h3.title")
+        datum_el = polozka.select_one("p.date")
+        odkaz_el = polozka.find(
+            "a", href=re.compile(r"/events/all-events/\d+/"))
+        if not nadpis_el or not datum_el or not odkaz_el:
+            continue
+        titulek = re.sub(r"\s+", " ",
+                         nadpis_el.get_text(" ", strip=True))
+        titulek = re.sub(r"^Detailinfos zu\s+", "", titulek)
+        if je_vyrazeny(titulek):
+            continue
+        # Rozsah dat (výstavy apod.) ber jen první den.
+        datum = parsuj_datum(datum_el.get_text(" ", strip=True))
+        if not datum:
+            continue
+        kapela = _kapela_z_titulku(titulek)
+        if not kapela:
+            continue
+        # Jen známá jména: v hale hraje i kabaret, sport a show,
+        # které do GigRadaru nepatří (filtr by je stejně pustil
+        # přes velkou halu, proto předfiltr tady). Tribute
+        # a filmové/classical show ven, i když nesou slavné jméno.
+        if any(m in titulek.lower() for m in (
+                "one vision of", "the music of", "meets amadeus",
+                "abba gold", "classical", "in concert",
+                "tribute")):
+            continue
+        if not (je_znama_kapela(kapela) or je_mega(kapela)):
+            continue
+        sal_el = polozka.select_one("p.location")
+        sal = sal_el.get_text(" ", strip=True) if sal_el else ""
+        venue = "Wiener Stadthalle" + (f", {sal}" if sal else "")
+        img = polozka.find("img")
+        poster = urljoin("https://www.stadthalle.com/",
+                         img["src"]) if img and img.get("src") else ""
+        odkaz = urljoin("https://www.stadthalle.com/",
+                        odkaz_el["href"])
+        vysledky.append(zaznam(
+            kapela[:80], titulek[:160], venue, "Vídeň", "AT",
+            datum, odhadni_zanr(f"{kapela} {titulek}"),
+            "Wiener Stadthalle", odkaz, odkaz,
+            "Wiener Stadthalle", poster))
+    print(f"[Wiener Stadthalle]: {len(vysledky)} koncertů.")
+    return vysledky
+
+
+# --- eBilet.pl (Polsko, Jean 28. 12. 2026) ---------------------------
+# Kontrola 28. 12. 2026: Wishbone Ash 8.–12. 2. 2027 a
+# Thundermother 28. 3. 2027 Varšava chyběly; prodává je jen
+# eBilet.pl. Kategorie rock/metal mají v HTML strukturovaná
+# data (ld+json ItemList: název, první datum, město, plakát,
+# odkaz na detail). Detail známé kapely čteme pro všechny
+# termíny turné; když detail selže, zůstane aspoň záznam
+# z výpisu. Z této sítě eBilet občas zavírá spojení (proxy),
+# na GitHub Actions může jít – pojistka drží stará data.
+EBILET_KATEGORIE = [
+    ("Rock", "https://www.ebilet.pl/muzyka/rock"),
+    ("Metal", "https://www.ebilet.pl/muzyka/metal"),
+]
+
+
+def _ebilet_terminy_z_detailu(odkaz):
+    """[(datum, město, sál)] z detailu eBiletu, jinak []."""
+    try:
+        resp = stahni(odkaz, timeout=15, pokusu=1)
+    except Exception as e:
+        print(f"[eBilet.pl detail selhal]: {odkaz} {e}")
+        return []
+    soup = BeautifulSoup(resp.text, "html.parser")
+    terminy = []
+
+    def projdi(uzel):
+        if isinstance(uzel, dict):
+            typ = uzel.get("@type", "")
+            if typ in ("Event", "MusicEvent") \
+                    and uzel.get("startDate"):
+                datum = str(uzel["startDate"])[:10]
+                misto = uzel.get("location") or {}
+                sal = misto.get("name", "") if isinstance(
+                    misto, dict) else ""
+                adresa = misto.get("address") or {} if isinstance(
+                    misto, dict) else {}
+                mesto = adresa.get("addressLocality", "") \
+                    if isinstance(adresa, dict) else ""
+                if re.fullmatch(r"202\d-\d\d-\d\d", datum) \
+                        and datum >= TODAY.isoformat():
+                    terminy.append((datum, mesto, sal))
+            for hodnota in uzel.values():
+                projdi(hodnota)
+        elif isinstance(uzel, list):
+            for hodnota in uzel:
+                projdi(hodnota)
+
+    for skript in soup.find_all("script",
+                                type="application/ld+json"):
+        try:
+            projdi(json.loads(skript.get_text()))
+        except (ValueError, TypeError):
+            continue
+    if not terminy:
+        # Záloha: řádky „Město, Sál“ vedle data DD.MM.RRRR
+        # v textu detailu.
+        text = soup.get_text("\n", strip=True)
+        for d, m, r in re.findall(
+                r"(\d{1,2})\.(\d{1,2})\.(202\d)", text):
+            try:
+                datum = date(int(r), int(m), int(d)).isoformat()
+            except ValueError:
+                continue
+            if datum >= TODAY.isoformat():
+                terminy.append((datum, "", ""))
+    # Bez duplicit, v pořadí data.
+    return sorted(set(terminy))
+
+
+def zkontroluj_ebilet():
+    # Rychlý režim: první 3 stránky každé kategorie (čerstvé
+    # a velké akce bývají vpředu), plný režim všechny stránky
+    # podle odkazů na stránkování (nejvýš 12 na kategorii).
+    max_stranek = 3 if REZIM == "fast" else 12
+    akce = {}  # odkaz -> (titulek, datum, město, sál, poster, žánr)
+    for zanr, zaklad in EBILET_KATEGORIE:
+        stranka = 1
+        while stranka <= max_stranek:
+            url = zaklad if stranka == 1 \
+                else f"{zaklad}?page={stranka}"
+            try:
+                resp = stahni(url, timeout=20, pokusu=2)
+            except Exception as e:
+                print(f"[eBilet.pl {url} selhalo]: {e}")
+                break
+            soup = BeautifulSoup(resp.text, "html.parser")
+            nalezeno = 0
+            for skript in soup.find_all(
+                    "script", type="application/ld+json"):
+                try:
+                    data = json.loads(skript.get_text())
+                except (ValueError, TypeError):
+                    continue
+                polozky = data.get("itemListElement", []) \
+                    if isinstance(data, dict) else []
+                for polozka in polozky:
+                    item = polozka.get("item", polozka) \
+                        if isinstance(polozka, dict) else {}
+                    if not isinstance(item, dict):
+                        continue
+                    odkaz = item.get("url", "")
+                    titulek = re.sub(
+                        r"\s+", " ", item.get("name", "")).strip()
+                    datum = str(item.get("startDate", ""))[:10]
+                    if not odkaz or not titulek \
+                            or not re.fullmatch(
+                                r"202\d-\d\d-\d\d", datum) \
+                            or datum < TODAY.isoformat():
+                        continue
+                    nalezeno += 1
+                    if odkaz in akce:
+                        continue
+                    misto = item.get("location") or {}
+                    sal = misto.get("name", "") if isinstance(
+                        misto, dict) else ""
+                    adresa = misto.get("address") or {} \
+                        if isinstance(misto, dict) else {}
+                    mesto = adresa.get("addressLocality", "") \
+                        if isinstance(adresa, dict) else ""
+                    obrazky = item.get("image") or []
+                    poster = obrazky[0] if isinstance(
+                        obrazky, list) and obrazky else ""
+                    akce[odkaz] = (titulek, datum, mesto, sal,
+                                   poster, zanr)
+            # Další stránka jen když existuje odkaz na ni
+            # a tahle něco přinesla.
+            dalsi = soup.find(
+                "a", href=re.compile(
+                    rf"[?&]page={stranka + 1}\b"))
+            if not nalezeno or not dalsi:
+                break
+            stranka += 1
+            time.sleep(0.1)
+    vysledky = []
+    for odkaz, (titulek, datum, mesto, sal, poster,
+                zanr) in akce.items():
+        if je_vyrazeny(titulek) or any(
+                m in titulek.lower() for m in (
+                    "symfonicznie", "tribute", "revival")):
+            continue
+        kapela = _kapela_z_titulku(titulek)
+        if not kapela:
+            continue
+        # Detail (všechny termíny turné) jen pro známá jména,
+        # jinak by se četly stovky detailů.
+        terminy = []
+        if je_znama_kapela(kapela) or je_mega(kapela):
+            terminy = _ebilet_terminy_z_detailu(odkaz)
+            time.sleep(0.1)
+        if not terminy:
+            terminy = [(datum, mesto, sal)]
+        for t_datum, t_mesto, t_sal in terminy:
+            vysledky.append(zaznam(
+                kapela[:80], titulek[:160],
+                t_sal or sal or "eBilet.pl",
+                t_mesto or mesto or "Polsko", "PL", t_datum,
+                odhadni_zanr(f"{kapela} {titulek}",
+                             vychozi=zanr),
+                "eBilet.pl", odkaz, odkaz, "eBilet.pl", poster))
+    print(f"[eBilet.pl]: {len(vysledky)} koncertů "
+          f"z {len(akce)} akcí.")
     return vysledky
 
 
@@ -4048,6 +4332,9 @@ ZDROJE = [
     ("Ticketportal", zkontroluj_ticketportal),
     ("Ticketportal SK", zkontroluj_ticketportal_sk),
     ("Predpredaj.sk", zkontroluj_predpredaj),
+    ("GOPASS Arena", zkontroluj_gopass_arena),
+    ("Wiener Stadthalle", zkontroluj_wiener_stadthalle),
+    ("eBilet.pl", zkontroluj_ebilet),
     ("Sono Centrum", zkontroluj_sono),
     ("Forum Karlín", zkontroluj_forum_karlin),
     ("T ARENA", zkontroluj_t_arena),
@@ -4067,6 +4354,7 @@ ZDROJE = [
 # jedou jen ve full režimu (ráno v 7:00); jejich data mezitím drží pojistka.
 RYCHLE_ZDROJE = {"Hudební magazíny", "Ticketportal",
                  "Ticketportal SK", "Predpredaj.sk", "O2 arena",
+                 "GOPASS Arena", "Wiener Stadthalle", "eBilet.pl",
                  "Live Nation", "Ticketmaster", "GoOut", "Bandsintown"}
 
 
