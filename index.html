@@ -1414,7 +1414,9 @@
       color: var(--orange); text-decoration: underline;
       text-underline-offset: 3px; word-break: break-all;
     }
-    body.light .qr-url { color: #4c2c13; }
+    /* Odkaz v Návodu ve světlém režimu normálně červeně,
+       hnědá ho nezvýrazňovala (Jean 28. 12. 2026). */
+    body.light .qr-url { color: #cc0000; }
     /* Sdílení odkazu kamarádovi přímo z Návodu: Sdílet
        otevře nabídku aplikací (WhatsApp apod.), Zkopírovat
        uloží adresu do schránky. */
@@ -1937,11 +1939,18 @@
       box-shadow: inset 0 1px 0 rgba(255,246,220,.35),
         0 3px 8px rgba(92,64,28,.35);
     }
-    /* Oranžové nadpisy a texty ve světlém režimu hnědě
+    /* Oranžové nadpisy ve světlém režimu hnědě
        a bez oranžové záře, ať jsou čitelné. */
     body.light .panel-title, body.light .month-label,
-    body.light .help-box strong, body.light .detail-date {
+    body.light .detail-date {
       color: #4c2c13;
+      text-shadow: 0 1px 0 rgba(255,246,220,.8);
+    }
+    /* Zvýrazněné texty v Návodu ve světlém režimu normálně
+       červeně, ne světle: hnědá je vůbec nezvýrazňovala
+       (Jean 28. 12. 2026). Tlačítka zůstávají hnědá. */
+    body.light .help-box strong {
+      color: #cc0000;
       text-shadow: 0 1px 0 rgba(255,246,220,.8);
     }
     body.light .app-title::after {
