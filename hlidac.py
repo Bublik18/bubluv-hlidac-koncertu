@@ -323,6 +323,10 @@ ZNAME_SVETOVE_KAPELY = [
     "skillet", "p.o.d.", "body count", "poppy", "knocked", "loose",
     "a day to remember", "marilyn manson", "apocalyptica", "dimmu borgir",
     "steel panther", "running wild", "doro", "the hu", "ice nine kills",
+    # Ostrava v plamenech 2027 (30. 12. 2026): kapely chyběly
+    # v známých, takže z festivalu nic neprocházelo.
+    "the 69 eyes", "69 eyes", "rhapsody of fire", "angus mcsix",
+    "moonlight haze", "moonligh haze", "morphium",
     "slaughter to prevail", "mayhem", "obituary", "insomnium",
     "lord of the lost", "savatage", "satyricon", "primus", "periphery",
     "carpenter brut", "perturbator", "electric wizard", "therion",
@@ -1163,6 +1167,8 @@ ZNAMI_INTERPRETI = {
         "skillet", "p.o.d.", "body count", "poppy", "knocked", "loose",
         "a day to remember", "marilyn manson", "apocalyptica",
         "dimmu borgir", "steel panther", "running wild", "doro", "the hu",
+        "the 69 eyes", "69 eyes", "rhapsody of fire", "angus mcsix",
+        "moonlight haze", "moonligh haze", "morphium",
         "ice nine kills", "slaughter to prevail", "mayhem", "obituary",
         "insomnium", "lord of the lost", "savatage", "satyricon", "primus",
         "periphery", "carpenter brut", "perturbator", "electric wizard",
@@ -1536,8 +1542,6 @@ def je_znama_kapela(band: str) -> bool:
                             "one vision of", "duo jatekok",
                             "symfonicznie")):
         return False
-    if _auto_znama_z_cache(band):
-        return True
     return bool(_znama_regex().search(b))
 
 
@@ -1569,190 +1573,6 @@ def _znama_regex():
             + "|".join(re.escape(j) for j in norm)
             + rf")(?!{pismeno})")
     return _ZNAMA_REGEX
-
-
-# --- Automatické doplňování známých jmen (v108, 28. 12. 2026) ---
-# Jméno mimo ruční seznamy, jehož koncert by jinak neprošel
-# (střední sál / malý klub), se ověří na Wikipedii a Wikidatech:
-# přesná shoda článku, aspoň 20 jazykových verzí (nebo 25
-# sitelinků), žánr ne převážně jazz, žádný tribute název a druhý
-# signál (Spotify ID, nebo aspoň 5 000 zobrazení článku měsíčně).
-# Výsledek se ukládá do znami_auto.json, takže se jméno ověřuje
-# jen jednou; ruční seznamy mají přednost a automatika nic
-# neubírá (české kapely dál řeší ruční seznam a velikost haly).
-# Když Wikipedia neodpoví, nic se nepřidá a chování je jako dřív.
-# Vypnutí: GIGRADAR_AUTO=0.
-_AUTO_SOUBOR = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "znami_auto.json")
-_AUTO_CACHE = None
-_AUTO_SIT_SELHALA = set()
-_AUTO_POCET = 0
-_AUTO_LIMIT = 30
-_AUTO_UA = {"User-Agent": "GigRadar/1.0 (Bubluv hlidac koncertu)"}
-_AUTO_JAZZ = ("jazz", "bebop", "hard bop", "post-bop",
-              "modal jazz", "smooth jazz", "jazz-funk",
-              "jazz fusion", "swing")
-
-
-def _auto_jadro(band: str) -> str:
-    return re.split(r"\s+feat\.?\s+|\s+ft\.?\s+|\s*[:–-]\s+",
-                    (band or "").strip(), flags=re.IGNORECASE)[0].strip()
-
-
-def _auto_cache():
-    global _AUTO_CACHE
-    if _AUTO_CACHE is None:
-        _AUTO_CACHE = {}
-        # Cache se nese i v koncerty.json (klíč znamiAuto), protože
-        # ten workflow ukládá do repa; znami_auto.json je viditelná
-        # kopie, kterou lze ručně upravit/škrtat.
-        for cesta, klic in ((OUTPUT_FILE, "znamiAuto"),
-                            (_AUTO_SOUBOR, "jmena")):
-            try:
-                with open(cesta, encoding="utf-8") as f:
-                    _AUTO_CACHE.update(json.load(f).get(klic, {}))
-            except Exception:
-                pass
-    return _AUTO_CACHE
-
-
-def _auto_uloz():
-    try:
-        with open(_AUTO_SOUBOR, "w", encoding="utf-8") as f:
-            json.dump({"jmena": _auto_cache()}, f,
-                      ensure_ascii=False, indent=1, sort_keys=True)
-    except Exception:
-        pass
-
-
-def _auto_znama_z_cache(band: str) -> bool:
-    zaznam = _auto_cache().get(_normalizuj_text(_auto_jadro(band)))
-    return bool(zaznam and zaznam.get("znamy"))
-
-
-def _auto_kandidati(zaklad: str):
-    nalezene = []
-    for titul in (zaklad, zaklad + " (band)",
-                  zaklad + " (musician)", zaklad + " (singer)"):
-        time.sleep(0.3)
-        r = requests.get(
-            "https://en.wikipedia.org/w/api.php",
-            params={"action": "query", "format": "json",
-                    "titles": titul, "prop": "langlinks|pageprops",
-                    "lllimit": "500", "redirects": "1"},
-            headers=_AUTO_UA, timeout=10)
-        r.raise_for_status()
-        for s in r.json()["query"]["pages"].values():
-            if "missing" in s:
-                continue
-            nazev = _normalizuj_text(
-                re.sub(r"\s*\([^)]*\)\s*$", "", s["title"]))
-            if nazev == _normalizuj_text(zaklad) and \
-                    s["title"] not in [n["title"] for n in nalezene]:
-                nalezene.append(s)
-    return nalezene
-
-
-def _auto_posud(clanek):
-    jazyku = len(clanek.get("langlinks", [])) + 1
-    qid = clanek.get("pageprops", {}).get("wikibase_item")
-    if not qid:
-        return False, "bez wikidat"
-    time.sleep(0.3)
-    r = requests.get(
-        "https://www.wikidata.org/w/api.php",
-        params={"action": "wbgetentities", "format": "json",
-                "ids": qid, "props": "claims|sitelinks"},
-        headers=_AUTO_UA, timeout=10)
-    r.raise_for_status()
-    ent = r.json()["entities"][qid]
-    claims = ent.get("claims", {})
-    sitelinku = len(ent.get("sitelinks", {}))
-    if jazyku < 20 and sitelinku < 25:
-        return False, f"malo jazyku {jazyku}/{sitelinku}"
-    zanr_id = [c["mainsnak"]["datavalue"]["value"]["id"]
-               for c in claims.get("P136", [])
-               if c["mainsnak"].get("datavalue")]
-    if not zanr_id:
-        return False, "bez zanru (neni hudebnik?)"
-    time.sleep(0.3)
-    r = requests.get(
-        "https://www.wikidata.org/w/api.php",
-        params={"action": "wbgetentities", "format": "json",
-                "ids": "|".join(zanr_id), "props": "labels",
-                "languages": "en"},
-        headers=_AUTO_UA, timeout=10)
-    r.raise_for_status()
-    zanry = [e.get("labels", {}).get("en", {}).get("value", "")
-             for e in r.json()["entities"].values()]
-    jazz = sum(1 for z in zanry
-               if any(j in z.lower() for j in _AUTO_JAZZ))
-    if jazz * 2 >= len(zanry):
-        return False, f"prevazne jazz {zanry}"
-    if "P1902" in claims:
-        return True, f"ok jazyku={jazyku} zanry={zanry} spotify"
-    dnes = date.today()
-    konec = dnes.replace(day=1) - timedelta(days=1)
-    zacatek = konec.replace(day=1)
-    titul = clanek["title"].replace(" ", "_")
-    time.sleep(0.3)
-    r = requests.get(
-        "https://wikimedia.org/api/rest_v1/metrics/pageviews/"
-        f"per-article/en.wikipedia/all-access/user/{titul}"
-        f"/monthly/{zacatek:%Y%m%d}00/{konec:%Y%m%d}00",
-        headers=_AUTO_UA, timeout=10)
-    if r.status_code != 200:
-        return False, "bez druheho signalu"
-    views = sum(i["views"] for i in r.json().get("items", []))
-    if views >= 5000:
-        return True, f"ok jazyku={jazyku} views={views} zanry={zanry}"
-    return False, f"malo views {views}"
-
-
-def _auto_over(band: str) -> bool:
-    """Ověří neznámé jméno a výsledek uloží do cache.
-    True jen pro světovou hvězdu podle pravidel výše."""
-    global _AUTO_POCET
-    if os.environ.get("GIGRADAR_AUTO") == "0":
-        return False
-    jadro = _auto_jadro(band)
-    klic = _normalizuj_text(jadro)
-    if len(jadro) < 3 or klic in _AUTO_SIT_SELHALA:
-        return False
-    if any(m in klic for m in ("tribute", "revival", "relived",
-                               "one vision of")):
-        return False
-    zaznam = _auto_cache().get(klic)
-    if zaznam is not None:
-        return bool(zaznam.get("znamy"))
-    if _AUTO_POCET >= _AUTO_LIMIT:
-        return False
-    _AUTO_POCET += 1
-    try:
-        kandidati = _auto_kandidati(jadro)
-        if not kandidati:
-            znamy, duvod = False, "clanek nenalezen"
-        else:
-            znamy, duvod = False, ""
-            duvody = []
-            for clanek in kandidati:
-                znamy, duvod = _auto_posud(clanek)
-                if znamy:
-                    duvod = f"{clanek['title']}: {duvod}"
-                    break
-                duvody.append(f"{clanek['title']}: {duvod}")
-            else:
-                duvod = "; ".join(duvody)
-    except Exception:
-        # Síť/Wikipedia neodpověděla: nic se nepřidá ani
-        # neuloží, zkusí se to příští běh.
-        _AUTO_SIT_SELHALA.add(klic)
-        return False
-    _auto_cache()[klic] = {
-        "jmeno": jadro, "znamy": znamy, "duvod": duvod,
-        "datum": date.today().isoformat()}
-    _auto_uloz()
-    return znamy
 
 
 def _sal_obsahuje(venue: str, saly) -> bool:
@@ -1811,10 +1631,6 @@ def projde_filtrem(akce: dict) -> bool:
         return True
     if je_znama_kapela(band) and (je_stredni_sal(venue)
                                   or not (venue or "").strip()):
-        return True
-    # Automatika (v108): světová hvězda mimo ruční seznamy
-    # projde i ve středním sále a malém klubu.
-    if _auto_over(band):
         return True
     return False
 
@@ -3800,6 +3616,11 @@ FESTIVAL_JMENA = {
     "prazsky vyber": "Pražský výběr", "pražský výběr": "Pražský výběr",
     "mňága": "Mňága a Žďorp", "mnaga": "Mňága a Žďorp",
     "dan barta": "Dan Bárta", "dan bárta": "Dan Bárta",
+    "the 69 eyes": "The 69 Eyes", "69 eyes": "The 69 Eyes",
+    "rhapsody of fire": "Rhapsody of Fire",
+    "angus mcsix": "Angus McSix",
+    "moonlight haze": "Moonlight Haze",
+    "moonligh haze": "Moonlight Haze", "morphium": "MorphiuM",
 }
 _FESTIVAL_KAPELY = None
 
@@ -3921,10 +3742,16 @@ def zkontroluj_pragokoncert_festivaly():
         festival = datum = rok = None
         nejlepsi = None
         for kandidat in PRAGOKONCERT_FESTIVALY:
-            shoda = kandidat["vzor"].search(text)
-            if shoda and (nejlepsi is None
-                          or shoda.start() < nejlepsi[0]):
-                nejlepsi = (shoda.start(), kandidat, shoda)
+            # Rok termínu musí sedět s ročníkem festivalu, jinak
+            # vzor chytne datum vydání článku (Ostrava v plamenech
+            # 2027: „…potvrzené kapely Share 23.12.2026“ – termín
+            # vyšel v minulosti a článek se přeskočil, 30. 12. 2026).
+            for shoda in kandidat["vzor"].finditer(text):
+                if shoda.group(4) != shoda.group(1):
+                    continue
+                if nejlepsi is None or shoda.start() < nejlepsi[0]:
+                    nejlepsi = (shoda.start(), kandidat, shoda)
+                break
         if not nejlepsi:
             continue
         _, festival, shoda = nejlepsi
@@ -3986,6 +3813,69 @@ def zkontroluj_pragokoncert_festivaly():
     vysledky = _jen_headlineri(list(vysledky.values()))
     print(f"[Pragokoncert festivaly: {len(vysledky)} koncertů "
           f"z {len(clanky)} článků]")
+    return vysledky
+
+
+def zkontroluj_ostrava_v_plamenech():
+    """Ostrava v plamenech přímo z webu festivalu.
+
+    Kapely tam nejsou jako text, jen jako bílá loga (SVG obrázky
+    uploads/images/<ročník>/<Kapela>-bila.svg) na stránce Kapely,
+    takže z článků Pragokoncertu nic neprocházelo (30. 12. 2026:
+    Doro, The 69 Eyes, Rhapsody of Fire… 31. 7. 2027 chyběly).
+    Jméno bereme z názvu souboru/altu a pouštíme jen známé kapely;
+    termín čteme ze stránky Předprodej („Předprodej na 31. 7. 2027“)
+    a ročník log musí s termínem sedět, jinak radši nic.
+    """
+    vysledky = []
+    try:
+        resp = stahni("https://ostravavplamenech.cz/cesky/predprodej",
+                      timeout=15, pokusu=2)
+        text = BeautifulSoup(resp.text, "html.parser").get_text(
+            " ", strip=True)
+        shoda = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(202\d)", text)
+        datum = date(int(shoda.group(3)), int(shoda.group(2)),
+                     int(shoda.group(1))) if shoda else None
+    except Exception as e:
+        print(f"  [Ostrava v plamenech předprodej selhal]: {e}")
+        return vysledky
+    if datum is None or datum < TODAY:
+        print("[Ostrava v plamenech: termín nenalezen/v minulosti]")
+        return vysledky
+    try:
+        resp = stahni("https://ostravavplamenech.cz/cesky/kapely",
+                      timeout=15, pokusu=2)
+    except Exception as e:
+        print(f"  [Ostrava v plamenech kapely selhaly]: {e}")
+        return vysledky
+    soup = BeautifulSoup(resp.text, "html.parser")
+    kapely = []
+    for img in soup.find_all("img"):
+        src = img.get("src") or ""
+        shoda = re.search(r"uploads/images/(202\d)/([^/]+)\.svg",
+                          src, re.IGNORECASE)
+        if not shoda or int(shoda.group(1)) != datum.year:
+            continue
+        jmeno = re.sub(r"[-_]bila$", "", shoda.group(2),
+                       flags=re.IGNORECASE).replace("-", " ")
+        for kapela in _kapely_z_textu(jmeno):
+            if kapela not in kapely:
+                kapely.append(kapela)
+    for kapela in kapely:
+        vysledky.append(zaznam(
+            kapela, f"{kapela} – Ostrava v plamenech {datum.year}",
+            "Dolní Vítkovice Ostrava (Ostrava v plamenech festival)",
+            "Ostrava", "CZ", datum.isoformat(),
+            odhadni_zanr(kapela) or "Metal",
+            "Ostrava v plamenech",
+            "https://ostravavplamenech.cz/cesky/kapely",
+            "https://www.mastersofrock.cz/cs/e-shop",
+            "Pragokoncert", "",
+            festival="Ostrava v plamenech festival",
+            festival_program="https://ostravavplamenech.cz/"))
+    vysledky = _jen_headlineri(vysledky)
+    print(f"[Ostrava v plamenech: {len(vysledky)} koncertů "
+          f"z {len(kapely)} známých kapel]")
     return vysledky
 
 
@@ -4552,6 +4442,7 @@ ZDROJE = [
     ("GoOut", zkontroluj_goout),
     ("Bandsintown", zkontroluj_bandsintown_api),
     ("Pragokoncert festivaly", zkontroluj_pragokoncert_festivaly),
+    ("Ostrava v plamenech", zkontroluj_ostrava_v_plamenech),
     ("Festivaly", zkontroluj_ceske_festivaly),
 ]
 # Rychlý režim každé 2 hodiny: jen čerstvé a levné zdroje.
@@ -4937,7 +4828,6 @@ def main():
         "updatedAt": datetime.now().strftime("%d.%m.%Y %H:%M"),
         "newCount": len(nove),
         "concerts": serazene,
-        "znamiAuto": _auto_cache(),
     }
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(vystup, f, ensure_ascii=False, indent=2)
