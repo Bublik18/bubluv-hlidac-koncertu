@@ -53,6 +53,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
 from urllib.parse import quote, urljoin
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
@@ -63,7 +64,11 @@ NTFY_ENABLED = os.environ.get("GIGRADAR_NTFY", "1") != "0"
 REZIM = os.environ.get("GIGRADAR_MODE", "full").lower()
 TICKETMASTER_API_KEY = os.environ.get("TICKETMASTER_API_KEY", "")
 BANDSINTOWN_APP_ID = os.environ.get("BANDSINTOWN_APP_ID", "")
-TODAY = date.today()
+# Na GitHub Actions běží stroj v UTC; datum i updatedAt musí
+# být pražské, jinak aplikace ukazuje čas o hodinu (v létě
+# o dvě) pozadu a workflow špatně počítá stáří dat.
+PRAHA = ZoneInfo("Europe/Prague")
+TODAY = datetime.now(PRAHA).date()
 
 CZ_HUDOBNI_WEBY = [
     {"name": "Spark Rock Magazine", "rss": "https://www.spark-rockmagazine.cz/rss",
@@ -4496,15 +4501,36 @@ def main():
     nalezene = []
     vysledky_zdroju = {}
     print(f"[Režim: {REZIM}]")
+    # Časový rozpočet běhu: zdroje jedou postupně a každý umí
+    # při výpadku spolknout minuty na timeoutech a opakováních.
+    # Když rozpočet dojde, zbývající zdroje se přeskočí (jejich
+    # stará data podrží pojistka) a data se přesto zapíšou –
+    # lepší částečně čerstvá data než žádný commit, protože
+    # běh zabil timeout úlohy. Trvání každého zdroje se tiskne,
+    # ať je v logu Actions vidět, který zdroj běh zdržuje.
+    rozpocet_min = float(os.environ.get(
+        "GIGRADAR_DEADLINE_MIN", "80" if REZIM == "full" else "45"))
+    zacatek = time.monotonic()
     for nazev, funkce in ZDROJE:
         if REZIM == "fast" and nazev not in RYCHLE_ZDROJE:
             vysledky_zdroju.setdefault(nazev, [])
             continue
+        if (time.monotonic() - zacatek) / 60 > rozpocet_min:
+            print(f"[Časový rozpočet {rozpocet_min:.0f} min vyčerpán, "
+                  f"zdroj {nazev} a další se přeskočí; stará data "
+                  "podrží pojistka.]")
+            for zbyvajici, _ in ZDROJE:
+                vysledky_zdroju.setdefault(zbyvajici, [])
+            break
+        t_zdroj = time.monotonic()
         try:
             vysledek = funkce()
         except Exception as e:
             print(f"[{nazev} selhalo]: {e} (ostatní zdroje jedou dál)")
             vysledek = []
+        print(f"[{nazev}: trvalo "
+              f"{(time.monotonic() - t_zdroj) / 60:.1f} min, "
+              f"celkem {(time.monotonic() - zacatek) / 60:.1f} min]")
         # Zúžení na známé kapely a větší sály (střední přísnost)
         # hned u zdroje: pojistka proti výpadku pak porovnává
         # filtrované počty s filtrovanými a vyřazené koncerty
@@ -4825,7 +4851,7 @@ def main():
     serazene = sorted(unikatni.values(),
                       key=lambda x: (x["date"] or "9999-12-31", x["band"].lower()))
     vystup = {
-        "updatedAt": datetime.now().strftime("%d.%m.%Y %H:%M"),
+        "updatedAt": datetime.now(PRAHA).strftime("%d.%m.%Y %H:%M"),
         "newCount": len(nove),
         "concerts": serazene,
     }
