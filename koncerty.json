@@ -1,6 +1,6 @@
 {
-  "updatedAt": "30.12.2026 12:37",
-  "newCount": 40,
+  "updatedAt": "31.12.2026 12:55",
+  "newCount": 0,
   "concerts": [
     {
       "id": "goout-mega-silvestrovske-pecky-2026-12-31",
@@ -863,7 +863,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -1000,7 +1000,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -1034,7 +1034,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -2320,7 +2320,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -3203,7 +3203,7 @@
       "city": "Vídeň",
       "country": "AT",
       "date": "2027-02-06",
-      "genre": "Hip hop",
+      "genre": "",
       "sourceName": "Wiener Stadthalle",
       "articleUrl": "https://www.stadthalle.com/en/events/all-events/51183/Die-Fantastischen-Vier",
       "seller": "Wiener Stadthalle",
@@ -3261,8 +3261,7 @@
       "isDomesticStar": false,
       "isMega": false,
       "isNew": false,
-      "addedAt": "",
-      "stale": true
+      "addedAt": ""
     },
     {
       "id": "songkick-hollywood-undead-2027-02-06",
@@ -4353,7 +4352,7 @@
       "city": "Vídeň",
       "country": "AT",
       "date": "2027-02-13",
-      "genre": "Metal",
+      "genre": "",
       "sourceName": "Wiener Stadthalle",
       "articleUrl": "https://www.stadthalle.com/en/events/all-events/51529/Bullet-For-My-Valentine",
       "seller": "Wiener Stadthalle",
@@ -5779,7 +5778,7 @@
       "city": "Vídeň",
       "country": "AT",
       "date": "2027-02-26",
-      "genre": "Metal",
+      "genre": "",
       "sourceName": "Wiener Stadthalle",
       "articleUrl": "https://www.stadthalle.com/en/events/all-events/51111/Unheilig",
       "seller": "Wiener Stadthalle",
@@ -7749,7 +7748,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -7989,7 +7988,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -8057,7 +8056,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -8644,7 +8643,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -9442,7 +9441,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -9510,7 +9509,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -10788,7 +10787,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -10909,7 +10908,7 @@
       "seller": "Ticketportal.cz",
       "ticketUrl": "https://www.ticketportal.cz/event/Anna-K-40649",
       "url": "https://www.ticketportal.cz/event/Anna-K-40649",
-      "poster": "https://static.ticketportal.cz/images/podujatie/-2147475885/orig_Anna_K__23_4_2027_20269374625.jpg?tag=",
+      "poster": "https://static.ticketportal.cz/images/podujatie/-2147475885/orig_Anna_K__23_4_2027_20269374625.jpg?tag=67E087DDE2B1841C321C30B1509E69D0",
       "lat": 50.0755,
       "lon": 14.4378,
       "announcedAt": "2026-09-03",
@@ -10994,7 +10993,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -11827,7 +11826,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -12101,7 +12100,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -12135,7 +12134,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -13665,8 +13664,8 @@
       "id": "ticketportal-habera-team-prve-posledne-tour-2027-2027-06-05",
       "band": "HABERA & TEAM PRVÉ POSLEDNÉ TOUR 2027",
       "title": "HABERA & TEAM PRVÉ POSLEDNÉ TOUR 2027",
-      "venue": "Posledné miesta Amfiteáter Nitra",
-      "city": "Nitra",
+      "venue": "Amfiteáter Nitra Nitra [SK|PovinneBalicek] So 19.6. 2027 20:00 HABERA & TEAM PRVÉ POSLEDNÉ TOUR 2027 Amfiko Martin  [SK|PovinneBalicek] So 26.6. 2027 20:00 HABERA & TEAM PRVÉ POSLEDNÉ TOUR 2027 Amfiteáter Detva Detva  [SK|PovinneBalicek] So 17.7. 2027 20:00 HABERA & TEAM PRVÉ POSLEDNÉ TOUR 2027 Zemplínska šírava amfiteáter Hôrka Vinné  [SK|PovinneBalicek] So 31.7. 2027 20:00 HABERA & TEAM PRVÉ POSLEDNÉ TOUR 2027 Amfiteáter Východná Východná  [SK|PovinneBalicek] Pi 3.12. 2027 19:00 HABERA & TEAM PRVÉ POSLEDNÉ TOUR 2027 TIPOS Aréna - Zimný štadión Ondreja Nepelu",
+      "city": "Bratislava",
       "country": "SK",
       "date": "2027-06-05",
       "genre": "Pop",
@@ -13676,8 +13675,8 @@
       "ticketUrl": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "url": "https://www.ticketportal.sk/event/HABERA-TEAM-PRVE-POSLEDNE-TOUR-2027",
       "poster": "https://www.ticketportal.sk/images/podujatie/1066993/orig_2026102185251_HABERA___TEAM__PRVE_POSLEDNE_TOUR__2027.jpg?tag=C853FB2A982F2483383C271F1D9D20AA",
-      "lat": 48.3069,
-      "lon": 18.0764,
+      "lat": 48.1486,
+      "lon": 17.1077,
       "announcedAt": "",
       "presaleStart": "",
       "saleStart": "",
@@ -13761,7 +13760,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -15351,7 +15350,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -15419,7 +15418,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -17035,7 +17034,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -17069,7 +17068,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -17172,7 +17171,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -17206,7 +17205,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": true,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -18107,7 +18106,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -18696,7 +18695,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -18938,7 +18937,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -19211,7 +19210,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -19291,7 +19290,7 @@
       "city": "Varšava",
       "country": "PL",
       "date": "2027-10-06",
-      "genre": "Metal",
+      "genre": "",
       "sourceName": "eBilet.pl",
       "articleUrl": "https://www.ebilet.pl/muzyka/rock/sbb",
       "seller": "eBilet.pl",
@@ -19430,7 +19429,7 @@
       "city": "Varšava",
       "country": "PL",
       "date": "2027-10-09",
-      "genre": "Rock",
+      "genre": "",
       "sourceName": "eBilet.pl",
       "articleUrl": "https://www.ebilet.pl/muzyka/rock/kult-koncerty",
       "seller": "eBilet.pl",
@@ -20349,7 +20348,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -20451,7 +20450,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -20485,7 +20484,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -20589,7 +20588,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -20864,7 +20863,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -20968,7 +20967,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -21072,7 +21071,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -21279,7 +21278,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -21381,7 +21380,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -21824,7 +21823,7 @@
       "isBigStar": false,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -21963,7 +21962,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -22117,7 +22116,7 @@
       "seller": "Ticketportal.cz",
       "ticketUrl": "https://www.ticketportal.cz/event/Petr-Kolar-60",
       "url": "https://www.ticketportal.cz/event/Petr-Kolar-60",
-      "poster": "https://static.ticketportal.cz/images/podujatie/-2147475385/orig_Petr_Kolar__60__2027_2026430112251.jpg?tag=",
+      "poster": "https://static.ticketportal.cz/images/podujatie/-2147475385/orig_Petr_Kolar__60__2027_2026430112251.jpg?tag=F218E7762DB5F14092343C61704A20BF",
       "lat": 50.0755,
       "lon": 14.4378,
       "announcedAt": "2026-05-05",
@@ -22237,7 +22236,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -22410,7 +22409,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
@@ -22650,7 +22649,7 @@
       "isBigStar": true,
       "isDomesticStar": false,
       "isMega": false,
-      "isNew": true,
+      "isNew": false,
       "addedAt": "2026-12-30"
     },
     {
