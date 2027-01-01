@@ -1,13 +1,28 @@
 name: GigRadar - kontrola koncertů
 
-# Jeden rytmus: kontrola každé 2 hodiny přes den 7:00–21:00
-# českého času. Ranní běh v 7:00 je plný (režim full, všechny
-# zdroje včetně hlubokého Songkicka), ostatní běhy jsou rychlé
-# (režim fast, jen čerstvé zdroje) – navenek je to prostě
-# kontrola každé 2 hodiny.
-# GitHub Actions cron běží v UTC a může se o pár minut zpozdit:
-# spouští se každou hodinu a první krok podle pražské hodiny
-# rozhodne, jestli a v jakém režimu se běží.
+# Kontrola každé 2 hodiny přes den (7:00–21:00 českého času),
+# první úspěšný běh dne je plný (režim full, všechny zdroje
+# včetně festivalů a hlubokého Songkicka), ostatní rychlé
+# (režim fast, jen čerstvé zdroje).
+#
+# Proč ne jednoduše cron na lichou hodinu: GitHub plánované
+# běhy často zpozdí (nejvíc na začátku hodiny) a někdy je
+# úplně zahodí. Do v110 rozhodovala pražská hodina při
+# skutečném startu – běh zpožděný přes hranici hodiny
+# (např. ranní full ze 7:xx na 8:xx) se celý přeskočil
+# a data se neaktualizovala třeba celý den (25.–31. 12. 2026
+# jen dva úspěšné běhy za šest dní).
+#
+# Nově: cron každou hodinu v 7. minutě (mimo špičku na
+# začátku hodiny) a rozhodnutí podle stáří dat v
+# koncerty.json (updatedAt v pražském čase):
+#   - data mladší než 50 minut -> přeskočit (už proběhlo,
+#     nebo běh čekal ve frontě za předchozím),
+#   - jinak běžet; když dnes ještě žádná data nejsou,
+#     v režimu full (festivaly se tak načtou i při
+#     zpožděném ranním běhu), jinak fast.
+# Zmeškaný nebo zahozený běh tak dožene hned další
+# hodinový spouštěč a kadence zůstává zhruba dvouhodinová.
 # Ruční spuštění (workflow_dispatch) běží vždy v režimu full.
 # Volitelné API klíče (GitHub Settings -> Secrets -> Actions):
 #   TICKETMASTER_API_KEY  – klíč zdarma z developer.ticketmaster.com
@@ -15,7 +30,7 @@ name: GigRadar - kontrola koncertů
 # Bez klíčů tyhle zdroje mlčí a nic se nerozbije.
 on:
   schedule:
-    - cron: "0 5-20 * * *"
+    - cron: "7 5-20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,31 +43,57 @@ concurrency:
 jobs:
   kontrola:
     runs-on: ubuntu-latest
+    # Pojistka proti zaseknutému běhu: bez ní by jeden visící
+    # běh blokoval frontu (concurrency) až 6 hodin.
+    timeout-minutes: 110
     steps:
-      - name: Režim podle pražské hodiny
-        id: cas
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "bez=true" >> "$GITHUB_OUTPUT"
-            echo "rezim=full" >> "$GITHUB_OUTPUT"
-          else
-            HODINA=$(TZ=Europe/Prague date +%H)
-            echo "Pražská hodina: $HODINA"
-            case "$HODINA" in
-              07)
-                echo "bez=true" >> "$GITHUB_OUTPUT"
-                echo "rezim=full" >> "$GITHUB_OUTPUT" ;;
-              09|11|13|15|17|19|21)
-                echo "bez=true" >> "$GITHUB_OUTPUT"
-                echo "rezim=fast" >> "$GITHUB_OUTPUT" ;;
-              *)
-                echo "bez=false" >> "$GITHUB_OUTPUT"
-                echo "rezim=fast" >> "$GITHUB_OUTPUT" ;;
-            esac
-          fi
-
       - uses: actions/checkout@v4
-        if: steps.cas.outputs.bez == 'true'
+
+      - name: Rozhodnutí podle stáří dat
+        id: cas
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          ted = datetime.now(ZoneInfo("Europe/Prague"))
+          bez, rezim, duvod = "false", "fast", ""
+          if os.environ.get("EVENT") == "workflow_dispatch":
+              bez, rezim, duvod = "true", "full", "ruční spuštění"
+          elif not 7 <= ted.hour <= 22:
+              duvod = f"mimo denní okno ({ted:%H:%M} Praha)"
+          else:
+              aktualizovano = None
+              try:
+                  with open("koncerty.json", encoding="utf-8") as f:
+                      aktualizovano = datetime.strptime(
+                          json.load(f)["updatedAt"], "%d.%m.%Y %H:%M"
+                      ).replace(tzinfo=ZoneInfo("Europe/Prague"))
+              except Exception as e:
+                  print(f"updatedAt nejde přečíst: {e}")
+              if aktualizovano is None:
+                  bez, rezim, duvod = "true", "full", "chybí čas dat"
+              else:
+                  stari_min = (ted - aktualizovano).total_seconds() / 60
+                  print(f"Praha {ted:%d.%m.%Y %H:%M}, data z "
+                        f"{aktualizovano:%d.%m.%Y %H:%M} "
+                        f"(stáří {stari_min:.0f} min)")
+                  if stari_min < 50:
+                      duvod = "data jsou čerstvá"
+                  else:
+                      bez = "true"
+                      if aktualizovano.date() != ted.date():
+                          rezim = "full"
+                          duvod = "první běh dne"
+                      else:
+                          duvod = "běžná kontrola"
+          print(f"bez={bez} rezim={rezim} ({duvod})")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"bez={bez}\nrezim={rezim}\n")
+          PY
 
       - uses: actions/setup-python@v5
         if: steps.cas.outputs.bez == 'true'
@@ -76,10 +117,27 @@ jobs:
         run: |
           git config user.name "GigRadar"
           git config user.email "actions@github.com"
-          git add koncerty.json
-          if git diff --cached --quiet; then
-            echo "Žádná změna, nic neukládám."
-          else
+          # Běh trvá desítky minut a mezitím mohl do main
+          # přistát jiný commit (úprava aplikace). Prostý
+          # git push by pak byl odmítnutý a čerstvá data by
+          # se ztratila. Proto se koncerty.json vždy ukládá
+          # na nejnovější main; při odmítnutí se to zopakuje.
+          cp koncerty.json /tmp/koncerty.json
+          for pokus in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/koncerty.json koncerty.json
+            git add koncerty.json
+            if git diff --cached --quiet; then
+              echo "Žádná změna, nic neukládám."
+              exit 0
+            fi
             git commit -m "GigRadar: aktualizace koncertů"
-            git push
-          fi
+            if git push; then
+              exit 0
+            fi
+            echo "Push odmítnutý, opakuji ($pokus)..."
+            sleep 10
+          done
+          echo "Push se nepodařil ani po 3 pokusech."
+          exit 1
